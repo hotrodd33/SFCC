@@ -1,0 +1,16 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/search.js');
+        assets.addCss('/css/search.css');
+    </isscript>
+
+    <isif condition="${!empty(pdict.isSegmentedSearch) && pdict.isSegmentedSearch}">
+        <isinclude template="search/segmentedSearchResultsCollectionNoDecorator" />
+    <iselse>
+        <iscomment> TO DO: FIX ME - This template does not exist. </iscomment>
+        <isinclude template="search/searchResultsCollectionNoDecorator" />
+    </isif>
+    <isinclude template="product/compareBar" />
+
+</isdecorate>

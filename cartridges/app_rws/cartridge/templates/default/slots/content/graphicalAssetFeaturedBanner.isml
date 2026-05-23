@@ -1,0 +1,37 @@
+<iscache type="relative" hour="24" varyby="price_promotion"/>
+<isscript>
+    var GraphicalAssetUtils = require("~/cartridge/scripts/util/graphicalAssetUtils");
+</isscript>
+
+<isif condition="${!empty(slotcontent)}">
+    <div>
+        <isif condition="${slotcontent.content.length > 1}" >
+            <isset name="slotID" value="${slotcontent.slotID}" scope="page" />
+            <div class="s-slick" role="region" aria-label="Carousel of product images">
+                <isloop items="${slotcontent.content}" var="contentAsset">
+                    <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                    <isset name="assetID" value="${contentAsset.ID}" scope="page" />
+                </isloop>
+                <div class="c-image-carousel js-image-carousel ${slotID}" role="region" aria-label="carousel">
+                    <isloop items="${slotcontent.content}" var="contentAsset">
+                        <isif condition="${!empty(contentAsset)}">
+                            <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                            <isset name="assetID" value="${contentAsset.ID}" scope="page" />
+                            <isinclude template="rendering/content/carousel/graphicalAssetCarousel" />
+                        </isif>
+                    </isloop>
+                </div>
+            </div>
+        <iselse>
+            <isloop items="${slotcontent.content}" var="contentAsset">
+                <isif condition="${!empty(contentAsset)}">
+                    <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                    <isset name="assetID" value="${contentAsset.ID}" scope="page" />
+                    <isif condition="${!empty(graphicalAsset)}">
+                        <isinclude template="rendering/content/featuredBanner/graphicalAssetFeaturedBanner" />
+                    </isif>
+                </isif>
+            </isloop>
+        </isif>
+    </div>
+</isif>

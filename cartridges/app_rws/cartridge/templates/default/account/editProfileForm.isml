@@ -1,0 +1,79 @@
+<form action="${URLUtils.url('Account-SaveProfile')}" class="edit-profile-form" method="POST" <isprint value="${pdict.profileForm.attributes}" encoding="off" />>
+
+    <div class="c-form-row form-group
+        <isif condition="${pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
+        <label class="form-control-label" for="firstName">
+            <isprint value="${pdict.profileForm.customer.firstname.label}" encoding="htmlcontent" />
+            <isif condition="${pdict.profileForm.customer.firstname.mandatory === true}">
+                    <span class="required-indicator">*</span>
+            </isif>
+        </label>
+        <input type="text" class="form-control" id="firstName" data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            <isprint value="${pdict.profileForm.customer.firstname.attributes}" encoding="off" /> data-qa="my-account-edit-profile-first-name">
+        <div class="invalid-feedback" data-qa="field-error"></div>
+    </div>
+
+    <div class="c-form-row form-group
+        <isif condition="${pdict.profileForm.customer.lastname.mandatory === true}">required</isif>">
+        <label class="form-control-label" for="lastName">
+            <isprint value="${pdict.profileForm.customer.lastname.label}" encoding="htmlcontent" />
+            <isif condition="${pdict.profileForm.customer.lastname.mandatory === true}">
+                    <span class="required-indicator">*</span>
+            </isif>
+        </label>
+        <input type="text" class="form-control" id="lastName" data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            <isprint value="${pdict.profileForm.customer.lastname.attributes}" encoding="off" /> data-qa="my-account-edit-profile-last-name">
+        <div class="invalid-feedback" data-qa="field-error"></div>
+    </div>
+
+    <div class="c-form-row form-group
+        <isif condition="${pdict.profileForm.customer.phone.mandatory === true}">required</isif>">
+        <label class="form-control-label" for="phone">
+            <isprint value="${pdict.profileForm.customer.phone.label}" encoding="htmlcontent" />
+            <isif condition="${pdict.profileForm.customer.phone.mandatory === true}">
+                    <span class="required-indicator">*</span>
+            </isif>
+        </label>
+        <input type="text" class="form-control" id="phone" data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            <isprint value="${pdict.profileForm.customer.phone.attributes}" encoding="off" /> data-qa="my-account-edit-profile-phone">
+        <div class="invalid-feedback" data-qa="field-error"></div>
+    </div>
+
+    <div class="d-none c-form-row form-group
+        <isif condition="${pdict.profileForm.customer.email.mandatory === true}">required</isif>">
+        <label class="form-control-label" for="email">
+            <isprint value="${pdict.profileForm.customer.email.label}" encoding="htmlcontent" />
+            <isif condition="${pdict.profileForm.customer.email.mandatory === true}">
+                    <span class="required-indicator">*</span>
+            </isif>
+        </label>
+        <input type="email" class="form-control" id="email" data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            <isprint value="${pdict.profileForm.customer.email.attributes}" encoding="off" /> data-qa="my-account-edit-profile-email">
+        <div class="invalid-feedback" data-qa="field-error"></div>
+    </div>
+
+    <div class="c-form-row form-group
+        <isif condition="${pdict.profileForm.login.password.mandatory === true}">required</isif>">
+        <label class="form-control-label" for="password">
+            ${Resource.msg('label.confirm.password','forms',null)}
+            <isif condition="${pdict.profileForm.login.password.mandatory === true}">
+                    <span class="required-indicator">*</span>
+            </isif>
+        </label>
+        <input type="password" class="form-control" id="password" data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            <isprint value="${pdict.profileForm.login.password.attributes}" encoding="off" /> data-qa="my-account-edit-profile-login-password">
+        <div class="invalid-feedback" data-qa="field-error"></div>
+    </div>
+
+    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+    <div class="row${isRedWing ? ' mt-5' : ''}">
+        <div class="col-12 col-sm-6 order-2 order-sm-1">
+            <a href="${URLUtils.url('Account-Show')}" class="btn btn-block ${isRedWing ? 'btn-outline-dark' : 'btn-outline-primary'}" data-qa="my-account-edit-profile-cancel-button">${Resource.msg('button.cancel','account',null)}</a>
+        </div>
+
+        <div class="col-12 col-sm-6 order-1 order-sm-2 mb-4 mb-sm-0">
+            <button type="submit" name="save" class="btn btn-save btn-block btn-primary" data-qa="my-account-edit-profile-save-button">${Resource.msg('button.save.profile','account',null)}</button>
+        </div>
+    </div>
+</form>

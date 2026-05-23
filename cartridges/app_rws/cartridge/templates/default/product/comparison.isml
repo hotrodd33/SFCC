@@ -1,0 +1,26 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/search.js');
+        assets.addCss('/css/search.css');
+        assets.addCss('/css/content.css');
+    </isscript>
+
+    <div class="c-category-banner content-page-image">
+        <div class="c-category-banner__content">
+            <div class="c-category-banner__header">
+                <h1 class="c-category-banner__heading">${Resource.msg('title.compare', 'comparison', null)}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="st-compare container product-comparison">
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        <div class="row">
+            <div class="st-compare__back-to-results col-3 back-to-results">
+                <button class="c-button c-button--secondary c-button--main-cta-secondary" onclick="history.back();">${Resource.msg('link.continue.shopping', 'comparison', null)}</button>
+            </div>
+        </div>
+        <isinclude template="product/compareAttributes"/>
+    </div>
+</isdecorate>

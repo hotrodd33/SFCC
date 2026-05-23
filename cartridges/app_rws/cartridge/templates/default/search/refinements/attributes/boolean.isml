@@ -1,0 +1,24 @@
+<li title="${refinementValue.title}"
+    class="c-refinements__attribute__value c-refinements__attribute__value--checkbox c-form-element
+        ${refinementValue.selected ? 'c-form-element--selected selected' : ''}
+        ${!refinementValue.selectable ? 'disabled' : ''}">
+    <button aria-pressed="${refinementValue.selected ? 'true' : 'false'}" class="c-refinements__attribute__value__link" data-href="${refinementValue.url}" class="${!refinementValue.selectable ? 'disabled' : ''}" <isif condition="${!refinementValue.selectable}">disabled</isif> data-qa="plp-filter-boolean-button">
+        <iscomment>Label</iscomment>
+        <span id="${refinementValue.displayValue.toLowerCase().replace(/ /g, '-').replace(/[()]/g, '-').replace(/,/g, '-')}" class="c-form-element__label">
+            ${refinementValue.displayValue}
+        </span>
+    </button>
+    <isif condition="${!empty(refinementValue.icon)}">
+        <div class="info-icon c-refinements__attribute__value__icon js-refinement-tooltip" tabindex="0">
+            <img class="c-refinements__attribute__value__icon__img" src="${refinementValue.icon}" alt="" />
+            <isif condition="${!empty(refinementValue.tooltip)}">
+                <div class="c-refinements__tooltip tooltip d-none" role="tooltip">
+                    ${refinementValue.tooltip}
+                </div>
+                <span class="sr-only">
+                    ${refinementValue.tooltip}
+                </span>
+            </isif>
+        </div>
+    </isif>
+</li>

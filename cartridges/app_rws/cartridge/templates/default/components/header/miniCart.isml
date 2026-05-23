@@ -1,0 +1,18 @@
+<div class="minicart${pdict.quantityTotal !== 0 ? ' minicart--has-items' : ''}" data-action-url="${URLUtils.url('Cart-MiniCartShow')}">
+    <div class="minicart-total">
+        <isif condition="${pdict.quantityTotal !== 0}">
+            <a class="st-global-header__utility-navigation__item minicart-link pr-0" href="${URLUtils.https('Cart-Show')}" data-qa="header-minicart-link" title="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-label="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}">
+        <iselse/>
+            <a class="st-global-header__utility-navigation__item minicart-link-no-items pr-0" href="${URLUtils.https('Cart-Show')}" data-qa="header-minicart-link" title="${Resource.msg('minicart.viewcart','common',null)}">
+        </isif>
+            <isinclude template="components/header/miniCartIcon"/>
+            <span class="c-minicart__quantity minicart-quantity">
+                <isprint value="${pdict.quantityTotal}" formatter="##" />
+                <span class="sr-only">${Resource.msg('minicart.label.itemsincart','common',null)}</span>
+            </span>
+        </a>
+    </div>
+    <div class="c-drawer modal js-minicart" aria-labelledby="minicartHeading" tabindex="-1" role="dialog"></div>
+</div>
+
+

@@ -1,0 +1,73 @@
+<isinclude template="components/modules"/>
+<div class="js-global-header">
+    <isinclude template="/components/header/skipNav" />
+
+    <isinclude url="${URLUtils.url('Page-IncludeHeaderBanner')}" />
+
+    <header class="st-global-header st-global-header-fixed js-global-header-wrapper">
+        <div class="header container">
+            <div class="row">
+                <div class="st-global-header__inner col-12 <isif condition="${!empty(session.custom.programId) && session.custom.programId}">justify-content-between</isif>">
+                    <isif condition="${!empty(session.custom.programId) && session.custom.programId}">
+                        <div class="d-flex">
+                            <button class="js-navbar-toggler navbar-toggler d-lg-none" type="button" aria-controls="sg-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="hidden-xl-down">Menu</span>
+                                <div class="c-mobile-nav-toggle">
+                                    <span class="c-mobile-nav-toggle__bar"></span>
+                                </div>
+                            </button>
+
+                            <div class="st-global-header__navigation-primary s-navigation-primary main-menu navbar-toggleable-md menu-toggleable-left multilevel-dropdown" id="sg-navbar-collapse">
+                                <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu')}"/>
+
+                            <a class="d-lg-none st-global-header__utility-navigation__item st-global-header__utility-navigation__item__logout js-logout-btn" href="${URLUtils.https('Login-Logout')}">${Resource.msg('link.text.signout', 'common', null)}</a>
+                            </div>
+
+                            <button class="c-button--transparent h-auto js-a-toggle js-site-search d-lg-none align-self-center" title="${Resource.msg('label.header.searchwatermark', 'common', null)}" data-href="#site-search" data-js-a-toggle-focus="site-search input" aria-label="${Resource.msg('button.search.arialabel', 'navigation', null)}>
+                                <issvg classname="c-icon-search" name="svg-search" />
+                            </button>
+                        </div>
+                    </isif>
+
+                    <a class="brand" href="${URLUtils.url('Home-Show')}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg('global.home', 'common', null)) }">
+                        <img class="st-global-header__logo" src="${URLUtils.staticURL('/images/redwing-logo.svg')}" alt="${Resource.msg('global.storename', 'common', null)}" />
+                    </a>
+
+                    <isif condition="${!empty(session.custom.programId) && session.custom.programId}">
+                        <div class="st-global-header__right">
+                            <div class="st-global-header__utility-navigation s-navigation-utility">
+                                <iscomment>
+                                    Keep in case of enablement post-launch
+                                    <a class="st-global-header__utility-navigation__item d-none d-lg-block" title="${Resource.msg('heading.locateastore', 'storeLocator', null)}" href="${URLUtils.url('Stores-Find')}" aria-label="${Resource.msg('heading.locateastore', 'storeLocator', null)}">
+                                        <issvg classname="c-icon-store-locator" name="svg-store-locator" />
+                                    </a>
+                                </iscomment>
+
+                                <a class="d-none d-lg-block st-global-header__utility-navigation__item st-global-header__utility-navigation__item__logout js-logout-btn" href="${URLUtils.https('Login-Logout')}">${Resource.msg('link.text.signout', 'common', null)}</a>
+
+                                <div class="search">
+                                    <button class="st-global-header__utility-navigation__item c-button--transparent h-auto js-a-toggle js-site-search d-none d-lg-flex align-items-start" title="${Resource.msg('label.header.searchwatermark', 'common', null)}" data-href="#site-search" data-js-a-toggle-focus="site-search input">
+                                        <issvg classname="c-icon-search c-icon-hover-grow" name="svg-search" />
+                                    </button>
+                                    <div class="st-global-header__search">
+                                        <isinclude template="components/header/search" />
+                                    </div>
+                                </div>
+                                <div class="c-minicart">
+                                    <isinclude url="${URLUtils.url('Cart-MiniCart')}" />
+                                </div>
+                            </div>
+                            <div class="st-global-header__navigation-secondary s-navigation-secondary d-none d-lg-block">
+                                <iscontentasset aid="header-navigation-secondary" />
+                            </div>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </header>
+</div>
+
+<isif condition="${!empty(session.custom.programId) && session.custom.programId}">
+    <isinclude url="${URLUtils.url('Page-IncludeVoucherBanner')}" />
+</isif>

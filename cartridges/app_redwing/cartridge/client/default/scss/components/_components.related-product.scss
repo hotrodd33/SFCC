@@ -1,0 +1,52 @@
+/* ============================================================================
+    Red Wing Related Product
+============================================================================ */
+
+$ns: c-related-product;
+
+.#{$ns} {
+
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--care-guide-product {
+    margin-bottom: 40px;
+
+    .c-product-tile {
+        flex-direction: row;
+        padding: 0;
+
+        @include media-breakpoint-up(xl) {
+            flex-direction: row-reverse;
+        }
+
+        &__image-container {
+            margin-right: 20px;
+            max-width: 166px;
+
+            @include media-breakpoint-up(xl) {
+                max-width: 216px;
+            }
+        }
+
+        &__product-info {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        &__name {
+            margin-top: 0;
+        }
+
+        &__description,
+        &__price,
+        &__flag,
+        &__badge,
+        &__promotion,
+        &__currency {
+            display: none;
+        }
+    }
+}

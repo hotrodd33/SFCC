@@ -1,0 +1,139 @@
+/* ============================================================================
+Core PLP Promo Banner Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-plp-promo-banner;
+
+.#{$ns} {
+    margin-top: 20px;
+    position: relative;
+
+    &__foreground-container {
+        padding: 0;
+        position: absolute;
+            top: 0;
+        z-index: 2;
+
+        @include media-breakpoint-up(sm) {
+            height: 100%;
+        }
+
+        @include media-breakpoint-up(lg) {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+    &__content {
+        display: flex;
+            flex-direction: column;
+            justify-content: center;
+        position: relative;
+        z-index: 2;
+
+        @include media-breakpoint-up(sm) {
+            height: 100%;
+        }
+    }
+    &__foreground-image {
+        flex-grow: 0;
+        margin-bottom: 16px;
+        text-align: center;
+
+        @include media-breakpoint-up(sm) {
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 16px;
+        }
+    }
+    &__body {
+        @include media-breakpoint-up(sm) {
+            font-size: 14px;
+        }
+        @include media-breakpoint-up(md) {
+            font-size: 16px;
+        }
+    }
+    &__image {
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: unset;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    // Mobile Position
+    &--mobile-position-below {
+          @include media-breakpoint-down(lg) {
+            display: flex;
+            flex-direction: column;
+
+            .#{$ns}__content {
+                padding: 0;
+            }
+
+            .#{$ns}__foreground-image {
+                text-align: left;
+            }
+
+            .#{$ns}__foreground-container {
+                order: 2;
+                margin-top: 20px;
+                position: static;
+            }
+        }
+    }
+    // Content Width
+    &--content-width-one-third .#{$ns}__foreground-container {
+        @include media-breakpoint-up(md) {
+            max-width: 100%;
+        }
+        @include media-breakpoint-up(lg) {
+            max-width: 50%;
+        }
+        @include media-breakpoint-up(xl) {
+            max-width: 33.3%
+        }
+    }
+    &--content-width-half .#{$ns}__foreground-container {
+        @include media-breakpoint-up(lg) {
+            max-width: 50%
+        }
+    }
+    &--content-width-full .#{$ns}__foreground-container {
+        @include media-breakpoint-up(lg) {
+            width: 100%
+        }
+    }
+    // Content Alignment
+    &--content-right .#{$ns}__foreground-container {
+       right: 0;
+    }
+    &--content-center .#{$ns}__foreground-container {
+        left: 50%;
+        transform: translate(-50%, -50%);
+     }
+    // Text Alignment
+    &--text-center .#{$ns}__content {
+        text-align: center;
+    }
+    &--text-right .#{$ns}__content {
+        text-align: right;
+    }
+
+    // Show the overlay at all breakpoints
+    &.#{$ns} .overlay-wrapper::before {
+        content: '';
+    }
+}

@@ -1,0 +1,209 @@
+/* ============================================================================
+    Red Wing Product Tile
+    ============================================================================ */
+
+$ns: c-product-tile;
+
+.#{$ns} {
+    display: flex;
+        flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    position: relative;
+    width: auto;
+
+    @include media-breakpoint-up(xl) {
+        padding: 20px 20px 0;
+     }
+
+    &__pdp-link{
+        display: flex;
+            flex-direction: column;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: none;
+        }
+
+        &--two {
+            display: block;
+        }
+    }
+
+    &__product-info {
+        display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            order: 2;
+        height: 100%;
+
+        @include media-breakpoint-up(xl) {
+            order: unset;
+        }
+    }
+
+    &__product-info-top {
+        flex-grow: 1;
+
+        @include media-breakpoint-up(xl) {
+            flex-grow: 0;
+        }
+    }
+
+    &__image {
+        order: 1;
+        margin-bottom: 25px;
+        position: relative;
+
+        @include media-breakpoint-up(xl) {
+            margin-bottom: 0;
+            order: unset;
+        }
+
+        &-container {
+            margin-bottom: 0;
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+
+    &__product-image {
+        width: 100%;
+    }
+
+    &__flag {
+        width: 15px;
+
+        @include media-breakpoint-up(xl) {
+            position: absolute;
+                bottom: 10px;
+                left: 10px;
+                z-index: 1;
+            width: 24px
+        }
+    }
+
+    &__badge {
+        color: $ada-red;
+        display: inline-block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        line-height: 1;
+        padding-left: 30px;
+        position: absolute;
+            top: 10px;
+            left: 0;
+            z-index: 2;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(xl) {
+            padding-right: 35px;
+            padding-left: 0;
+            top: 20px;
+            right: 0;
+            left: auto;
+        }
+
+        &::after {
+            background-color: $ada-red;
+            content: '';
+            display: inline-block;
+            height: 8px;
+            position: absolute;
+                top: 2px;
+                left: 16px;
+            width: 8px;
+
+            @include media-breakpoint-up(xl) {
+                right: 20px;
+                left: auto;
+            }
+        }
+    }
+
+    &__name {
+        @include pxl-heading(h6);
+        font-family: $font-family-sans-serif-secondary;
+        margin-top: 13px;
+
+        @include media-breakpoint-up(xl) {
+            @include pxl-heading(h5);
+            margin-top: 23px;
+        }
+    }
+
+    &__style {
+        color: $grey4;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+        line-height: 1;
+
+        @include media-breakpoint-up(xl) {
+            font-size: 1.75rem;
+        }
+    }
+
+    &__description {
+        font-size: .875rem;
+        line-height: 1.4;
+        margin-top: 10px;
+
+        @include media-breakpoint-up(xl) {
+            font-size: 1rem;
+        }
+    }
+
+    &__price {
+        display: inline-block;
+        font-family: $font-family-sans-serif-secondary;
+        margin-top: 10px;
+    }
+
+    &__currency {
+        font-size: .75rem;
+        margin-left: 5px;
+    }
+
+    &__tooltip {
+    // Specificity to override tooltip.scss
+        .info-icon & {
+            border-radius: 2px;
+            min-width: unset;
+            max-width: unset;
+            transform: translate(0, -2em);
+            text-align: center;
+            white-space: nowrap;
+
+            @include media-breakpoint-up(lg) {
+                transform: translate(-50%, -2em);
+            }
+
+            &::before,
+            &::after {
+                display: none;
+            }
+        }
+    }
+    &__promotion {
+        color: $grey4;
+        font-size: .875rem;
+        margin-top: 10px;
+        order: 3;
+
+        @include media-breakpoint-up(xl) {
+            order: unset;
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+.#{$ns} {
+    &--heritage {
+        .#{$ns}__name,
+        .#{$ns}__style {
+            font-family: $font-family-sans-serif-tertiary;
+            letter-spacing: -1px;
+        }
+    }
+}

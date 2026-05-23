@@ -1,0 +1,17 @@
+<div class="c-heading-banner">
+    <div class="container">
+        <div class="c-heading-banner__container">
+            <div class="c-heading-banner__container-inner">
+                <div class="c-heading-banner__row row">
+                    <div class="col-12 col-md-8">
+                        <div class="c-heading-banner__content">
+                            <h1 class="js-header-banner-heading c-heading-banner__heading">
+                                ${pdict.content.name}
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

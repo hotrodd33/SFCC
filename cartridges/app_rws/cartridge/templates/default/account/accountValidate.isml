@@ -1,0 +1,51 @@
+<isinclude template="components/modules"/>
+<isdecorate template="common/layout/page">
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <div class="container">
+        <isif condition="${!isRedWing}">
+            <div class="row">
+                <div class="py-3">
+                    <!---Breadcrumbs--->
+                    <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+                </div>
+            </div>
+        </isif>
+
+        <isif condition="${isRedWing}">
+            <div class="c-square-accents my-5">
+                <div class="c-square-accents__inner">
+                    <h1 class="text-uppercase text-center">${Resource.msg('heading.validation.verify.email','login',null)}</h1>
+                    <div class="row justify-content-center">
+                        <div class="col-md-6 col-xl-4 mt-4 text-center">
+                            <p class="mb-4">${Resource.msg('msg.validation.you.have.entered','login', null)} <b>${pdict.email}</b> ${Resource.msg('msg.validation.as.the.email','login', null)}</p>
+                            <p class="mb-4">${Resource.msg('msg.validation.check.your.email','login',null)}</p>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-sm-6 col-md-4 text-center">
+                            <a href="${URLUtils.https('Account-ResubmitRegistration', 'email', pdict.email, 'resendemail', 'true')}" class="${dw.system.Site.getCurrent().ID === 'RedWing' ? 'btn btn-outline-dark-with-arrow' : 'button btn btn-primary btn-block'} error continue-shopping" role="button" aria-pressed="true">
+                                ${pdict.buttonText}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <iselse/>
+            <div class="row justify-content-center py-5">
+                <div class="col-12 text-center mb-4">
+                    <issvg classname="c-icon-checkmark-grey" name="svg-checkmark-grey" />
+                    <h1 class="st-account__heading pt-4 pb-3">
+                        ${Resource.msg('heading.validation.verify.email','login',null)}
+                    </h1>
+                    <p class="mb-4">${Resource.msg('msg.validation.you.have.entered','login', null)} <b>${pdict.email}</b> ${Resource.msg('msg.validation.as.the.email','login', null)}</p>
+                    <p class="mb-4">${Resource.msg('msg.validation.check.your.email','login',null)}</p>
+                    <isif condition="${!empty(pdict.sentText)}">
+                        <span class="c-link--underline-secondary--inactive"><b>${pdict.sentText}</b></span>
+                    <iselse/>
+                        <a class="c-link--underline-secondary" href="${URLUtils.https('Account-ResubmitRegistration', 'email', pdict.email, 'resendemail', 'true')}">${pdict.buttonText}</a>
+                    </isif>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

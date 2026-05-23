@@ -1,0 +1,99 @@
+/* ============================================================================
+    Core Order Status and Returns
+    ============================================================================ */
+
+    $ns: c-order-status;
+
+    .#{$ns} {
+
+        &__top-links {
+            display: flex;
+
+            &__button {
+                font-size: 16px;
+                height: auto;
+                letter-spacing: normal;
+                text-decoration: underline;
+                text-transform: none;
+            }
+        }
+
+        &__shipping-details {
+            margin-bottom: 1rem;
+        }
+
+        &__card {
+            background-color: $grey1;
+            border: none;
+            border-radius: 0;
+        }
+
+        &__order-summary {
+            font-size: 14px;
+        }
+
+        &__product-details {
+            margin-bottom: 20px;
+
+            .item-image {
+                align-self: flex-start;
+            }
+
+        }
+
+        &__product-summary {
+            .card-body {
+                padding: 0;
+            }
+
+            &__product {
+                border-bottom: 1px solid $grey3;
+                margin-top: 20px;
+                padding: 0 0 20px 0;
+            }
+        }
+
+        // Targeting de-scoped classes since these files are shared with checkout
+
+        .summary-details {
+
+            &.payment-method,
+            &.voucher-code {
+                margin-bottom: 25px;
+            }
+        }
+
+        .summary-section-label {
+            font-size: 24px;
+            padding-bottom: 8px;
+        }
+
+        .address-summary {
+            margin-bottom: 25px;
+        }
+
+        .st-global-checkout__subheading {
+            letter-spacing: 0.7px;
+            margin-bottom: 0;
+            padding-bottom: 8px;
+        }
+
+        .line-item-shipping-header {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .line-item-status__value,
+        .line-item-ship-quantity__value,
+        .line-item-ship-date__value {
+            font-weight: bold;
+        }
+
+        .start-submit-return {
+            margin-top: 20px;
+        }
+
+        .quantity-label {
+            font-weight: normal;
+        }
+    }

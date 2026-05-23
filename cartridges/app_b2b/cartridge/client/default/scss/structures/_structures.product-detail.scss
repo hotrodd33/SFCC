@@ -1,0 +1,54 @@
+/*  ============================================================================
+    Red Wing B2B - Product Detail Page
+    ============================================================================ */
+
+$ns: st-product-detail;
+
+.#{$ns} {
+    margin-top: 2em;
+
+    &__name {
+        font-family: $font-family-secondary;
+        font-size: 30px;
+
+        @include media-breakpoint-up(lg) {
+                font-size: 50px;
+        }
+    }
+
+    &__logo {
+
+        &--brand-rwbr,
+        &--brand-rwcs,
+        &--brand-rwls,
+        &--brand-worx,
+        &--brand-vasq {
+            max-width: 84px;
+
+            @include media-breakpoint-up(lg) {
+                max-width: 114px;
+            }
+
+        }
+
+        &--brand-iriw {
+            max-width: 59px;
+
+            @include media-breakpoint-up(lg) {
+                max-width: 80px;
+            }
+        }
+    }
+
+    &__prices__currency {
+        @include sr-only;
+    }
+
+    &__order-entry {
+        background-color: $senary-brand-color;
+
+        & .c-order-entry__search-result {
+            display: none;
+        }
+    }
+}

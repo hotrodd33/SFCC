@@ -1,0 +1,293 @@
+.alert-success {
+    background-color: $primary-brand-color;
+    color: $white;
+    font-family: $font-family-primary-bold;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    line-height: 1.29;
+    text-transform: uppercase;
+}
+
+.line-item-name {
+    color: $secondary-brand-color;
+    font-family: $font-family-primary-bold;
+    font-weight: normal;
+}
+
+// Modal window overrides (specific styles for Red Wing Theme)
+
+.modal-content,
+.modal-header {
+    border-radius: 0;
+}
+
+.modal-body {
+    font-family: $font-family-primary;
+}
+
+.modal-header, #removeProductLineItemModal, .modal-title, .request-password-title {
+    background-color: $secondary-brand-color;
+    color: $white;
+    font-family: $font-family-primary-bold;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.close {
+    color: $white;
+    display: flex;
+        align-items: normal;
+        justify-content: center;
+    font-family: $font-family-primary;
+    font-size: 30px;
+    font-weight: normal;
+    height: auto;
+}
+
+// Custom Select
+
+.custom-select {
+    border-color: $ship-gray;
+    color: $secondary-brand-color;
+    height: 50px;
+}
+
+select.form-control:not([size]):not([multiple]) {
+    height: 50px;
+}
+
+
+// Specific updates for cartRemoveProductModal
+
+.product-to-remove {
+    font-family: $font-family-primary-bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+// Specific to Content Search Container and Cards
+
+.content-search-results {
+
+    &__container {
+        flex-direction: column;
+    }
+
+    .card {
+
+        .card-header h4 a {
+            color: $secondary-brand-color;
+            font-family: $font-family-primary-bold;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+    }
+}
+
+.brand {
+    position: absolute;
+        left: 50%;
+        top: auto;
+    transform: translateX(-50%);
+
+    @include media-breakpoint-up(lg) {
+        top: 0;
+    }
+}
+
+.navbar-toggler {
+    align-self: flex-start;
+    height: auto;
+}
+
+// Minicart
+
+.minicart {
+
+    .item-image {
+        margin-right: 18px;
+    }
+
+    .minicart-link {
+        text-decoration: none;
+    }
+
+    .minicart-quantity {
+        color: $white;
+        font-family: $font-family-primary-bold;
+        font-size: 12px;
+        height: 22px;
+        line-height: 22px;
+        width: 22px;
+    }
+
+    .quantity {
+        font-family: $font-family-primary-bold;
+        font-size: 14px;
+        height: 26px !important;
+        min-width: 63px;
+        padding: 0 0 0 5px;
+        width: auto;
+    }
+
+    .product-line-item {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .product-line-item-details {
+        margin-top: 0;
+    }
+
+    .line-item-name {
+        font-family: $font-family-primary-bold;
+
+        a {
+            color: $secondary-brand-color;
+        }
+    }
+
+    .line-item-attributes {
+        font-family: $font-family-primary;
+        font-size: 14px;
+    }
+
+    .line-item-total-price {
+        text-align: right;
+    }
+
+    .line-item-total-text,
+    .line-item-pricing-info {
+        font-family: $font-family-primary;
+        font-size: 14px;
+    }
+
+    .line-item-total-text {
+        padding-bottom: 6px;
+    }
+
+    .sub-total-label,
+    .sub-total {
+        font-family: $font-family-primary-bold;
+        font-size: 16px;
+        letter-spacing: 1.5px;
+    }
+
+    .minicart-footer {
+        border-top: 1px solid $alto;
+    }
+
+    .pricing {
+        color: $secondary-brand-color !important;
+        font-family: $font-family-primary-bold;
+        font-size: 14px !important;
+        letter-spacing: 1px;
+    }
+
+    .strike-through {
+        font-size: 14px;
+        line-height: 1.2;
+    }
+}
+
+a.normal {
+    color: $primary-brand-color;
+    text-decoration: none;
+}
+
+// Quickview
+
+.quick-view-dialog,
+.choose-bonus-product-dialog {
+
+    .modal-header {
+        background-color: $secondary-brand-color;
+
+        .full-pdp-link {
+            color: $white;
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        .close {
+            color: $white;
+        }
+    }
+}
+
+// Specific to Content Search Container and Cards
+
+.content-search-results {
+
+    .card {
+        background-color: $alabaster;
+
+        .card-header {
+            background-color: $alabaster;
+        }
+    }
+}
+
+// Tooltip
+
+.info-icon {
+
+    .tooltip {
+        font-family: $font-family-primary;
+        font-size: 14px;
+
+        .c-refinements__attribute__value__link & {
+            padding: 15px 19px;
+        }
+
+        &::after {
+            bottom: -8px;
+        }
+
+        &--wide {
+            transform: translate(-76%, -0.625em);
+
+            @include media-breakpoint-up(lg) {
+                min-width: 400px;
+            }
+
+            @include media-breakpoint-up(xl) {
+                min-width: 500px;
+                transform: translate(-50%, -0.625em);
+            }
+
+            &::after {
+                left: 77%;
+
+                @include media-breakpoint-up(xl) {
+                    left: 50%;
+                }
+            }
+        }
+    }
+}
+
+// Tables using Bootstrap Table
+
+.bootstrap-table .fixed-table-container .table thead th {
+    .sortable {
+        background-position: 97% center;
+    }
+    .both {
+       @include background-svg($svg-sort);
+    }
+    .asc {
+        @include background-svg($svg-sort-up);
+    }
+    .desc {
+        @include background-svg($svg-sort-down);
+    }
+}
+
+// Variables
+
+$table-hover-bg: $mongoose;
+

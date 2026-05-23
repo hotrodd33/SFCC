@@ -1,0 +1,16 @@
+/* ============================================================================
+Link
+============================================================================ */
+
+/**
+ * Establish base link style.
+ */
+
+a {
+    text-decoration: underline;
+    transition: $transition-base;
+
+    &:hover {
+        text-decoration-color: transparent
+    }
+}

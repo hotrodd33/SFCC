@@ -1,0 +1,148 @@
+/* ============================================================================
+Core Content Card Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-content-card;
+
+.#{$ns} {
+    position: relative;
+
+    & + & {
+        margin-top: 20px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 0;
+        }
+    }
+
+    &__container-heading {
+        margin-bottom: 20px;
+    }
+
+    &__caption {
+        display: inline-block;
+    }
+
+    &__eyebrow,
+    &__suheading {
+        line-height: 1;
+        margin-bottom: 8px;
+    }
+
+    &__heading-link {
+        color: unset;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__link {
+
+
+        &::before {
+            content: '';
+            display: block;
+            position: absolute;
+                top: 0;
+                left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__body {
+        padding-top: 16px;
+        text-wrap: auto;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+
+    // Layout Gallery Between
+    &--layout-gallery-space-between {
+        @include media-breakpoint-up(md) {
+            justify-content: space-between;
+        }
+    }
+
+    // Layout Gallery Around (Card is centered in the container)
+    &--layout-gallery-space-around {
+        @include media-breakpoint-up(md) {
+            justify-content: space-around;
+        }
+    }
+
+    &--alignmentX-right {
+        @include media-breakpoint-up(md) {
+            display: flex;
+                align-items: flex-end;
+                flex-direction: column;
+        }
+    }
+
+    &--alignmentX-center {
+        @include media-breakpoint-up(md) {
+            display: flex;
+                flex-direction: column;
+
+            .#{$ns}__inner {
+                margin-right: auto;
+                margin-left: auto;
+            }
+        }
+    }
+
+    // Text Alignment
+    &--text-center {
+        .#{$ns}__body {
+            text-align: center;
+        }
+    }
+    &--text-left {
+        .#{$ns}__body {
+            text-align: left;
+        }
+    }
+    &--text-right {
+        .#{$ns}__body {
+            text-align: right;
+        }
+    }
+
+    // Heading Case
+    &--heading-uppercase .#{$ns}__heading {
+        text-transform: uppercase;
+    }
+
+    // Container Heading Alignment
+    &--container-heading-left .#{$ns}__container-heading {
+        text-align: left;
+    }
+    &--container-heading-center .#{$ns}__container-heading {
+        text-align: center;
+    }
+
+    // Scrollable
+    &--scrollable {
+        overflow-x: auto;
+        scrollbar-width: none;
+        white-space: nowrap;
+
+        @include media-breakpoint-down(sm) {
+            .#{$ns} {
+                flex-basis: 75%;
+                flex-shrink: 0;
+            }
+        }
+    }
+}
+

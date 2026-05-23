@@ -1,0 +1,38 @@
+<isset name="product" value="${pdict.product}" scope="page" />
+
+<div class="product-tile-pd">
+    <figure class="${pdict.tileStyle} product-tile-component-figure product_centered-text product-tile-figure">
+        <picture>
+            <div class="product-tile-image">
+                <a class="product-tile-image-link" href="${pdict.urls.product}">
+                    <isif condition="${pdict.alternateProductImage}">
+                        <img src="${pdict.alternateProductImage}" alt="${product.productName}" />
+                    <iselse/>
+                        <img class="product-tile-component-image"
+                            src="${product.images.medium[0].url}"
+                            alt="${product.productName}"
+                            title="${product.images.medium[0].title}"
+                        />
+                    </isif>
+                </a>
+            </div>
+        </picture>
+
+        <figcaption class="mt-3 mt-lg-5">
+            <div class="product-name-link">
+                <a class="c-link--underline c-link--underline-secondary" href="${pdict.urls.product}">
+                    <isif condition="${!empty(pdict.alternateLinkText)}">
+                        ${pdict.alternateLinkText}
+                    <iselse/>
+                        ${product.productName}
+                    </isif>
+                    </a>
+            </div>
+            <iscomment>
+                <isset name="price" value="${product.price}" scope="page" />
+                <isinclude template="experience/components/commerce_assets/product/pricing/main" />
+            </iscomment>
+        </figcaption>
+    </figure>
+</div>
+

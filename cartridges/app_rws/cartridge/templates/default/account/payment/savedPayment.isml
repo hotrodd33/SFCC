@@ -1,0 +1,3 @@
+<p class="c-card__subheading">${Resource.msg('label.payment.credit','account',null)} ${payment.creditCardType}</p>
+<p>${payment.maskedCreditCardNumber}</p>
+<p>${Resource.msg('msg.card.type.ending','confirmation',null)} ${payment.creditCardExpirationMonth}/${payment.creditCardExpirationYear}</p>

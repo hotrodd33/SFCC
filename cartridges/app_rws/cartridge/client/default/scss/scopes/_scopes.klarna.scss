@@ -1,0 +1,17 @@
+ /* ============================================================================
+Core - Klarna
+============================================================================ */
+
+$ns: s-klarna;
+
+.#{$ns} {
+    &::part(osm-container) {
+        background-color: transparent;
+        border-radius: 0;
+        padding: 20px;
+        text-align: left;
+    }
+    &::part(osm-logo) {
+        margin-right: 4px;
+    }
+}

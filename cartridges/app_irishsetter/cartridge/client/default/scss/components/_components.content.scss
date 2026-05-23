@@ -1,0 +1,44 @@
+/* ============================================================================
+    Irish Setter Content
+    ============================================================================ */
+
+$ns: c-content;
+
+.#{$ns} {
+    font-size: 13px;
+    line-height: 1.54;
+
+    @include media-breakpoint-up(md) {
+        font-size: 16px;
+    }
+
+    &__heading {
+        font-size: 20px;
+        line-height: 1;
+        text-transform: none;
+
+        @include media-breakpoint-up(md) {
+            font-size: 40px;
+        }
+    }
+
+    &__subheading {
+        font-size: 20px;
+    }
+
+    &__link {
+        color: $primary-brand-color;
+        font-size: 16px;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--alternate {
+    .#{$ns} {
+        &__heading {
+            font-size: 30px;
+        }
+    }
+}

@@ -1,0 +1,11 @@
+<isscript>
+    var currentSite = require('dw/system/Site').getCurrent();
+    if (currentSite.getCustomPreferenceValue('GoogleAutocompleteEnabled')) {
+        var assets = require('*/cartridge/scripts/assets');
+        var apiKey = currentSite.getCustomPreferenceValue('mapAPI');
+        var googleMapsVersion = currentSite.getCustomPreferenceValue('googleMapsVersion');
+        var googleMapsApi = 'https://maps.googleapis.com/maps/api/js?v=' + googleMapsVersion + '&loading=async&key=' + apiKey + '&libraries=places&callback=initMap';
+        assets.addJs('/js/google.js');
+        assets.addJs(googleMapsApi);
+    }
+</isscript>

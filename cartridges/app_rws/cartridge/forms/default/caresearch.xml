@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+	<field formid="pid" label="caresearch.pid.label" regexp="^\d+$" type="string" mandatory="true" binding="pid" max-length="10" missing-error="error.message.required" />
+	<action formid="submit" valid-form="true"/>
+</form>

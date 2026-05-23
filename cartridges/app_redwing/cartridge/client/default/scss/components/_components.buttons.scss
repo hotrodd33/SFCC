@@ -1,0 +1,86 @@
+/* ============================================================================
+    Red Wing Button
+    ============================================================================ */
+
+.btn-primary {
+    @include btn-primary;
+}
+
+.btn-outline-dark {
+    @include btn-outline-dark;
+}
+
+.btn-outline-dark-with-arrow {
+    @include btn-outline-dark-with-arrow;
+}
+
+.btn-outline-dark-with-arrow-desktop {
+    @include btn-outline-dark-with-arrow-desktop;
+}
+
+.btn-outline-light-with-arrow {
+    @include btn-outline-light-with-arrow;
+}
+
+.btn-outline-light-with-arrow-desktop {
+    @include btn-outline-light-with-arrow-desktop;
+}
+
+.btn-light-with-arrow-dark {
+    @include btn-light-with-arrow-dark;
+}
+
+.btn-light-with-arrow-dark-desktop {
+    @include btn-light-with-arrow-dark-desktop;
+}
+
+.btn-light-with-arrow-dark-hover-dark-bg {
+    @include btn-light-with-arrow-dark-hover-dark-bg;
+}
+
+.btn-light-with-play-dark {
+    @include btn-light-with-play-dark;
+}
+
+.btn-light-with-search {
+    @include btn-light-with-search;
+}
+
+
+.btn-outline-dark-with-plus {
+    @include btn-outline-dark-with-plus;
+}
+
+.btn-outline-dark-with-close {
+    @include btn-outline-dark-with-close;
+}
+
+.btn:focus-visible {
+    outline: 0;
+}
+
+.btn-primary {
+    padding-right: 3.4rem;
+    padding-left: 3.4rem;
+    text-decoration: none;
+
+    &:focus-visible {
+        box-shadow: none;
+        outline: 2px solid $body-color;
+    }
+}
+
+.btn-link {
+    @include btn-link;
+}
+
+.btn:disabled,
+.btn.disabled {
+    @include btn;
+}
+
+// Klarna Button in Checkout
+.btn-klarna {
+    background-color: #ffb3c7;
+}
+

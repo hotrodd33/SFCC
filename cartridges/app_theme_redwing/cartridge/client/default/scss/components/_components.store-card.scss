@@ -1,0 +1,50 @@
+/* ============================================================================
+Red Wing Theme Store Card
+============================================================================ */
+
+$ns: c-store-card;
+
+.#{$ns} {
+    border: 1px solid $alto;
+
+    @include media-breakpoint-up(sm) {
+        padding: 25px;
+    }
+
+    &__name {
+        font-family: $font-family-secondary;
+        font-size: 24px;
+        text-transform: uppercase;
+    }
+    &__link,
+    &__details-link {
+        color: $secondary-brand-color;
+        font-family: $font-family-primary;
+    }
+    &__details-link {
+        font-size: 14px;
+    }
+    &__availability__status--green,
+    &__availability__status,
+    &__current-status {
+        font-family: $font-family-primary-bold;
+    }
+    &__current-status {
+        font-size: 14px;
+
+        @include media-breakpoint-up(sm) {
+            font-size: 16px;
+        }
+    }
+    &__hours-table {
+        font-size: 14px;
+
+        @include media-breakpoint-up(sm) {
+            font-size: 16px;
+        }
+
+        li:first-of-type {
+            font-family: $font-family-primary-bold;
+        }
+    }
+}

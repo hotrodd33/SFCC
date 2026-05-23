@@ -1,0 +1,131 @@
+/* ============================================================================
+    Red Wing Theme Megamenu Component
+    ============================================================================ */
+
+    $ns: c-megamenu;
+
+    .#{$ns} {
+        background-color: $tertiary-brand-color;
+        border: none;
+
+        @include media-breakpoint-up(lg) {
+            padding-top: 20px;
+            padding-bottom: 30px;
+            padding-left: 15px;
+            padding-right: 15px;
+            top: 109px;
+        }
+
+        &__inner {
+            flex-wrap: nowrap;
+            margin-right: 0;
+            margin-left: 0;
+        }
+
+        &__sublevel-navigation {
+            justify-content: space-between;
+
+            &__tabs {
+                background-color: $alabaster;
+                border-bottom: 5px solid $tertiary-brand-color;
+                flex-direction: column;
+            }
+
+            .col {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        &__tab-content {
+            border-top: 2px solid $quaternary-brand-color;
+            flex-grow: unset;
+            padding-top: 25px;
+            padding-bottom: 25px;
+
+            @include media-breakpoint-up(lg) {
+                border-top: none;
+                margin-left: 0;
+                padding-left: 0;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+
+            + .#{$ns}__tab-content {
+                @include media-breakpoint-up(lg) {
+                    border-top: none;
+                }
+            }
+        }
+
+        &__button {
+            color: $secondary-brand-color;
+            font-size: 14px;
+            margin-bottom: 5px;
+            min-width: 202px;
+            min-height: 44px;
+        }
+
+        &__link {
+            display: none;
+
+            @include media-breakpoint-up(lg) {
+                color: #FFF;
+                display: inline;
+                font-family: $font-family-primary;
+                font-weight: normal;
+                text-transform: none;
+
+                &:hover {
+                    color: #FFF;
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        &__marketing-block {
+            padding-right: 0;
+        }
+
+        // Used on B2B Accessories menu to ensure even-item columns since not everyone has access to the same subcats
+        &__list-even-columns {
+            @include media-breakpoint-up(lg) {
+                column-count: 3;
+                column-width: 210px;
+            }
+        }
+
+             /**
+        * Targeting specific HTML within content assets and class within
+        * general content asset rendering template.
+        */
+
+        .content-asset {
+            padding-right: 0;
+            padding-left: 0;
+
+            @include media-breakpoint-up(lg) {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+
+            @include media-breakpoint-up(xl) {
+                padding-left: 60px;
+                padding-right: 60px;
+            }
+
+            ul {
+                min-width: 160px;
+                padding-left: 0;
+            }
+
+            li {
+                margin-top: 7px;
+
+                @include media-breakpoint-up(lg) {
+                    margin-top: 0;
+                }
+            }
+        }
+
+    }

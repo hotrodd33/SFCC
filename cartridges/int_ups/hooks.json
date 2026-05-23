@@ -1,0 +1,16 @@
+{
+  "hooks": [
+    {
+      "name": "app.shipping.validateAddress",
+      "script": "./cartridge/scripts/hooks/upsHooks"
+    },
+    {
+      "name": "app.shipping.returnShipment",
+      "script": "./cartridge/scripts/hooks/upsHooks"
+    },
+    {
+      "name": "app.shipping.labelRecovery",
+      "script": "./cartridge/scripts/hooks/upsHooks"
+    }
+  ]
+}

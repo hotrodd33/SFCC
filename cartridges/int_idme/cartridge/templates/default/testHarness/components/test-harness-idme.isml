@@ -1,0 +1,72 @@
+<isdecorate template="testHarness/layout">
+    <div class="container">
+        <h3>
+            ${'ID.me Test Harness'}
+        </h3>
+        <hr/>
+        <div class="row col">
+            <isif condition="${!pdict.idmeModel.activePromotions}">
+                <div class="alert alert-warning" role="alert">
+                    ${'No active promotions associated with ID.me customer groups.'}
+                </div>
+            <iselse/>
+                <isinclude url="${URLUtils.url('IDMe-Show')}" />
+            </isif>
+        </div>
+        <hr/>
+        <div class="row col">
+            <div class="service-response alert alert-info" role="alert">
+                ${'ID.me Model'}
+                <hr/>
+                <pre>
+                    ${JSON.stringify(pdict.idmeModel, null, 2)}
+                </pre>
+            </div>
+        </div>
+        <div class="row col">
+            <div class="service-response alert alert-info" role="alert">
+                <form id="clear-session-form" action="${pdict.clearSessionAction}" method="post">
+                    <label for="clearSessionData">
+                        ${'Session Data'}
+                    </label>
+                    <button id="clearSessionData" type="submit" value="submit">
+                        ${'Clear Data'}
+                    </button>
+                </form>
+                <hr/>
+                <pre>
+                    ${JSON.stringify(pdict.idme, null, 2)}
+                </pre>
+            </div>
+        </div>
+        <div class="row col">
+            <div class="service-response alert alert-info" role="alert">
+                <form id="creds-form" action="${pdict.credsAction}" method="post">
+                    <label for="groupID">
+                        ${'Group ID'}
+                    </label>
+                    <select id="groupID" name="groupId" onchange="this.form.submit()">
+                        <isloop items="${pdict.groups}" var="group">
+                            <isif condition="${group.GroupID === pdict.selectedGroupId}">
+                                <option value="${group.GroupID}" selected="selected">
+                                    ${group.GroupID}
+                                </option>
+                            <iselse/>
+                                <option value="${group.GroupID}">
+                                    ${group.GroupID}
+                                </option>
+                            </isif>
+                        </isloop>
+                    </select>
+                </form>
+                <pre>
+                    ${"Pass: " + pdict.pass }
+                </pre>
+                <hr/>
+                <pre>
+                    ${JSON.stringify(pdict.loginInfo, null, 2)}
+                </pre>
+            </div>
+        </div>
+    </div>
+</isdecorate>

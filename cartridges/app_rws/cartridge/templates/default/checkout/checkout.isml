@@ -1,0 +1,209 @@
+<isdecorate template="common/layout/checkout">
+    <!----------------------------------------------------------------------------------->
+    <!-- Load Static Assets -->
+    <!----------------------------------------------------------------------------------->
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/checkout.js');
+        assets.addCss('/css/checkout/checkout.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isinclude template="address/autocomplete"/>
+    <isinclude template="components/recaptcha" sf-toolkit="off" />
+
+    <isset name="isPunchOut" value="${Boolean(!empty(session.custom.isPunchOut) && session.custom.isPunchOut)}" scope="page" />
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+    <div id="checkout-main" class="data-checkout-stage" data-customer-type="${pdict.customer.registeredUser ? 'registered' : 'guest'}" data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https('CheckoutServices-Get')}" data-processing-order-msg="${pdict.processingOrderMsg}">
+        <div class="st-global-checkout container" id="main">
+            <isinclude url="${URLUtils.url('Flash-Show')}" />
+            <isif condition="${!isRedWing}">
+                <div class="st-global-checkout__top">
+                    <div class="row">
+                        <div class="col-12">
+                            <h1 class="st-global-checkout__heading">
+                                <isif condition="${!pdict.customer.registeredUser}">
+                                    ${Resource.msg('title.checkout.guest','checkout',null)}
+                                <iselse/>
+                                ${Resource.msg('title.checkout','checkout',null)}
+                                </isif>
+                                <span class="st-global-checkout__step">
+                                    ${Resource.msg('label.step', 'checkout', null)}
+                                    <span class="js-checkout-step">
+                                        <isif condition="${pdict.currentStage === "shipping"}">
+                                        1
+                                        <iselseif condition="${pdict.currentStage === "payment"}" />
+                                        2
+                                        <iselse/>
+                                        3
+                                        </isif>
+                                    </span>
+                                    /3
+                                </span>
+                            </h1>
+                        </div>
+                    </div>
+
+                    <div class="row hidden-lg-down">
+                        <div class="col-12 col-sm-5 offset-sm-7 col-md-5 offset-md-7">
+                            <div class="st-global-checkout__help text-right">
+                                <span>${Resource.msg('info.need.help','cart',null)}</span>
+                                <span><a href="tel:${Resource.msg('info.phone.number','common',null)}">${Resource.msg('info.phone.number','common',null)}</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </isif>
+            <div class="row js-checkout-spinner">
+                <div class="col-md-8">
+
+                    <!----------------------------------------------------------------------------------->
+                    <!-- Checkout Forms: Shipping, Payment, Coupons, Billing, etc -->
+                    <!----------------------------------------------------------------------------------->
+
+                    <isif condition="${isRedWing}">
+                        <h1 class="st-global-checkout__heading">
+                            <isif condition="${!pdict.customer.registeredUser}">
+                                ${Resource.msg('title.checkout.guest','checkout',null)}
+                            <iselse/>
+                            ${Resource.msg('title.checkout','checkout',null)}
+                            </isif>
+                           <span class="st-global-checkout__step">
+                                ${Resource.msg('label.step', 'checkout', null)}
+                                <span class="js-checkout-step">
+                                    <isif condition="${pdict.currentStage === "shipping"}">
+                                        1
+                                    <iselseif condition="${pdict.currentStage === "payment"}" />
+                                        2
+                                    <iselse/>
+                                        3
+                                    </isif>
+                                </span>
+                                /3
+                            </span>
+                        </h1>
+                    </isif>
+
+                    <div class="alert alert-danger error-message" role="alert">
+                        <p class="error-message-text"></p>
+                    </div>
+
+                    <!-- Step 1: Customer -->
+                    <iscomment>We only allow edits for non-registered customers</iscomment>
+                    <iscomment>
+                        <isif condition="${!pdict.customer.registeredUser}">
+                            <isinclude template="checkout/customer/customer" />
+                        </isif>
+                        <div class="card customer-summary">
+                            <div class="card-header clearfix">
+                                <h2 class="pull-left card-header-custom">${Resource.msg('heading.checkout.customer', 'checkout', null)}</h2>
+                                <isif condition="${!pdict.customer.registeredUser}">
+                                    <button class="edit-button pull-right" aria-label="${Resource.msg('action.edit.step.msg.customer', 'checkout', null)}">${Resource.msg('action.edit.step', 'checkout', null)}</button>
+                                </isif>
+                            </div>
+                            <div class="card-body">
+                                <isinclude template="checkout/customer/customerSummary" />
+                            </div>
+                        </div>
+                    </iscomment>
+
+                    <!-- Step 2: Shipping -->
+                    <isinclude template="checkout/shipping/shipping" />
+                    <div class="card shipping-summary mt-0" data-qa="checkout-shipping-summary">
+                        <isif condition="${!pdict.order.isBopisOnlyOrder}">
+                            <div class="card-header ${!isRedWing ? 'clearfix' : ''}">
+                                <isif condition="${!isRedWing}">
+                                    <issvg classname="pull-left c-icon-truck" name="svg-truck-cargo-container" />
+                                </isif>
+                                <h2 class="st-global-checkout__subheading mb-0 pull-left">${Resource.msg('heading.checkout.shipping', 'checkout', null)}</h2>
+                                <button class="edit-button ${!isRedWing ? 'pull-right' : ''}" aria-label="${Resource.msg('action.edit.step.msg.shipping', 'checkout', null)}" data-qa="checkout-shipping-edit-button">${Resource.msg('action.edit.step', 'checkout', null)}</button>
+                            </div>
+                            <div class="card-body">
+                                    <isinclude template="checkout/shipping/shippingSummary" />
+                            </div>
+                        <iselse/>
+                            <div class="card-header ${!isRedWing ? 'clearfix' : ''}">
+                                <isif condition="${!isRedWing}">
+                                    <issvg classname="pull-left c-icon-store-product-card" name="svg-store" />
+                                </isif>
+                                <h2 class="st-global-checkout__subheading mb-0 pull-left">${Resource.msg('heading.checkout.order.pickup', 'checkout', null)}</h2>
+                                <button class="edit-button ${!isRedWing ? 'pull-right' : ''} ${pdict.customer.registeredUser ? 'd-none' : ''}" aria-label="${Resource.msg('action.edit.pickup.info', 'checkout', null)}" data-qa="checkout-pickup-edit-button">${Resource.msg('action.edit.step', 'checkout', null)}</button>
+                            </div>
+                            <div class="card-body">
+                                <isinclude template="checkout/shipping/pickupSummary" />
+                            </div>
+                        </isif>
+                    </div>
+                    <isif condition="${pdict.order.isMixedCart}">
+                        <div class="card pickup-summary" data-qa="checkout-pickup-summary">
+                            <div class="card-header ${!isRedWing ? 'clearfix' : ''}">
+                                <isif condition="${!isRedWing}">
+                                    <issvg classname="pull-left c-icon-store-product-card" name="svg-store" />
+                                </isif>
+                                <h2 class="st-global-checkout__subheading mb-0 pull-left">${Resource.msg('heading.checkout.order.pickup', 'checkout', null)}</h2>
+                            </div>
+                            <div class="card-body">
+                                <isinclude template="checkout/shipping/pickupStoreSummary" />
+                            </div>
+                        </div>
+                    </isif>
+                    <!-- Step 3: Payment and Billing-->
+                    <isinclude template="checkout/billing/billing" />
+                    <div class="card payment-summary js-payment-summary" data-qa="checkout-payment-summary">
+                        <div class="card-header ${!isRedWing ? 'clearfix' : ''}">
+                            <isif condition="${!isRedWing}">
+                                <issvg classname="pull-left c-icon-credit" name="svg-credit-card" />
+                            </isif>
+                            <h2 class="st-global-checkout__subheading mb-0 pull-left">${Resource.msg('heading.payment', 'checkout', null)}</h2>
+                            <button class="edit-button ${!isRedWing ? 'pull-right' : ''}" aria-label="${Resource.msg('action.edit.step.msg.payment', 'checkout', null)}" data-qa="checkout-payment-edit-button">${Resource.msg('action.edit.step', 'checkout', null)}</button>
+                        </div>
+
+                        <div class="card-body">
+                            <isinclude template="checkout/billing/billingSummary" />
+                            <isinclude template="checkout/billing/paymentSummary" />
+                        </div>
+                    </div>
+                </div>
+
+                <!----------------------------------------------------------------------------------->
+                <!-- Order Totals, Details and Summary -->
+                <!----------------------------------------------------------------------------------->
+                <div class="col-md-4 mt-3 mt-md-0">
+
+                    <h2 class="${isRedWing ? 'st-global-checkout__heading' : 'st-global-checkout__subheading'}">${Resource.msg('heading.order.summary', 'checkout', null)}</h2>
+
+                    <div class="st-global-checkout__section c-checkout-order-summary order-total-summary">
+                        <isinclude template="checkout/orderTotalSummary" />
+                    </div>
+
+                    <div class="st-global-checkout__section--equal-y-padding c-checkout-order-summary mt-3">
+                        <isinclude template="checkout/review/placeOrderButton" />
+                    </div>
+
+                    <isif condition="${!isDTI}">
+                        <div class="st-global-checkout__section--equal-y-padding c-checkout-order-summary mt-2">
+                            <a href="${URLUtils.https('Cart-Show')}" class="c-button btn c-button--outline btn-block btn-outline-dark my-3" data-qa="checkout-add-promo-button-link">
+                                ${Resource.msg('button.add.promo.code', 'checkout', null)}
+                            </a>
+                        </div>
+                    </isif>
+
+                    <isif condition="${pdict.idmeEnabled}">
+                        <isinclude url="${URLUtils.url('IDMe-Show')}" />
+                    </isif>
+
+                    <isinclude template="checkout/orderProductSummary" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <isinclude template="checkout/shipping/shippingAddressTemplate" />
+
+    <iscomment> Include Cybersource Device Fingerprint </iscomment>
+    <isinclude template="common/deviceFingerprint" />
+
+</isdecorate>

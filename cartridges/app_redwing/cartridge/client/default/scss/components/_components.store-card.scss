@@ -1,0 +1,59 @@
+/* ============================================================================
+Red Wing Store Card
+============================================================================ */
+
+$ns: c-store-card;
+
+.#{$ns} {
+    margin-top: 20px;
+    background-color: $grey1;
+
+    &__name {
+        @include pxl-heading(h6);
+    }
+
+    &__availability,
+    &__link,
+    &__details-link,
+    &__current-status,
+    &__hours-table {
+        font-size: 0.875rem;
+    }
+
+    &__address {
+        line-height: 1.2;
+    }
+
+    &__details-link,
+    &__availability__status,
+    &__availability__status--green {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    &__availability__status {
+        color: $grey4;
+    }
+
+    &__details-link {
+        color: $body-color;
+    }
+
+    &__hours-table__row {
+        border-top: 1px solid $border-color;
+        padding-top: 10px;
+        padding-bottom: 10px;
+
+        &:first-child {
+            font-family: $font-family-sans-serif-secondary;
+        }
+
+        &:last-child {
+            border-bottom: 1px solid $border-color;
+        }
+    }
+
+    &__select-store {
+        @include btn-light-with-arrow-dark;
+        @include btn-light-with-arrow-dark-hover-dark;
+    }
+}

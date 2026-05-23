@@ -1,0 +1,267 @@
+<body style="margin: 0 !important; padding: 0 !important;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13px; font-family: Arial, sans-serif;">
+        <tr>
+            <td bgcolor="#000000" style="border-bottom: 2px solid #d9c89e; border-top: 4px solid #d9c89e; text-align: center; padding-bottom: 8px; padding-top: 11px;">
+                <a href="${URLUtils.home()}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg('global.home', 'common', null)) }">
+                    <img src="${URLUtils.httpStatic('/images/IS_Logo_byRWS_Tan.png')}" width="60" alt="${Resource.msg('global.storename', 'common', null)}" />
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 27px 30px 0px 30px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="border-bottom: 1px solid #d8d8d8; font-size: 13px; font-family: Arial, sans-serif;">
+                    <tr>
+                        <td style="font-size: 24px; padding-bottom: 7px;">
+                            ${Resource.msg('msg.placed.order.thank.you', 'confirmation', null)}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 14px; padding-bottom: 2px">
+                            ${Resource.msg('info.receive.email.help', 'confirmation', null)}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 14px; padding-bottom: 20px;">
+                            ${Resource.msg('info.receive.email.help.phone.number', 'confirmation', null)}
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="font-size: 14px; padding: 28px 30px 0px 30px;">
+                <div>
+                    <strong style="display: inline-block; width: 120px;">${Resource.msg('label.order.placed', 'confirmation', null)}</strong>
+                    <span><isprint value="${pdict.order.creationDate}" style="DATE_LONG"/></span>
+                </div>
+                <div style="border-bottom: 1px solid #d8d8d8; padding-bottom: 20px;">
+                    <strong style="display: inline-block; width: 120px;">${Resource.msg('label.order.number', 'confirmation', null)}</strong>
+                    <span>${pdict.order.orderNumber}</span>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td style="font-size: 18px; padding: 28px 30px 11px 30px;"><strong>${Resource.msg('label.title.payment.information', 'confirmation', null)}</strong></td>
+        </tr>
+        <tr>
+            <td style="padding: 0 30px 0 30px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="border-bottom: 1px solid #d8d8d8;">
+                    <tr>
+                        <td style="font-size: 14px; padding-bottom: 12px;"><strong>${Resource.msg('label.order.email.billing.address', 'confirmation', null)}</strong></td>
+                        <td style="font-size: 14px; padding-bottom: 12px;"><strong>${Resource.msg('label.order.email.payment.info', 'confirmation', null)}</strong></td>
+                        <td style="font-size: 14px; padding-bottom: 12px;"><strong>${Resource.msg('label.order.email.totals', 'confirmation', null)}:</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-bottom: 30px; vertical-align: top;">
+                            <!--- Billing Address --->
+                            <isset name="address" value="${pdict.order.billing.billingAddress.address}" scope="page"/>
+                            <isinclude template="checkout/addressSummary" />
+                        </td>
+                        <td style="padding-bottom: 30px; vertical-align: top;">
+                            <!--- Payment information --->
+                            <div>
+                                <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+                                    <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+                                        <div>
+                                            <span>${Resource.msg('msg.payment.type.credit', 'confirmation', null)}
+                                                ${payment.type}</span>
+                                        </div>
+                                        <div>
+                                            ${payment.maskedCreditCardNumber}
+                                        </div>
+                                        <div>
+                                            <span>${Resource.msg('msg.card.type.ending', 'confirmation', null)} ${payment.expirationMonth}/${payment.expirationYear}</span>
+                                        </div>
+                                    </isif>
+                                </isloop>
+                                <div>
+                                    ${Resource.msg('label.order.amount', 'confirmation', null)}
+                                    ${pdict.order.totals.subTotal}
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding-bottom: 30px; vertical-align: top;">
+                            <!--- Subtotal --->
+                            <label>${Resource.msg('label.order.subtotal','confirmation', null)}:</label>
+                            <span>${pdict.order.totals.subTotal}</span>
+                            <br/>
+
+                            <isif condition="${pdict.order.totals.orderLevelDiscountTotal.value !== 0}">
+                                <label>${Resource.msg('label.order.discount', 'common', null)}:</label>
+                                <span>- ${pdict.order.totals.orderLevelDiscountTotal.formatted}</span>
+                                <br/>
+                            </isif>
+
+                            <!--- Shipping Cost --->
+                            <label>${Resource.msg('label.order.shipping.cost','confirmation', null)}:</label>
+                            <span>${pdict.order.totals.totalShippingCost}</span>
+                            <br/>
+
+                            <isif condition="${pdict.order.totals.shippingLevelDiscountTotal.value !== 0}">
+                                <label>${Resource.msg('label.shipping.discount', 'common', null)}:</label>
+                                <span>- ${pdict.order.totals.shippingLevelDiscountTotal.formatted}</span>
+                                <br/>
+                            </isif>
+
+                            <!--- Sales Tax --->
+                            <label>${Resource.msg('label.order.sales.tax','confirmation', null)}:</label>
+                            <span>${pdict.order.totals.totalTax}</span>
+                            <br/>
+
+                            <!--- Grand Total --->
+                            <label>${Resource.msg('label.order.email.order.total','confirmation', null)}:</label>
+                            <span>${pdict.order.totals.grandTotal}</span>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="font-size: 18px; padding: 28px 30px 11px 30px;"><strong>${Resource.msg('label.title.shipment.information', 'confirmation', null)}</strong></td>
+        </tr>
+        <tr>
+            <td style="padding: 0 30px 35px; vertical-align: top">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="">
+                    <tr>
+                        <td style="font-size: 14px; padding-bottom: 12px; width: 48%"><strong>${Resource.msg('label.order.email.item', 'confirmation', null)}</strong></td>
+                        <td style="font-size: 14px; padding-bottom: 12px; width: 15%"><strong>${Resource.msg('label.order.email.qty', 'confirmation', null)}</strong></td>
+                        <td style="font-size: 14px; padding-bottom: 12px;"><strong>${Resource.msg('label.each.item.price','cart', null)}</strong></td>
+                        <td style="font-size: 14px; padding-bottom: 12px; border-left: 1px solid #d8d8d8; padding-left: 30px;"><strong>${Resource.msg('label.order.shipping.to', 'confirmation', null)}</strong></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" style="vertical-align: top; width: 72%">
+                            <isif condition="${pdict.order.shipping.length === 1}">
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="">
+                                    <isloop items="${pdict.order.items.items}" var="lineItem">
+                                        <tr>
+                                            <td style="padding-bottom: 30px; vertical-align: top; width: 67%;">
+                                                <a href="${URLUtils.httpStatic('Product-Show', 'pid', lineItem.id)}" style="font-weight: bold; color: #000000;">${lineItem.productName}</a>
+                                                <br/>
+                                                <isif condition="${lineItem.productType === 'bundle'}">
+                                                    <isloop items="${lineItem.bundledProductLineItems}" var="bundledLineItem">
+                                                        ${Resource.msg('label.order.bundled.item.name', 'confirmation', null)}: ${bundledLineItem.productName}
+                                                        <br/>
+                                                        <isloop items="${bundledLineItem.variationAttributes}" var="attribute">
+                                                            ${attribute.displayName}: ${attribute.displayValue}
+                                                            <br/>
+                                                        </isloop>
+                                                    </isloop>
+                                                    <iselse/>
+                                                    <isloop items="${lineItem.variationAttributes}" var="attribute">
+                                                        ${attribute.displayName}: ${attribute.displayValue}
+                                                        <br/>
+                                                    </isloop>
+                                                </isif>
+
+                                                <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                                    <isloop items="${lineItem.bonusProducts}" var="bonusProduct" status="loopState">
+                                                        <isif condition="${loopState.first}">
+                                                            <br/>
+                                                            ${Resource.msg('text.lineitem.bonus.msg','cart',null)}
+                                                        </isif>
+                                                        ${bonusProduct.productName}
+                                                        <isloop items="${bonusProduct.variationAttributes}" var="attribute">
+                                                            ${attribute.displayName}: ${attribute.displayValue}
+                                                            <br/>
+                                                        </isloop>
+
+                                                        <!--- item price --->
+                                                        ${Resource.msg('label.each.item.price','cart',null)} -
+                                                        ${bonusProduct.priceTotal.price}
+                                                        <br/>
+
+                                                        <!--- quantity --->
+                                                        ${Resource.msg('field.selectquantity','cart',null)}
+                                                        - <isprint value="${bonusProduct.quantity}" formatter="##" />
+                                                        <br/>
+                                                        <isif condition="${loopState.last}">
+                                                            <br/>
+                                                        </isif>
+                                                    </isloop>
+                                                </isif>
+                                            </td>
+                                            <td style="padding-bottom: 30px; vertical-align: top; width: 20%;">
+                                                <!--- quantity --->
+                                                <isprint value="${lineItem.quantity}" formatter="##" />
+                                            </td>
+                                            <td style="padding-bottom: 30px; vertical-align: top;">
+                                                <!--- item price --->
+                                                ${lineItem.price.formatted || lineItem.price.sales.formatted}
+                                            </td>
+                                        </tr>
+                                    </isloop>
+                                </table>
+                            </isif>
+                        </td>
+                        <td style="border-left: 1px solid #d8d8d8; vertical-align: top; padding-left: 30px;">
+                            <isloop items="${pdict.order.shipping}" var="shippingModel" status="shippingLoop">
+                                <isset name="address" value="${shippingModel.shippingAddress}" scope="page"/>
+                                <isinclude template="checkout/addressSummary" />
+                                <div>
+                                    ${Resource.msg('label.order.shipping.status', 'confirmation', null)}
+                                    ${Resource.msg('label.order.shipping.status.value', 'confirmation', null)}
+                                </div>
+                                <div>
+                                    ${Resource.msg('label.order.shipping.method.title', 'confirmation', null)}
+                                    ${shippingModel.selectedShippingMethod.displayName}
+                                </div>
+                                <isif condition="${shippingModel.selectedShippingMethod.estimatedArrivalTime}">
+                                    (${shippingModel.selectedShippingMethod.estimatedArrivalTime})
+                                </isif>
+
+                                <isif condition="${shippingModel.isGift}">
+                                    ${shippingModel.giftMessage}
+                                </isif>
+
+                                <isif condition="${pdict.order.shipping.length > 1}">
+                                    <strong>${Resource.msg('label.order.products', 'confirmation', null)}:</strong> <br/>
+                                    <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+                                        ${Resource.msg('label.order.product.name', 'confirmation', null)}: ${lineItem.productName}
+                                        <br/>
+
+                                        <isif condition="${lineItem.productType === 'bundle'}">
+                                            <isloop items="${lineItem.bundledProductLineItems}" var="bundledLineItem">
+                                                ${Resource.msg('label.order.bundled.item.name', 'confirmation', null)}: ${bundledLineItem.productName}
+                                                <br/>
+                                                <isloop items="${bundledLineItem.variationAttributes}" var="attribute">
+                                                    ${attribute.displayName}: ${attribute.displayValue}
+                                                    <br/>
+                                                </isloop>
+                                            </isloop>
+                                            <iselse/>
+                                            <isloop items="${lineItem.variationAttributes}" var="attribute">
+                                                ${attribute.displayName}: ${attribute.displayValue}
+                                                <br/>
+                                            </isloop>
+                                        </isif>
+
+                                        <!--- item price --->
+                                        ${Resource.msg('label.each.item.price','cart',null)} -
+                                        ${lineItem.price.formatted || lineItem.price.sales.formatted}
+                                        <br/>
+                                        <!--- quantity --->
+                                        ${Resource.msg('field.selectquantity','cart',null)}
+                                        - <isprint value="${lineItem.quantity}" formatter="##" />
+                                        <br/>
+
+                                        <!--- line item total price --->
+                                        ${Resource.msg('label.total.price','cart',null)}
+                                        - ${lineItem.priceTotal.price}
+                                    </isloop>
+                                </isif>
+                            </isloop>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td bgcolor="#000000" style="border-top: 2px solid #d9c89e; color: #d9c89e; text-align: center; padding-bottom: 8px; padding-top: 49px;">
+                <div style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 8px;">${Resource.msg('footer.confirmation.company.name','confirmation',null)}</div>
+                <div style="font-size: 13px; letter-spacing: 0.4px; line-height:1.21; margin: 0 auto; width: 15%;">${Resource.msg('footer.confirmation.company.address','confirmation',null)}</div>
+                <div style="font-size: 13px; letter-spacing: 0.4px; line-height:1.21;"><a href="http://${Resource.msg('footer.confirmation.company.web.site','confirmation',null)}" style="color: #d9c89e;">${Resource.msg('footer.confirmation.company.web.site','confirmation',null)}</a></div>
+                <div style="font-size: 12px; padding: 54px 0 22px;">${Resource.msg('footer.confirmation.copyright','confirmation',null)}</div>
+            </td>
+        </tr>
+    </table>
+</body>

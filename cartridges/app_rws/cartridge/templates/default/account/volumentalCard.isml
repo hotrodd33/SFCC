@@ -1,0 +1,10 @@
+<div class="c-card--account card">
+    <div class="c-card__header card-header">
+        <h2 class="c-card__heading pull-left">${Resource.msg('label.header.volumental','account',null)}</h2>
+    </div>
+    <div class="card-body">
+        <div class="${isRedWing ? 'mb-4' : ''}">
+            <isinclude url="${URLUtils.url('Volumental-Recommendation', 'location', 'profile')}" />
+        </div>
+    </div>
+</div>

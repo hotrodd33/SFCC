@@ -1,0 +1,9 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isif condition="${lineItem.priceTotal.nonAdjustedPrice}">
+    <div class="c-card-product-info__strike-through strike-through${isRedWing ? ' text-right mr-0 mb-2 w-100' : ''}" data-qa="product-price-total-adjusted">
+        ${lineItem.priceTotal.nonAdjustedPrice}
+    </div>
+</isif>
+<div class="c-card-product-info__total-price-amount pricing js-line-item-total-price-amount line-item-total-price-amount item-total-${lineItem.UUID}${isRedWing ? ' text-right' : ''}" data-qa="product-price-total">
+    ${lineItem.priceTotal.price}
+</div>

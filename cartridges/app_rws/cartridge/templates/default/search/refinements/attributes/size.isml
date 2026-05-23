@@ -1,0 +1,7 @@
+<li class="c-refinements__attribute__value ${refinementValue.selected && refinementValue.selectable ? 'c-refinements__attribute__value--selected' : ''} col-sm-2 col-md-12 ${!refinementValue.selectable ? 'c-refinements__attribute__value--disabled' : ''}">
+    <button aria-pressed="${refinementValue.selected ? 'true' : 'false'}" data-href="${refinementValue.url}" class="c-refinements__link${!refinementValue.selectable ? ' disabled' : ''}" <isif condition="${!refinementValue.selectable}">disabled</isif> data-qa="plp-filter-size-button">
+        <span id="${refinementValue.displayValue}-assistive" class="c-refinements__link__text<isif condition="${refinementValue.selected && refinementValue.selectable}"> selected</isif>">
+            ${refinementValue.displayValue}
+        </span>
+    </button>
+</li>

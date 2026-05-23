@@ -1,0 +1,117 @@
+<isscript>
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+
+<style>
+    /**
+     * Background Image
+     */
+
+    <isif condition="${!empty(graphicalAsset.backgroundImage)}">
+        .c-video-banner.${assetID} {
+            background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.SMALL)}');
+        }
+
+        @media screen and (min-width: 769px) {
+            .c-video-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.MEDIUM)}');
+            }
+        }
+
+        @media screen and (min-width: 1201px) {
+            .c-video-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.LARGE)}');
+            }
+        }
+
+        @media screen and (min-width: 1601px) {
+            .c-video-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.XLARGE)}');
+            }
+        }
+
+        <isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            @media screen and (min-width: 1201px) {
+                .c-video-banner.${assetID} {
+                    background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, 1320)}');
+                }
+            }
+        </isif>
+
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.mobileImage)}">
+        @media screen and (max-width: 1024px) {
+            .c-video-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.mobileImage, ImageUtils.MEDIUM)}');
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .c-video-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.mobileImage, ImageUtils.SMALL)}');
+            }
+        }
+    </isif>
+
+    /*
+     * Aligment
+     */
+
+    <isif condition="${!empty(graphicalAsset.textAlign)}">
+        <isif condition="${graphicalAsset.textAlign.value}">
+            .${assetID} .c-video-banner__content {
+                text-align: ${graphicalAsset.textAlign.value};
+            }
+        </isif>
+    </isif>
+
+    /*
+     * Colors
+     */
+
+    <isif condition="${!empty(graphicalAsset.backgroundColor)}">
+        .c-video-banner.${assetID} {
+            background-color: ${graphicalAsset.backgroundColor};
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.contentColor)}">
+        .c-video-banner.${assetID} {
+            color: ${graphicalAsset.contentColor} !important;
+        }
+        .c-video-banner.${assetID} .c-video-banner__content__video-link .video-link {
+            color: ${graphicalAsset.contentColor} !important;
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.headingColor)}">
+        .c-video-banner.${assetID} .c-video-banner__content__heading {
+            color: ${graphicalAsset.headingColor} !important;
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.mobileOnly) && graphicalAsset.mobileOnly}">
+        .c-video-banner.${assetID} {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .c-video-banner.${assetID} {
+                display: block !important;
+            }
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.tabletOnly) && graphicalAsset.tabletOnly}">
+        .c-video-banner.${assetID} {
+            display: none !important;
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .c-video-banner.${assetID} {
+                display: block !important;
+            }
+        }
+    </isif>
+</style>

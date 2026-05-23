@@ -1,0 +1,92 @@
+/* ============================================================================
+    Irish Setter Search Suggestions
+    ============================================================================ */
+
+$ns: c-search-suggestions;
+
+.#{$ns} {
+    background-color: $quaternary-brand-color;
+    border-top: 2px solid $alto;
+    box-shadow: inset 0 7px 9px -9px $black-5;
+    font-family: $font-family-primary-bold;
+    padding: 20px 0;
+
+    @include media-breakpoint-up(xl) {
+        border: 2px solid $gray;
+        padding: 25px 0 10px 0;
+        width: 350px;
+    }
+
+    @include media-breakpoint-up(xxl) {
+        width: 493px;
+    }
+
+    &__section {
+        border-top: 1px solid $alto;
+        list-style-type: none;
+        padding: 15px 20px;
+        position: relative;
+
+        @include media-breakpoint-up(xl) {
+            padding: 15px 33px;
+        }
+
+        &:first-of-type {
+            border: none;
+            padding-top: 0;
+        }
+    }
+
+    &__heading {
+        color: $primary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 15px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    &__name {
+        color: #000;
+        font-family: $font-family-primary-bold;
+        font-size: 16px;
+        line-height: 1.63;
+        text-decoration: none;
+        text-transform: none;
+    }
+
+    &__image {
+        height: 60px;
+        width: 60px;
+    }
+
+    &__image-container {
+        display: block;
+        margin-right: 20px;
+        width: 60px;
+    }
+
+    &__description {
+        color: #000;
+        font-family: $font-family-primary;
+        font-size: 14px;
+        line-height: 1.28;
+        margin-top: 4px;
+    }
+
+    &__button-container {
+        padding-top: 22px;
+        padding-right: 15px;
+        padding-left: 15px;
+
+        @include media-breakpoint-up(xl) {
+            padding-right: 33px;
+            padding-left: 33px;
+        }
+    }
+
+    &__button {
+        width: 100%;
+    }
+}
+

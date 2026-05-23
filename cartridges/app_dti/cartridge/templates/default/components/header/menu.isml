@@ -1,0 +1,36 @@
+<isinclude template="components/modules"/>
+<iscache type="relative" minute="0">
+<nav class="c-navigation-global__navbar navbar navbar-expand-lg col-12<isif condition="${!empty(session.custom.navigationCategories)}"> ${session.custom.navigationCategories}</isif>" aria-label="Main">
+    <div class="menu-group" role="navigation">
+        <ul class="c-navigation-global__navbar__nav nav navbar-nav">
+            <isslot id="global-navigation" description="Global Navigation for the Site" context="global" />
+            <iscomment>Add mobile nav for account links (part content asset, part code so we can conditionalize the Switch Account link)</iscomment>
+            <li class="d-lg-none c-navigation-global__item nav-item js-nav-item dropdown has-subnav" role="button" tabindex="0">
+                <div>
+                    <span class="c-navigation-global__link nav-link">
+                        <span class="c-navigation-global__link--level-1">${Resource.msg('label.account', 'account', null)}</span>
+                    </span>
+                </div>
+                <div aria-hidden="true" aria-labelledby="account-label" class="c-megamenu dropdown-menu" id="account-megamenu" role="region">
+                    <div class="content-asset container">
+                        <div class="c-megamenu__inner row">
+                            <div class="c-megamenu__sublevel-navigation">
+                                <div class="c-megamenu__sublevel-navigation__tabs-wrapper col-lg">
+                                    <div class="p-0">
+                                        <ul>
+                                            <iscontentasset aid="navigation-account-mobile" />
+                                                <isif condition="${!empty(session.custom.multipleAccounts) && session.custom.multipleAccounts}">
+                                                    <li class="js-nav-item"><a class="c-navigation-global__link--level-2-single" href="${URLUtils.url('Login-Interstitial')}">${Resource.msg('link.header.switch.account', 'account', null)}</a></li>
+                                                </isif>
+                                            <li class="js-nav-item"><a class="c-navigation-global__link--level-2-single" href="${URLUtils.url('Login-Logout')}">${Resource.msg('link.text.signout', 'common', null)}</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</nav>

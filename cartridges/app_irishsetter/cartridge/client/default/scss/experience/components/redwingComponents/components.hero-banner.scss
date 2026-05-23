@@ -1,0 +1,208 @@
+/* ============================================================================
+Irish Setter Hero Banner Component
+============================================================================ */
+
+@import '~rws/experience/components/redwingComponents/components.hero-banner';
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/buttons';
+
+$tablet-min-height: 42.8vw;
+
+$ns: c-hero-banner;
+
+.#{$ns} {
+
+    @include media-breakpoint-up(tablet) {
+        min-height: $tablet-min-height;
+    }
+
+    @include media-breakpoint-up(xl) {
+        height: 685px;
+    }
+
+    // Targeting components used in the main section
+    .experience-main & {
+        @include media-breakpoint-up(xl) {
+           height: 500px;
+        }
+    }
+
+    .#{$ns}__content-wrapper {
+        width: auto;
+    }
+
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+    }
+
+    &__subheading {
+        font-size: 18px;
+    }
+
+    &__content {
+        text-align: center;
+
+        @include media-breakpoint-up(tablet) {
+            text-align: unset;
+        }
+    }
+
+    &__links {
+        &--one .#{$ns}__button {
+            display: block;
+            width: 100%;
+
+            @include media-breakpoint-up(sm) {
+                display: inline-flex !important;
+                width: auto;
+            }
+        }
+
+        &--two {
+            display: inline-flex;
+        }
+    }
+
+    &__link {
+        font-size: 18px;
+
+        &:hover {
+            border-color: $black;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    // Mobile Overlay
+    &--mobile-position-overlay {
+        min-height: 128.34vw;
+
+        @include media-breakpoint-up(tablet) {
+            min-height: $tablet-min-height;
+        }
+
+        @include media-breakpoint-up(xl) {
+            min-height: unset;
+        }
+    }
+
+    &--mobile-position-below,
+    &--mobile-position-above {
+        @include media-breakpoint-up(tablet) {
+            min-height: $tablet-min-height;
+        }
+
+        @include media-breakpoint-up(xl) {
+            min-height: unset;
+        }
+    }
+
+    // Text Alignment
+    &--text-center {
+        .#{$ns}__content {
+            @include media-breakpoint-up(tablet) {
+                text-align: center;
+            }
+        }
+    }
+    // Font Theme
+    &--sans-serif {
+        .#{$ns}__heading {
+            font-family: $arges-normal-extra-bold;
+            font-size: 64px;
+
+            @include media-breakpoint-up(xl) {
+                font-size: 96px;
+            }
+        }
+
+        &.#{$ns}--heading-large .#{$ns}__heading {
+            font-size: 90px;
+
+            @include media-breakpoint-up(tablet) {
+                font-size: 55px;
+            }
+
+            @include media-breakpoint-up(xl) {
+                font-size: 128px;
+            }
+        }
+    }
+
+    // Color Theme
+    &--dark-text {
+        .#{$ns}__content,
+        .#{$ns}__link {
+            color: $black;
+        }
+    }
+
+    &--light-text {
+        .#{$ns}__content,
+        .#{$ns}__link {
+            color: $white;
+        }
+    }
+
+    &--mobile-position-below {
+        &.#{$ns}--light-text {
+            background-color: $black;
+        }
+        &.#{$ns}--dark-text {
+            background-color: $quaternary-brand-color;
+        }
+    }
+
+    // Mobile Button Theme Classes
+    &--mobile-btn-primary {
+        @include media-breakpoint-down(tablet) {
+            .#{$ns}__cta {
+                @include btn-primary;
+            }
+        }
+    }
+
+    &--mobile-btn-secondary {
+        @include media-breakpoint-down(tablet) {
+            .#{$ns}__cta {
+                @include btn-secondary;
+            }
+        }
+    }
+
+    //  Button Theme Classes
+    &--btn-primary:not(.#{$ns}--no-mobile-btn-theme) {
+        @include media-breakpoint-up(tablet) {
+            .#{$ns}__cta {
+                @include btn-primary;
+            }
+        }
+    }
+
+    &--btn-primary.#{$ns}--no-mobile-btn-theme {
+        .#{$ns}__cta {
+            @include btn-primary;
+        }
+    }
+
+    &--btn-secondary:not(.#{$ns}--no-mobile-btn-theme) {
+        @include media-breakpoint-up(tablet) {
+            .#{$ns}__cta {
+                @include btn-secondary
+            }
+        }
+    }
+
+    &--btn-secondary.#{$ns}--no-mobile-btn-theme {
+        .#{$ns}__cta {
+            @include btn-secondary;
+        }
+    }
+}
+
+

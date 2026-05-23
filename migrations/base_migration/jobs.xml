@@ -1,0 +1,1099 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jobs xmlns="http://www.demandware.com/xml/impex/jobs/2015-07-01">
+    <job job-id="ExportSilverpopSubscribers">
+        <description>This job exports Silverpop Subscribers saved in custom object to Silverpop via XML API.</description>
+        <parameters/>
+        <split sequential="false">
+            <contexts template-ref="template_2">
+                <context site-id="AuthenticatedConsumer"/>
+                <context site-id="IrishSetter"/>
+                <context site-id="RedWing"/>
+            </contexts>
+            <flow-template template-id="template_2">
+                <step step-id="ExportSilverpopSubscribers-export" type="ExecuteScriptModule" enforce-restart="false">
+                    <description/>
+                    <parameters>
+                        <parameter name="ExecuteScriptModule.Module">int_silverpop/cartridge/scripts/jobs/exportSilverpopSubscriber.js</parameter>
+                        <parameter name="ExecuteScriptModule.FunctionName">execute</parameter>
+                        <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="true">
+                <mark-job-as-hanging/>
+                <send-mail>
+                    <from>devXX-na01@CommerceCloud.net</from>
+                    <to>itwebdevtier1support@redwingshoes.com</to>
+                </send-mail>
+            </on-running>
+            <on-retry enabled="true">
+                <send-mail>
+                    <from>devXX-na01@CommerceCloud.net</from>
+                    <to>itwebdevtier1support@redwingshoes.com</to>
+                </send-mail>
+            </on-retry>
+            <on-exit status="ERROR" enabled="true">
+                <send-mail>
+                    <from>devXX-na01@CommerceCloud.net</from>
+                    <to>itwebdevtier1support@redwingshoes.com</to>
+                </send-mail>
+            </on-exit>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2019-05-14Z</date-from>
+                    <start-time>05:00:00.000Z</start-time>
+                    <interval>12h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="DeleteImportedPricebooks">
+        <description>Used for RW testing Deletes any imported Catalog xmls that have a bad format.</description>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="Delete-Imported-Pricebooks" type="custom.batch.CleanupFiles" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="directory">Impex/src/feeds</parameter>
+                    <parameter name="regexp">Price</parameter>
+                    <parameter name="maxAgeDays">0</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-exit status="ERROR" enabled="false">
+                <send-mail>
+                    <from>devXX-na01@CommerceCloud.net</from>
+                    <to>itwebdevtier1support@redwingshoes.com</to>
+                </send-mail>
+            </on-exit>
+        </rules>
+        <triggers>
+            <run-once enabled="false">
+                <date>2021-02-01Z</date>
+                <time>19:38:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="DeleteArchivedImports">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="DeleteArchivedImportsCatalogs" type="custom.batch.CleanupFiles" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="directory">/Impex/archive</parameter>
+                    <parameter name="regexp">Products</parameter>
+                    <parameter name="maxAgeDays">5</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="DeleteArchivedImportsPrice" type="custom.batch.CleanupFiles" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="directory">/Impex/archive</parameter>
+                    <parameter name="regexp">Price</parameter>
+                    <parameter name="maxAgeDays">5</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-exit status="ERROR" enabled="false">
+                <send-mail>
+                    <from>devXX-na01@CommerceCloud.net</from>
+                    <to>itwebdevtier1support@redwingshoes.com</to>
+                </send-mail>
+            </on-exit>
+        </rules>
+        <triggers>
+            <run-once enabled="false">
+                <date>2021-02-01Z</date>
+                <time>19:38:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ProcessAribaOrders">
+        <description>Process Ariba Orders</description>
+        <parameters/>
+        <flow>
+            <context site-id="DTI"/>
+            <step step-id="processAribaOrders" type="custom.dti.processAribaOrders" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <rules>
+            <on-exit status="ERROR" enabled="false">
+                <send-mail>
+                    <from>joshua.jackson@redwingshoes.com</from>
+                    <to>joshua.jackson@redwingshoes.com</to>
+                </send-mail>
+            </on-exit>
+        </rules>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-01-01Z</date>
+                <time>12:00:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ImportPricebooks">
+        <description>Import pricebooks</description>
+        <parameters>
+            <parameter name="fileNamePriceBooks">Pricebook</parameter>
+            <parameter name="localPath">feeds</parameter>
+            <parameter name="remotePathProd">undefined</parameter>
+            <parameter name="remotePathStg">PigStagingToSFCC</parameter>
+            <parameter name="remotePathDev">PigDevToSFCC</parameter>
+        </parameters>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="pricebookImportSFTP" type="custom.batch.DownloadFilesFromFTP" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="servicename">batch.ftp</parameter>
+                    <parameter name="directory">feeds</parameter>
+                    <parameter name="prefix" job-parameter-ref="fileNamePriceBooks"/>
+                    <parameter name="remotePathProd" job-parameter-ref="remotePathProd"/>
+                    <parameter name="remotePathStg" job-parameter-ref="remotePathStg"/>
+                    <parameter name="remotePathDev" job-parameter-ref="remotePathDev"/>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="pricebookMerge" type="custom.batch.ImportPriceBooks" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="directory">feeds</parameter>
+                    <parameter name="prefix">Pricebook</parameter>
+                    <parameter name="importMode">MERGE</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+            <on-exit status="ERROR" enabled="false">
+                <send-mail>
+                    <from>devXX-na01@CommerceCloud.net</from>
+                    <to>itwebdevtier1support@redwingshoes.com</to>
+                </send-mail>
+            </on-exit>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2020-10-03Z</date-from>
+                    <start-time>18:45:00.000Z</start-time>
+                    <interval>1h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="ImportInventoryLists">
+        <description>Import inventory lists</description>
+        <parameters>
+            <parameter name="fileName">EVA_Inventory_Refresh</parameter>
+            <parameter name="localPath">feeds</parameter>
+        </parameters>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="inventoryListImportSFTP" type="custom.batch.DownloadFilesFromFTP" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="servicename">batch.ftp</parameter>
+                    <parameter name="directory" job-parameter-ref="localPath"/>
+                    <parameter name="prefix" job-parameter-ref="fileName"/>
+                    <parameter name="remotePathProd">PigStagingToSFCC</parameter>
+                    <parameter name="remotePathStg"/>
+                    <parameter name="remotePathDev">PigDevToSFCC</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="inventoryListsReplace" type="custom.batch.ImportInventoryLists" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="directory" job-parameter-ref="localPath"/>
+                    <parameter name="prefix" job-parameter-ref="fileName"/>
+                    <parameter name="importMode">REPLACE</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2020-10-03Z</date-from>
+                    <start-time>18:45:00.000Z</start-time>
+                    <interval>1h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="GenerateGoogleMerchantFeedDailyChanges">
+        <description>This job loops through store front catalog and compares the product data to the google_merchant_incremental_feed_production.csv file. If anything has been added to the master catalog it is reported in google_merchant_feed_incremental_3_production.xml Creates the following file: google_merchant_feed_incremental_3_production.xml Note: Not currently scheduled due to the frequency we update the Master Catalog from Staging to Production in Commerce Cloud (1 time a day) Creates file: "google_merchant_feed_3_" + siteType + ".xml"</description>
+        <parameters/>
+        <flow>
+            <context site-id="RedWing"/>
+            <step step-id="GenerateGoogleMerchantFeedDailyChanges - Red Wing Work" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Red Wing Work</parameter>
+                    <parameter name="feedBrand">redwing_work</parameter>
+                    <parameter name="storeTitle">Red Wing Work - Online Store</parameter>
+                    <parameter name="storeDescription">Red Wing Work - Online Store</parameter>
+                    <parameter name="mode">sinceLastRun</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeedDailyChanges - WORX" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">WORX</parameter>
+                    <parameter name="feedBrand">WORX</parameter>
+                    <parameter name="storeTitle">WORX - Online Store</parameter>
+                    <parameter name="storeDescription">WORX - Online Store</parameter>
+                    <parameter name="mode">sinceLastRun</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeedDailyChanges - Red Wing Heritage" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description>Red Wing Heritage Brand</description>
+                <parameters>
+                    <parameter name="brandToMatch">Red Wing Heritage - Men's, Red Wing Heritage - Women's</parameter>
+                    <parameter name="feedBrand">redwing_heritage</parameter>
+                    <parameter name="storeTitle">Red Wing Heritage - Online Store</parameter>
+                    <parameter name="storeDescription">Red Wing Heritage - Online Store</parameter>
+                    <parameter name="mode">sinceLastRun</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="IrishSetter"/>
+            <step step-id="GenerateGoogleMerchantFeedDailyChanges - Setter" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Irish Setter Work, Irish Setter Hunt</parameter>
+                    <parameter name="feedBrand">irish_setter</parameter>
+                    <parameter name="storeTitle">Irish Setter - Online Store</parameter>
+                    <parameter name="storeDescription">Irish Setter - Online Store</parameter>
+                    <parameter name="mode">sinceLastRun</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeed - Vasque-(IrishSetter)" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Vasque</parameter>
+                    <parameter name="feedBrand">Vasque</parameter>
+                    <parameter name="storeTitle">Irish Setter - Online Store</parameter>
+                    <parameter name="storeDescription">Irish Setter - Online Store</parameter>
+                    <parameter name="mode">sinceLastRun</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2021-02-01Z</date>
+                <time>19:38:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="GenerateGoogleMerchantFeedIncremental">
+        <description>Loops through the storefront catalog and compares it to google_merchant_incremental_feed_production.csv if anything on the product has changed the product is added to  google_merchant_feed_incremental_2_ production.xml Creates file: "google_merchant_feed_2_" + siteType + ".xml"</description>
+        <parameters/>
+        <flow>
+            <context site-id="RedWing"/>
+            <step step-id="GenerateGoogleMerchantFeedIncremental - Red Wing Work" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Red Wing Work</parameter>
+                    <parameter name="feedBrand">redwing_work</parameter>
+                    <parameter name="storeTitle">Red Wing Work - Online Store</parameter>
+                    <parameter name="storeDescription">Red Wing Work - Online Store</parameter>
+                    <parameter name="mode">incremental</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeedIncremental - WORX" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">WORX</parameter>
+                    <parameter name="feedBrand">WORX</parameter>
+                    <parameter name="storeTitle">WORX - Online Store</parameter>
+                    <parameter name="storeDescription">WORX - Online Store</parameter>
+                    <parameter name="mode">incremental</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeedIncremental - Red Wing Heritage" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description>Red Wing Heritage Brand</description>
+                <parameters>
+                    <parameter name="brandToMatch">Red Wing Heritage - Men's, Red Wing Heritage - Women's</parameter>
+                    <parameter name="feedBrand">redwing_heritage</parameter>
+                    <parameter name="storeTitle">Red Wing Heritage - Online Store</parameter>
+                    <parameter name="storeDescription">Red Wing Heritage - Online Store</parameter>
+                    <parameter name="mode">incremental</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="IrishSetter"/>
+            <step step-id="GenerateGoogleMerchantFeedIncremental - Setter" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Irish Setter Work, Irish Setter Hunt</parameter>
+                    <parameter name="feedBrand">irish_setter</parameter>
+                    <parameter name="storeTitle">Irish Setter - Online Store</parameter>
+                    <parameter name="storeDescription">Irish Setter - Online Store</parameter>
+                    <parameter name="mode">incremental</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeed - Vasque-(IrishSetter)" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Vasque</parameter>
+                    <parameter name="feedBrand">Vasque</parameter>
+                    <parameter name="storeTitle">Irish Setter - Online Store</parameter>
+                    <parameter name="storeDescription">Irish Setter - Online Store</parameter>
+                    <parameter name="mode">incremental</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2020-07-16Z</date-from>
+                    <start-time>01:00:00.000Z</start-time>
+                    <interval>24h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="GenerateGoogleMerchantFeedDaily">
+        <description>This job loops through the store front catalog for active products. Creates an xml file contains product data for google. This job should only be run 1 time day. Creates the following files: google_merchant_incremental_feed_production.csv google_merchant_feed_1_production.xml</description>
+        <parameters/>
+        <flow>
+            <context site-id="RedWing"/>
+            <step step-id="GenerateGoogleMerchantFeed - Red Wing Work" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Red Wing Work</parameter>
+                    <parameter name="feedBrand">redwing_work</parameter>
+                    <parameter name="storeTitle">Red Wing Work - Online Store</parameter>
+                    <parameter name="storeDescription">Red Wing Work - Online Store</parameter>
+                    <parameter name="mode">daily</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeed - WORX" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">WORX</parameter>
+                    <parameter name="feedBrand">WORX</parameter>
+                    <parameter name="storeTitle">WORX - Online Store</parameter>
+                    <parameter name="storeDescription">WORX - Online Store</parameter>
+                    <parameter name="mode">daily</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeed - Red Wing Heritage" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description>Red Wing Heritage Brand</description>
+                <parameters>
+                    <parameter name="brandToMatch">Red Wing Heritage - Men's, Red Wing Heritage - Women's</parameter>
+                    <parameter name="feedBrand">redwing_heritage</parameter>
+                    <parameter name="storeTitle">Red Wing Heritage - Online Store</parameter>
+                    <parameter name="storeDescription">Red Wing Heritage - Online Store</parameter>
+                    <parameter name="mode">daily</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="IrishSetter"/>
+            <step step-id="GenerateGoogleMerchantFeed - Setter" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Irish Setter Work, Irish Setter Hunt</parameter>
+                    <parameter name="feedBrand">irish_setter</parameter>
+                    <parameter name="storeTitle">Irish Setter - Online Store</parameter>
+                    <parameter name="storeDescription">Irish Setter - Online Store</parameter>
+                    <parameter name="mode">daily</parameter>
+                </parameters>
+            </step>
+            <step step-id="GenerateGoogleMerchantFeed - Vasque-(IrishSetter)" type="custom.rwsc.GenerateGoogleMerchantFeed" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="brandToMatch">Vasque</parameter>
+                    <parameter name="feedBrand">Vasque</parameter>
+                    <parameter name="storeTitle">Irish Setter - Online Store</parameter>
+                    <parameter name="storeDescription">Irish Setter - Online Store</parameter>
+                    <parameter name="mode">daily</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+                <send-mail>
+                    <from>devXX-na01@CommerceCloud.net</from>
+                    <to>itwebdevtier1support@redwingshoes.com</to>
+                </send-mail>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2019-04-07Z</date-from>
+                    <start-time>13:00:00.000Z</start-time>
+                    <interval>24h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="GenerateGoogleMerchantFeedStoreInventory">
+        <description>Generate Google Merchant Feed Store Inventory</description>
+        <parameters/>
+        <split sequential="false">
+            <contexts template-ref="template_170">
+                <context site-id="IrishSetter"/>
+                <context site-id="RedWing"/>
+            </contexts>
+            <flow-template template-id="template_170">
+                <step step-id="google-inventory-xml" type="custom.google.GenerateStoreInventory" enforce-restart="false">
+                    <description>google-inventory-xml</description>
+                    <parameters>
+                        <parameter name="storeTypes">Corporate</parameter>
+                        <parameter name="buyOnlineOptions">pickup_in_store,find_in_store,ship_from_store</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <split sequential="false">
+            <contexts template-ref="template_174">
+                <context site-id="IrishSetter"/>
+                <context site-id="RedWing"/>
+            </contexts>
+            <flow-template template-id="template_174">
+                <step step-id="google-inventory-text" type="custom.google.GenerateStoreInventoryTextFile" enforce-restart="false">
+                    <description>google-inventory-text</description>
+                    <parameters/>
+                </step>
+            </flow-template>
+        </split>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2025-09-05Z</date-from>
+                    <start-time>09:00:00.000Z</start-time>
+                    <interval>24h</interval>
+                    <day-of-week>
+                        <weekday>Sunday</weekday>
+                        <weekday>Monday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Friday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="ImportCatalogs">
+        <description/>
+        <parameters>
+            <parameter name="excludeDeleteCustomAttributes">bvAverageRating,bvRatingRange,bvReviewCount,familyDescription,familyActionImage,familyName,productFamily,showColorways,contentZone1,contentZone2,contentZone3,ColorSwatch,Fall,Spring,WidenVideoId,webExclusive,isSale,isBestseller,newUntilDate,onSale</parameter>
+            <parameter name="fileNameOptions">OptionsProducts</parameter>
+            <parameter name="fileNameProduct">Product2</parameter>
+            <parameter name="localPath">feeds</parameter>
+            <parameter name="remotePathProd">undefined</parameter>
+            <parameter name="remotePathStg">PigStagingToSFCC</parameter>
+            <parameter name="remotePathDev">PigDevToSFCC</parameter>
+        </parameters>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="download.sftp.catalog.product" type="custom.batch.DownloadFilesFromFTP" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="servicename">batch.ftp</parameter>
+                    <parameter name="directory" job-parameter-ref="localPath"/>
+                    <parameter name="prefix" job-parameter-ref="fileNameProduct"/>
+                    <parameter name="remotePathProd" job-parameter-ref="remotePathProd"/>
+                    <parameter name="remotePathStg" job-parameter-ref="remotePathStg"/>
+                    <parameter name="remotePathDev" job-parameter-ref="remotePathDev"/>
+                </parameters>
+                <rules>
+                    <on-exit status="NO_FILES_FOUND">
+                        <continue/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="download.sftp.catalog.options" type="custom.batch.DownloadFilesFromFTP" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="servicename">batch.ftp</parameter>
+                    <parameter name="directory" job-parameter-ref="localPath"/>
+                    <parameter name="prefix" job-parameter-ref="fileNameOptions"/>
+                    <parameter name="remotePathProd" job-parameter-ref="remotePathProd"/>
+                    <parameter name="remotePathStg" job-parameter-ref="remotePathStg"/>
+                    <parameter name="remotePathDev" job-parameter-ref="remotePathDev"/>
+                </parameters>
+                <rules>
+                    <on-exit status="NO_FILES_FOUND">
+                        <continue/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="merge.catalog.options" type="custom.batch.ImportCatalogs" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="directory" job-parameter-ref="localPath"/>
+                    <parameter name="prefix" job-parameter-ref="fileNameOptions"/>
+                    <parameter name="importMode">MERGE</parameter>
+                    <parameter name="replaceCustomAttributes">false</parameter>
+                    <parameter name="sortByFileName">true</parameter>
+                    <parameter name="archiveFailedImports">false</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="NO_FILES_FOUND">
+                        <continue/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="merge.catalog.product" type="custom.batch.ImportCatalogs" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="directory" job-parameter-ref="localPath"/>
+                    <parameter name="prefix" job-parameter-ref="fileNameProduct"/>
+                    <parameter name="importMode">MERGE</parameter>
+                    <parameter name="replaceCustomAttributes">true</parameter>
+                    <parameter name="sortByFileName">true</parameter>
+                    <parameter name="archiveFailedImports">false</parameter>
+                    <parameter name="replaceCustomAttributesExclusions" job-parameter-ref="excludeDeleteCustomAttributes"/>
+                </parameters>
+                <rules>
+                    <on-exit status="NO_FILES_FOUND">
+                        <continue/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2020-01-01Z</date-from>
+                    <start-time>01:01:00.000Z</start-time>
+                    <interval>60m</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="GeneratePriceBookCategories">
+        <description>This job will only work on DTI. It adds the storefront catalog categories to price books that have an id that begin with 'dti-'.</description>
+        <parameters/>
+        <flow>
+            <context site-id="DTI"/>
+            <step step-id="GeneratePriceBookCategories" type="custom.dti.GeneratePriceBookCategories" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2022-08-19Z</date-from>
+                    <start-time>10:00:00.000Z</start-time>
+                    <interval>1h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="CancelAbandonedAribaOrders">
+        <description>Cancel Abandoned Ariba Orders</description>
+        <parameters/>
+        <flow>
+            <context site-id="DTI"/>
+            <step step-id="cancelAribaOrders" type="custom.dti.cancelAribaOrders" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+            <on-exit status="ERROR" enabled="false">
+                <send-mail>
+                    <from>isaac.corey@redwingshoes.com</from>
+                    <to>isaac.corey@redwingshoes.com</to>
+                </send-mail>
+            </on-exit>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2023-10-19Z</date-from>
+                    <start-time>14:10:00.000Z</start-time>
+                    <interval>1d</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="CategorizeProducts">
+        <description>Run catalog category categorization rules.</description>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="authcon-storefront" type="ExecuteCategorizationRules" enforce-restart="false">
+                <description>Run categorization rules for the "authcon-storefront" catalog categories.</description>
+                <parameters>
+                    <parameter name="CatalogID">authcon-storefront</parameter>
+                    <parameter name="CategoryID">ALL</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2023-05-30Z</date-from>
+                    <start-time>04:00:00.000Z</start-time>
+                    <interval>4h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="Bazaarvoice Product Feed">
+        <description/>
+        <parameters/>
+        <split sequential="false">
+            <contexts template-ref="template_62">
+                <context site-id="IrishSetter"/>
+                <context site-id="RedWing"/>
+            </contexts>
+            <flow-template template-id="template_62">
+                <step step-id="Export Product Feed" type="ExecutePipeline" enforce-restart="false">
+                    <description/>
+                    <parameters>
+                        <parameter name="ExecutePipeline.Pipeline">BazaarvoiceData-ExportProductCatalog</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2022-02-12Z</date-from>
+                    <start-time>08:00:00.000Z</start-time>
+                    <interval>24h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="OrderExportOrderDynamics">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="AuthenticatedConsumer"/>
+            <step step-id="authConOrderExport" type="custom.rws.OrderDynamics.OrderExport" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="RedWing"/>
+            <step step-id="redWingOrderExport" type="custom.rws.OrderDynamics.OrderExport" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="IrishSetter"/>
+            <step step-id="irishSetterOrderExport" type="custom.rws.OrderDynamics.OrderExport" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="B2B"/>
+            <step step-id="b2bOrderExport" type="custom.rws.OrderDynamics.OrderExport" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="DTI"/>
+            <step step-id="dtiOrderExport" type="custom.rws.OrderDynamics.OrderExport" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2022-11-01Z</date-from>
+                    <start-time>22:53:00.000Z</start-time>
+                    <interval>5m</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="ReplicateStoresToProduction">
+        <description>Replicate Store Data To Production</description>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ReplicateStoresToProduction" type="ExecuteDataReplication" enforce-restart="false">
+                <description>Replicate Stores to production</description>
+                <parameters>
+                    <parameter name="ReplicationConfiguration">{"data_replication_configuration":{"target":"production","type":"transfer_and_publish","description":"Replicate store data to production","cache_invalidation":"keep_all","notification":{"type":"process_error","to":["itwebdevtier1support@redwingshoes.com"]},"tasks":{"sites":{"AuthenticatedConsumer":{"stores":true},"B2B":{"stores":true},"DTI":{"stores":true},"RedWing":{"stores":true},"IrishSetter":{"stores":true}}}}}</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2024-02-06Z</date-from>
+                    <start-time>10:00:00.000Z</start-time>
+                    <interval>4h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="DTI Categorization Rules">
+        <description>this will run the categorization rules that are setup for DTI, by category.</description>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="CategorizeDTI - Footwear" type="ExecuteCategorizationRules" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="CatalogID">dti-storefront</parameter>
+                    <parameter name="CategoryID">footwear</parameter>
+                </parameters>
+            </step>
+            <step step-id="CategorizeDTI - Workwear" type="ExecuteCategorizationRules" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="CatalogID">dti-storefront</parameter>
+                    <parameter name="CategoryID">workwear</parameter>
+                </parameters>
+            </step>
+            <step step-id="CategorizeDTI - Other PPE" type="ExecuteCategorizationRules" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="CatalogID">dti-storefront</parameter>
+                    <parameter name="CategoryID">other-ppe</parameter>
+                </parameters>
+            </step>
+            <step step-id="CategorizeDTI - Accessories" type="ExecuteCategorizationRules" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="CatalogID">dti-storefront</parameter>
+                    <parameter name="CategoryID">accessories</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="1m" enabled="true">
+                <mark-job-as-hanging/>
+            </on-running>
+            <on-exit status="OK" enabled="true">
+                <send-mail>
+                    <from>itwebdevtier1support@redwingshoes.com</from>
+                    <to>kami.fisher@redwingshoes.com</to>
+                </send-mail>
+            </on-exit>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2024-05-29Z</date-from>
+                    <start-time>06:00:00.000Z</start-time>
+                    <interval>12h</interval>
+                    <day-of-week/>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="RemoveOutdatedPayPalTransaction">
+        <description>
+            Removes PaypalNewTransactions custom object that is older than a year with info about PayPal transaction from BM.
+        </description>
+        <parameters/>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="removeCustomObject" type="custom.removePaypalCustomObject" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2019-10-25Z</date-from>
+                    <start-time>04:00:00.000Z</start-time>
+                    <interval>2M</interval>
+                    <day-of-week/>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="SFCCDataMaintenance">
+        <description/>
+        <parameters/>
+        <split sequential="false">
+            <contexts template-ref="template_48">
+                <context site-id="AuthenticatedConsumer"/>
+                <context site-id="B2B"/>
+                <context site-id="DTI"/>
+                <context site-id="IrishSetter"/>
+                <context site-id="RedWing"/>
+            </contexts>
+            <flow-template template-id="template_48">
+                <step step-id="evaluateSiteAlerts" type="custom.EvaluateSiteAlerts" enforce-restart="false">
+                    <description/>
+                    <parameters>
+                        <parameter name="checkForExpiredCampaigns">true</parameter>
+                        <parameter name="checkForDisabledCampaigns">true</parameter>
+                        <parameter name="checkForExpiredPromotions">true</parameter>
+                        <parameter name="checkForDisabledPromotions">true</parameter>
+                        <parameter name="checkForUnusedPromotions">true</parameter>
+                        <parameter name="checkForUnusedCoupons">true</parameter>
+                        <parameter name="checkForDisabledCoupons">true</parameter>
+                        <parameter name="checkForDisabledPricebooks">true</parameter>
+                        <parameter name="checkForExpiredPricebooks">true</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="evaluateOrgAlerts" type="custom.EvaluateOrgAlerts" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="checkForObsoletePricebooks">true</parameter>
+                    <parameter name="checkForCompatabilityMode">true</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2023-08-02Z</date-from>
+                    <start-time>13:13:00.000Z</start-time>
+                    <interval>1d</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+    <job job-id="Authcon Merchandise Syncing">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="AuthconCatalogCategoriesSync" type="ExecuteCategorizationRules" enforce-restart="true">
+                <description/>
+                <parameters>
+                    <parameter name="CatalogID">authcon-storefront</parameter>
+                    <parameter name="CategoryID">ALL</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2025-09-30Z</date-from>
+                    <start-time>20:39:00.000Z</start-time>
+                    <interval>1h</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
+</jobs>

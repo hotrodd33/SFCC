@@ -1,0 +1,13 @@
+<isif condition="${lineItem.appliedPromotions}">
+    <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion">
+        <div><isprint value="${appliedPromotion.callOutMsg}" encoding="off"/></div>
+        <isif condition="${!empty(appliedPromotion.details)}">
+            <button class="c-button--link js-toggle-modal c-product-promo__details-link--cart" data-modal-header="${Resource.msg('link.promo.details.header', 'product', null)}">
+                ${Resource.msg('link.promo.details', 'product', null)}
+                <div class="c-product-promo__details-wrapper js-toggle-content">
+                    <div class="c-product-promo__details"><isprint value="${appliedPromotion.details}" encoding="off"></div>
+                </div>
+            </button>
+        </isif>
+    </isloop>
+</isif>

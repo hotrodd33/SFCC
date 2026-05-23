@@ -1,0 +1,9 @@
+<h2 class="st-global-checkout__subheading st-global-checkout__subheading--with-border mb-0 pb-3">${Resource.msg('heading.order.summary', 'checkout', null)}</h2>
+
+<isinclude template="checkout/orderProductSummary" />
+
+<div class="checkout-order-total-summary">
+    <div class="order-total-summary">
+        <isinclude template="checkout/orderTotalSummary" />
+    </div>
+</div>

@@ -1,0 +1,358 @@
+/* ============================================================================
+    Red Wing Image Carousel
+    ============================================================================ */
+
+$ns: c-image-carousel;
+
+.#{$ns} {
+    background: $grey1;
+    margin-bottom: 55px;
+    position: relative;
+
+    &__thumbnails-container {
+        position: absolute;
+            top: auto;
+            bottom: -30px;
+            left: 20px;
+            z-index: 10;
+        width: auto;
+
+        @include media-breakpoint-up(md) {
+            background-color: $grey1;
+            top: 50%;
+            bottom: auto;
+            left: 20px;
+            transform: translateY(-50%);
+            width: 45px;
+        }
+    }
+
+    &__thumbnail-nav {
+        display: none;
+        visibility: hidden;
+        pointer-events: none;
+
+        @include media-breakpoint-up(md) {
+            background: $grey1;
+            border: 1px solid $grey3;
+            display: flex;
+                align-items: center;
+                justify-content: center;
+            height: 45px;
+            position: absolute;
+                left: 50%;
+                z-index: 11;
+            transform: translateX(-50%);
+            visibility: visible;
+            pointer-events: auto;
+            width: 45px;
+
+            &--up {
+                top: -45px;
+            }
+
+            &--down {
+                bottom: -45px;
+            }
+        }
+    }
+
+    &__thumbnails-wrapper {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        position: relative;
+        width: 100%;
+
+        @include media-breakpoint-up(md) {
+            max-height: 225px;
+            overflow: hidden;
+            width: auto;
+        }
+    }
+
+    &__thumbnails {
+        flex-direction: row;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 0;
+        overflow: visible;
+        padding: 0;
+        transition: transform 0.3s ease;
+        width: auto;
+        flex-wrap: nowrap;
+
+        @include media-breakpoint-up(md) {
+            flex-direction: column;
+            gap: 0;
+            justify-content: initial;
+            overflow: hidden;
+            width: initial;
+            flex-wrap: initial;
+        }
+    }
+
+    &__thumbnails__item--redwing {
+        display: flex;
+        flex-shrink: 0;
+
+        @include media-breakpoint-up(md) {
+            display: block;
+            flex-shrink: initial;
+        }
+
+        &.active + .#{$ns}__thumbnails__item--redwing .#{$ns}__thumbnail {
+           border-top: none;
+        }
+    }
+
+    &__thumbnails__item__indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        height: 9px;
+        width: 9px;
+    }
+
+    &__thumbnails__item__button {
+        background: none;
+        border: none;
+        display: initial;
+        flex-shrink: initial;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        pointer-events: auto;
+        width: auto;
+
+        &:focus {
+            outline: 2px solid $black;
+            outline-offset: -2px;
+        }
+
+        &:focus .#{$ns}__thumbnail {
+            border: 1px solid $black;
+            opacity: 1;
+        }
+
+        &.active .#{$ns}__thumbnail {
+            opacity: 1;
+            border: 1px solid $black;
+        }
+    }
+
+    &__indicator-square {
+        background: $grey3;
+        display: block;
+        height: 9px;
+        transition: background-color 0.3s ease;
+        width: 9px;
+
+        .#{$ns}__thumbnails__item__indicator.active & {
+            background-color: $black;
+        }
+    }
+
+    &__indicator-play {
+        background: transparent;
+        display: block;
+        height: 9px;
+        position: relative;
+        width: 9px;
+
+        &::after {
+            border-left: 9px solid $grey3;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            content: '';
+            height: 9px;
+            position: absolute;
+                top: 50%;
+                left: 55%;
+            transform: translate(-50%, -50%);
+            transition: border-left-color 0.3s ease;
+            width: 9px;
+        }
+
+        .#{$ns}__thumbnails__item__indicator.active & {
+            &::after {
+                border-left-color: $black;
+            }
+        }
+    }
+
+    &__thumbnail {
+        border: 1px solid $grey3;
+        border-bottom: none;
+        height: 45px;
+        margin: 0;
+        min-width: 45px;
+        opacity: 0.4;
+        position: static;
+        transition: opacity 0.3s, border 0.3s;
+        visibility: visible;
+        width: 45px;
+
+        &--active {
+            border: 1px solid $black;
+            opacity: 1;
+        }
+    }
+
+    &__main-image-container {
+        display: grid;
+        min-height: 360px;
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+        touch-action: pan-y pinch-zoom;
+        -ms-touch-action: pan-y pinch-zoom;
+
+        @include media-breakpoint-up(md) {
+            aspect-ratio: unset;
+            min-height: 720px;
+            padding-right: 20px;
+        }
+
+        &.swiping {
+            transition: opacity 0.2s ease-out;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__main-image-slide {
+        grid-area: 1 / 1;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.4s ease, visibility 0.4s;
+        visibility: hidden;
+        width: 100%;
+
+        &--active {
+            cursor: default;
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+
+            @include media-breakpoint-up(md) {
+                cursor: url('data:image/svg+xml;utf8,<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="8" stroke="black" stroke-width="2" fill="white"/><line x1="20" y1="20" x2="26" y2="26" stroke="black" stroke-width="2"/><line x1="14" y1="11" x2="14" y2="17" stroke="black" stroke-width="2"/><line x1="11" y1="14" x2="17" y2="14" stroke="black" stroke-width="2"/></svg>') 16 16, zoom-in;
+            }
+        }
+
+        &--video {
+            cursor: pointer;
+        }
+
+        &--hidden {
+            display: none;
+        }
+    }
+
+    &__main-image {
+        min-height: 100%;
+        object-fit: cover;
+        opacity: 1;
+        transition: opacity 0.3s ease-in-out;
+        width: 100%;
+
+        &--fade {
+            opacity: 0;
+        }
+
+        &:focus {
+            outline: 2px solid $black;
+            outline-offset: 2px;
+        }
+
+        // Mobile: Default cursor as no zoom is available
+        @include media-breakpoint-down(sm) {
+            cursor: default;
+        }
+
+        @include media-breakpoint-up(md) {
+            cursor: url('data:image/svg+xml;utf8,<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="8" stroke="black" stroke-width="2" fill="white"/><line x1="20" y1="20" x2="26" y2="26" stroke="black" stroke-width="2"/><line x1="14" y1="11" x2="14" y2="17" stroke="black" stroke-width="2"/><line x1="11" y1="14" x2="17" y2="14" stroke="black" stroke-width="2"/></svg>') 16 16, zoom-in;
+        }
+    }
+
+    &__zoom-btn {
+        background: transparent;
+        border: none;
+        display: none;
+        height: 100%;
+        padding: 0;
+        position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        width: 100%;
+
+        @include media-breakpoint-up(md) {
+            display: block;
+        }
+    }
+
+    &__arrow {
+        @include background-svg($svg-arrow-up-dark);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        display: inline-block;
+        height: 9px;
+        width: 9px;
+
+        &--down {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__badge-lower {
+        padding: 0;
+        position: absolute;
+            bottom: -35px;
+            right: 10px;
+            z-index: 1;
+
+        @include media-breakpoint-up(md) {
+            bottom: 10px;
+            background-color: $grey1;
+            left: 10px;
+            right: auto;
+            padding: 4px 10px;
+        }
+
+        &.is-open .c-image-carousel__badge-text {
+            background-color: $black;
+            color: $white;
+            display: block;
+            margin-left: 0;
+            margin-bottom: 0;
+            padding: 8px 12px;
+            position: absolute;
+                bottom: 30px;
+                right: 7px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+    }
+
+    &.video-slide-active .#{$ns}__badge-lower {
+        display: none;
+    }
+
+    &__badge-text {
+        display: none;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(md) {
+            display: inline;
+            margin-left: 5px;
+        }
+    }
+}

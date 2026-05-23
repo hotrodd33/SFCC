@@ -1,0 +1,70 @@
+<isscript>
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+<style>
+
+    /**
+     * Background Image
+     */
+    
+    <isif condition="${!empty(graphicalAsset.backgroundImage)}">
+        .c-slim-banner.${assetID} {
+            background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.SMALL)}');
+        }
+
+        @media screen and (min-width: 769px) {
+            .c-slim-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.MEDIUM)}');
+            }
+        }
+
+        @media screen and (min-width: 1201px) {
+            .c-slim-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.LARGE)}');
+            }
+        }
+        @media screen and (min-width: 1601px) {
+            .c-slim-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.XLARGE)}');
+            }
+        }
+        <isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            @media screen and (min-width: 1201px) {
+                .c-slim-banner.${assetID} {
+                    background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, 1320)}');
+                }
+            }
+        </isif>
+    </isif>
+
+    /**
+     * Content Block Background Color
+     */
+
+    <isif condition="${!empty(graphicalAsset.backgroundColor)}">
+        .c-slim-banner__header {
+            background-color: ${graphicalAsset.backgroundColor};
+        }
+    </isif>
+
+    /**
+     * Heading Text Align
+     */
+
+    <isif condition="${!empty(graphicalAsset.textAlign)}">
+        .c-slim-banner__header {
+            text-align: ${graphicalAsset.textAlign};
+        }
+    </isif>
+
+    /**
+     * Heading Font Color
+     */
+
+    <isif condition="${!empty(graphicalAsset.headingColor)}">
+        .c-slim-banner__heading {
+            color: ${graphicalAsset.headingColor};
+        }
+    </isif>
+    
+</style>

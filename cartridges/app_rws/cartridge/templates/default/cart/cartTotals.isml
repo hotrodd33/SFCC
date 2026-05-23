@@ -1,0 +1,62 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<iscomment>Don't show order summary line items for DTI site</iscomment>
+<isif condition="${!isDTI}">
+    <div class="st-global-cart__totals__shipping">
+        <iscomment>Show Shipping Line Item</iscomment>
+        <div class="row js-shipping-line-item-total${!pdict.totals.cartType.isBopisOnlyOrder ? '' : ' d-none'}">
+            <div class="col-8">
+                <p>${Resource.msg('label.shipping.cost','cart',null)}</p>
+            </div>
+            <div class="col-4">
+                <p class="st-global-cart__totals__shipping__total text-right shipping-cost">${pdict.totals.totalShippingCost}</p>
+            </div>
+        </div>
+        <iscomment>Show Shipping Discount Line Item</iscomment>
+        <div class="js-shipping-line-item-total row shipping-discount<isif condition="${pdict.totals.shippingLevelDiscountTotal.value === 0}"> hide-shipping-discount</isif>">
+            <div class="col-8">
+                <p>${Resource.msg('label.shipping.discount', 'common', null)}</p>
+            </div>
+            <div class="col-4">
+                <p class="st-global-cart__totals__shipping__total${isRedWing ? '--green' : ''} text-right shipping-discount-total">- ${pdict.totals.shippingLevelDiscountTotal.formatted}</p>
+            </div>
+        </div>
+        <iscomment>Show Order Pickup Line Item</iscomment>
+        <div class="js-order-pickup-line-item-total row${pdict.totals.cartType.isBopisOnlyOrder || pdict.totals.cartType.isMixedCart ? '' : ' d-none'}">
+            <div class="col-8">
+                <p>${Resource.msg('label.fulfillment.method.orderpickup', 'instorePickup', null)}</p>
+            </div>
+            <div class="col-4">
+                <p class="st-global-cart__totals__shipping__total text-right">$0.00</p>
+            </div>
+        </div>
+    </div>
+
+    <!--- Order Discount --->
+    <div class="st-global-cart__totals__shipping row order-discount <isif condition="${pdict.totals.orderLevelDiscountTotal.value === 0}">hide-order-discount</isif>">
+        <div class="col-8">
+            <p>${Resource.msg('label.order.discount', 'common', null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="st-global-cart__totals__shipping__total text-right order-discount-total"> - ${pdict.totals.orderLevelDiscountTotal.formatted}</p>
+        </div>
+    </div>
+
+    <!-- Sales Tax -->
+    <div class="st-global-cart__totals__shipping row">
+        <div class="col-8">
+            <p>${Resource.msg('label.sales.tax','cart',null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="st-global-cart__totals__shipping__total text-right tax-total">${pdict.totals.totalTax}</p>
+        </div>
+    </div>
+</isif>
+
+<div class="st-global-cart__totals__shipping-estimate row no-gutters">
+    <div class="col-7">
+        <h4 class="${isRedWing ? 'h6 mb-0' : 'h3'}">${Resource.msg('label.estimatedtotal','cart',null)}</h4>
+    </div>
+    <div class="col-5">
+        <p class="st-global-cart__totals__shipping-estimate__grand-total text-right grand-total">${pdict.totals.grandTotal}</p>
+    </div>
+</div>

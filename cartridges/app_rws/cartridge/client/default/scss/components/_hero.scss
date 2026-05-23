@@ -1,0 +1,67 @@
+@import "../variables";
+
+.hero {
+    height: 25vw;
+    background-size: cover;
+    background-position: 50%;
+    position: relative;
+
+    h1.page-title {
+        top: 50%;
+        margin: -1em 0 0 0;
+    }
+}
+
+.slant-down {
+
+    @include media-breakpoint-up(sm) {
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border: 0 solid transparent;
+            border-right-width: 0;
+            border-left-width: 90vw;
+            border-bottom: 4vw solid $body-bg;
+        }
+    }
+}
+
+.slant-up {
+
+    @include media-breakpoint-up(sm) {
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border: 0 solid transparent;
+            border-left-width: 0;
+            border-right-width: 90vw;
+            border-top: 4vw solid $body-bg;
+        }
+    }
+}
+
+h1.page-title {
+    position: relative;
+    color: black;
+    padding: 0;
+    background-color: transparent;
+    display: block;
+    margin: 0.9375em 0 0;
+    font-size: 30px;
+
+    @include media-breakpoint-up(sm) { font-size: 32px; }
+
+    @include media-breakpoint-up(md) {
+        display: inline-block;
+        font-size: 36px;
+        margin: 0.9375em 0;
+    }
+}

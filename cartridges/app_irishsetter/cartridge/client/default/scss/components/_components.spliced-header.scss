@@ -1,0 +1,29 @@
+/* ============================================================================
+    Irish Setter Spliced Heder
+    ============================================================================ */
+
+$ns: c-spliced-header;
+
+.#{$ns} {
+    &__wrapper {
+        text-align: center;
+    }
+
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 24px;
+        max-width: 370px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(md) {
+            font-size: 36px;
+        }
+
+        &__link {
+            font-family: $font-family-primary-bold;
+            font-size: 16px;
+            text-transform: none;
+            transform: translate(-50%, 0);
+        }
+    }
+}

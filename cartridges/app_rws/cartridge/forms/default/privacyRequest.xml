@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+      <!-- use global state list -->
+    <include formid="states" name="states" missing-error="address.state.missing" parse-error="error.message.required" value-error="error.message.required"/>
+    <field formid="requestType" label="privacyrequest.requesttype.label" type="string" mandatory="true" binding="requestType" missing-error="error.message.required">
+        <options>
+            <option optionid="" label="resource.select" value=""/>
+            <!-- Request Type -->
+            <option optionid="delete" label="privacyrequest.requesttype.delete.label" value="Delete"/>
+            <option optionid="access" label="privacyrequest.requesttype.access.label" value="Access"/>
+            <option optionid="correction" label="privacyrequest.requesttype.correction.label" value="Correction"/>
+        </options>
+    </field>
+    <field formid="firstname" label="privacyrequest.firstname.label" type="string" mandatory="true" binding="firstname" max-length="100" missing-error="error.message.required"/>
+    <field formid="lastname" label="privacyrequest.lastname.label" type="string" mandatory="true" binding="lastname" max-length="100" missing-error="error.message.required"/>
+    <field formid="email" label="privacyrequest.email.label" type="string" mandatory="true" regexp="^[\w\.\%\+\-]+@[\w\.\-]+\.[\w]{2,6}$" parse-error="privacyrequest.email.parse-error" binding="email" max-length="50"/>
+    <field formid="phone" label="privacyrequest.phone.label" type="string" mandatory="false" binding="phoneHome" max-length="50"/>
+    <field formid="consent" label="privacyrequest.consent.label" type="boolean" mandatory="true" binding="consent" default-value="false" />
+    <action formid="submit" valid-form="true"/>
+</form>

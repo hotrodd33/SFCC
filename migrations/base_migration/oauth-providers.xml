@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oauth-providers xmlns="http://www.demandware.com/xml/impex/oauthprovider/2013-07-16">
+    <oauth-provider provider-id="Facebook">
+        <description>Facebook User Account Auth</description>
+        <client-id>1144929483579495</client-id>
+        <client-secret>41391e9349a1e932aac7ecc02307f43e</client-secret>
+        <scopes>email,public_profile</scopes>
+        <authorization-url>https://www.facebook.com/v18.0/dialog/oauth?client_id={Client ID}&amp;redirect_uri={Redirect Pipeline Name}&amp;state={}</authorization-url>
+        <token-url>https://graph.facebook.com/oauth/access_token</token-url>
+        <user-info-url>https://graph.facebook.com/me?fields=name,first_name,last_name,email</user-info-url>
+        <access-token-name>access_token</access-token-name>
+        <redirect-pipeline-node>Login-OAuthReentry</redirect-pipeline-node>
+    </oauth-provider>
+
+    <oauth-provider provider-id="Google">
+        <description>Google User Account Auth</description>
+        <client-id>532393591737-292j1j09sq2r1h0k4k6nkfu6t2dq6squ.apps.googleusercontent.com</client-id>
+        <client-secret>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</client-secret>
+        <scopes>email,profile</scopes>
+        <authorization-url>https://accounts.google.com/o/oauth2/auth</authorization-url>
+        <token-url>https://oauth2.googleapis.com/token</token-url>
+        <user-info-url>https://www.googleapis.com/oauth2/v1/userinfo</user-info-url>
+        <access-token-name>access_token</access-token-name>
+        <redirect-pipeline-node>Login-OAuthReentry</redirect-pipeline-node>
+    </oauth-provider>
+
+</oauth-providers>

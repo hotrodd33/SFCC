@@ -1,0 +1,23 @@
+.order-product-summary {
+    .line-item-pricing-info,
+    .line-item-total-text {
+        line-height: 1.15;
+
+        &.unit-price-label {
+            display: none;
+        }
+    }
+
+    .qty-card-quantity-count {
+        font-family: $font-family-primary-bold;
+    }
+}
+
+.confirm-details {
+    @include media-breakpoint-up(sm) {
+        margin-bottom: 0;
+    }
+    @include media-breakpoint-up(md) {
+        margin-bottom: 30px;
+    }
+}

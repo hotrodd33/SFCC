@@ -1,0 +1,27 @@
+/* ============================================================================
+    B2B Megamenu Component
+    ============================================================================ */
+
+$ns: c-megamenu;
+
+.#{$ns} {
+
+    @include media-breakpoint-up(lg) {
+        top: 135px;
+    }
+
+    &__sublevel-navigation {
+        display: block;
+        flex-grow: 0;
+
+        @include media-breakpoint-up(lg) {
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding-left: 60px;
+            padding-right: 60px;
+        }
+    }
+}

@@ -1,0 +1,64 @@
+<div>
+    <isinclude template="rendering/content/informationalBanner/graphicalAssetInformationalBanner_UI" />
+    <!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+
+    <div class="c-info-banner c-info-banner--2UP ${'c-info-banner--' + upBannerModification} ${!empty(graphicalAsset.contentXPosition) ? 'c-info-banner--horizontal-' + graphicalAsset.contentXPosition : ''} ${!empty(graphicalAsset.contentWidth) ? 'c-info-banner--' + graphicalAsset.contentWidth : ''} ${assetID}">
+        <isif condition="${!empty(assetID) && (!empty(graphicalAsset.heading) || !empty(graphicalAsset.body) || !empty(graphicalAsset.links))}">
+            <isif condition="${!empty(graphicalAsset.imageLink)}">
+                <isprint value="${graphicalAsset.imageLink}" encoding="off" />
+            </isif>
+            <div class="c-info-banner__content__wrapper">
+                <div class="c-info-banner__image"></div>
+                <div class="c-info-banner__content">
+                    <div class="c-info-banner__content__main">
+                        <isif condition="${!empty(graphicalAsset.eyebrow)}">
+                            <div class="c-info-banner__content__eyebrow">
+                                <isprint value="${graphicalAsset.eyebrow}" encoding="off" />
+                            </div>
+                        </isif>
+
+                        <isif condition="${!empty(graphicalAsset.heading)}">
+                            <div class="c-info-banner__content__header">
+                                <h2 class="c-info-banner__content__heading">
+                                    <isprint value="${graphicalAsset.heading}" encoding="off" />
+                                </h2>
+                            </div>
+                        </isif>
+
+                        <isif condition="${!empty(graphicalAsset.subheading)}">
+                            <div class="c-info-banner__content__subheading">
+                                <isprint value="${graphicalAsset.subheading}" encoding="off" />
+                            </div>
+                        </isif>
+
+                        <isif condition="${!empty(graphicalAsset.body)}">
+                            <div class="c-info-banner__content__body">
+                                <isprint value="${graphicalAsset.body}" encoding="off" />
+                            </div>
+                        </isif>
+                    </div>
+
+                    <isif condition="${!empty(graphicalAsset.links)}">
+                        <div class="c-info-banner__content__links s-graphical-asset__links">
+                            <isprint value="${graphicalAsset.links}" encoding="off" />
+                        </div>
+                    </isif>
+
+                    <isif condition="${slotcontent.content.length > 1}">
+                        <div class="c-info-banner__controls">
+                            <div class="c-info-banner__control-prev js-marketing-carousel-control-prev"><</div>
+                            <div>
+                                ${loopState.count} / ${slotcontent.content.length.toFixed(0)}
+                            </div>
+                            <div class="c-info-banner__control-next js-marketing-carousel-control-next">></div>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+            <isif condition="${!empty(graphicalAsset.imageLink)}">
+                </a>
+            </isif>
+        </isif>
+    </div>
+<!-- END_dwmarker -->
+</div>

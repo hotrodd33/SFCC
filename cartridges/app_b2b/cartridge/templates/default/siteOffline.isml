@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>${Resource.msg('siteoffline.header','error',null)}</title>
+
+    <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-196x196.png')}" sizes="196x196" />
+    <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-96x96.png')}" sizes="96x96" />
+    <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-32x32.png')}" sizes="32x32" />
+    <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-16x16.png')}" sizes="16x16" />
+    <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-128.png')}" sizes="128x128" />
+
+    <link rel="stylesheet" href="${URLUtils.staticURL('/css/global.css')}" />
+</head>
+<body>
+     <header class="st-global-header js-global-header-wrapper">
+        <div class="header container">
+            <div class="row justify-content-center">
+                <img class="st-global-header__logo mt-0" src="${URLUtils.staticURL('/images/redwing-logo-wordmark.svg')}"
+                    alt="${Resource.msg('global.storename', 'common', null)}" />
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="row justify-content-center pt-5">
+            <div class="col-lg-6 site-offline">
+                <h1 class="pb-2">${Resource.msg('siteoffline.header','error',null)}</h1>
+                <p>${Resource.msg('siteoffline.message','error',null)}</p>
+                <img src="${URLUtils.staticURL('/images/NUTS.jpg')}"
+                    alt="photo of three walnut shell halves, one turned upwards with no nut meat inside" />
+            </div>
+        </div>
+    </div>
+</body>
+</html>

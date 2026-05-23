@@ -1,0 +1,155 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="productCopy" value="${pdict.product}" scope="page"/>
+<isset name="product" value="${pdict.product}" scope="page"/>
+<isset name="isBundle" value="${false}" scope="page"/>
+<isset name="loopState" value="{count: 1}" scope="page" />
+<isset name="isQuickView" value="${true}" scope="page"/>
+<isset name="isProductSet" value="${false}" scope="page" />
+<div class="st-product-quickview product-quickview product-${product.productType} col product-wrapper product-detail" data-pid="${product.id}">
+    <div class="row">
+        <div class="col-12 col-sm-6">
+            <div class="st-product-quickview__image-carousel">
+                <isif condition="${!empty(product.badge)}">
+                    <div class="st-product-quickview__badge">
+                        ${product.badge}
+                    </div>
+                </isif>
+                <!-- Product Images Carousel -->
+                <isinclude template="product/components/imageCarousel" />
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <!-- Product Number, Name and Description -->
+            <section>
+                <span class="st-product-quickview__style">
+                    ${Resource.msg('info.style', 'product', null)} ${product.style}
+                </span>
+
+                <h1 class="st-product-quickview__name">${product.productName}</h1>
+
+                <isif condition="${product.shortDescription !== null}">
+                    <h2 class="st-product-quickview__short-description">${product.shortDescription}</h2>
+                </isif>
+
+
+                <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+                    <div class="st-product-detail__rating">
+                        <isinclude template="bv/display/rr/inlineratings-hosted" />
+                    </div>
+                </isif>
+
+                  <!-- Applicable Promotions -->
+                <div class="st-product-quickview__promo promotions">
+                    <isinclude template="product/components/promotions" />
+                </div>
+
+            </section>
+
+            <div class="st-product-quickview__detail-panel">
+                <!-- Attributes -->
+                <isif condition="${product.availableOnline}">
+                    <section class="st-product-quickview__attributes row">
+                        <div class="col-12">
+                            <isinclude template="product/components/mainAttributes" />
+
+                            <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                                <div data-attr="${attr.id}" class="st-product-quickview__attribute swatch">
+                                    <isinclude template="product/components/variationAttribute" />
+                                </div>
+                            </isloop>
+
+                            <div class="st-product-quickview__availability global-availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                                <isinclude template="product/components/availability" />
+                            </div>
+                        </div>
+                    </section>
+                </isif>
+
+                <isif condition="${product.productType !== 'bundle'}">
+                    <!-- Quantity -->
+                    <isinclude template="product/components/quantityHidden" />
+
+                    <!-- Options -->
+                    <isif condition="${product.options && product.options.length > 0}">
+                        <isinclude template="product/components/options" />
+                    </isif>
+
+                    <!-- Prices -->
+                    <isif condition="${!empty(product.price)}">
+                    <div class="st-product-quickview__prices">
+                        <isset name="price" value="${product.price}" scope="page" />
+                        <isinclude template="product/components/pricing/main" />
+                        <div class="st-product-quickview__prices__currency">
+                            <isif condition="${!empty(price.currency)}">
+                            <span class="value" itemprop="currency" content="${price.currency}">
+                                ${price.currency}
+                            </span>
+                            </isif>
+                        </div>
+                    </div>
+                    </isif>
+
+                    <!-- Cart and [Optionally] Apple Pay -->
+                    <isif condition="${pdict.addToCartUrl}">
+                        <div class="st-product-quickview__add-to-card">
+                            <isinclude template="product/components/addToCartGlobal" />
+                        </div>
+                    <iselse>
+                        <isinclude template="product/components/updateProduct" />
+                    </isif>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>
+
+<isif condition="${product.productType === 'bundle'}">
+    <div class="hidden-xs-down">
+        <hr>
+    </div>
+    <isinclude template="product/components/bundleItems" />
+
+    <hr>
+
+    <!-- Quantity Drop Down Menu -->
+    <div class="row d-sm-none">
+        <div class="quantity col-10 mx-auto">
+            <isinclude template="product/components/quantity" />
+        </div>
+    </div>
+
+    <!-- Availability -->
+    <div class="row d-sm-none">
+        <div class="col-11 mx-auto availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+            <isinclude template="product/components/availability" />
+        </div>
+    </div>
+    <isset name="product" value="${productCopy}" scope="page"/>
+</div>
+<div class="modal-footer row align-items-end">
+    <div class="hidden-xs-down col availability align-self-end global-availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+        <isinclude template="product/components/availability" />
+    </div>
+    <div class="col">
+        <div class="row align-items-end">
+
+            <div class="col-8 mx-auto">
+                <!-- Prices -->
+                <div class="prices">
+                    <isset name="price" value="${product.price}" scope="page" />
+                    <isinclude template="product/components/pricing/main" />
+                </div>
+
+                <!-- Cart and [Optionally] Apple Pay -->
+                <isif condition="${pdict.addToCartUrl}">
+                    <isinclude template="product/components/addToCartGlobal" />
+                <iselse>
+                    <isinclude template="product/components/updateProduct" />
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>
+</isif>
+

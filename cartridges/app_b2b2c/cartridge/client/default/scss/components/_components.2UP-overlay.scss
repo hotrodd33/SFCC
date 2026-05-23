@@ -1,0 +1,50 @@
+/* ============================================================================
+Red Wing Authenticated Consumer 2UP Overlay
+============================================================================ */
+
+$ns: c-2UP-overlay;
+
+.#{$ns} {
+
+    &__content-wrapper {
+        text-align: center;
+    }
+
+    &__heading {
+        color: $white;
+        font-family: $font-family-secondary;
+        font-size: 32px;
+        text-transform: uppercase;
+    }
+
+    &__links a {
+        border-bottom: 3px solid $primary-brand-color;
+        color: $white;
+        font-family: $font-family-primary-bold;
+        letter-spacing: 1.5px;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            border-bottom: 3px solid $white;
+        }
+    }
+}
+
+/* ============================================================================
+Modifiers
+============================================================================ */
+
+$ns-large: c-2UP-overlay--large;
+
+.#{$ns-large} {
+
+  .#{$ns}__heading {
+      font-size: 50px;
+
+      @include media-breakpoint-up(lg) {
+        font-size: 100px;
+      }
+  }
+
+}

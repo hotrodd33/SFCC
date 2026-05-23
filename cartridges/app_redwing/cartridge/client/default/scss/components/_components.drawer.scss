@@ -1,0 +1,79 @@
+/* ============================================================================
+Red Wing Drawer Component
+============================================================================ */
+
+$ns: c-drawer;
+
+.#{$ns} {
+    bottom: 0;
+    top: auto;
+    transition: $transition-base;
+
+    @include media-breakpoint-up(md) {
+        bottom: unset;
+        top: 0;
+    }
+
+    &__heading {
+        @include pxl-heading(h6);
+    }
+
+    &__content {
+        transform: translateY(100%);
+        width: 100%;
+
+        @include media-breakpoint-up(md) {
+            max-width: 30rem;
+            transform: translateX(100%);
+        }
+
+        &__body {
+            padding: 20px;
+        }
+    }
+
+    &__form {
+        margin-top: 40px;
+    }
+
+    &__link {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+}
+
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns}--store-drawer {
+    .#{$ns}__store-no-results,
+    .store-locator-ca-users {
+        display: none;
+    }
+
+    .store-locator {
+        &__detect-location-button {
+            @include background-svg($svg-locate-stores);
+            background-position: 0 50%;
+            background-repeat: no-repeat;
+            color: initial;
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+            padding-left: 25px;
+            text-align: left;
+            background-color: $btn-color;
+            border: none;
+
+            &--green {
+                @include background-svg($svg-location-green);
+                color: $success;
+            }
+
+            &--red {
+                @include background-svg($svg-location-red);
+                padding-left: 35px;
+            }
+        }
+    }
+}

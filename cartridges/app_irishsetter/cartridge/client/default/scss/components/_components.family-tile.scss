@@ -1,0 +1,46 @@
+/* ============================================================================
+    Irish Setter Family Tile
+    ============================================================================ */
+
+$ns: c-family-tile;
+
+.#{$ns} {
+    &__name {
+        font-family: $font-family-primary-bold;
+        font-size: 24px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(md) {
+            font-family: $font-family-primary-bold;
+            font-size: 36px;
+        }
+
+        &__link {
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+
+    &__description {
+        @include media-breakpoint-up(md) {
+            font-size: 18px;
+        }
+    }
+
+    &__learn-more__link {
+        border-bottom: 3px solid $primary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        padding-bottom: 2px;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            border-bottom: 3px solid $black;
+            text-decoration: none;
+        }
+    }
+}

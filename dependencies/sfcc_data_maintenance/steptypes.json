@@ -1,0 +1,264 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.EvaluateSiteAlerts",
+                "module": "sfcc_data_maintenance/cartridge/scripts/job.ds",
+                "function": "evaluateSiteAlerts",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "transactional": "true",
+                "timeout-in-seconds": "300",
+                "description": "Evaluate site specific alerts.",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "checkForExpiredCampaigns",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of expired campaigns?"
+                        },
+                        {
+                            "@name": "checkForDisabledCampaigns",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of disabled campaigns?"
+                        },
+                        {
+                            "@name": "excludePatternCampaigns",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Exclude defined regular exception pattern from any campaign checks"
+                        },
+                        {
+                            "@name": "checkForExpiredPromotions",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of expired promotions?"
+                        },
+                        {
+                            "@name": "checkForDisabledPromotions",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of disabled promotions?"
+                        },
+                        {
+                            "@name": "checkForUnusedPromotions",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check for unused promotions?"
+                        },
+                        {
+                            "@name": "excludePatternPromotions",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Exclude defined regular exception pattern from any promotion checks"
+                        },
+                        {
+                            "@name": "checkForUnusedCoupons",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of unused coupons?"
+                        },
+                        {
+                            "@name": "checkForDisabledCoupons",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of disabled coupons?"
+                        },
+                        {
+                            "@name": "excludePatternCoupons",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Exclude defined regular exception pattern from any coupon checks"
+                        },
+                        {
+                            "@name": "checkForDisabledPricebooks",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of disabled price books?"
+                        },
+                        {
+                            "@name": "checkForExpiredPricebooks",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of expired price books?"
+                        },
+                        {
+                            "@name": "excludePatternPricebooks",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Exclude defined regular exception pattern from any price book checks"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "FINISHED",
+                            "description": "Used when the step finished successfully."
+                        },
+                        {
+                            "@code": "FINISHED_WITH_WARNINGS",
+                            "description": "Used when the step finished with warnings."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.EvaluateOrgAlerts",
+                "module": "sfcc_data_maintenance/cartridge/scripts/job.ds",
+                "function": "evaluateOrgAlerts",
+                "@supports-site-context": "false",
+                "@supports-organization-context": "true",
+                "transactional": "true",
+                "timeout-in-seconds": "300",
+                "description": "Evaluate org specific alerts.",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "checkForObsoletePricebooks",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the existence of obsolete price books?"
+                        },
+                        {
+                            "@name": "excludePatternPricebooks",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Exclude defined regular exception pattern from any pricebook checks"
+                        },
+                        {
+                            "@name": "checkForCompatabilityMode",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Check the compatability mode?"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "FINISHED",
+                            "description": "Used when the step finished successfully."
+                        },
+                        {
+                            "@code": "FINISHED_WITH_WARNINGS",
+                            "description": "Used when the step finished with warnings."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.RemoveAlerts",
+                "module": "sfcc_data_maintenance/cartridge/scripts/job.ds",
+                "function": "removeAlerts",
+                "@supports-site-context": "false",
+                "@supports-organization-context": "true",
+                "transactional": "true",
+                "timeout-in-seconds": "300",
+                "description": "Remove specific alerts.",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "removeAlertForObsoletePricebooks",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for obsolete price books?"
+                        },
+                        {
+                            "@name": "removeAlertForRetentionSettings",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for retention settings?"
+                        },
+                        {
+                            "@name": "removeAlertForLegacyJobs",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for legacy jobs?"
+                        },
+                        {
+                            "@name": "removeAlertForCompatabilityMode",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for compatability mode?"
+                        },
+                        {
+                            "@name": "removeAlertForExpiredCampaigns",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for expired campaigns?"
+                        },
+                        {
+                            "@name": "removeAlertForDisabledCampaigns",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for disabled campaigns?"
+                        },
+                        {
+                            "@name": "removeAlertForExpiredPromotions",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for expired promotions?"
+                        },
+                        {
+                            "@name": "removeAlertForDisabledPromotions",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for disabled promotions?"
+                        },
+                        {
+                            "@name": "removeAlertForUnusedCoupons",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for unused coupons?"
+                        },
+                        {
+                            "@name": "removeAlertForDisabledCoupons",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for disabled coupons?"
+                        },
+                             {
+                            "@name": "removeAlertForDisabledPricebooks",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for disabled price books?"
+                        },
+                        {
+                            "@name": "removeAlertForExpiredPricebooks",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "Remove alert for expired price books?"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "FINISHED",
+                            "description": "Used when the step finished successfully."
+                        },
+                        {
+                            "@code": "FINISHED_WITH_WARNINGS",
+                            "description": "Used when the step finished with warnings."
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

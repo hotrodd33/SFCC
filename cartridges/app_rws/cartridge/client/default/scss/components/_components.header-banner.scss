@@ -1,0 +1,35 @@
+/* ============================================================================
+    Core Header Banner
+    ============================================================================ */
+
+$ns: c-header-banner;
+
+.#{$ns} {
+
+    font-size: 12px;
+
+    @include media-breakpoint-up(md) {
+        font-size: 16px;
+    }
+
+    &__close {
+        background-color: transparent;
+        color: #000;
+        display: block;
+        height: 100%;
+        min-width: 50px;
+        position: absolute;
+            right: 0;
+            top: 0;
+
+        @include media-breakpoint-up(md) {
+            min-width: 25px;
+        }
+
+        // To further qualify and override bootstrap height of auto
+        &.close {
+            align-items: center;
+            height: 100%;
+        }
+    }
+}

@@ -1,0 +1,98 @@
+<isinclude template="components/modules"/>
+
+<div class="col-lg-8">
+    <div class="order-thank-you d-flex flex-column flex-md-row align-items-center">
+        <issvg classname="c-icon-checkmark-green" name="svg-checkmark-green" />
+        <div class="ml-3 mt-2 mt-md-0 text-center text-md-left">
+            <h2 class="order-thank-you-msg">${Resource.msg('msg.placed.order.thank.you','confirmation',null)}</h2>
+            <p class="order-thank-you-email-msg mb-0"><isprint value="${Resource.msgf('info.receive.email.confirmation', 'confirmation', null, pdict.order.orderEmail)}" encoding="htmlcontent" /></p>
+        </div>
+    </div>
+    <div class="card confirm-details">
+        <div class="card-body pt-4">
+            <div class="row mb-3">
+                <div class="col-12 col-md-6">
+                    <h3 class="summary-section-label order-number-label">${Resource.msg('label.order.number', 'confirmation', null)}</h3>
+                    <div class="summary-details order-number">
+                        <isloop items="${pdict.order.shipping}" var="shippingModel">
+                            <div>${shippingModel.orderNumber}</div>
+                        </isloop>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h3 class="summary-section-label order-date-label">${Resource.msg('label.order.date', 'confirmation', null)}</h3>
+                    <div class="summary-details order-date"><isprint value="${pdict.order.creationDate}" style="DATE_SHORT"/></div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-12">
+                    <div class="summary-details voucher-code">
+                        <h3 class="summary-section-label payment-info-label">
+                            ${Resource.msg('label.voucher.code', 'checkout', null)}
+                        </h3>
+                        ${pdict.order.voucherConfig.voucherCode}
+                    </div>
+                </div>
+            </div>
+
+            <isif condition="${!pdict.order.isBopisOnlyOrder || pdict.order.isMixedCart}">
+                <div class="row">
+                    <div class="col-12 col-sm-6">
+                        <isinclude template="checkout/shipping/shippingSummary" />
+                    </div>
+                     <div class="col-12 col-sm-6">
+                        <isinclude template="checkout/billing/billingSummary" />
+                        <isinclude template="checkout/billing/paymentSummary" />
+                    </div>
+                </div>
+            </isif>
+
+            <isif condition="${pdict.order.isBopisOnlyOrder}">
+                <div class="row">
+                    <isif condition="${!pdict.isPaypal}">
+                        <div class="col-12 col-sm-6">
+                            <isinclude template="checkout/billing/billingSummary" />
+                        </div>
+                    </isif>
+                     <div class="col-12 col-sm-6">
+                        <isinclude template="checkout/billing/paymentSummary" />
+                    </div>
+                </div>
+            </isif>
+
+            <isif condition="${pdict.order.isBopisOnlyOrder || pdict.order.isMixedCart}">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="st-global-checkout__subheading">${Resource.msg('heading.checkout.order.pickup', 'checkout', null)}</h2>
+                        <isinclude template="checkout/shipping/pickupSummary" />
+                    </div>
+                </div>
+            </isif>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="next-step-button">
+                        <a href="${URLUtils.url('Order-Status')}" class="c-button btn btn-primary btn-block order-confirmation-continue-shopping">
+                            ${Resource.msg('button.manage.your.order','confirmation',null)}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-4">
+    <div class="st-global-checkout__order-summary">
+        <h2 class="st-global-checkout__subheading">${Resource.msg('heading.order.summary', 'checkout', null)}</h2>
+
+        <iscontentasset aid="checkout-order-text" />
+
+        <isinclude template="checkout/orderProductSummary" />
+
+        <div class="checkout-order-total-summary">
+            <div class="order-total-summary">
+                <isinclude template="checkout/orderTotalSummary" />
+            </div>
+        </div>
+    </div>
+</div>

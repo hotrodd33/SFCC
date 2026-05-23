@@ -1,0 +1,119 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/account/profile.css');
+    </isscript>
+
+    <isset name="order" value="${pdict.order}" scope="page" />
+
+    <isslot id="account-order-history-detail" description="Account Order History Detail" context="global" />
+
+    <div class="c-order-details container py-5">
+        <div class="row mb-3">
+            <div class="col-12">
+                <a href="${URLUtils.url('Order-History', 'orderFilter', pdict.orderFilter)}">
+                    ${Resource.msg('link.profile.backtoorderhistory','order',null)}
+                </a>
+            </div>
+        </div>
+        <div class="c-order-details__header">
+            <h2 class="c-order-details__order-number">
+                ${Resource.msg('label.order.number','order',null)} ${order.orderNumber}
+            </h2>
+            <h2 class="c-order-details__order-date">
+                ${Resource.msg('label.order.date','order',null)} ${order.creationDate}
+            </h2>
+        </div>
+        <div class="d-md-flex">
+            <iscomment>Shipping Address</iscomment>
+            <isset name="shippingAddress" value="${order.shipping[0].shippingAddress}" scope="page" />
+            <div class="flex-grow-1 mb-5">
+                <h2 class="c-order-details__heading">${Resource.msg('label.shipping.address','order',null)}</h2>
+                ${shippingAddress.firstName} ${shippingAddress.lastName}<br />
+                <isif condition="${!empty(shippingAddress.companyName)}">
+                    ${shippingAddress.companyName}<br />
+                </isif>
+                ${shippingAddress.address1}<br />
+                <isif condition="${!empty(shippingAddress.address2)}">
+                    ${shippingAddress.address2}<br />
+                </isif>
+                ${shippingAddress.city}${shippingAddress.stateCode ? ', ' + shippingAddress.stateCode : ''} ${shippingAddress.postalCode}
+            </div>
+            <iscomment>Billing Address</iscomment>
+            <isset name="billingAddress" value="${order.billing.billingAddress.address}" scope="page" />
+            <div class="flex-grow-1 mb-5">
+                <h2 class="c-order-details__heading">${Resource.msg('label.billing.address','order',null)}</h2>
+                ${billingAddress.firstName} ${billingAddress.lastName}<br />
+                <isif condition="${!empty(billingAddress.companyName)}">
+                    ${billingAddress.companyName}<br />
+                </isif>
+                ${billingAddress.address1}<br />
+                <isif condition="${!empty(billingAddress.address2)}">
+                    ${billingAddress.address2}<br />
+                </isif>
+                ${billingAddress.city}${billingAddress.stateCode ? ', ' + billingAddress.stateCode : ''} ${billingAddress.postalCode}
+            </div>
+            <iscomment>Payment Details</iscomment>
+            <isset name="paymentDetails" value="${order.billing.payment.selectedPaymentInstruments[0]}" scope="page" />
+            <div class="flex-grow-1 mb-5">
+                <h2 class="c-order-details__heading">${Resource.msg('label.payment.method','order',null)}</h2>
+                <isif condition="${paymentDetails.paymentMethod === 'PURCHASE_ORDER'}">
+                    ${Resource.msg('msg.payment.type.invoice','confirmation',null)}
+                <iselse/>
+                    ${paymentDetails.paymentMethod}
+                </isif>
+                <br />
+                <isif condition="${!empty(paymentDetails.customAttributes.purchaseordernumber)}">
+                    ${Resource.msg('order.payment.purchase.order','order',null)}
+                    ${paymentDetails.customAttributes.purchaseordernumber}
+                </isif>
+            </div>
+
+            <isif condition="${!empty(order.customAttributes.warehouse)}">
+                <div class="flex-grow-1 mb-5">
+                    <h2 class="c-order-details__heading">${Resource.msg('label.order.warehouse','order',null)}</h2>
+                    ${order.customAttributes.warehouse.description}
+                    <br />
+                    ${order.customAttributes.warehouse.ID}
+                </div>
+            </isif>
+        </div>
+
+        <isif condition="${!empty(pdict.order.shipping)}">
+            <isinclude template="account/order/orderShipments"/>
+        </isif>
+
+        <div class="row pt-4">
+            <div class="col-12">
+                <h2 class="c-order-details__heading mb-4">${Resource.msg('order.item.summary','order',null)}</h2>
+                <isif condition="${order.layout.length > 0}">
+                    <isset name="layout" value="${pdict.order.layout}" scope="page" />
+                    <isinclude template="cart/orderProductPivotTable"/>
+                <iselse/>
+                    <isinclude template="account/order/orderProductSummary"/>
+                </isif>
+            </div>
+        </div>
+        <div class="d-flex justify-content-end">
+            <div>
+                <b>${Resource.msg('label.order.quantity','order',null)}</b> <isprint value="${order.items.totalQuantity}" style="INTEGER" /><br />
+                <b>${Resource.msg('label.order.subtotal','order',null)}</b> <span class="c-product-price__sales c-card-product-info__price__sales pricing">
+                ${order.totals.subTotal.formatted}</span><br />
+                <isloop items="${order.promotions}" var="promotion">
+                    <isif condition="${promotion.promotionName}">
+                        <b>${Resource.msg('label.promo.applied','order',null)}</b> <span class="c-product-promo__name">
+                        ${promotion.promotionName}</span><br />
+                    </isif>
+                </isloop>
+                <b>${Resource.msg('label.order.total','order',null)}</b> ${order.totals.grandTotal.formatted}
+            </div>
+        </div>
+        <div class="row justify-content-center mt-4">
+            <div class="col-sm-8 col-md-6 text-center">
+                <a href="${URLUtils.url('Order-History', 'orderFilter', '6')}">
+                    ${Resource.msg('link.profile.backtoorderhistory','order',null)}
+                </a>
+            </div>
+        </div>
+    </div>
+</isdecorate>

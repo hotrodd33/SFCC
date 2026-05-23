@@ -1,0 +1,52 @@
+{
+    "name": "Navigation Marketing Tile",
+    "description": "A tile that shows on the megamenu",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "navigationMarketingTileContent",
+            "name": "Navigation Marketing Tile Content",
+            "description": "The content of the navigation marketing tile",
+            "attribute_definitions": [
+                {
+                    "id": "heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                 {
+                    "id": "subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaText",
+                    "name": "CTA Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "ctaLink",
+                    "name": "CTA Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkExternalOption",
+                    "name": "Link External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                 {
+                    "id": "image",
+                    "name": "Desktop Image URL",
+                    "type": "string",
+                    "required": true
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

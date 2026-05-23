@@ -1,0 +1,56 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<!---totals, and checkout actions--->
+<div class="st-global-cart__totals totals">
+    <div class="pb-4">
+        <div class="row justify-content-end">
+            <div class="col-lg-4">
+                <div class="st-global-cart__summary-header d-flex">
+                    <h3 class="st-global-cart__totals__title-totals mr-2">${Resource.msg('title.order.summary','cart',null)}</h3>
+                    <!--- Item Count --->
+                    <div>
+                        <isif condition="${pdict.numItems.toFixed(0) > 1}">
+                            (${Resource.msgf('label.number.items.in.cart','cart', null, pdict.numItems)})
+                        <iselse/>
+                            (${Resource.msgf('label.number.item.in.cart','cart', null, pdict.numItems)})
+                        </isif>
+                    </div>
+                </div>
+                <div class="st-global-cart__totals__coupons-and-promos coupons-and-promos mb-2">
+                    <isloop items="${pdict.totals.discounts}" var="discount">
+                        <isif condition="${discount.type === 'coupon'}">
+                            <div class="d-flex justify-content-between coupon-uuid-${discount.UUID}"
+                                data-uuid="${discount.UUID}">
+                                <isif condition="${discount.applied}">
+                                    ${Resource.msg('label.promo.applied','cart', null)}
+                                <iselse/>
+                                    <span class="coupon-not-applied">
+                                        ${Resource.msg('label.promo.not.applied','cart',null)}
+                                    </span>
+                                </isif>
+                                <div class="st-global-cart__totals__shipping__total coupon-code">
+                                    ${discount.couponCode}
+                                </div>
+                            </div>
+                        </isif>
+                    </isloop>
+                </div>
+                <div class="st-global-cart__totals__shipping-estimate d-flex justify-content-between border-0 pt-0 mb-2">
+                    <strong>${Resource.msg('label.estimatedtotal','cart',null)}</strong>
+                    <isif condition="${isB2B}">
+                    <!--- Displaying subTotal to hide $0.01 promotion amount when applied to order --->
+                        <p class="st-global-cart__totals__shipping-estimate__grand-total text-right sub-total">${pdict.totals.subTotal}</p>
+                    <iselse/>
+                        <p class="st-global-cart__totals__shipping-estimate__grand-total text-right grand-total">${pdict.totals.grandTotal}</p>
+                    </isif>
+                </div>
+                <div class="st-global-cart__totals__checkout-continue checkout-continue px-0">
+                    <isinclude template="cart/checkoutButtons" />
+                    <div class="st-global-cart__disclaimer mt-sm-4 pt-0">
+                        <issvg classname="c-icon-info" name="svg-info" />
+                        <span class="ml-2"><i>${Resource.msg('message.pricing.disclaimer','cart',null)}</i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,107 @@
+@import "variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.item-attributes {
+    line-height: 1.25;
+    padding-left: 0;
+    vertical-align: top;
+}
+
+.line-item-attributes,
+.line-item-option {
+    font-size: 0.813rem;
+    margin: 0;
+}
+
+.line-item-name {
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .875rem;
+    line-height: 1.25;
+    margin-bottom: 0;
+}
+
+.line-item-style {
+    color: $grey4;
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .875rem;
+    line-height: 1.25;
+}
+
+.line-item-attribute {
+    font-size: .8125rem;
+    line-height: 1.25;
+}
+
+.line-item-pricing-info {
+    margin-bottom: 0;
+    line-height: 1.25;
+
+    + .price {
+        font-size: 1em;
+        font-weight: bolder;
+    }
+
+    + .unit-price .price {
+        font-size: 1em;
+        font-weight: bolder;
+    }
+
+    .qty-card-quantity-count {
+        color: $body-color;
+    }
+}
+
+.line-item-price-quantity-info {
+    margin-top: 0.625em;
+    border-top: 1px solid $horizontal-rule-grey;
+}
+
+.item-image {
+    flex-grow: 0;
+    flex-shrink: 0;
+    height: 98px;
+    width: 98px;
+
+    img.product-image {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+    }
+}
+
+.non-adjusted-price {
+    display: none;
+}
+
+.line-item-promo {
+    color: $success;
+    font-size: 0.813em;
+}
+
+.line-item-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.bundled-line-item + .bundled-line-item {
+    margin-top: 0.625em;
+}
+
+.bundle-includes {
+    font-size: 0.813em;
+    margin-bottom: 0.625em;
+}
+
+.line-item-divider {
+    margin: 0.625em -1.225em 0.625em -1.325em;
+}
+
+.line-dotted {
+    border-top: 0.063em dashed #ccc;
+}
+
+.line-item-availability {
+    font-size: 0.813rem;
+}

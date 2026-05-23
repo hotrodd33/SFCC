@@ -1,0 +1,62 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/checkout/checkout.css');
+        assets.addJs('/js/checkoutRegistration.js');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isinclude template="components/modules"/>
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+    <isset name="isPunchOut" value="${false}" scope="page" />
+
+    <div class="container receipt thanks-box${pdict.order.shipping.length > 1 ? ' multi-ship' : ''}">
+        <div class="data-checkout-stage mb-5" data-checkout-stage="submitted">
+            <div class="st-global-checkout__top">
+                <h1 class="st-global-checkout__heading">
+                    ${Resource.msg('title.order.confirmation','confirmation',null)}
+                </h1>
+            </div>
+            <div class="order-thank-you d-flex flex-row align-items-center">
+                <issvg classname="c-icon-checkmark-green-md" name="svg-checkmark-unfilled" />
+                <div class="ml-3 mt-0">
+                    <h2 class="order-thank-you-msg h6 mb-0">
+                        ${Resource.msg('msg.placed.order.thank.you','confirmation',null)}
+                    </h2>
+                    <p class="order-thank-you-email-msg mb-0">
+                        <isprint value="${Resource.msgf('info.receive.email.confirmation', 'confirmation', null, pdict.order.orderEmail)}" encoding="htmlcontent" />
+                    </p>
+                </div>
+            </div>
+            <div class="st-global-checkout__confirmation-content">
+                <isinclude template="checkout/confirmation/confirmationDetails" />
+
+                <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
+                    <div>
+                        <isinclude template="checkout/confirmation/confirmationCreateAccount" />
+                    </div>
+                <iselse/>
+                    <div class="order-3 order-lg-2 mt-3">
+                        <div class="st-global-checkout__order-summary">
+                            <isinclude template="checkout/confirmation/confirmationOrderSummary" />
+                        </div>
+                        <div class="row">
+                            <div class="col-12 text-center mt-3">
+                                <a href="${URLUtils.url('Home-Show')}" class="btn btn-outline-dark-with-arrow">
+                                    ${Resource.msg('button.continue.shopping','confirmation',null)}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </div>
+
+    <iscomment>Bazaarvoice track transaction include </iscomment>
+    <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+        <isinclude template="bv/bvpixel/tracktransaction"/>
+    </isif>
+</isdecorate>

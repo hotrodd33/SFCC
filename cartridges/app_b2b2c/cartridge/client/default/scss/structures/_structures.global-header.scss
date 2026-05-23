@@ -1,0 +1,44 @@
+/* ============================================================================
+Red Wing Authenticated Consumer - Global Header
+============================================================================ */
+
+$ns: st-global-header;
+
+.#{$ns} {
+
+    &__inner {
+        justify-content: center;
+    }
+
+    &__utility-navigation {
+
+        &__item {
+
+            &__logout {
+                color: $secondary-brand-color;
+                display: block;
+                font-family: $font-family-primary;
+                font-size: 18px;
+                letter-spacing: 1px;
+                margin: 23px 15px 21px;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    margin: 0;
+                }
+            }
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns}--minimal {
+    padding-top: 21px;
+    padding-bottom: 21px;
+
+    .#{$ns}__logo {
+        width: 134px;
+    }
+}

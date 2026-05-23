@@ -1,0 +1,57 @@
+/* ============================================================================
+    Core Mobile Nav Toggle
+    ============================================================================ */
+
+$ns: c-mobile-nav-toggle;
+
+.#{$ns} {
+    align-items: center;
+    display: flex;
+    height: 24px;
+    position: relative;
+    width: 22px;
+
+    &__bar,
+    &::before,
+    &::after {
+        border-radius: 5px;
+        display: block;
+        height: 2px;
+        overflow: hidden;
+        width: 100%;
+    }
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+            left: 0;
+        transition: .2s transform;
+    }
+    &::before {
+        bottom: calc(50% + 6px);
+        top: 3px;
+    }
+    &::after {
+        top: calc(50% + 7px);
+    }
+    &__bar {
+        transition: .2s opacity;
+    }
+
+    .is-menu-active & {
+        &__bar {
+            display: none;
+        }
+
+        &::before {
+            bottom: auto;
+            top: auto;
+            transform: rotate(-45deg);
+        }
+
+        &::after {
+            top: auto;
+            transform: rotate(45deg);
+        }
+    }
+}

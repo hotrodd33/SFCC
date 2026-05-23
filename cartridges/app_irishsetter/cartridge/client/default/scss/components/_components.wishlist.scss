@@ -1,0 +1,14 @@
+/* ============================================================================
+    Irish Setter Wishlist
+    ============================================================================ */
+
+$ns: c-wishlist;
+
+.#{$ns} {
+    &__add-to {
+        background-color: transparent;
+        color: $black;
+        font-family: $font-family-primary;
+        font-size: 14px;
+    }
+}

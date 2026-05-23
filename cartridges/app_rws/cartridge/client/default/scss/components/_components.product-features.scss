@@ -1,0 +1,103 @@
+/* ============================================================================
+    Core Product Features
+    ============================================================================ */
+
+$ns: c-product-features;
+
+.#{$ns} {
+    background-color: $concrete;
+    margin-left: 50%;
+    padding-bottom: 23px;
+    padding-top: 34px;
+    transform: translate(-50%, 0);
+    width: 100vw;
+
+    @include media-breakpoint-up(md) {
+        padding-bottom: 40px;
+        padding-top: 40px;
+    }
+
+    &__heading {
+        margin-bottom: 27px;
+        text-align: center;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 37px;
+        }
+    }
+
+    &__family-name {
+        margin-bottom: 10px;
+    }
+
+    &__technologies {
+        margin-top: 16px;
+
+        &__heading {
+            margin-bottom: 28px;
+        }
+
+        &__item {
+            border-bottom: 2px solid $alto;
+            display: flex;
+            padding-top: 17px;
+            padding-bottom: 17px;
+
+            &:nth-of-type(1) {
+                border-top: 2px solid $alto;
+            }
+
+            &__image-wrapper {
+                margin-right: 10px;
+                max-width: 80px;
+                min-width: 80px;
+                text-align: center;
+                width: 100%;
+
+                @include media-breakpoint-up(md) {
+                    max-width: 112px;
+                    min-width: 112px;
+                }
+            }
+        }
+
+        &:last-child {
+            margin-bottom: 32px;
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    &__image {
+
+        @include media-breakpoint-up(md) {
+            margin-left: 30px;
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--family {
+    margin: 0;
+    padding: 0;
+    transform: translate(0, 0);
+    width: 100%;
+
+    .#{$ns} {
+        &__technologies {
+            &__item {
+                border-bottom: none;
+                margin-bottom: 20px;
+
+                &__image-wrapper {
+                    max-width: 112px;
+                    min-width: 112px;
+                }
+            }
+        }
+    }
+}

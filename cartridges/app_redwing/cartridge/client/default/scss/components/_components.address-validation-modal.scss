@@ -1,0 +1,15 @@
+/* ============================================================================
+    Red Wing Address Validation Modal
+    ============================================================================ */
+
+$ns: c-address-validation-modal;
+
+.#{$ns} {
+    &__column {
+        background-color: transparent;
+        border: 1px solid $border-color;
+    }
+   &__heading {
+       @include pxl-heading(h6);
+   }
+}

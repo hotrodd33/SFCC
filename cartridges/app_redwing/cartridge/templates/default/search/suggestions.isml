@@ -1,0 +1,132 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<div class="c-search-suggestions js-search-suggestions suggestions container">
+    <span id="search-result-count" class="sr-only">
+        ${pdict.suggestions.total} ${Resource.msg('label.aria.suggestionscount', 'search', null)}
+    </span>
+
+    <iscomment>Popular Section</iscomment>
+    <isif condition="${pdict.suggestions.popular && pdict.suggestions.popular.available && pdict.isPopularSearch || empty(pdict.suggestions.product.products) && empty(pdict.suggestions.content.contents)}">
+        <div class="c-search-suggestions__section js-search-suggestions-popular" role="group" aria-labelledby="${Resource.msg('label.suggest.popular.id', 'search', null)}">
+            <div class="header">
+                <h2 id="${Resource.msg('label.suggest.popular.id', 'search', null)}" class="c-search-suggestions__heading">
+                    ${Resource.msg('label.suggest.popular', 'search', null)}
+                </h2>
+            </div>
+
+            <ul class="c-search-suggestions__items items">
+                <isloop items="${pdict.suggestions.popular.phrases}" var="phrase" status="listindex">
+                    <li class="c-search-suggestions__item item" id="popular-${listindex.index}">
+                        <div class="name">
+                            <a class="c-search-suggestions__link" href="${phrase.url}">
+                                <div class="c-search-suggestions__name">
+                                    ${phrase.value}
+                                </div>
+                            </a>
+                        </div>
+                    </li>
+                </isloop>
+            </ul>
+        </div>
+    </isif>
+
+    <iscomment>Products Name Section (Short Version)</iscomment>
+    <isif condition="${pdict.suggestions.product && pdict.suggestions.product.available}">
+        <div class="c-search-suggestions__section c-search-suggestions__section--top-suggestions mt-0" role="group" aria-labelledby="${Resource.msg('label.suggest.top.suggestions', 'search', null)}">
+            <div class="header">
+                <h2 id="${Resource.msg('label.suggest.top.suggestions', 'search', null)}" class="c-search-suggestions__heading">
+                    ${Resource.msg('label.suggest.top.suggestions', 'search', null)}
+                </h2>
+            </div>
+
+            <ul class="c-search-suggestions__items items">
+                <isloop items="${pdict.suggestions.product.products}" var="product" status="listindex">
+                    <li class="c-search-suggestions__item item" id="short-product-${listindex.index}" role="group" aria-label="${Resource.msg('label.item', 'common', null)}">
+                        <a class="c-search-suggestions__link" href="${product.url}">
+                            <h3 class="c-search-suggestions__name">
+                                ${product.productName}
+                            </h3>
+                        </a>
+                        <isif condition="${!empty(product.shortDescription)}">
+                            <div class="c-search-suggestions__description description">
+                                ${product.shortDescription}
+                            </div>
+                        </isif>
+                    </li>
+                </isloop>
+            </ul>
+        </div>
+    </isif>
+
+    <iscomment>See All Results Button</iscomment>
+    <isif condition="${!pdict.isPopularSearch && (!empty(pdict.suggestions.product.products) || !empty(pdict.suggestions.content.contents))}">
+        <div class="c-search-suggestions__section c-search-suggestions__section--see-all">
+            <input type="submit" class="c-search-suggestions__see-results-btn btn btn-link" value="See All Results">
+        </div>
+    </isif>
+
+    <iscomment>Products Section (Full Cards with images)</iscomment>
+    <isif condition="${pdict.suggestions.product && pdict.suggestions.product.available}">
+        <div class="c-search-suggestions__section c-search-suggestions__section--product-card mt-lg-0" role="group" aria-labelledby="${Resource.msg('label.suggest.products', 'search', null)}">
+            <div class="header">
+                <h2 id="${Resource.msg('label.suggest.products', 'search', null)}" class="sr-only c-search-suggestions__heading">
+                    ${Resource.msg('label.suggest.products', 'search', null)}
+                </h2>
+            </div>
+
+            <ul class="c-search-suggestions__items items d-flex flex-wrap mt-0 pt-0">
+                <isloop items="${pdict.suggestions.product.products}" var="product" status="listindex">
+                    <li class="c-search-suggestions__item" id="product-${listindex.index}" role="group" aria-label="${Resource.msg('label.item', 'common', null)}">
+                        <a class="c-search-suggestions__link" href="${product.url}">
+                            <div class="c-search-suggestions__image-container">
+                                <div class="c-search-suggestions__image">
+                                    <img alt="" src="${product.images.small[0].url}" />
+                                </div>
+                            </div>
+                            <div class="name">
+                                <h3 class="c-search-suggestions__name">
+                                    ${product.productName}
+                                </h3>
+                            </div>
+                        </a>
+                        <div class="c-search-suggestions__style">
+                            <isif condition="${!empty(product.productTagline)}">
+                                ${product.productTagline}
+                            <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(product.brandLabel)}" />
+                                ${product.brandLabel}
+                            </isif>
+                            ${Resource.msgf('product.label.hash', 'product', null, product.style)}
+                        </div>
+                        <div class="c-search-suggestions__price">
+                            <isset name="price" value="${product.price}" scope="page" />
+                            <isinclude template="product/components/pricing/main" />
+                        </div>
+                    </li>
+                </isloop>
+            </ul>
+        </div>
+    </isif>
+
+    <iscomment>Content Section</iscomment>
+    <isif condition="${pdict.suggestions.content && pdict.suggestions.content.available}">
+        <div class="c-search-suggestions__section c-search-suggestions__section--content" role="group" aria-labelledby="${Resource.msg('label.suggest.content', 'search', null)}">
+            <div class="header">
+                <h2 id="${Resource.msg('label.suggest.content', 'search', null)}" class="c-search-suggestions__heading">
+                    ${Resource.msg('label.suggest.content', 'search', null)}
+                </h2>
+            </div>
+
+            <ul class="c-search-suggestions__items items">
+                <isloop items="${pdict.suggestions.content.contents}" var="content" status="listindex">
+                    <li class="c-search-suggestions__item item" id="content-${listindex.index}">
+                        <a class="c-search-suggestions__link" href="${content.url}">
+                            <div class="c-search-suggestions__name">
+                                ${content.name}
+                            </div>
+                        </a>
+                    </li>
+                </isloop>
+            </ul>
+        </div>
+    </isif>
+</div>

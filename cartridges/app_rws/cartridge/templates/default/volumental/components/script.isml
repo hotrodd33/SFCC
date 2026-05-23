@@ -1,0 +1,1 @@
+<script src="https://js.volumental.com/sdk/v1/volumental.js" data-client-id="${pdict.volumentalClientId}"></script>

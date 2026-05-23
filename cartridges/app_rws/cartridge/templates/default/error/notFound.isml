@@ -1,0 +1,22 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <div class="st-error container">
+        <div class="c-square-accents">
+            <div class="c-square-accents__inner">
+                <h1 class="st-error__heading text-center">${Resource.msg('heading.error.404', 'error', null)}</h1>
+                <div class="row justify-content-center">
+                    <div class="${isRedWing ? 'col-md-6 col-xl-3' : 'col-lg-9'} text-center">
+                        <h2 class='st-error__message text-center error-message'>${Resource.msg('message.page.not.found', 'error', null)}</h2>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-sm-6 col-md-4 text-center">
+                        <a href="${URLUtils.url('Home-Show')}" class="${isRedWing ? 'btn btn-outline-dark-with-arrow' : 'button btn btn-primary btn-block'} error continue-shopping" role="button" aria-pressed="true">
+                            ${Resource.msg('button.continue.shopping', 'confirmation', null)}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

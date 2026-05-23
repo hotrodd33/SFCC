@@ -1,0 +1,2787 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="RedWingShoesOrderService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing">
+  <wsp:Policy wsu:Id="BasicHttpBinding_RedWingShoesOrderService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false"/>
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256/>
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict/>
+              </wsp:Policy>
+            </sp:Layout>
+          </wsp:Policy>
+        </sp:TransportBinding>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:import namespace="RedWingShoes.WebServices"/>
+      <xs:import namespace="http://schemas.orderdynamics.net/2010/11/01"/>
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+      <xs:element name="CreateOrder">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="order" nillable="true" type="q1:OrderBase" xmlns:q1="RedWingShoes.WebServices"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CreateOrderResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="CreateOrderResult" nillable="true" type="q2:ServiceResponseForint" xmlns:q2="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderById">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="externalOrderId" nillable="true" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderByIdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetOrderByIdResult" nillable="true" type="q3:ServiceResponseForOrder" xmlns:q3="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderByOMSOrderID">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="OMSOrderId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderByOMSOrderIDResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetOrderByOMSOrderIDResult" nillable="true" type="q4:ServiceResponseForOrder" xmlns:q4="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderByShipmentId">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="odShipmentId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderByShipmentIdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetOrderByShipmentIdResult" nillable="true" type="q5:ServiceResponseForOrder" xmlns:q5="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderByInvoiceId">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="odInvoiceId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderByInvoiceIdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetOrderByInvoiceIdResult" nillable="true" type="q6:ServiceResponseForOrder" xmlns:q6="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderWithSingleShipment">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="odShipmentId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderWithSingleShipmentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetOrderWithSingleShipmentResult" nillable="true" type="q7:ServiceResponseForOrder" xmlns:q7="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderWithSingleInvoice">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="odInvoiceId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderWithSingleInvoiceResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetOrderWithSingleInvoiceResult" nillable="true" type="q8:ServiceResponseForOrder" xmlns:q8="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OrderLookup">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="historicalIntervalMinutes" type="xs:int"/>
+            <xs:element minOccurs="0" name="externalCustomerId" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="siteIDs" nillable="true" type="q9:ArrayOfstring" xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+            <xs:element minOccurs="0" name="orderTypes" nillable="true" type="q10:ArrayOfOrderType" xmlns:q10="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared"/>
+            <xs:element minOccurs="0" name="orderStatuses" nillable="true" type="q11:ArrayOfOrderStatus" xmlns:q11="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OrderLookupResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="OrderLookupResult" nillable="true" type="q12:ServiceResponseForArrayOfOrderLookupEntity" xmlns:q12="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderEntityById">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="omsSOrderId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderEntityByIdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetOrderEntityByIdResult" nillable="true" type="q13:ServiceResponseForOrder" xmlns:q13="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderEntityByOrderInfo">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="orderInfo" nillable="true" type="q14:OrderInfo" xmlns:q14="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetOrderEntityByOrderInfoResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetOrderEntityByOrderInfoResult" nillable="true" type="q15:ServiceResponseForOrder" xmlns:q15="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RequestReturn">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="token" nillable="true" type="xs:string"/>
+            <xs:element minOccurs="0" name="request" nillable="true" type="q16:ReturnRequest" xmlns:q16="RedWingShoes.WebServices"/>
+            <xs:element minOccurs="0" name="isCommitted" type="xs:boolean"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RequestReturnResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="RequestReturnResult" nillable="true" type="q17:ServiceResponseForint" xmlns:q17="http://schemas.orderdynamics.net/2010/11/01"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+    <xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/">
+      <xs:element name="anyType" nillable="true" type="xs:anyType"/>
+      <xs:element name="anyURI" nillable="true" type="xs:anyURI"/>
+      <xs:element name="base64Binary" nillable="true" type="xs:base64Binary"/>
+      <xs:element name="boolean" nillable="true" type="xs:boolean"/>
+      <xs:element name="byte" nillable="true" type="xs:byte"/>
+      <xs:element name="dateTime" nillable="true" type="xs:dateTime"/>
+      <xs:element name="decimal" nillable="true" type="xs:decimal"/>
+      <xs:element name="double" nillable="true" type="xs:double"/>
+      <xs:element name="float" nillable="true" type="xs:float"/>
+      <xs:element name="int" nillable="true" type="xs:int"/>
+      <xs:element name="long" nillable="true" type="xs:long"/>
+      <xs:element name="QName" nillable="true" type="xs:QName"/>
+      <xs:element name="short" nillable="true" type="xs:short"/>
+      <xs:element name="string" nillable="true" type="xs:string"/>
+      <xs:element name="unsignedByte" nillable="true" type="xs:unsignedByte"/>
+      <xs:element name="unsignedInt" nillable="true" type="xs:unsignedInt"/>
+      <xs:element name="unsignedLong" nillable="true" type="xs:unsignedLong"/>
+      <xs:element name="unsignedShort" nillable="true" type="xs:unsignedShort"/>
+      <xs:element name="char" nillable="true" type="tns:char"/>
+      <xs:simpleType name="char">
+        <xs:restriction base="xs:int"/>
+      </xs:simpleType>
+      <xs:element name="duration" nillable="true" type="tns:duration"/>
+      <xs:simpleType name="duration">
+        <xs:restriction base="xs:duration">
+          <xs:pattern value="\-?P(\d*D)?(T(\d*H)?(\d*M)?(\d*(\.\d*)?S)?)?"/>
+          <xs:minInclusive value="-P10675199DT2H48M5.4775808S"/>
+          <xs:maxInclusive value="P10675199DT2H48M5.4775807S"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="guid" nillable="true" type="tns:guid"/>
+      <xs:simpleType name="guid">
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:attribute name="FactoryType" type="xs:QName"/>
+      <xs:attribute name="Id" type="xs:ID"/>
+      <xs:attribute name="Ref" type="xs:IDREF"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="RedWingShoes.WebServices" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="RedWingShoes.WebServices">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Returns"/>
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+      <xs:complexType name="OrderBase">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q1:DataMemberBase" xmlns:q1="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element name="BillingAddress" nillable="true" type="tns:Address"/>
+              <xs:element minOccurs="0" name="Comment" nillable="true" type="xs:string"/>
+              <xs:element name="Currency" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element name="Customer" nillable="true" type="tns:Customer"/>
+              <xs:element name="ExternalOrderId" nillable="true" type="xs:string"/>
+              <xs:element name="LineItems" nillable="true" type="tns:ArrayOfLineItem"/>
+              <xs:element name="Locale" nillable="true" type="xs:string"/>
+              <xs:element name="OrderDateUtc" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="OrderPromotions" nillable="true" type="tns:ArrayOfPromotion"/>
+              <xs:element name="OrderStatus" type="q2:OrderStatus" xmlns:q2="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+              <xs:element name="OrderTotal" type="xs:decimal"/>
+              <xs:element name="OrderType" type="q1:OrderType"/>
+              <xs:element minOccurs="0" name="Payments" nillable="true" type="tns:ArrayOfPayment"/>
+              <xs:element minOccurs="0" name="RouteDestinationName" nillable="true" type="xs:string"/>
+              <xs:element name="ShippingAddress" nillable="true" type="tns:Address"/>
+              <xs:element minOccurs="0" name="ShippingPromotions" nillable="true" type="tns:ArrayOfPromotion"/>
+              <xs:element name="ShippingRate" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ShippingRateCode" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ShippingTaxes" nillable="true" type="tns:ArrayOfTax"/>
+              <xs:element name="ShippingTotal" type="xs:decimal"/>
+              <xs:element name="SiteName" nillable="true" type="xs:string"/>
+              <xs:element name="TaxInclusive" type="xs:boolean"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="OrderBase" nillable="true" type="tns:OrderBase"/>
+      <xs:complexType name="Address">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q3:DataMemberBase" xmlns:q3="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element name="Address1" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Address3" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="AddressId" nillable="true" type="xs:int"/>
+              <xs:element name="City" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string"/>
+              <xs:element name="CountryCode" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element name="FirstName" nillable="true" type="xs:string"/>
+              <xs:element name="LastName" nillable="true" type="xs:string"/>
+              <xs:element name="PostalCode" nillable="true" type="xs:string"/>
+              <xs:element name="Province" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Address" nillable="true" type="tns:Address"/>
+      <xs:complexType name="ArrayOfCustomAttribute">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="CustomAttribute" nillable="true" type="tns:CustomAttribute"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfCustomAttribute" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+      <xs:complexType name="CustomAttribute">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q4:DataMemberBase" xmlns:q4="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element name="Name" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="CustomAttribute" nillable="true" type="tns:CustomAttribute"/>
+      <xs:complexType name="Customer">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q5:DataMemberBase" xmlns:q5="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="BirthYear" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element name="Email" nillable="true" type="xs:string"/>
+              <xs:element name="ExternalCustomerId" nillable="true" type="xs:string"/>
+              <xs:element name="FirstName" nillable="true" type="xs:string"/>
+              <xs:element name="LastName" nillable="true" type="xs:string"/>
+              <xs:element name="Phone" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Sex" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Customer" nillable="true" type="tns:Customer"/>
+      <xs:complexType name="ArrayOfLineItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="LineItem" nillable="true" type="tns:LineItem"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfLineItem" nillable="true" type="tns:ArrayOfLineItem"/>
+      <xs:complexType name="LineItem">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q6:DataMemberBase" xmlns:q6="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="BundleName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element name="ExternalLineItemId" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="LineItemCompleted" nillable="true" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="LineItemPromotions" nillable="true" type="tns:ArrayOfPromotion"/>
+              <xs:element minOccurs="0" name="OrderDetailId" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="QuantityCancelled" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityInvoiced" nillable="true" type="xs:int"/>
+              <xs:element name="QuantityOrdered" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityReadyForCollection" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityReturned" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityShipped" nillable="true" type="xs:int"/>
+              <xs:element name="SKU" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Taxes" nillable="true" type="tns:ArrayOfTax"/>
+              <xs:element name="UnitDiscount" type="xs:decimal"/>
+              <xs:element name="UnitPrice" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="UnitTax" nillable="true" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="LineItem" nillable="true" type="tns:LineItem"/>
+      <xs:complexType name="ArrayOfPromotion">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Promotion" nillable="true" type="tns:Promotion"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPromotion" nillable="true" type="tns:ArrayOfPromotion"/>
+      <xs:complexType name="Promotion">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q7:DataMemberBase" xmlns:q7="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="Amount" nillable="true" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="CampaignId" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="CouponCode" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element minOccurs="0" name="Percentage" nillable="true" type="xs:decimal"/>
+              <xs:element name="PromotionId" nillable="true" type="xs:string"/>
+              <xs:element name="PromotionName" nillable="true" type="xs:string"/>
+              <xs:element name="PromotionType" type="q7:PromotionType"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Promotion" nillable="true" type="tns:Promotion"/>
+      <xs:complexType name="ArrayOfTax">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Tax" nillable="true" type="tns:Tax"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfTax" nillable="true" type="tns:ArrayOfTax"/>
+      <xs:complexType name="Tax">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q8:DataMemberBase" xmlns:q8="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element name="Amount" type="xs:decimal"/>
+              <xs:element name="Percentage" type="xs:decimal"/>
+              <xs:element name="TaxCode" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Tax" nillable="true" type="tns:Tax"/>
+      <xs:complexType name="ArrayOfPayment">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Payment" nillable="true" type="tns:Payment"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPayment" nillable="true" type="tns:ArrayOfPayment"/>
+      <xs:complexType name="Payment">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q9:DataMemberBase" xmlns:q9="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element name="Amount" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="Card" nillable="true" type="tns:Card"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element minOccurs="0" name="InvoiceId" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="PaymentDateUtc" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="PaymentGateway" nillable="true" type="xs:string"/>
+              <xs:element name="PaymentId" nillable="true" type="xs:string"/>
+              <xs:element name="PaymentMethod" type="q9:ExternalPaymentMethod"/>
+              <xs:element minOccurs="0" name="TransactionResult" nillable="true" type="tns:TransactionResult"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Payment" nillable="true" type="tns:Payment"/>
+      <xs:complexType name="Card">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q10:DataMemberBase" xmlns:q10="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="CardNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ExpireMonth" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="ExpireYear" nillable="true" type="xs:int"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Card" nillable="true" type="tns:Card"/>
+      <xs:complexType name="TransactionResult">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q11:DataMemberBase" xmlns:q11="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="AuthCode" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="AvsResponse" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="AvsResult" nillable="true" type="q12:AvsResult" xmlns:q12="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways"/>
+              <xs:element minOccurs="0" name="CscResponse" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="CscResult" nillable="true" type="q13:CscResult" xmlns:q13="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways"/>
+              <xs:element minOccurs="0" name="ReferenceNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ResponseCode" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ResponseMessage" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ResponseType" nillable="true" type="q14:ResponseType" xmlns:q14="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways"/>
+              <xs:element name="TransactionDateUtc" type="xs:dateTime"/>
+              <xs:element name="TransactionId" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="TransactionType" nillable="true" type="q15:TransactionType" xmlns:q15="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="TransactionResult" nillable="true" type="tns:TransactionResult"/>
+      <xs:complexType name="Order">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:OrderBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="DiscountTotal" nillable="true" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="InvoiceStatus" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Invoices" nillable="true" type="tns:ArrayOfInvoice"/>
+              <xs:element minOccurs="0" name="LastUpdatedUtc" nillable="true" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="OrderCompleted" nillable="true" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="OrderId" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityCancelled" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityInvoiced" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityOrdered" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityReadyForCollection" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityReturned" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityShipped" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="ReturnRequests" nillable="true" type="tns:ArrayOfReturn"/>
+              <xs:element minOccurs="0" name="ShipmentStatus" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Shipments" nillable="true" type="tns:ArrayOfShipment"/>
+              <xs:element minOccurs="0" name="TotalTax" nillable="true" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Order" nillable="true" type="tns:Order"/>
+      <xs:complexType name="ArrayOfInvoice">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Invoice" nillable="true" type="tns:Invoice"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfInvoice" nillable="true" type="tns:ArrayOfInvoice"/>
+      <xs:complexType name="Invoice">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q16:DataMemberBase" xmlns:q16="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element minOccurs="0" name="DateCreatedUtc" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="DiscountTotal" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="InvoiceId" type="xs:int"/>
+              <xs:element minOccurs="0" name="InvoiceLineItems" nillable="true" type="tns:ArrayOfInvoiceLineItem"/>
+              <xs:element minOccurs="0" name="LastUpdatedUtc" nillable="true" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="Payments" nillable="true" type="tns:ArrayOfPayment"/>
+              <xs:element minOccurs="0" name="ReturnReason" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ShippingTaxes" nillable="true" type="tns:ArrayOfTax"/>
+              <xs:element minOccurs="0" name="ShippingTotal" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="Status" type="q17:InvoiceStatus" xmlns:q17="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+              <xs:element minOccurs="0" name="TaxTotal" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="Total" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="Type" type="q18:InvoiceType" xmlns:q18="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Invoice" nillable="true" type="tns:Invoice"/>
+      <xs:complexType name="ArrayOfInvoiceLineItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="InvoiceLineItem" nillable="true" type="tns:InvoiceLineItem"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfInvoiceLineItem" nillable="true" type="tns:ArrayOfInvoiceLineItem"/>
+      <xs:complexType name="InvoiceLineItem">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q19:DataMemberBase" xmlns:q19="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="ExternalLineItemId" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="OrderDetailId" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityInvoiced" type="xs:int"/>
+              <xs:element minOccurs="0" name="SKU" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Taxes" nillable="true" type="tns:ArrayOfTax"/>
+              <xs:element minOccurs="0" name="UnitDiscount" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="UnitPrice" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="UnitTax" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="InvoiceLineItem" nillable="true" type="tns:InvoiceLineItem"/>
+      <xs:complexType name="ArrayOfReturn">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Return" nillable="true" type="tns:Return"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfReturn" nillable="true" type="tns:ArrayOfReturn"/>
+      <xs:complexType name="Return">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q20:DataMemberBase" xmlns:q20="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element name="CreateDateUtc" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element minOccurs="0" name="Discount" type="xs:decimal"/>
+              <xs:element name="ExternalOrderId" nillable="true" type="xs:string"/>
+              <xs:element name="ReferenceNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ReturnExpiryDate" nillable="true" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="ReturnId" type="xs:int"/>
+              <xs:element minOccurs="0" name="ReturnInvoiceId" nillable="true" type="xs:int"/>
+              <xs:element name="ReturnRequestLineItems" nillable="true" type="tns:ArrayOfReturnRequestLineItem"/>
+              <xs:element name="ShippingAmount" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="Status" type="q21:ReturnStatus" xmlns:q21="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Returns"/>
+              <xs:element minOccurs="0" name="Total" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Return" nillable="true" type="tns:Return"/>
+      <xs:complexType name="ArrayOfReturnRequestLineItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="ReturnRequestLineItem" nillable="true" type="tns:ReturnRequestLineItem"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfReturnRequestLineItem" nillable="true" type="tns:ArrayOfReturnRequestLineItem"/>
+      <xs:complexType name="ReturnRequestLineItem">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q22:DataMemberBase" xmlns:q22="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element name="ExternalLineItemId" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="LocationReturnedToInventory" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="OrderDetailId" type="xs:int"/>
+              <xs:element name="QuantityReturnedToInventory" type="xs:int"/>
+              <xs:element name="ReasonCode" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ReturnPrice" nillable="true" type="xs:decimal"/>
+              <xs:element name="ReturnQuantity" type="xs:int"/>
+              <xs:element name="SKU" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="SourceId" type="xs:int"/>
+              <xs:element minOccurs="0" name="SourceType" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="ReturnRequestLineItem" nillable="true" type="tns:ReturnRequestLineItem"/>
+      <xs:complexType name="ArrayOfShipment">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Shipment" nillable="true" type="tns:Shipment"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfShipment" nillable="true" type="tns:ArrayOfShipment"/>
+      <xs:complexType name="Shipment">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q23:DataMemberBase" xmlns:q23="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="CreatedDateUtc" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element minOccurs="0" name="LastUpdatedDateUtc" nillable="true" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="RouteDestination" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="RouteDestinationName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ShipmentId" type="xs:int"/>
+              <xs:element minOccurs="0" name="ShipmentLineItems" nillable="true" type="tns:ArrayOfShipmentLineItem"/>
+              <xs:element minOccurs="0" name="ShipmentStatus" type="q24:ShipmentStatus" xmlns:q24="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+              <xs:element minOccurs="0" name="ShipmentType" type="q25:ShipmentType" xmlns:q25="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+              <xs:element minOccurs="0" name="ShippedDateUtc" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="ShippingAddress" nillable="true" type="tns:Address"/>
+              <xs:element minOccurs="0" name="ShippingDestination" nillable="true" type="xs:int"/>
+              <xs:element minOccurs="0" name="ShippingDestinationName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="TrackingNumbers" nillable="true" type="q26:ArrayOfstring" xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Shipment" nillable="true" type="tns:Shipment"/>
+      <xs:complexType name="ArrayOfShipmentLineItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="ShipmentLineItem" nillable="true" type="tns:ShipmentLineItem"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfShipmentLineItem" nillable="true" type="tns:ArrayOfShipmentLineItem"/>
+      <xs:complexType name="ShipmentLineItem">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q27:DataMemberBase" xmlns:q27="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="ExternalLineItemId" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="OrderDetailId" type="xs:int"/>
+              <xs:element minOccurs="0" name="QuantityShipped" type="xs:int"/>
+              <xs:element minOccurs="0" name="SKU" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="ShipmentLineItem" nillable="true" type="tns:ShipmentLineItem"/>
+      <xs:complexType name="ArrayOfOrderLookupEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="OrderLookupEntity" nillable="true" type="tns:OrderLookupEntity"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfOrderLookupEntity" nillable="true" type="tns:ArrayOfOrderLookupEntity"/>
+      <xs:complexType name="OrderLookupEntity">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q28:DataMemberBase" xmlns:q28="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element name="ExternalOrderId" nillable="true" type="xs:string"/>
+              <xs:element name="LastUpdatedUtc" type="xs:dateTime"/>
+              <xs:element name="OrderDateUtc" type="xs:dateTime"/>
+              <xs:element name="OrderId" type="xs:int"/>
+              <xs:element minOccurs="0" name="OrderStatus" type="q29:OrderStatus" xmlns:q29="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+              <xs:element name="OrderType" nillable="true" type="xs:string"/>
+              <xs:element name="SiteId" nillable="true" type="xs:string"/>
+              <xs:element name="Total" type="xs:decimal"/>
+              <xs:element name="externalCustomerId" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="OrderLookupEntity" nillable="true" type="tns:OrderLookupEntity"/>
+      <xs:complexType name="ReturnRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q30:DataMemberBase" xmlns:q30="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+            <xs:sequence>
+              <xs:element name="CreateDateUtc" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="CustomAttributes" nillable="true" type="tns:ArrayOfCustomAttribute"/>
+              <xs:element minOccurs="0" name="Discount" type="xs:decimal"/>
+              <xs:element name="ExternalOrderId" nillable="true" type="xs:string"/>
+              <xs:element name="ReferenceNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ReturnExpiryDate" nillable="true" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="ReturnId" type="xs:int"/>
+              <xs:element minOccurs="0" name="ReturnInvoiceId" nillable="true" type="xs:int"/>
+              <xs:element name="ReturnRequestLineItems" nillable="true" type="tns:ArrayOfReturnRequestLineItem"/>
+              <xs:element name="ShippingAmount" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="Status" type="q31:ReturnStatus" xmlns:q31="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Returns"/>
+              <xs:element minOccurs="0" name="Total" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="ReturnRequest" nillable="true" type="tns:ReturnRequest"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/RedWingShoes.Shared">
+      <xs:complexType name="DataMemberBase">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:element name="DataMemberBase" nillable="true" type="tns:DataMemberBase"/>
+      <xs:simpleType name="PromotionType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="OrderDiscount"/>
+          <xs:enumeration value="ProductDiscount"/>
+          <xs:enumeration value="ShippingDiscount"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="PromotionType" nillable="true" type="tns:PromotionType"/>
+      <xs:simpleType name="OrderType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="STD"/>
+          <xs:enumeration value="STS"/>
+          <xs:enumeration value="PIS"/>
+          <xs:enumeration value="HIS"/>
+          <xs:enumeration value="SO"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="OrderType" nillable="true" type="tns:OrderType"/>
+      <xs:simpleType name="ExternalPaymentMethod">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Offline"/>
+          <xs:enumeration value="CreditCard"/>
+          <xs:enumeration value="GiftCard"/>
+          <xs:enumeration value="CreditMemo"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ExternalPaymentMethod" nillable="true" type="tns:ExternalPaymentMethod"/>
+      <xs:complexType name="ArrayOfOrderType">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="OrderType" type="tns:OrderType"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfOrderType" nillable="true" type="tns:ArrayOfOrderType"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade" xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/">
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Orders"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Staff"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways"/>
+      <xs:simpleType name="OrderStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotStarted"/>
+          <xs:enumeration value="Failed"/>
+          <xs:enumeration value="Declined"/>
+          <xs:enumeration value="Cancelled"/>
+          <xs:enumeration value="PaymentPending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">100</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ClearancePending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">101</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="HostedPayPagePending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">102</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PreAuthOnHold">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">198</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PreAuthPendingFraudVerification">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">199</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Authorized">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">200</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OnHold">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">201</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PendingFraudVerification">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">202</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Paid">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">300</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PartiallyShipped">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">301</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Shipped">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">302</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Returned">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">304</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ChargedBack">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">303</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="OrderStatus" nillable="true" type="tns:OrderStatus"/>
+      <xs:simpleType name="InvoiceStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ManualInterventionRequired">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">-100</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PaymentPending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Voided">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Paid">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">100</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="InvoiceStatus" nillable="true" type="tns:InvoiceStatus"/>
+      <xs:simpleType name="InvoiceType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="SalesInvoice"/>
+          <xs:enumeration value="ReturnInvoice"/>
+          <xs:enumeration value="CreditInvoice"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="InvoiceType" nillable="true" type="tns:InvoiceType"/>
+      <xs:simpleType name="ShipmentStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Cancelled">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">-200</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Rejected">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">-100</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="NotProcessed">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="InProgress">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="InTransit">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">50</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="MarkReadyForCourier">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">70</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ReadyForCollection">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">75</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Processed">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">100</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ShipmentStatus" nillable="true" type="tns:ShipmentStatus"/>
+      <xs:simpleType name="ShipmentType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Standard"/>
+          <xs:enumeration value="Outbound"/>
+          <xs:enumeration value="Consolidation"/>
+          <xs:enumeration value="BatchShipment">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ShipmentType" nillable="true" type="tns:ShipmentType"/>
+      <xs:complexType name="ArrayOfOrderStatus">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="OrderStatus" type="tns:OrderStatus"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfOrderStatus" nillable="true" type="tns:ArrayOfOrderStatus"/>
+      <xs:complexType name="OrderInfo">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:BusinessFacadeBase">
+            <xs:sequence>
+              <xs:element name="SHIPTOSTORE_STORE_ID" nillable="true" type="xs:string"/>
+              <xs:element name="_DynamicPromotionTrackings" nillable="true" type="tns:ArrayOfDynamicPromotionTracking"/>
+              <xs:element name="_b2BGroup" nillable="true" type="xs:string"/>
+              <xs:element name="_billingAddressId" type="xs:int"/>
+              <xs:element name="_cases" nillable="true" type="tns:ArrayOfTicket"/>
+              <xs:element name="_comment" nillable="true" type="xs:string"/>
+              <xs:element name="_costCenter" nillable="true" type="xs:string"/>
+              <xs:element name="_customFields" nillable="true" type="q1:ArrayOfKeyValueOfstringanyType" xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_customerId" type="xs:int"/>
+              <xs:element name="_customerPO" nillable="true" type="xs:string"/>
+              <xs:element name="_deadlineDateUtc" nillable="true" type="xs:dateTime"/>
+              <xs:element name="_externalOrderId" nillable="true" type="xs:string"/>
+              <xs:element name="_flags" type="tns:OrderFlags"/>
+              <xs:element name="_invoiceStatus" type="tns:OrderInvoiceStatus"/>
+              <xs:element name="_invoices" nillable="true" type="tns:ArrayOfInvoice"/>
+              <xs:element name="_ipaddress" nillable="true" type="xs:string"/>
+              <xs:element name="_lastUpdatedUtc" type="xs:dateTime"/>
+              <xs:element name="_lockExpiry" nillable="true" type="xs:dateTime"/>
+              <xs:element name="_lockGuid" nillable="true" type="ser:guid"/>
+              <xs:element name="_lockedBy" nillable="true" type="xs:string"/>
+              <xs:element name="_lockedOn" nillable="true" type="xs:dateTime"/>
+              <xs:element name="_notificationEmailAddress" nillable="true" type="xs:string"/>
+              <xs:element name="_orderDateUtc" type="xs:dateTime"/>
+              <xs:element name="_originatingReturnId" nillable="true" type="xs:int"/>
+              <xs:element name="_paymentMethod" type="tns:PaymentType"/>
+              <xs:element name="_payments" nillable="true" type="tns:ArrayOfOrderPayment"/>
+              <xs:element name="_shipComplete" type="xs:boolean"/>
+              <xs:element name="_shipmentStatus" type="tns:OrderShipmentStatus"/>
+              <xs:element name="_shipments" nillable="true" type="tns:ArrayOfShipment"/>
+              <xs:element name="_shippingGroups" nillable="true" type="q2:ArrayOfOrderShippingGroup" xmlns:q2="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Orders"/>
+              <xs:element name="_stateBag" nillable="true" type="q3:ArrayOfKeyValueOfstringanyType" xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_status" type="tns:OrderStatus"/>
+              <xs:element name="_subStatus" nillable="true" type="xs:string"/>
+              <xs:element name="_trackingNumber" nillable="true" type="xs:string"/>
+              <xs:element name="_websiteId" type="xs:int"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="OrderInfo" nillable="true" type="tns:OrderInfo"/>
+      <xs:complexType name="BusinessFacadeBase">
+        <xs:sequence>
+          <xs:element name="_attachments" nillable="true" type="tns:ArrayOfAttachment"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_notes" nillable="true" type="tns:ArrayOfNote"/>
+          <xs:element name="_supportsAttachments" type="xs:boolean"/>
+          <xs:element name="_supportsNotes" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="BusinessFacadeBase" nillable="true" type="tns:BusinessFacadeBase"/>
+      <xs:complexType name="ArrayOfAttachment">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Attachment" nillable="true" type="tns:Attachment"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfAttachment" nillable="true" type="tns:ArrayOfAttachment"/>
+      <xs:complexType name="Attachment">
+        <xs:sequence>
+          <xs:element name="_category" nillable="true" type="xs:string"/>
+          <xs:element name="_createdOnUtc" type="xs:dateTime"/>
+          <xs:element name="_data" nillable="true" type="xs:base64Binary"/>
+          <xs:element name="_description" nillable="true" type="xs:string"/>
+          <xs:element name="_fileName" nillable="true" type="xs:string"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_objectId" type="xs:int"/>
+          <xs:element name="_owner" nillable="true" type="xs:string"/>
+          <xs:element name="_size" type="xs:int"/>
+          <xs:element name="_tableName" nillable="true" type="xs:string"/>
+          <xs:element name="_type" nillable="true" type="xs:string"/>
+          <xs:element name="_x003C_DataStorageGuid_x003E_k__BackingField" nillable="true" type="ser:guid"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Attachment" nillable="true" type="tns:Attachment"/>
+      <xs:complexType name="ArrayOfNote">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Note" nillable="true" type="tns:Note"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfNote" nillable="true" type="tns:ArrayOfNote"/>
+      <xs:complexType name="Note">
+        <xs:sequence>
+          <xs:element name="_attachments" nillable="true" type="tns:ArrayOfAttachment"/>
+          <xs:element name="_createdBy" nillable="true" type="xs:string"/>
+          <xs:element name="_createdById" nillable="true" type="xs:int"/>
+          <xs:element name="_dateUtc" type="xs:dateTime"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_isSystem" type="xs:boolean"/>
+          <xs:element name="_key" type="xs:int"/>
+          <xs:element name="_lastUpdatedUTC" nillable="true" type="xs:dateTime"/>
+          <xs:element name="_tableName" nillable="true" type="xs:string"/>
+          <xs:element name="_text" nillable="true" type="xs:string"/>
+          <xs:element name="_type" type="tns:NoteType"/>
+          <xs:element name="_volatileStatebag" nillable="true" type="q4:ArrayOfKeyValueOfstringanyType" xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Note" nillable="true" type="tns:Note"/>
+      <xs:simpleType name="NoteType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Note"/>
+          <xs:enumeration value="Email"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="NoteType" nillable="true" type="tns:NoteType"/>
+      <xs:complexType name="ArrayOfDynamicPromotionTracking">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="DynamicPromotionTracking" nillable="true" type="tns:DynamicPromotionTracking"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfDynamicPromotionTracking" nillable="true" type="tns:ArrayOfDynamicPromotionTracking"/>
+      <xs:complexType name="DynamicPromotionTracking">
+        <xs:sequence>
+          <xs:element name="_DynamicPromotionID" type="xs:int"/>
+          <xs:element name="_OrderID" type="xs:int"/>
+          <xs:element name="_Reason" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="DynamicPromotionTracking" nillable="true" type="tns:DynamicPromotionTracking"/>
+      <xs:complexType name="ArrayOfTicket">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Ticket" nillable="true" type="tns:Ticket"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfTicket" nillable="true" type="tns:ArrayOfTicket"/>
+      <xs:complexType name="Ticket">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:BusinessFacadeBase">
+            <xs:sequence>
+              <xs:element name="_additionalInformation" nillable="true" type="xs:string"/>
+              <xs:element name="_assignedStaff" nillable="true" type="tns:StaffInfo"/>
+              <xs:element name="_createdBy" nillable="true" type="xs:string"/>
+              <xs:element name="_customer" nillable="true" type="tns:CustomerInfo"/>
+              <xs:element name="_dateClosedUtc" type="xs:dateTime"/>
+              <xs:element name="_dateCreatedUtc" type="xs:dateTime"/>
+              <xs:element name="_events" nillable="true" type="tns:ArrayOfTicketEvent"/>
+              <xs:element name="_lastUpdatedUtc" type="xs:dateTime"/>
+              <xs:element name="_notifications" type="tns:TicketNotifications"/>
+              <xs:element name="_orderId" nillable="true" type="xs:int"/>
+              <xs:element name="_originEmail" nillable="true" type="xs:string"/>
+              <xs:element name="_originName" nillable="true" type="xs:string"/>
+              <xs:element name="_priority" type="tns:TicketPriority"/>
+              <xs:element name="_queueId" type="xs:int"/>
+              <xs:element name="_status" nillable="true" type="xs:string"/>
+              <xs:element name="_subject" nillable="true" type="xs:string"/>
+              <xs:element name="_ticketType" nillable="true" type="xs:string"/>
+              <xs:element name="_unread" type="xs:boolean"/>
+              <xs:element name="_x003C_NoteAdded_x003E_k__BackingField" type="xs:boolean"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Ticket" nillable="true" type="tns:Ticket"/>
+      <xs:complexType name="StaffInfo">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:BusinessFacadeBase">
+            <xs:sequence>
+              <xs:element name="_creditAvailabilityType" type="q5:StaffCreditAvailabilityType" xmlns:q5="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Staff"/>
+              <xs:element name="_creditDaysAfter" nillable="true" type="xs:int"/>
+              <xs:element name="_creditDaysAfterType" nillable="true" type="q6:CreditDaysAfterType" xmlns:q6="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Staff"/>
+              <xs:element name="_creditMethodSpecificPaymentTypes" nillable="true" type="xs:string"/>
+              <xs:element name="_creditMethodType" type="q7:StaffCreditMethodType" xmlns:q7="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Staff"/>
+              <xs:element name="_culture" nillable="true" type="xs:string"/>
+              <xs:element name="_dirtyEmail" type="xs:boolean"/>
+              <xs:element name="_dirtyPassword" type="xs:boolean"/>
+              <xs:element name="_displayName" nillable="true" type="xs:string"/>
+              <xs:element name="_email" nillable="true" type="xs:string"/>
+              <xs:element name="_failedLoginAttempts" nillable="true" type="xs:int"/>
+              <xs:element name="_failedLoginDate" nillable="true" type="xs:dateTime"/>
+              <xs:element name="_firstName" nillable="true" type="xs:string"/>
+              <xs:element name="_forcePasswordChange" type="xs:boolean"/>
+              <xs:element name="_isDisabled" type="xs:boolean"/>
+              <xs:element name="_isStatusChanged" type="xs:boolean"/>
+              <xs:element name="_lastLogonUtc" type="xs:dateTime"/>
+              <xs:element name="_lastName" nillable="true" type="xs:string"/>
+              <xs:element name="_maximumCreditValue" nillable="true" type="xs:decimal"/>
+              <xs:element name="_password" nillable="true" type="xs:string"/>
+              <xs:element name="_roles" nillable="true" type="tns:ArrayOfRoleInfo"/>
+              <xs:element name="_routableShippingCenters" nillable="true" type="q8:ArrayOfint" xmlns:q8="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_shippingCenters" nillable="true" type="q9:ArrayOfint" xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_siteBindings" nillable="true" type="q10:ArrayOfint" xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_source" type="tns:StaffSource"/>
+              <xs:element name="_staffType" type="tns:StaffType"/>
+              <xs:element name="_stateBag" nillable="true" type="q11:ArrayOfKeyValueOfstringanyType" xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_stateBagXml" nillable="true" type="xs:string"/>
+              <xs:element name="_status" type="tns:StaffStatus"/>
+              <xs:element name="_storeVersion" nillable="true" type="xs:string"/>
+              <xs:element name="_timeZoneId" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="StaffInfo" nillable="true" type="tns:StaffInfo"/>
+      <xs:complexType name="ArrayOfRoleInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="RoleInfo" nillable="true" type="tns:RoleInfo"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfRoleInfo" nillable="true" type="tns:ArrayOfRoleInfo"/>
+      <xs:complexType name="RoleInfo">
+        <xs:sequence>
+          <xs:element name="_applicableStaffType" type="tns:StaffType"/>
+          <xs:element name="_category" nillable="true" type="xs:string"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_name" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="RoleInfo" nillable="true" type="tns:RoleInfo"/>
+      <xs:simpleType name="StaffType">
+        <xs:list>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="ECommerceManagerUser"/>
+              <xs:enumeration value="ShippingCenterUser"/>
+              <xs:enumeration value="ECommAndShippingUser">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:list>
+      </xs:simpleType>
+      <xs:element name="StaffType" nillable="true" type="tns:StaffType"/>
+      <xs:simpleType name="StaffSource">
+        <xs:list>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Native">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="External">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:list>
+      </xs:simpleType>
+      <xs:element name="StaffSource" nillable="true" type="tns:StaffSource"/>
+      <xs:simpleType name="StaffStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Pending"/>
+          <xs:enumeration value="Active"/>
+          <xs:enumeration value="TemporarilyLocked"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="StaffStatus" nillable="true" type="tns:StaffStatus"/>
+      <xs:complexType name="CustomerInfo">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:CustomerGroupGen">
+            <xs:sequence>
+              <xs:element name="_CompanyName" nillable="true" type="xs:string"/>
+              <xs:element name="_CustomerGroupId" nillable="true" type="xs:int"/>
+              <xs:element name="_DisplayName" nillable="true" type="xs:string"/>
+              <xs:element name="_ImageId" nillable="true" type="xs:int"/>
+              <xs:element name="_LastLoggedOnStore" nillable="true" type="xs:int"/>
+              <xs:element name="_OriginSiteId" type="xs:int"/>
+              <xs:element name="_address" nillable="true" type="tns:AddressInfo"/>
+              <xs:element name="_anonymizationDate" nillable="true" type="xs:dateTime"/>
+              <xs:element name="_anonymizedByStaffId" nillable="true" type="xs:int"/>
+              <xs:element name="_balance" type="xs:decimal"/>
+              <xs:element name="_birthYear" nillable="true" type="xs:string"/>
+              <xs:element name="_costCenterId" nillable="true" type="xs:int"/>
+              <xs:element name="_culture" nillable="true" type="xs:string"/>
+              <xs:element name="_customFields" nillable="true" type="q12:ArrayOfKeyValueOfstringanyType" xmlns:q12="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_customerLevel" type="xs:int"/>
+              <xs:element name="_dateCreatedUtc" type="xs:dateTime"/>
+              <xs:element name="_dirtyPassword" type="xs:boolean"/>
+              <xs:element name="_email" nillable="true" type="xs:string"/>
+              <xs:element name="_emailOptIn" type="xs:boolean"/>
+              <xs:element name="_firstName" nillable="true" type="xs:string"/>
+              <xs:element name="_isAnonymized" type="xs:boolean"/>
+              <xs:element name="_isLocked" type="xs:boolean"/>
+              <xs:element name="_lastLoggedOnDateUtc" type="xs:dateTime"/>
+              <xs:element name="_lastName" nillable="true" type="xs:string"/>
+              <xs:element name="_lastUpdatedUtc" type="xs:dateTime"/>
+              <xs:element name="_mergedTo" nillable="true" type="xs:int"/>
+              <xs:element name="_password" nillable="true" type="xs:string"/>
+              <xs:element name="_phoneNumber" nillable="true" type="xs:string"/>
+              <xs:element name="_points" type="xs:int"/>
+              <xs:element name="_sex" nillable="true" type="xs:string"/>
+              <xs:element name="_shippingAddressId" nillable="true" type="xs:int"/>
+              <xs:element name="_stateBag" nillable="true" type="q13:ArrayOfKeyValueOfstringanyType" xmlns:q13="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_timeZoneId" nillable="true" type="xs:string"/>
+              <xs:element name="_title" nillable="true" type="xs:string"/>
+              <xs:element name="_userId" nillable="true" type="xs:string"/>
+              <xs:element name="_x003C_ExternalId_x003E_k__BackingField" nillable="true" type="xs:string"/>
+              <xs:element name="_x003C_IsGuest_x003E_k__BackingField" type="xs:boolean"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="CustomerInfo" nillable="true" type="tns:CustomerInfo"/>
+      <xs:complexType name="CustomerGroupGen">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:BusinessFacadeBase">
+            <xs:sequence>
+              <xs:element name="_AllowedSites" nillable="true" type="q14:ArrayOfint" xmlns:q14="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_ApplyPricingTo" type="tns:PricingLevelMode"/>
+              <xs:element name="_CreditLimit" type="xs:decimal"/>
+              <xs:element name="_ExemptTaxes" nillable="true" type="q15:ArrayOfint" xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_LoginMode" type="tns:LoginMode"/>
+              <xs:element name="_OnlyAllowShipping2ApprovedAddresses" type="xs:boolean"/>
+              <xs:element name="_PricingDiscount" type="xs:decimal"/>
+              <xs:element name="_TableName" nillable="true" type="xs:string"/>
+              <xs:element name="_TermsDays" type="xs:int"/>
+              <xs:element name="_TermsText" nillable="true" type="xs:string"/>
+              <xs:element name="_taxCode" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="CustomerGroupGen" nillable="true" type="tns:CustomerGroupGen"/>
+      <xs:simpleType name="PricingLevelMode">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ApplyToAllQuantities"/>
+          <xs:enumeration value="ApplyToSingleQuantity"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="PricingLevelMode" nillable="true" type="tns:PricingLevelMode"/>
+      <xs:simpleType name="LoginMode">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="AllSites"/>
+          <xs:enumeration value="SelectedSites"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="LoginMode" nillable="true" type="tns:LoginMode"/>
+      <xs:complexType name="AddressInfo">
+        <xs:sequence>
+          <xs:element name="_AllowShipTo" type="xs:boolean"/>
+          <xs:element name="_CompanyName" nillable="true" type="xs:string"/>
+          <xs:element name="_address1" nillable="true" type="xs:string"/>
+          <xs:element name="_address2" nillable="true" type="xs:string"/>
+          <xs:element name="_address3" nillable="true" type="xs:string"/>
+          <xs:element name="_addressCorrectionEnabled" type="xs:boolean"/>
+          <xs:element name="_city" nillable="true" type="xs:string"/>
+          <xs:element name="_country" nillable="true" type="tns:CountryInfo"/>
+          <xs:element name="_externalAddressId" nillable="true" type="xs:string"/>
+          <xs:element name="_firstName" nillable="true" type="xs:string"/>
+          <xs:element name="_fullyFormattedAddress" nillable="true" type="xs:string"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_isCreating" type="xs:boolean"/>
+          <xs:element name="_isDirty" type="xs:boolean"/>
+          <xs:element name="_lastName" nillable="true" type="xs:string"/>
+          <xs:element name="_latitude" nillable="true" type="xs:double"/>
+          <xs:element name="_longitude" nillable="true" type="xs:double"/>
+          <xs:element name="_mailability" type="tns:AddressMailability"/>
+          <xs:element name="_nickname" nillable="true" type="xs:string"/>
+          <xs:element name="_originalStateBagXml" nillable="true" type="xs:string"/>
+          <xs:element name="_processedByAddressService" type="xs:boolean"/>
+          <xs:element name="_state" nillable="true" type="xs:string"/>
+          <xs:element name="_stateBag" nillable="true" type="q16:ArrayOfKeyValueOfstringanyType" xmlns:q16="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+          <xs:element name="_stateBagXml" nillable="true" type="xs:string"/>
+          <xs:element name="_title" nillable="true" type="xs:string"/>
+          <xs:element name="_zipCode" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="AddressInfo" nillable="true" type="tns:AddressInfo"/>
+      <xs:complexType name="CountryInfo">
+        <xs:sequence>
+          <xs:element name="_countryCode" nillable="true" type="xs:string"/>
+          <xs:element name="_globalAddressServiceEnabled" type="xs:boolean"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_name" nillable="true" type="xs:string"/>
+          <xs:element name="_sortOrder" type="xs:int"/>
+          <xs:element name="_stateEnabled" type="xs:boolean"/>
+          <xs:element name="_zipEnabled" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="CountryInfo" nillable="true" type="tns:CountryInfo"/>
+      <xs:simpleType name="AddressMailability">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Undeliverable"/>
+          <xs:enumeration value="Risky"/>
+          <xs:enumeration value="FairChance"/>
+          <xs:enumeration value="ShouldBeFine"/>
+          <xs:enumeration value="AlmostCertain"/>
+          <xs:enumeration value="CompletelyConfident"/>
+          <xs:enumeration value="NotAvailable">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">255</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="AddressMailability" nillable="true" type="tns:AddressMailability"/>
+      <xs:complexType name="ArrayOfTicketEvent">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="TicketEvent" nillable="true" type="tns:TicketEvent"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfTicketEvent" nillable="true" type="tns:ArrayOfTicketEvent"/>
+      <xs:complexType name="TicketEvent">
+        <xs:sequence/>
+        <xs:attribute ref="ser:Id"/>
+        <xs:attribute ref="ser:Ref"/>
+      </xs:complexType>
+      <xs:element name="TicketEvent" nillable="true" type="tns:TicketEvent"/>
+      <xs:simpleType name="TicketNotifications">
+        <xs:list>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Silent">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Open">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Close">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Email">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="TicketUpdated">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Minimal">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Standard">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Verbose">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">15</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:list>
+      </xs:simpleType>
+      <xs:element name="TicketNotifications" nillable="true" type="tns:TicketNotifications"/>
+      <xs:simpleType name="TicketPriority">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Low"/>
+          <xs:enumeration value="Normal"/>
+          <xs:enumeration value="High"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="TicketPriority" nillable="true" type="tns:TicketPriority"/>
+      <xs:simpleType name="OrderFlags">
+        <xs:list>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="None">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Returned">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="ChargedBack">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Locked">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:list>
+      </xs:simpleType>
+      <xs:element name="OrderFlags" nillable="true" type="tns:OrderFlags"/>
+      <xs:simpleType name="OrderInvoiceStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotInvoiced"/>
+          <xs:enumeration value="PartiallyInvoiced"/>
+          <xs:enumeration value="FullyInvoiced"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="OrderInvoiceStatus" nillable="true" type="tns:OrderInvoiceStatus"/>
+      <xs:complexType name="ArrayOfInvoice">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Invoice" nillable="true" type="tns:Invoice"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfInvoice" nillable="true" type="tns:ArrayOfInvoice"/>
+      <xs:complexType name="Invoice">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:BusinessFacadeBase">
+            <xs:sequence>
+              <xs:element name="_customFields" nillable="true" type="q17:ArrayOfKeyValueOfstringanyType" xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_dateCreatedUtc" type="xs:dateTime"/>
+              <xs:element name="_discountsTotal" type="xs:decimal"/>
+              <xs:element name="_lastUpdatedUtc" type="xs:dateTime"/>
+              <xs:element name="_lineItems" nillable="true" type="tns:ArrayOfInvoiceLineItem"/>
+              <xs:element name="_netTaxTotal" type="xs:decimal"/>
+              <xs:element name="_orderId" type="xs:int"/>
+              <xs:element name="_payments" nillable="true" type="tns:ArrayOfInvoicePayment"/>
+              <xs:element name="_shippingTotal" type="xs:decimal"/>
+              <xs:element name="_staffId" nillable="true" type="xs:int"/>
+              <xs:element name="_stateBag" nillable="true" type="q18:ArrayOfKeyValueOfstringanyType" xmlns:q18="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_status" type="tns:InvoiceStatus"/>
+              <xs:element name="_subTotal" type="xs:decimal"/>
+              <xs:element name="_taxTotal" type="xs:decimal"/>
+              <xs:element name="_taxes" nillable="true" type="tns:ArrayOfInvoiceTax"/>
+              <xs:element name="_total" type="xs:decimal"/>
+              <xs:element name="_type" type="tns:InvoiceType"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Invoice" nillable="true" type="tns:Invoice"/>
+      <xs:complexType name="ArrayOfInvoiceLineItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="InvoiceLineItem" nillable="true" type="tns:InvoiceLineItem"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfInvoiceLineItem" nillable="true" type="tns:ArrayOfInvoiceLineItem"/>
+      <xs:complexType name="InvoiceLineItem">
+        <xs:sequence>
+          <xs:element name="_customFields" nillable="true" type="q19:ArrayOfKeyValueOfstringanyType" xmlns:q19="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+          <xs:element name="_extendedProperties" nillable="true" type="q20:ArrayOfKeyValueOfstringanyType" xmlns:q20="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_invoiceId" type="xs:int"/>
+          <xs:element name="_netUnitTax" type="xs:decimal"/>
+          <xs:element name="_orderDetailId" type="xs:int"/>
+          <xs:element name="_quantity" type="xs:int"/>
+          <xs:element name="_taxes" nillable="true" type="tns:ArrayOfInvoiceLineItemTax"/>
+          <xs:element name="_unitDiscount" type="xs:decimal"/>
+          <xs:element name="_unitPrice" type="xs:decimal"/>
+          <xs:element name="_unitTax" type="xs:decimal"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="InvoiceLineItem" nillable="true" type="tns:InvoiceLineItem"/>
+      <xs:complexType name="ArrayOfInvoiceLineItemTax">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="InvoiceLineItemTax" nillable="true" type="tns:InvoiceLineItemTax"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfInvoiceLineItemTax" nillable="true" type="tns:ArrayOfInvoiceLineItemTax"/>
+      <xs:complexType name="InvoiceLineItemTax">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:InvoiceTax">
+            <xs:sequence>
+              <xs:element name="_orderDetailId" type="xs:int"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="InvoiceLineItemTax" nillable="true" type="tns:InvoiceLineItemTax"/>
+      <xs:complexType name="InvoiceTax">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:AppliedTax">
+            <xs:sequence>
+              <xs:element name="_invoiceId" type="xs:int"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="InvoiceTax" nillable="true" type="tns:InvoiceTax"/>
+      <xs:complexType name="AppliedTax">
+        <xs:sequence>
+          <xs:element name="_amount" type="xs:decimal"/>
+          <xs:element name="_taxId" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="AppliedTax" nillable="true" type="tns:AppliedTax"/>
+      <xs:complexType name="ArrayOfInvoicePayment">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="InvoicePayment" nillable="true" type="tns:InvoicePayment"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfInvoicePayment" nillable="true" type="tns:ArrayOfInvoicePayment"/>
+      <xs:complexType name="InvoicePayment">
+        <xs:sequence>
+          <xs:element name="_amount" type="xs:decimal"/>
+          <xs:element name="_invoiceId" type="xs:int"/>
+          <xs:element name="_orderPaymentId" type="xs:int"/>
+          <xs:element name="_status" type="tns:InvoicePaymentStatus"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="InvoicePayment" nillable="true" type="tns:InvoicePayment"/>
+      <xs:simpleType name="InvoicePaymentStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotStarted"/>
+          <xs:enumeration value="Failed"/>
+          <xs:enumeration value="Declined"/>
+          <xs:enumeration value="Pending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">100</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Captured">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">300</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="InvoicePaymentStatus" nillable="true" type="tns:InvoicePaymentStatus"/>
+      <xs:complexType name="InvoicePaymentWithTransactionResult">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:InvoicePayment">
+            <xs:sequence>
+              <xs:element name="_x003C_TransactionResults_x003E_k__BackingField" nillable="true" type="q21:ArrayOfTransactionResult" xmlns:q21="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="InvoicePaymentWithTransactionResult" nillable="true" type="tns:InvoicePaymentWithTransactionResult"/>
+      <xs:complexType name="ArrayOfInvoiceTax">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="InvoiceTax" nillable="true" type="tns:InvoiceTax"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfInvoiceTax" nillable="true" type="tns:ArrayOfInvoiceTax"/>
+      <xs:simpleType name="PaymentType">
+        <xs:list>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="NotSet">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="CreditCard">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Offline">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="OnBalance">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="PayPal">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="BillMeLater">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="AmazonPayments">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">32</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="GiveX">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">64</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="GoogleCheckout">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">128</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="CreditMemo">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">256</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="GiftCard">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">512</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="Affirm">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1024</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="PaymentGatewayPayment">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1289</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="CardinalPayment">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1032</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="GiftCardPayment">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">576</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="IsOnlinePaymentWithPendingSupport">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">833</EnumerationValue>
+                  </xs:appinfo>
+                </xs:annotation>
+              </xs:enumeration>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:list>
+      </xs:simpleType>
+      <xs:element name="PaymentType" nillable="true" type="tns:PaymentType"/>
+      <xs:complexType name="ArrayOfOrderPayment">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="OrderPayment" nillable="true" type="tns:OrderPayment"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfOrderPayment" nillable="true" type="tns:ArrayOfOrderPayment"/>
+      <xs:complexType name="OrderPayment">
+        <xs:sequence>
+          <xs:element name="_additionalInfo" nillable="true" type="q22:ArrayOfKeyValueOfstringanyType" xmlns:q22="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+          <xs:element name="_additionalInfoXml" nillable="true" type="xs:string"/>
+          <xs:element name="_amount" type="xs:decimal"/>
+          <xs:element name="_amountAuthorized" type="xs:decimal"/>
+          <xs:element name="_amountCaptured" type="xs:decimal"/>
+          <xs:element name="_customFields" nillable="true" type="q23:ArrayOfKeyValueOfstringanyType" xmlns:q23="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_orderId" type="xs:int"/>
+          <xs:element name="_paymentId" nillable="true" type="xs:int"/>
+          <xs:element name="_paymentType" type="tns:PaymentType"/>
+          <xs:element name="_sequenceNumber" type="xs:int"/>
+          <xs:element name="_status" type="tns:OrderPaymentStatus"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="OrderPayment" nillable="true" type="tns:OrderPayment"/>
+      <xs:simpleType name="OrderPaymentStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotStarted"/>
+          <xs:enumeration value="Failed"/>
+          <xs:enumeration value="Declined"/>
+          <xs:enumeration value="Cancelled"/>
+          <xs:enumeration value="PaymentPending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">100</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ClearancePending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">101</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="HostedPayPagePending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">102</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Authorized">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">200</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PartiallyCaptured">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">299</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Captured">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">300</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="OrderPaymentStatus" nillable="true" type="tns:OrderPaymentStatus"/>
+      <xs:simpleType name="OrderShipmentStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotShipped"/>
+          <xs:enumeration value="PartiallyShipped"/>
+          <xs:enumeration value="FullyShipped"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="OrderShipmentStatus" nillable="true" type="tns:OrderShipmentStatus"/>
+      <xs:complexType name="ArrayOfShipment">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Shipment" nillable="true" type="tns:Shipment"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfShipment" nillable="true" type="tns:ArrayOfShipment"/>
+      <xs:complexType name="Shipment">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:BusinessFacadeBase">
+            <xs:sequence>
+              <xs:element name="_assignTo" nillable="true" type="xs:int"/>
+              <xs:element name="_batchId" nillable="true" type="xs:int"/>
+              <xs:element name="_cleanCustomFields" nillable="true" type="q24:ArrayOfKeyValueOfstringanyType" xmlns:q24="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_cleanEvents" nillable="true" type="tns:ArrayOfShipmentEvent"/>
+              <xs:element name="_cleanLineItems" nillable="true" type="tns:ArrayOfShipmentLineItem"/>
+              <xs:element name="_cleanTrackingNumbers" nillable="true" type="q25:ArrayOfstring" xmlns:q25="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_customFields" nillable="true" type="q26:ArrayOfKeyValueOfstringanyType" xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_dateCreatedUtc" type="xs:dateTime"/>
+              <xs:element name="_deleted" type="xs:boolean"/>
+              <xs:element name="_events" nillable="true" type="tns:ArrayOfShipmentEvent"/>
+              <xs:element name="_isDirty" type="xs:boolean"/>
+              <xs:element name="_isShippingRateFrozen" type="xs:boolean"/>
+              <xs:element name="_isSplitShipment" type="xs:boolean"/>
+              <xs:element name="_lastUpdatedUtc" type="xs:dateTime"/>
+              <xs:element name="_lineItems" nillable="true" type="tns:ArrayOfShipmentLineItem"/>
+              <xs:element name="_orderId" type="xs:int"/>
+              <xs:element name="_outboundShipmentId" nillable="true" type="xs:int"/>
+              <xs:element name="_parentId" nillable="true" type="xs:int"/>
+              <xs:element name="_reroutes" type="xs:int"/>
+              <xs:element name="_rootParentId" nillable="true" type="xs:int"/>
+              <xs:element name="_routeDestination" nillable="true" type="xs:int"/>
+              <xs:element name="_routeType" type="tns:ShipmentRouteType"/>
+              <xs:element name="_shipmentType" type="tns:ShipmentType"/>
+              <xs:element name="_shippingAddressId" type="xs:int"/>
+              <xs:element name="_shippingProviderDataBase64" nillable="true" type="xs:string"/>
+              <xs:element name="_shippingProviderStatus" type="tns:ShippingProviderStatus"/>
+              <xs:element name="_shippingRateId" type="xs:int"/>
+              <xs:element name="_stateBag" nillable="true" type="q27:ArrayOfKeyValueOfstringanyType" xmlns:q27="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_stateBagXml" nillable="true" type="xs:string"/>
+              <xs:element name="_status" type="tns:ShipmentStatus"/>
+              <xs:element name="_statusReason" nillable="true" type="xs:string"/>
+              <xs:element name="_storageLocation" nillable="true" type="xs:string"/>
+              <xs:element name="_trackingNumbers" nillable="true" type="q28:ArrayOfstring" xmlns:q28="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_x003C_CssStyle_x003E_k__BackingField" nillable="true" type="xs:string"/>
+              <xs:element name="_x003C_InventoryLocationId_x003E_k__BackingField" nillable="true" type="xs:int"/>
+              <xs:element name="_x003C_OrderShippingGroupId_x003E_k__BackingField" type="xs:int"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="Shipment" nillable="true" type="tns:Shipment"/>
+      <xs:complexType name="ArrayOfShipmentEvent">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="ShipmentEvent" nillable="true" type="tns:ShipmentEvent"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfShipmentEvent" nillable="true" type="tns:ArrayOfShipmentEvent"/>
+      <xs:complexType name="ShipmentEvent">
+        <xs:sequence/>
+        <xs:attribute ref="ser:Id"/>
+        <xs:attribute ref="ser:Ref"/>
+      </xs:complexType>
+      <xs:element name="ShipmentEvent" nillable="true" type="tns:ShipmentEvent"/>
+      <xs:complexType name="ArrayOfShipmentLineItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="ShipmentLineItem" nillable="true" type="tns:ShipmentLineItem"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfShipmentLineItem" nillable="true" type="tns:ArrayOfShipmentLineItem"/>
+      <xs:complexType name="ShipmentLineItem">
+        <xs:sequence>
+          <xs:element name="_customFields" nillable="true" type="q29:ArrayOfKeyValueOfstringanyType" xmlns:q29="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+          <xs:element name="_id" type="xs:int"/>
+          <xs:element name="_orderDetailId" type="xs:int"/>
+          <xs:element name="_quantity" type="xs:int"/>
+          <xs:element name="_shipmentId" type="xs:int"/>
+          <xs:element name="_unitWeight" type="xs:decimal"/>
+          <xs:element name="_validatedQuantity" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ShipmentLineItem" nillable="true" type="tns:ShipmentLineItem"/>
+      <xs:simpleType name="ShipmentRouteType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Automatic"/>
+          <xs:enumeration value="Legacy">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Endpoint">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ShippingCenter">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ShipmentRouteType" nillable="true" type="tns:ShipmentRouteType"/>
+      <xs:simpleType name="ShippingProviderStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotProcessed"/>
+          <xs:enumeration value="Created">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">100</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Cancelled">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">200</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Manifested">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">300</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ShippingProviderStatus" nillable="true" type="tns:ShippingProviderStatus"/>
+      <xs:simpleType name="OrderInventoryAllocation">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Unallocated"/>
+          <xs:enumeration value="Allocated"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="OrderInventoryAllocation" nillable="true" type="tns:OrderInventoryAllocation"/>
+      <xs:complexType name="OrderRoutingAllocationStrategy">
+        <xs:sequence>
+          <xs:element name="_createdDateUtc" type="xs:dateTime"/>
+          <xs:element name="_inputDataBase64" nillable="true" type="xs:string"/>
+          <xs:element name="_manuallyEditedOnUtc" type="xs:dateTime"/>
+          <xs:element name="_updatedDateUtc" type="xs:dateTime"/>
+          <xs:element name="_x003C_Id_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_InputDataStorageGuid_x003E_k__BackingField" nillable="true" type="ser:guid"/>
+          <xs:element name="_x003C_Items_x003E_k__BackingField" nillable="true" type="tns:ArrayOfOrderRoutingAllocationStrategyItem"/>
+          <xs:element name="_x003C_KeepTogether_x003E_k__BackingField" type="xs:boolean"/>
+          <xs:element name="_x003C_ManuallyEditedBy_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_ManuallyEdited_x003E_k__BackingField" type="xs:boolean"/>
+          <xs:element name="_x003C_OrderShippingGroupId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_OwnerId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_OwnerType_x003E_k__BackingField" type="tns:OrderRoutingAllocationStrategyOwnerTypes"/>
+          <xs:element name="_x003C_ParentId_x003E_k__BackingField" nillable="true" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="OrderRoutingAllocationStrategy" nillable="true" type="tns:OrderRoutingAllocationStrategy"/>
+      <xs:complexType name="ArrayOfOrderRoutingAllocationStrategyItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="OrderRoutingAllocationStrategyItem" nillable="true" type="tns:OrderRoutingAllocationStrategyItem"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfOrderRoutingAllocationStrategyItem" nillable="true" type="tns:ArrayOfOrderRoutingAllocationStrategyItem"/>
+      <xs:complexType name="OrderRoutingAllocationStrategyItem">
+        <xs:sequence>
+          <xs:element name="_x003C_Commits_x003E_k__BackingField" nillable="true" type="tns:ArrayOfAllocationStrategyCommitInfo"/>
+          <xs:element name="_x003C_ConsolidationInventoryLocationId_x003E_k__BackingField" nillable="true" type="xs:int"/>
+          <xs:element name="_x003C_Feeders_x003E_k__BackingField" nillable="true" type="tns:ArrayOfOrderRoutingAllocationStrategyItemInventoryLocationFeeder"/>
+          <xs:element name="_x003C_Id_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_InventoryLocationId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_ItemId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_OrderDetailsId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_OutOfStock_x003E_k__BackingField" type="xs:boolean"/>
+          <xs:element name="_x003C_Quantity_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_StrategyId_x003E_k__BackingField" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="OrderRoutingAllocationStrategyItem" nillable="true" type="tns:OrderRoutingAllocationStrategyItem"/>
+      <xs:complexType name="ArrayOfAllocationStrategyCommitInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="AllocationStrategyCommitInfo" nillable="true" type="tns:AllocationStrategyCommitInfo"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfAllocationStrategyCommitInfo" nillable="true" type="tns:ArrayOfAllocationStrategyCommitInfo"/>
+      <xs:complexType name="AllocationStrategyCommitInfo">
+        <xs:sequence>
+          <xs:element name="_x003C_ActionType_x003E_k__BackingField" type="tns:CommitInfoActionTypes"/>
+          <xs:element name="_x003C_AllocationStrategyItemId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_Id_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_InventoryCommitSourceId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_InventoryCommitSource_x003E_k__BackingField" type="tns:InventoryCommitSource"/>
+          <xs:element name="_x003C_ItemId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_LocationId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_OrderDetailId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_Quantity_x003E_k__BackingField" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="AllocationStrategyCommitInfo" nillable="true" type="tns:AllocationStrategyCommitInfo"/>
+      <xs:simpleType name="CommitInfoActionTypes">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Commit"/>
+          <xs:enumeration value="Uncommit"/>
+          <xs:enumeration value="Return"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="CommitInfoActionTypes" nillable="true" type="tns:CommitInfoActionTypes"/>
+      <xs:simpleType name="InventoryCommitSource">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Invoice"/>
+          <xs:enumeration value="Shipment"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="InventoryCommitSource" nillable="true" type="tns:InventoryCommitSource"/>
+      <xs:complexType name="ArrayOfOrderRoutingAllocationStrategyItemInventoryLocationFeeder">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="OrderRoutingAllocationStrategyItemInventoryLocationFeeder" nillable="true" type="tns:OrderRoutingAllocationStrategyItemInventoryLocationFeeder"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfOrderRoutingAllocationStrategyItemInventoryLocationFeeder" nillable="true" type="tns:ArrayOfOrderRoutingAllocationStrategyItemInventoryLocationFeeder"/>
+      <xs:complexType name="OrderRoutingAllocationStrategyItemInventoryLocationFeeder">
+        <xs:sequence>
+          <xs:element name="_x003C_AllocationStrategyItemId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_Id_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_InventoryLocationId_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_QuantityAvailable_x003E_k__BackingField" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="OrderRoutingAllocationStrategyItemInventoryLocationFeeder" nillable="true" type="tns:OrderRoutingAllocationStrategyItemInventoryLocationFeeder"/>
+      <xs:simpleType name="OrderRoutingAllocationStrategyOwnerTypes">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Order">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Shipment">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="OrderRoutingAllocationStrategyOwnerTypes" nillable="true" type="tns:OrderRoutingAllocationStrategyOwnerTypes"/>
+      <xs:complexType name="ArrayOfOrderTax">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="OrderTax" nillable="true" type="tns:OrderTax"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfOrderTax" nillable="true" type="tns:ArrayOfOrderTax"/>
+      <xs:complexType name="OrderTax">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:AppliedTax">
+            <xs:sequence>
+              <xs:element name="_orderId" type="xs:int"/>
+              <xs:element name="_x003C_OrderShippingGroupId_x003E_k__BackingField" type="xs:int"/>
+              <xs:element name="_x003C_SeqNum_x003E_k__BackingField" type="xs:int"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="OrderTax" nillable="true" type="tns:OrderTax"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/OrderDynamics.PaymentGateways">
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/System"/>
+      <xs:simpleType name="AvsResult">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="FullMatch"/>
+          <xs:enumeration value="AddressMatch"/>
+          <xs:enumeration value="ZipMatch"/>
+          <xs:enumeration value="NoMatch"/>
+          <xs:enumeration value="NotProvided"/>
+          <xs:enumeration value="AvsError"/>
+          <xs:enumeration value="NotSupportedByIssuer"/>
+          <xs:enumeration value="NotApplicableForTransaction"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="AvsResult" nillable="true" type="tns:AvsResult"/>
+      <xs:simpleType name="CscResult">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Match"/>
+          <xs:enumeration value="NoMatch"/>
+          <xs:enumeration value="NotProcessed"/>
+          <xs:enumeration value="NotProvided"/>
+          <xs:enumeration value="NotSupportedByIssuer"/>
+          <xs:enumeration value="NotApplicableForTransaction"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="CscResult" nillable="true" type="tns:CscResult"/>
+      <xs:simpleType name="ResponseType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Approved"/>
+          <xs:enumeration value="Declined"/>
+          <xs:enumeration value="Error"/>
+          <xs:enumeration value="Pending"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ResponseType" nillable="true" type="tns:ResponseType"/>
+      <xs:simpleType name="TransactionType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Authorize"/>
+          <xs:enumeration value="Capture"/>
+          <xs:enumeration value="Sale"/>
+          <xs:enumeration value="Void"/>
+          <xs:enumeration value="Refund"/>
+          <xs:enumeration value="Lookup">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Authenticate">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="GenericCompletion">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="AuthorizeCompletion">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">13</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="CaptureCompletion">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">14</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="RefundCompletion">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">15</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Balance">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="InitiateOrder">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">21</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="TransactionType" nillable="true" type="tns:TransactionType"/>
+      <xs:complexType name="ArrayOfTransactionResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="TransactionResult" nillable="true" type="tns:TransactionResult"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfTransactionResult" nillable="true" type="tns:ArrayOfTransactionResult"/>
+      <xs:complexType name="TransactionResult">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q1:MarshalByRefObject" xmlns:q1="http://schemas.datacontract.org/2004/07/System">
+            <xs:sequence>
+              <xs:element name="_amount" type="xs:decimal"/>
+              <xs:element name="_authCode" nillable="true" type="xs:string"/>
+              <xs:element name="_avsResponse" nillable="true" type="xs:string"/>
+              <xs:element name="_avsResult" type="tns:AvsResult"/>
+              <xs:element name="_cscResponse" nillable="true" type="xs:string"/>
+              <xs:element name="_cscResult" type="tns:CscResult"/>
+              <xs:element name="_gatewayId" nillable="true" type="xs:string"/>
+              <xs:element name="_id" type="xs:int"/>
+              <xs:element name="_invoiceId" nillable="true" type="xs:int"/>
+              <xs:element name="_memo" nillable="true" type="xs:string"/>
+              <xs:element name="_orderId" type="xs:int"/>
+              <xs:element name="_paymentId" nillable="true" type="xs:string"/>
+              <xs:element name="_paymentMethod" type="tns:PaymentMethod"/>
+              <xs:element name="_referenceNumber" nillable="true" type="xs:string"/>
+              <xs:element name="_responseCode" nillable="true" type="xs:string"/>
+              <xs:element name="_responseMessage" nillable="true" type="xs:string"/>
+              <xs:element name="_responseType" type="tns:ResponseType"/>
+              <xs:element name="_sequenceNumber" type="xs:int"/>
+              <xs:element name="_stateBag" nillable="true" type="q2:ArrayOfKeyValueOfstringanyType" xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_stateBagXml" nillable="true" type="xs:string"/>
+              <xs:element name="_transactionDateUtc" type="xs:dateTime"/>
+              <xs:element name="_transactionId" nillable="true" type="xs:string"/>
+              <xs:element name="_transactionType" type="tns:TransactionType"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="TransactionResult" nillable="true" type="tns:TransactionResult"/>
+      <xs:simpleType name="PaymentMethod">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="CreditCard"/>
+          <xs:enumeration value="DebitCard"/>
+          <xs:enumeration value="eCheck"/>
+          <xs:enumeration value="PayPal"/>
+          <xs:enumeration value="BillMeLater"/>
+          <xs:enumeration value="AmazonPayments"/>
+          <xs:enumeration value="Givex"/>
+          <xs:enumeration value="GiftCard">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="GoogleCheckout">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="CreditMemo">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Affirm">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="PaymentMethod" nillable="true" type="tns:PaymentMethod"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Returns" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Returns">
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+      <xs:simpleType name="ReturnStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Pending">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Completed">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Cancelled">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ReturnStatus" nillable="true" type="tns:ReturnStatus"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+      <xs:complexType name="ArrayOfstring">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfstring" nillable="true" type="tns:ArrayOfstring"/>
+      <xs:complexType name="ArrayOfKeyValueOfstringanyType">
+        <xs:annotation>
+          <xs:appinfo>
+            <IsDictionary xmlns="http://schemas.microsoft.com/2003/10/Serialization/">true</IsDictionary>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="KeyValueOfstringanyType">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Key" nillable="true" type="xs:string"/>
+                <xs:element name="Value" nillable="true" type="xs:anyType"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfKeyValueOfstringanyType" nillable="true" type="tns:ArrayOfKeyValueOfstringanyType"/>
+      <xs:complexType name="ArrayOfint">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="int" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfint" nillable="true" type="tns:ArrayOfint"/>
+      <xs:complexType name="ArrayOfKeyValueOfstringstring">
+        <xs:annotation>
+          <xs:appinfo>
+            <IsDictionary xmlns="http://schemas.microsoft.com/2003/10/Serialization/">true</IsDictionary>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="KeyValueOfstringstring">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Key" nillable="true" type="xs:string"/>
+                <xs:element name="Value" nillable="true" type="xs:string"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfKeyValueOfstringstring" nillable="true" type="tns:ArrayOfKeyValueOfstringstring"/>
+      <xs:complexType name="ArrayOfanyType">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="anyType" nillable="true" type="xs:anyType"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfanyType" nillable="true" type="tns:ArrayOfanyType"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.orderdynamics.net/2010/11/01" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.orderdynamics.net/2010/11/01">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.WebServices"/>
+      <xs:import namespace="RedWingShoes.WebServices"/>
+      <xs:complexType name="ServiceResponseForint">
+        <xs:annotation>
+          <xs:appinfo>
+            <GenericType Name="ServiceResponseFor{0}" Namespace="http://schemas.orderdynamics.net/2010/11/01" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+              <GenericParameter Name="int" Namespace="http://www.w3.org/2001/XMLSchema"/>
+            </GenericType>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Errors" nillable="true" type="tns:ArrayOfError"/>
+          <xs:element minOccurs="0" name="ResponseType" type="q1:ServiceResponseType" xmlns:q1="http://schemas.datacontract.org/2004/07/OrderDynamics.WebServices"/>
+          <xs:element minOccurs="0" name="Result" type="xs:int"/>
+          <xs:element minOccurs="0" name="UniqueId" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ServiceResponseForint" nillable="true" type="tns:ServiceResponseForint"/>
+      <xs:complexType name="ArrayOfError">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Error" nillable="true" type="tns:Error"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfError" nillable="true" type="tns:ArrayOfError"/>
+      <xs:complexType name="Error">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+          <xs:element minOccurs="0" name="Type" type="q2:ErrorType" xmlns:q2="http://schemas.datacontract.org/2004/07/OrderDynamics.WebServices"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Error" nillable="true" type="tns:Error"/>
+      <xs:complexType name="ServiceResponseForOrder">
+        <xs:annotation>
+          <xs:appinfo>
+            <GenericType Name="ServiceResponseFor{0}" Namespace="http://schemas.orderdynamics.net/2010/11/01" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+              <GenericParameter Name="Order" Namespace="RedWingShoes.WebServices"/>
+            </GenericType>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Errors" nillable="true" type="tns:ArrayOfError"/>
+          <xs:element minOccurs="0" name="ResponseType" type="q3:ServiceResponseType" xmlns:q3="http://schemas.datacontract.org/2004/07/OrderDynamics.WebServices"/>
+          <xs:element minOccurs="0" name="Result" nillable="true" type="q4:Order" xmlns:q4="RedWingShoes.WebServices"/>
+          <xs:element minOccurs="0" name="UniqueId" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ServiceResponseForOrder" nillable="true" type="tns:ServiceResponseForOrder"/>
+      <xs:complexType name="ServiceResponseForArrayOfOrderLookupEntity">
+        <xs:annotation>
+          <xs:appinfo>
+            <GenericType Name="ServiceResponseFor{0}" Namespace="http://schemas.orderdynamics.net/2010/11/01" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+              <GenericParameter Name="ArrayOfOrderLookupEntity" Namespace="RedWingShoes.WebServices"/>
+            </GenericType>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Errors" nillable="true" type="tns:ArrayOfError"/>
+          <xs:element minOccurs="0" name="ResponseType" type="q5:ServiceResponseType" xmlns:q5="http://schemas.datacontract.org/2004/07/OrderDynamics.WebServices"/>
+          <xs:element minOccurs="0" name="Result" nillable="true" type="q6:ArrayOfOrderLookupEntity" xmlns:q6="RedWingShoes.WebServices"/>
+          <xs:element minOccurs="0" name="UniqueId" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ServiceResponseForArrayOfOrderLookupEntity" nillable="true" type="tns:ServiceResponseForArrayOfOrderLookupEntity"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/OrderDynamics.WebServices" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/OrderDynamics.WebServices">
+      <xs:simpleType name="ErrorType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Informational"/>
+          <xs:enumeration value="Warning"/>
+          <xs:enumeration value="Error"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ErrorType" nillable="true" type="tns:ErrorType"/>
+      <xs:simpleType name="ServiceResponseType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Failure"/>
+          <xs:enumeration value="Warning"/>
+          <xs:enumeration value="Success"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ServiceResponseType" nillable="true" type="tns:ServiceResponseType"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Staff" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Staff">
+      <xs:simpleType name="StaffCreditAvailabilityType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="AlwaysAllow"/>
+          <xs:enumeration value="AllowFor"/>
+          <xs:enumeration value="NeverAllow"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="StaffCreditAvailabilityType" nillable="true" type="tns:StaffCreditAvailabilityType"/>
+      <xs:simpleType name="CreditDaysAfterType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ShipmentProcessed"/>
+          <xs:enumeration value="Invoiced"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="CreditDaysAfterType" nillable="true" type="tns:CreditDaysAfterType"/>
+      <xs:simpleType name="StaffCreditMethodType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="All"/>
+          <xs:enumeration value="CreditMemos"/>
+          <xs:enumeration value="SpecificTypes"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="StaffCreditMethodType" nillable="true" type="tns:StaffCreditMethodType"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/System" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/System">
+      <xs:complexType name="MarshalByRefObject">
+        <xs:sequence>
+          <xs:element name="__identity" nillable="true" type="xs:anyType"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="MarshalByRefObject" nillable="true" type="tns:MarshalByRefObject"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/OrderDynamics.ShippingRateProviders" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/OrderDynamics.ShippingRateProviders">
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+      <xs:complexType name="CreateShipmentResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element name="_x003C_ArtiFacts_x003E_k__BackingField" nillable="true" type="tns:ArrayOfShipmentArtifact"/>
+              <xs:element name="_x003C_OtherValues_x003E_k__BackingField" nillable="true" type="q1:ArrayOfKeyValueOfstringstring" xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_x003C_PONumber_x003E_k__BackingField" nillable="true" type="xs:string"/>
+              <xs:element name="_x003C_ProviderShipmentId_x003E_k__BackingField" nillable="true" type="xs:string"/>
+              <xs:element name="_x003C_ReturnTrackingNumber_x003E_k__BackingField" nillable="true" type="xs:string"/>
+              <xs:element name="_x003C_Status_x003E_k__BackingField" nillable="true" type="xs:string"/>
+              <xs:element name="_x003C_TrackingNumber_x003E_k__BackingField" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="CreateShipmentResponse" nillable="true" type="tns:CreateShipmentResponse"/>
+      <xs:complexType name="ResponseBase">
+        <xs:sequence>
+          <xs:element name="_x003C_ResponseString_x003E_k__BackingField" nillable="true" type="xs:string"/>
+          <xs:element name="_x003C_Success_x003E_k__BackingField" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ResponseBase" nillable="true" type="tns:ResponseBase"/>
+      <xs:complexType name="ArrayOfShipmentArtifact">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="ShipmentArtifact" nillable="true" type="tns:ShipmentArtifact"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfShipmentArtifact" nillable="true" type="tns:ArrayOfShipmentArtifact"/>
+      <xs:complexType name="ShipmentArtifact">
+        <xs:sequence>
+          <xs:element name="_x003C_ArtifactId_x003E_k__BackingField" nillable="true" type="xs:string"/>
+          <xs:element name="_x003C_PageIndex_x003E_k__BackingField" type="xs:int"/>
+          <xs:element name="_x003C_Type_x003E_k__BackingField" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ShipmentArtifact" nillable="true" type="tns:ShipmentArtifact"/>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Orders" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade.Orders">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade"/>
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+      <xs:complexType name="ArrayOfOrderShippingGroup">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="OrderShippingGroup" nillable="true" type="tns:OrderShippingGroup"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfOrderShippingGroup" nillable="true" type="tns:ArrayOfOrderShippingGroup"/>
+      <xs:complexType name="OrderShippingGroup">
+        <xs:complexContent mixed="false">
+          <xs:extension base="q1:BusinessFacadeBase" xmlns:q1="http://schemas.datacontract.org/2004/07/OrderDynamics.Core.BusinessFacade">
+            <xs:sequence>
+              <xs:element name="_createdDateUtc" type="xs:dateTime"/>
+              <xs:element name="_deadlineDateUtc" nillable="true" type="xs:dateTime"/>
+              <xs:element name="_updatedDateUtc" type="xs:dateTime"/>
+              <xs:element name="_x003C_AddressId_x003E_k__BackingField" type="xs:int"/>
+              <xs:element name="_x003C_Allocated_x003E_k__BackingField" type="q1:OrderInventoryAllocation"/>
+              <xs:element name="_x003C_AllocationStrategy_x003E_k__BackingField" nillable="true" type="q1:OrderRoutingAllocationStrategy"/>
+              <xs:element name="_x003C_Discounts_x003E_k__BackingField" type="xs:decimal"/>
+              <xs:element name="_x003C_Freight_x003E_k__BackingField" type="xs:decimal"/>
+              <xs:element name="_x003C_OrderDetails_x003E_k__BackingField" nillable="true" type="q2:ArrayOfanyType" xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+              <xs:element name="_x003C_OrderId_x003E_k__BackingField" type="xs:int"/>
+              <xs:element name="_x003C_SeqNum_x003E_k__BackingField" type="xs:int"/>
+              <xs:element name="_x003C_ShipToStoreId_x003E_k__BackingField" type="xs:int"/>
+              <xs:element name="_x003C_ShippingRateId_x003E_k__BackingField" type="xs:int"/>
+              <xs:element name="_x003C_Subtotal_x003E_k__BackingField" type="xs:decimal"/>
+              <xs:element name="_x003C_Taxes_x003E_k__BackingField" nillable="true" type="q1:ArrayOfOrderTax"/>
+              <xs:element name="_x003C_Total_x003E_k__BackingField" type="xs:decimal"/>
+              <xs:element name="_x003C_Weight_x003E_k__BackingField" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="OrderShippingGroup" nillable="true" type="tns:OrderShippingGroup"/>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="RedWingShoesOrderService_CreateOrder_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateOrder"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_CreateOrder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateOrderResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderById"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderByIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderByOMSOrderID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderByOMSOrderID"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderByOMSOrderID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderByOMSOrderIDResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderByShipmentId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderByShipmentId"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderByShipmentId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderByShipmentIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderByInvoiceId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderByInvoiceId"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderByInvoiceId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderByInvoiceIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderWithSingleShipment_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderWithSingleShipment"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderWithSingleShipment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderWithSingleShipmentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderWithSingleInvoice_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderWithSingleInvoice"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderWithSingleInvoice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderWithSingleInvoiceResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_OrderLookup_InputMessage">
+    <wsdl:part name="parameters" element="tns:OrderLookup"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_OrderLookup_OutputMessage">
+    <wsdl:part name="parameters" element="tns:OrderLookupResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderEntityById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderEntityById"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderEntityById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderEntityByIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderEntityByOrderInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderEntityByOrderInfo"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_GetOrderEntityByOrderInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderEntityByOrderInfoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_RequestReturn_InputMessage">
+    <wsdl:part name="parameters" element="tns:RequestReturn"/>
+  </wsdl:message>
+  <wsdl:message name="RedWingShoesOrderService_RequestReturn_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RequestReturnResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="RedWingShoesOrderService">
+    <wsdl:operation name="CreateOrder">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/CreateOrder" message="tns:RedWingShoesOrderService_CreateOrder_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/CreateOrderResponse" message="tns:RedWingShoesOrderService_CreateOrder_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderById">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderById" message="tns:RedWingShoesOrderService_GetOrderById_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderByIdResponse" message="tns:RedWingShoesOrderService_GetOrderById_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderByOMSOrderID">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderByOMSOrderID" message="tns:RedWingShoesOrderService_GetOrderByOMSOrderID_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderByOMSOrderIDResponse" message="tns:RedWingShoesOrderService_GetOrderByOMSOrderID_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderByShipmentId">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderByShipmentId" message="tns:RedWingShoesOrderService_GetOrderByShipmentId_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderByShipmentIdResponse" message="tns:RedWingShoesOrderService_GetOrderByShipmentId_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderByInvoiceId">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderByInvoiceId" message="tns:RedWingShoesOrderService_GetOrderByInvoiceId_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderByInvoiceIdResponse" message="tns:RedWingShoesOrderService_GetOrderByInvoiceId_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderWithSingleShipment">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderWithSingleShipment" message="tns:RedWingShoesOrderService_GetOrderWithSingleShipment_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderWithSingleShipmentResponse" message="tns:RedWingShoesOrderService_GetOrderWithSingleShipment_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderWithSingleInvoice">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderWithSingleInvoice" message="tns:RedWingShoesOrderService_GetOrderWithSingleInvoice_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderWithSingleInvoiceResponse" message="tns:RedWingShoesOrderService_GetOrderWithSingleInvoice_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="OrderLookup">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/OrderLookup" message="tns:RedWingShoesOrderService_OrderLookup_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/OrderLookupResponse" message="tns:RedWingShoesOrderService_OrderLookup_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderEntityById">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderEntityById" message="tns:RedWingShoesOrderService_GetOrderEntityById_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderEntityByIdResponse" message="tns:RedWingShoesOrderService_GetOrderEntityById_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderEntityByOrderInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderEntityByOrderInfo" message="tns:RedWingShoesOrderService_GetOrderEntityByOrderInfo_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/GetOrderEntityByOrderInfoResponse" message="tns:RedWingShoesOrderService_GetOrderEntityByOrderInfo_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="RequestReturn">
+      <wsdl:input wsaw:Action="http://tempuri.org/RedWingShoesOrderService/RequestReturn" message="tns:RedWingShoesOrderService_RequestReturn_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/RedWingShoesOrderService/RequestReturnResponse" message="tns:RedWingShoesOrderService_RequestReturn_OutputMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_RedWingShoesOrderService" type="tns:RedWingShoesOrderService">
+    <wsp:PolicyReference URI="#BasicHttpBinding_RedWingShoesOrderService_policy"/>
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="CreateOrder">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/CreateOrder" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderById">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/GetOrderById" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderByOMSOrderID">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/GetOrderByOMSOrderID" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderByShipmentId">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/GetOrderByShipmentId" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderByInvoiceId">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/GetOrderByInvoiceId" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderWithSingleShipment">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/GetOrderWithSingleShipment" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderWithSingleInvoice">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/GetOrderWithSingleInvoice" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OrderLookup">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/OrderLookup" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderEntityById">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/GetOrderEntityById" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderEntityByOrderInfo">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/GetOrderEntityByOrderInfo" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RequestReturn">
+      <soap:operation soapAction="http://tempuri.org/RedWingShoesOrderService/RequestReturn" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RedWingShoesOrderService">
+    <wsdl:port name="BasicHttpBinding_RedWingShoesOrderService" binding="tns:BasicHttpBinding_RedWingShoesOrderService">
+      <soap:address location="https://webservices.sandbox3.orderdynamics.net/RedWingShoesUAT/RedWingShoesOrderService.svc"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

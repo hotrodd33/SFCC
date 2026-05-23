@@ -1,0 +1,43 @@
+/* ============================================================================
+    Core Navigation Secondary
+    ============================================================================ */
+
+$ns: c-navigation-secondary;
+
+.#{$ns} {
+    &__nav-item {
+        display: flex;
+        padding-left: 10px;
+
+        @include media-breakpoint-up(xxl) {
+            padding-left: 15px;
+        }
+
+        &:first-child::after {
+            border-right: 1px solid $black;
+            content: '';
+            display: inline-block;
+            height: 20px;
+            padding-left: 0;
+            padding-right: 10px;
+            position: relative;
+                top: 1px;
+
+            @include media-breakpoint-up(xxl) {
+                padding-left: 0;
+                padding-right: 15px;
+            }
+        }
+    }
+
+    &__nav-link {
+        color: initial;
+        font-size: 14px;
+        text-decoration: none;
+
+        &:hover {
+            color: initial;
+            text-decoration: underline;
+        }
+    }
+}

@@ -1,0 +1,29 @@
+<isinclude template="components/modules"/>
+<isif condition="${pdict.name === null}">
+     <li class="js-nav-item c-navigation-global__item nav-item dropdown d-lg-none">
+        <a class="js-nav-link c-navigation-global__link c-navigation-global__link--level-1 nav-link" href="${URLUtils.https('Login-Show')}" aria-label="${Resource.msg('label.header.signinbutton', 'account', null)}" title="${Resource.msg('label.header.signinbutton', 'account', null)}">
+            ${Resource.msg('label.mobile.navigation.signin', 'account', null)}
+            <issvg classname="c-icon-account" name="svg-account" />
+        </a>
+    </li>
+<iselse/>
+    <li class="c-navigation-global__item nav-item js-nav-item dropdown has-subnav">
+        <div class="d-lg-none">
+            <span class="c-navigation-global__link nav-link">
+                <span class="c-navigation-global__link--level-1" aria-expanded="false" aria-controls="account-menu" role="button" tabindex="0">${Resource.msg('link.mobile.account', 'account', null)}</span>
+            </span>
+        </div>
+        <div id="account-menu" role="region" class="c-megamenu dropdown-menu mb-0" aria-hidden="false">
+            <div class="px-0 d-block container">
+                <ul class="pl-0">
+                    <li class="js-nav-item"><a class="c-navigation-global__link--level-2-single js-nav-link" href="${URLUtils.https('Account-Show')}">${Resource.msg('link.header.myaccount', 'account', null)}</a>
+                    </li>
+                    <li class="js-nav-item"><a class="c-navigation-global__link--level-2-single js-nav-link" href="${URLUtils.url('Order-HistoryList')}">${Resource.msg('label.myorders', 'account', null)}</a>
+                    </li>
+                    <li class="js-nav-item"><a class="c-navigation-global__link--level-2-single js-nav-link" href="${URLUtils.url('Login-Logout')}">${Resource.msg('link.text.signout', 'common', null)}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </li>
+</isif>

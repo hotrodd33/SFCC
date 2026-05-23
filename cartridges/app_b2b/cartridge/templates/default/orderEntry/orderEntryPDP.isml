@@ -1,0 +1,19 @@
+<div class="c-order-entry c-order-entry--pdp js-order-entry">
+    <div class="c-order-entry__container container js-order-entry-container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="c-product-details__heading mb-0">
+                    ${Resource.msg('product.heading.order.entry', 'product', null)}
+                </h2>
+                <div class="text-center pb-3">
+                    <iscontentasset aid="fitting-guide" />
+                </div>
+                <div class="js-order-entry-table-container">
+                    <isinclude template="orderEntry/components/orderEntryTable" />
+                    <iscomment>Browse Other Warehouses</iscomment>
+                    <isinclude url="${URLUtils.url('Product-Warehouses', 'pid', product.id)}" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

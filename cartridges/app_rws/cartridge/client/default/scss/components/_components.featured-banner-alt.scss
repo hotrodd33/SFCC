@@ -1,0 +1,163 @@
+/* ============================================================================
+   Core Featured Banner Alternative
+   ============================================================================ */
+
+ $ns: c-featured-banner-alt;
+
+ .#{$ns} {
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: center;
+     margin-right: auto;
+     margin-left: auto;
+     max-width: 2000px;
+
+     @include media-breakpoint-up(lg) {
+        flex-wrap: nowrap;
+    }
+
+    &__content {
+        background-color: $black;
+        display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding-left: 10px;
+            padding-right: 10px;
+
+        @include media-breakpoint-up(sm) {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        @include media-breakpoint-up(lg) {
+            position: relative;
+        }
+
+        @include media-breakpoint-up(xl) {
+            max-width: 716px;
+            padding-right: 0;
+            padding-left: 0;
+        }
+
+        &__wrapper {
+            padding-top: 18px;
+            padding-bottom: 18px;
+            width: 100%;
+
+            @include media-breakpoint-up(md) {
+                padding-top: 20px;
+                padding-bottom: 20px;
+            }
+
+            @include media-breakpoint-up(xl) {
+                padding-top: 50px;
+                padding-bottom: 50px;
+            }
+        }
+
+        &__header {
+            padding-bottom: 18px;
+            padding-top: 26px;
+    
+            @include media-breakpoint-up(md) {
+                margin-left: 0px;
+                margin-right: 0px;
+                padding-bottom: 37px;
+                padding-top: 43px;
+            }
+
+            @include media-breakpoint-up(lg) {
+                margin-left: 40px;
+                margin-right: 40px;
+            }
+        }
+
+        &__heading {
+            margin-bottom: 14px;
+
+            @include media-breakpoint-up(md) {
+                margin-bottom: 20px;
+            }
+        }
+
+        &__links {
+            display: flex;
+                justify-content: space-between;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            width: 100%;
+
+            @include media-breakpoint-up(xs) {
+                justify-content: space-around;
+            }
+
+            @include media-breakpoint-up(sm) {
+                margin-top: 36px;
+            }
+
+            @include media-breakpoint-up(md) {
+                justify-content: center;
+            }
+
+            & {
+                a {
+                    @extend .btn;
+                    min-width: 169px;
+
+                    @include media-breakpoint-up(lg) {
+                        min-width: 228px;
+                    }
+
+                    + a {
+                        @include media-breakpoint-up(md) {
+                            margin-left: 30px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &__images {
+        display: flex;
+            justify-content: center;
+        height: 100%;
+        width: 100vw;
+    }
+
+    &__image-wrapper {
+        flex: 0 0 50%;
+
+        @include media-breakpoint-up(lg) {
+            position: absolute;
+                top: 0;
+                bottom: 0;
+        }
+
+        &--one {
+            text-align: right;
+
+            @include media-breakpoint-up(lg) {
+                left: 0;
+                transform: translateX(-100%);
+            }
+        }
+
+        &--two {
+            text-align: left;
+
+            @include media-breakpoint-up(lg) {
+                right: 0;
+                transform: translateX(100%);
+            }
+        }
+    }
+
+    &__image {
+        @include media-breakpoint-up(lg) {
+            height: 100%;
+        }
+    }
+
+ }

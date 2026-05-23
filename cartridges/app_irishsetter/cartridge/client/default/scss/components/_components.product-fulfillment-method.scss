@@ -1,0 +1,15 @@
+/* ============================================================================
+    Irish Setter Product Fulfillment Method
+    ============================================================================ */
+
+$ns: c-product-fulfillment-method;
+
+.#{$ns} {
+    &__inventory-status,
+    &__status-message {
+        margin-left: 32px;
+    }
+    &__description:not(:empty) {
+        margin-right: 10px;
+    }
+}

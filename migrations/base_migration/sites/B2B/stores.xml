@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stores xmlns="http://www.demandware.com/xml/impex/store/2007-04-30">
+    <store store-id="vertexDistCenter">
+        <name>Red Wing Headquarters</name>
+        <address1>314 Main St.</address1>
+        <city>Red Wing</city>
+        <postal-code>55066</postal-code>
+        <state-code>MN</state-code>
+        <country-code>US</country-code>
+        <phone>651388-6233</phone>
+        <latitude>44.566054</latitude>
+        <longitude>-92.534873</longitude>
+        <store-locator-enabled-flag>false</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+    </store>
+
+    <store store-id="vertexDistCenterRW1">
+        <name>Red Wing Distribution Center</name>
+        <address1>135 CANNON RIVER AVE</address1>
+        <city>RED WING</city>
+        <postal-code>55066</postal-code>
+        <state-code>MN</state-code>
+        <country-code>US</country-code>
+        <latitude>44.521909</latitude>
+        <longitude>-92.537774</longitude>
+        <store-locator-enabled-flag>false</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+    </store>
+
+    <store store-id="vertexDistCenterSL1">
+        <name>Salt Lake City Distribution Center</name>
+        <address1>1841 South 5070 West</address1>
+        <city>Salt Lake City</city>
+        <postal-code>84104</postal-code>
+        <state-code>UT</state-code>
+        <country-code>US</country-code>
+        <latitude>40.747845</latitude>
+        <longitude>-111.9841</longitude>
+        <store-locator-enabled-flag>false</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+    </store>
+
+    <store store-id="AE1">
+        <name>Arab Emirates Distribution Center</name>
+        <address1>ARAB EMIRATES WAREHOUSE</address1>
+        <address2>JEBEL ALI FREE TR ZN-WB1 OFF JUNCT 8</address2>
+        <country-code>AE</country-code>
+        <latitude>24.965814</latitude>
+        <longitude>55.162232</longitude>
+        <inventory-list-id>AE1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseCustomizationAccountId">INTLCUSTOM</custom-attribute>
+            <custom-attribute attribute-id="warehouseDivision">160</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseStepQuantity">[{"categoryIds":["0100","0200","0300","0400","0500","0600","0700","0800"],"stepQuantityDefault":6,"stepQuantityOverRides":[{"coo":["USA","China","Cambodia","Vietnam"],"variationAttributes":[{"id":"Size","values":{"035":3,"040":3,"045":3,"050":3,"055":3,"060":3,"130":3,"135":3,"140":3,"145":3,"150":3,"155":3,"160":3,"165":3,"170":3,"175":3,"180":3,"190":3}}],"products":[]},{"coo":["Italy"],"variationAttributes":[{"id":"Size","values":{"340":3,"350":3,"360":3,"365":3,"370":3,"375":3,"380":3,"470":3,"478":3,"480":3,"490":3}}],"products":[]}]},{"categoryIds":["3100","3200","3300","3400","5500","5600","5700","5800","5900","6000","6100","6200","6500","6600"],"stepQuantityDefault":10,"stepQuantityOverRides":[{"coo":[],"variationAttributes":[],"products":[]}]},{"categoryIds":[],"stepQuantityDefault":null,"stepQuantityOverRides":[{"coo":[],"variationAttributes":[],"products":[{"id":"95212","quantity":12},{"id":"95213","quantity":12},{"id":"95214","quantity":12},{"id":"95215","quantity":12}]}]}]</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="DI1">
+        <name>Factory Direct</name>
+        <address1>Factory Direct</address1>
+        <country-code>CN</country-code>
+        <latitude>22.586802</latitude>
+        <longitude>113.948283</longitude>
+        <inventory-list-id>DI1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseCountryDescription">Multiple</custom-attribute>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseFactoryDirect">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseMinQuantity">{"products":[{"id":"95204","quantity":1296},{"id":"95205","quantity":1296},{"id":"95207","quantity":1296},{"id":"95209","quantity":1296},{"id":"95212","quantity":3024},{"id":"95212AM","quantity":1296},{"id":"95212CL","quantity":1296},{"id":"95212IO","quantity":1296},{"id":"95212SK","quantity":1296},{"id":"95213","quantity":3024},{"id":"95213AM","quantity":1296},{"id":"95213CL","quantity":1296},{"id":"95213IO","quantity":1296},{"id":"95213SK","quantity":1296},{"id":"95214","quantity":3024},{"id":"95214AM","quantity":1296},{"id":"95214CL","quantity":1296},{"id":"95214IO","quantity":1296},{"id":"95214SK","quantity":1296},{"id":"95215","quantity":3024},{"id":"95215AM","quantity":1296},{"id":"95215CL","quantity":1296},{"id":"95215IO","quantity":1296},{"id":"95215SK","quantity":1296},{"id":"95216","quantity":3600},{"id":"95216CL","quantity":3600},{"id":"76570","quantity":500},{"id":"76571","quantity":500},{"id":"77035","quantity":500}, {"id": "77101", "quantity": 1000},{"id": "77102", "quantity": 1000},{"id": "77103", "quantity": 1000},{"id": "77104", "quantity": 1000},{"id": "77105", "quantity": 1000},{"id": "77106", "quantity": 1000},{"id": "77107", "quantity": 1000},{"id": "77108", "quantity": 1000},{"id": "77109", "quantity": 1000},{"id": "77110", "quantity": 1000},{"id": "77111", "quantity": 1000},{"id": "77112", "quantity": 1000}],"productSets":[{"products":["95204","95205","95207","95209"],"quantity":3024}],"categories":[],"countries":[{"id":"Italy","quantity":600},{"id":"China","quantity":600},{"id":"Vietnam","quantity":600},{"id":"Cambodia","quantity":600}]}</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseOrderType">DSH</custom-attribute>
+            <custom-attribute attribute-id="warehouseStepQuantity">[{"categoryIds":["0100","0200","0300","0400","0500","0600","0700","0800"],"stepQuantityDefault":6,"stepQuantityOverRides":[]},{"categoryIds":[],"stepQuantityDefault":null,"stepQuantityOverRides":[{"coo":[],"variationAttributes":[],"products":[{"id":"77002","quantity":6000},{"id":"95204","quantity":144},{"id":"95205","quantity":144},{"id":"95207","quantity":144},{"id":"95209","quantity":144},{"id":"95212","quantity":144},{"id":"95213","quantity":144},{"id":"95214","quantity":144},{"id":"95215","quantity":144},{"id":"95216","quantity":10}]}]}]</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="GX1">
+        <name>PT Gistex Garment</name>
+        <address1>PT. GISTEX GARMEN INDONESIA</address1>
+        <address2>JI. PANYAWUNGAN KM.19</address2>
+        <country-code>ID</country-code>
+        <latitude>-6.9492334</latitude>
+        <longitude>107.7478656</longitude>
+        <inventory-list-id>GX1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseFactoryDirect">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseMinQuantity">{"products":[],"productSets":[],"categories":[{"id":"3100","quantity":200},{"id":"3200","quantity":200},{"id":"3300","quantity":200},{"id":"3400","quantity":200},{"id":"5500","quantity":200},{"id":"5600","quantity":200},{"id":"5700","quantity":200},{"id":"5800","quantity":200},{"id":"5900","quantity":200},{"id":"6000","quantity":200},{"id":"6100","quantity":200},{"id":"6200","quantity":200},{"id":"6500","quantity":200},{"id":"6600","quantity":200}],"countries":[]}</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseOrderType">GSH</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="IFG">
+        <name>Red Wing Int'l Distribution Center</name>
+        <address1>RED WING INTERNATIONAL</address1>
+        <address2>135 CANNON RIVER AVE</address2>
+        <postal-code>55066</postal-code>
+        <state-code>MN</state-code>
+        <country-code>US</country-code>
+        <latitude>44.539036</latitude>
+        <longitude>-92.53637</longitude>
+        <inventory-list-id>IFG</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseCountryDescription">United States</custom-attribute>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseStepQuantity">[{"categoryIds":["0100","0200","0300","0400","0500","0600","0700","0800"],"stepQuantityDefault":6,"stepQuantityOverRides":[{"coo":["USA","China","Cambodia","Vietnam"],"variationAttributes":[{"id":"Size","values":{"035":3,"040":3,"045":3,"050":3,"055":3,"060":3,"130":3,"135":3,"140":3,"145":3,"150":3,"155":3,"160":3,"165":3,"170":3,"175":3,"180":3,"190":3}}]},{"coo":["Italy"],"variationAttributes":[{"id":"Size","values":{"340":3,"350":3,"360":3,"365":3,"370":3,"375":3,"380":3,"470":3,"478":3,"480":3,"490":3}}]}]}]</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="NA1">
+        <name>Houston TX Distribution Center</name>
+        <address1>NORTH AMERICA WAREHOUSE</address1>
+        <address2>7256 S. SAM HOUSTON PKWY W SUITE 400</address2>
+        <postal-code>77085</postal-code>
+        <state-code>TX</state-code>
+        <country-code>US</country-code>
+        <latitude>29.621746</latitude>
+        <longitude>-95.48695</longitude>
+        <inventory-list-id>NA1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseCountryDescription">United States</custom-attribute>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="NL1">
+        <name>European NL Bonded Facility</name>
+        <address1>EUROPE BONDED - DSV SOLUTIONS B.V.</address1>
+        <address2>TRANSPORTWEG 7</address2>
+        <country-code>NL</country-code>
+        <latitude>51.9045552</latitude>
+        <longitude>4.5961657</longitude>
+        <inventory-list-id>NL1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseDivision">110</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="RW1">
+        <name>Red Wing Distribution Center</name>
+        <address1>RED WING WAREHOUSE</address1>
+        <address2>135 CANNON RIVER AVE</address2>
+        <city>RED WING</city>
+        <postal-code>55066</postal-code>
+        <state-code>MN</state-code>
+        <country-code>US</country-code>
+        <latitude>44.521909</latitude>
+        <longitude>-92.537774</longitude>
+        <inventory-list-id>RW1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseCountryDescription">United States</custom-attribute>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">-</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="SA1">
+        <name>Sapphire Finishing Mills</name>
+        <address1>SAPPHIRE FINISHING MILLS LIMITED</address1>
+        <address2>GARMENT DIVISION</address2>
+        <country-code>PK</country-code>
+        <latitude>31.382972</latitude>
+        <longitude>74.0990511</longitude>
+        <inventory-list-id>SA1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseFactoryDirect">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseMinQuantity">{"products":[],"productSets":[],"categories":[{"id":"3100","quantity":200},{"id":"3200","quantity":200},{"id":"3300","quantity":200},{"id":"3400","quantity":200},{"id":"5500","quantity":200},{"id":"5600","quantity":200},{"id":"5700","quantity":200},{"id":"5800","quantity":200},{"id":"5900","quantity":200},{"id":"6000","quantity":200},{"id":"6100","quantity":200},{"id":"6200","quantity":200},{"id":"6500","quantity":200},{"id":"6600","quantity":200}],"countries":[]}</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseOrderType">GSH</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="SL1">
+        <name>Salt Lake UT Distribution Center</name>
+        <address1>SALT LAKE WAREHOUSE</address1>
+        <address2>1841 SOUTH 5070 WEST</address2>
+        <city>Salt Lake City</city>
+        <postal-code>84104</postal-code>
+        <state-code>UT</state-code>
+        <country-code>US</country-code>
+        <latitude>40.747845</latitude>
+        <longitude>-111.9841</longitude>
+        <inventory-list-id>SL1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseCountryDescription">United States</custom-attribute>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">-</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="SM1">
+        <name>Safety Offshore</name>
+        <address1>SAFETY OFFSHORE OF MEXICO S.A.</address1>
+        <address2>CALLE 21 NO. 280-B X20</address2>
+        <country-code>MX</country-code>
+        <latitude>22.309162</latitude>
+        <longitude>-97.889765</longitude>
+        <inventory-list-id>SM1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseFactoryDirect">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseMinQuantity">{"products":[],"productSets":[],"categories":[{"id":"3100","quantity":200},{"id":"3200","quantity":200},{"id":"3300","quantity":200},{"id":"3400","quantity":200},{"id":"5500","quantity":200},{"id":"5600","quantity":200},{"id":"5700","quantity":200},{"id":"5800","quantity":200},{"id":"5900","quantity":200},{"id":"6000","quantity":200},{"id":"6100","quantity":200},{"id":"6200","quantity":200},{"id":"6500","quantity":200},{"id":"6600","quantity":200}],"countries":[]}</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseOrderType">GSH</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="SP1">
+        <name>Soundpond</name>
+        <address1>SOUNDPOND</address1>
+        <address2>NO.6 ROAD EAST, TIELING INDUSTRIAL Z</address2>
+        <country-code>CN</country-code>
+        <latitude>42.2807068</latitude>
+        <longitude>123.7623453</longitude>
+        <inventory-list-id>SP1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseFactoryDirect">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseMinQuantity">{"products":[{"id":"6309063","quantity":2000},{"id":"6309073","quantity":2000},{"id":"6319063","quantity":2000},{"id":"6319073","quantity":2000},{"id":"6518463","quantity":1000},{"id":"6518473","quantity":1000},{"id":"6518492","quantity":1000},{"id":"6518563","quantity":1000},{"id":"6518573","quantity":1000},{"id":"6518592","quantity":1000},{"id":"6518663","quantity":1000},{"id":"6518673","quantity":1000},{"id":"6518692","quantity":1000},{"id":"6518763","quantity":1000},{"id":"6518773","quantity":1000},{"id":"6518792","quantity":1000},{"id":"6518963","quantity":1000},{"id":"6518973","quantity":1000},{"id":"6518992","quantity":1000},{"id":"6519063","quantity":1000},{"id":"6519073","quantity":1000},{"id":"6519163","quantity":1000},{"id":"6519173","quantity":1000}],"productSets":[],"categories":[],"countries":[]}</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseOrderType">GSH</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="TS1">
+        <name>Shenzhen Tecron Safety</name>
+        <address1>SHENZHEN TECRON SAFETY CO. LTD.</address1>
+        <address2>2/F BLD H GUAN LONG FIRST IND. ZONE</address2>
+        <country-code>CN</country-code>
+        <latitude>22.5868069</latitude>
+        <longitude>113.945708</longitude>
+        <inventory-list-id>TS1</inventory-list-id>
+        <store-locator-enabled-flag>true</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="warehouseDivision">100</custom-attribute>
+            <custom-attribute attribute-id="warehouseFactoryDirect">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseMinQuantity">{"products":[{"id":"6901962","quantity":500},{"id":"6910062","quantity":500},{"id":"6910162","quantity":500},{"id":"6901958","quantity":500},{"id":"6901954","quantity":1000},{"id":"6901957","quantity":1000},{"id":"6910054","quantity":1000},{"id":"6910057","quantity":1000},{"id":"6910154","quantity":1000},{"id":"6910157","quantity":1000},{"id":"6910152","quantity":1000},{"id":"69104","quantity":1000},{"id":"69015","quantity":1000},{"id":"69016","quantity":1000},{"id":"69017","quantity":1000},{"id":"69085","quantity":6000},{"id":"69004","quantity":800},{"id":"69008","quantity":800},{"id":"69007","quantity":800},{"id":"69018","quantity":800},{"id":"69036","quantity":800},{"id":"69037","quantity":800},{"id":"76182","quantity":800},{"id":"69005","quantity":500},{"id":"69006","quantity":500},{"id":"65192","quantity":500},{"id":"65193","quantity":500},{"id":"65194","quantity":500}],"productSets":[],"categories":[],"countries":[]}</custom-attribute>
+            <custom-attribute attribute-id="warehouseOnlineFlag">true</custom-attribute>
+            <custom-attribute attribute-id="warehouseOrderType">GSH</custom-attribute>
+            <custom-attribute attribute-id="warehouseStepQuantity">[{"categoryIds":[],"stepQuantityDefault":null,"stepQuantityOverRides":[{"coo":[],"variationAttributes":[],"products":[]}]}]</custom-attribute>
+            <custom-attribute attribute-id="warehouseSubType">I</custom-attribute>
+            <custom-attribute attribute-id="warehouseType">20</custom-attribute>
+        </custom-attributes>
+    </store>
+
+</stores>

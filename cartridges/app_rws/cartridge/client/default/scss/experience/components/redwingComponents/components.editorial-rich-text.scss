@@ -1,0 +1,51 @@
+/* ============================================================================
+Core Editorial Rich Text Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-rich-text;
+
+.#{$ns} {
+    &__eyebrow {
+        font-size: 20px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+    }
+
+    &__heading {
+        font-size: 36px;
+    }
+    &__cta + .#{$ns}__cta {
+        margin-left: 20px;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    // Text Alignment
+    &--center {
+        .#{$ns}__content{
+            text-align: center;
+        }
+        .#{$ns}__cta {
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+    &--left {
+        text-align: left;
+    }
+    &--right {
+        text-align: right;
+    }
+
+    // Font Sizing
+    &--font-large .#{$ns}__body {
+        font-size: 20px;
+    }
+}

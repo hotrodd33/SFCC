@@ -1,0 +1,15 @@
+/* ============================================================================
+Category Description Scope (PLP)
+============================================================================ */
+
+/**
+ * Establishes a scope and styles HTML elements used in the Category SEO description field
+ */
+
+$ns: s-category-description;
+
+.#{$ns} {
+    h2 {
+        font-size: 16px;
+    }
+}

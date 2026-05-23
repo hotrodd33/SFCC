@@ -1,0 +1,196 @@
+/* ============================================================================
+    Irish Setter Global Cart
+   ============================================================================ */
+
+$ns: st-global-cart;
+
+.#{$ns} {
+    &__page-title {
+        background-color: transparent;
+        color: $black;
+        font-family: $font-family-secondary;
+        font-size: 48px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 64px;
+        }
+    }
+
+    &__cart-header {
+        border-bottom: 2px solid $silver-sand;
+        font-family: $font-family-primary;
+        justify-content: space-between;
+
+        &__continue-shopping-link {
+            font-size: 14px;
+        }
+
+        &__number-of-items {
+            color: $black;
+            font-family: $font-family-primary-bold;
+            line-height: 18px;
+            text-transform: uppercase;
+        }
+
+        &__help {
+            color: $black;
+            font-size: 14px;
+            line-height: 26px;
+        }
+    }
+
+    &__cart-empty {
+        &__title {
+            font-size: 48px;
+        }
+        .#{$ns}__container {
+            padding-top: 100px;
+
+            @include media-breakpoint-up(lg) {
+                padding-top: 162px;
+            }
+        }
+        .#{$ns}__container-inner {
+            padding-bottom: 82px;
+
+            @include media-breakpoint-up(lg) {
+                padding-bottom: 181px;
+            }
+        }
+    }
+
+    &__totals {
+        &__promo-label {
+            color: $black;
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            font-weight: normal;
+            text-transform: uppercase;
+        }
+
+        &__coupon-code-field {
+            height: 44px !important;
+
+            &.is-invalid {
+                border-color: $primary-brand-color !important;
+                &:focus {
+                    outline: 2px solid $primary-brand-color !important;
+                    box-shadow: none;
+                }
+            }
+        }
+
+        &__title-totals {
+            color: $black;
+            font-family: $font-family-primary-bold;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+
+        &__shipping-wrapper {
+            background-color: $concrete;
+        }
+
+        &__shipping,
+        &__shipping-methods-label {
+            color: $black;
+        }
+
+        &__shipping {
+            font-size: 16px;
+            line-height: 24px;
+
+            &__total.sub-total {
+                font-family: $font-family-primary-bold;
+                font-size: 18px;
+                font-weight: normal;
+            }
+        }
+
+        &__shipping-estimate {
+            border-top: 2px solid $black;
+            color: $black;
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            line-height: 24px;
+            text-transform: uppercase;
+        }
+
+        &__shipping-methods-label {
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        &__shipping-methods-wrapper {
+            &::after {
+                border-bottom: 1px solid $black;
+                border-right: 1px solid $black;
+            }
+        }
+
+        &__optional-promo {
+            &::after {
+                border-bottom: 2px solid $black;
+                border-right: 2px solid $black;
+            }
+        }
+
+        &__shipping-methods-select {
+            background: none;
+            background-color: $white;
+            border: 1px solid $abbey;
+            border-radius: 0;
+        }
+
+        &__coupon-missing-error {
+            font-size: 14px;
+        }
+
+        &__coupon-price-adjustment {
+            background-color: $black-haze;
+            border-radius: 0;
+            border: none;
+        }
+
+        &__coupon-code {
+            font-size: 16px;
+
+            &__title {
+                font-family: $font-family-primary-bold;
+                line-height: 1.63;
+                text-transform: uppercase;
+            }
+
+            &__remove-coupon {
+                color: $black;
+            }
+
+            &__coupon-applied {
+                &::after {
+                    background-color: $salad-green;
+                    border-radius: 50%;
+                }
+
+                &::before {
+                    border-left: 1px solid $white;
+                    border-bottom: 1px solid $white;
+                }
+            }
+        }
+
+        &__coupon-promotion-relationship {
+            line-height: 16px;
+            list-style-type: none;
+        }
+    }
+
+    &__recommendations {
+        margin-bottom: 10px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 30px;
+            margin-bottom: 0;
+        }
+    }
+}

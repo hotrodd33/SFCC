@@ -1,0 +1,60 @@
+/* ============================================================================
+    Core PLP Navigation
+    ============================================================================ */
+
+$ns: c-plp-navigation;
+
+.#{$ns} {
+    &__item {
+        & + & {
+            margin-left: 10px;
+
+            @include media-breakpoint-up(lg) {
+                margin-left: 20px;
+            }
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    &--scrollable {
+        position: relative;
+
+
+        .#{$ns}__inner {
+            display: flex;
+                flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            width: 100%;
+
+            @include media-breakpoint-up(tablet) {
+                overflow: hidden;
+                padding-right: 0;
+            }
+        }
+
+        .#{$ns}__item {
+            flex: 0 0 30%;
+
+            @include media-breakpoint-up(tablet) {
+                flex-basis: auto;
+                flex-shrink: 1;
+            }
+        }
+
+        .#{$ns}__scroll-button {
+            position: absolute;
+                top: 40%;
+            transform: translateY(-40%);
+
+            @include media-breakpoint-up(tablet) {
+               display: none;
+            }
+        }
+    }
+}

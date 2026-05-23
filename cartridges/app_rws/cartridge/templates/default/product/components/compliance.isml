@@ -1,0 +1,15 @@
+<isif condition="${!empty(product.compliance)}">
+    <dl class="mb-4">
+        <dt class="d-inline"><b>${Resource.msg('heading.product.compliance', 'product', null)}</b></dt>
+        <isif condition="${product.compliance}">
+            <dd class="d-inline">
+                <isloop items="${product.compliance.attributes}" var="attribute" status="loopstatus">
+                    <isif condition="${attribute.value}">
+                        ${attribute.value}
+                    </isif>
+                    <isif condition="${!loopstatus.last}">,</isif>
+                </isloop>
+            </dd>
+        </isif>
+    </dl>
+</isif>

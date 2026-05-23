@@ -1,0 +1,46 @@
+/*  ============================================================================
+    Red Wing Theme - Content Navigation
+    ============================================================================ */
+
+$ns: c-content-navigation;
+
+.#{$ns} {
+
+    &__heading {
+        font-size: 25px;
+        font-family: $font-family-secondary;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    &__folder {
+
+        &__header {
+            font-family: $font-family-primary;
+            letter-spacing: 1.5px;
+        }
+
+        &__content {
+            &-item {
+                height: auto;
+                line-height: 1.5;
+                padding-top: 5px;
+                padding-bottom: 5px;
+                padding-left: 15px;
+            }
+
+            &-item.active {
+                font-family: $font-family-primary-bold;
+            }
+
+            &-link {
+                color: $secondary-brand-color;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}

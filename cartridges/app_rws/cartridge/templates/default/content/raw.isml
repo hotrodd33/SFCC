@@ -1,0 +1,6 @@
+<iscache type="relative" hour="24"/>
+<isdecorate template="common/layout/rawPage">
+    <!-- dwMarker="content" dwContentID="${pdict.content.UUID}" -->
+        <isprint value="${pdict.content.body}" encoding="off" />
+    <!-- END_dwmarker -->
+</isdecorate>

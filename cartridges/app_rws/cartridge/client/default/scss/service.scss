@@ -1,0 +1,26 @@
+@charset "UTF-8";
+
+/**
+ * CONTENTS
+ * ============================================================================
+ *
+ * STRUCTURES
+ * Customer Service....................Customer Service Structure
+ */
+
+@import "~base/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import 'helpers/helpers.variables-global';
+
+@import '~rws/components/formFields';
+
+// Structures
+// ============================================================================
+
+@import 'structures/structures.customer-service';
+
+.c-form-element__input:checked {
+  & + .checkout-checkbox:after {
+    left: 4px;
+  }
+}

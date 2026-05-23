@@ -1,0 +1,13 @@
+<isif condition="${pdict.productSearch.productIds.length > 0 && pdict.productSearch.productSearch.productIDs.length === 0}">
+    <label for="sort-order" class="sr-only">${Resource.msg('label.sortby', 'search', null)}</label>
+    <select name="sort-order" id="sort-order" class="js-sort-order custom-select sort-order-dropdown" aria-label="${Resource.msg('label.sort.by', 'search', null)}">
+        <isloop items="${pdict.productSearch.productSort.options}" var="option">
+            <option class="${option.id}" value="${option.url}"
+                data-id="${option.id}"
+                ${pdict.productSearch.productSort.ruleId === option.id ? 'selected' : '' }
+            >
+                ${option.displayName}
+            </option>
+        </isloop>
+    </select>
+</isif>

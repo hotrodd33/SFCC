@@ -1,0 +1,12 @@
+<ul>
+    <isloop items="${pdict.productSearch.selectedFilters}" var="refinement">
+        <isif condition="${refinement.type !== 'category'}">
+            <li class="filter-value" title="${refinement.title}">
+                ${refinement.displayValue}
+                <a class="pull-right" data-href="${refinement.url}" href="${refinement.url}" aria-label="${Resource.msgf('label.remove.link', 'search', null, refinement.displayValue)}">
+                    &times;
+                </a>
+            </li>
+        </isif>
+    </isloop>
+</ul>

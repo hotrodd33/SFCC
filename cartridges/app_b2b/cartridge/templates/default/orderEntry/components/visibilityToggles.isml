@@ -1,0 +1,18 @@
+<input type="hidden" class="js-set-session-toggle" value="${URLUtils.https('OrderEntry-SetSessionToggle')}" />
+
+<iscomment>Inventory Toggle</iscomment><br/>
+<isif condition="${!isFactoryDirect}">
+    <input type="checkbox" class="c-form-element__input js-inventory-toggle-input inventory-display-toggle"
+        <isprint value="${pdict.gridToggles.showInventory ? 'checked=checked' : ''}" encoding="off">
+    />
+    <label class="c-order-entry__display-toggle__label c-form-element__label js-toggle-input js-inventory-toggle-input mr-4">
+        ${Resource.msg('inventory.toggle','quickorder',null)}
+    </label>
+</isif>
+<iscomment>Pricing Toggle</iscomment>
+    <input type="checkbox" class="c-form-element__input js-pricing-toggle-input pricing-display-toggle"
+        <isprint value="${pdict.gridToggles.showPricing ? 'checked=checked' : ''}" encoding="off">
+    />
+    <label class="c-order-entry__display-toggle__label c-form-element__label js-toggle-input js-pricing-toggle-input">
+        ${Resource.msg('pricing.toggle','quickorder',null)}
+    </label>

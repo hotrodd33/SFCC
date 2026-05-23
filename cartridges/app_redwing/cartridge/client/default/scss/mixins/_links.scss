@@ -1,0 +1,75 @@
+@import '~rws/helpers/helpers.svg-url';
+@import '~rws/helpers/helpers.svg-inline';
+
+// Simple underline link with light arrow icon
+@mixin arrow-light {
+    @include background-svg($svg-arrow-white-right);
+    background-position: 100% 50%;
+    background-repeat: no-repeat;
+    color: $white;
+    font-family: $font-family-sans-serif-secondary;
+    padding-right: 20px;
+    text-decoration: underline;
+    transition: $transition-base;
+
+    &:hover {
+        text-decoration-color: transparent;
+    }
+}
+
+// Simple underline link with dark arrow icon
+@mixin arrow-dark {
+    @include background-svg($svg-arrow-dark-right);
+    background-position: 100% 50%;
+    background-repeat: no-repeat;
+    color: $grey7;
+    font-family: $font-family-sans-serif-secondary;
+    padding-right: 20px;
+    text-decoration: underline;
+    transition: $transition-base;
+
+    &:hover {
+        text-decoration-color: transparent;
+    }
+}
+
+// Show light hover underline with fade
+@mixin hover-underline-light {
+    text-decoration: underline transparent;
+    transition: $transition-base;
+
+    &:hover {
+        color: $white;
+        text-decoration-color: $white;
+    }
+}
+
+// Show dark hover underline with fade
+@mixin hover-underline-dark {
+    text-decoration: underline transparent;
+    transition: $transition-base;
+
+    &:hover {
+        text-decoration-color: $body-color;
+    }
+}
+
+// Show no underline with fade
+@mixin hover-no-underline-dark {
+    text-decoration: underline $body-color;
+    transition: $transition-base;
+
+    &:hover {
+        text-decoration-color: transparent;
+    }
+}
+
+// Show primary (red) hover underline with fade
+@mixin hover-underline-primary {
+    text-decoration: underline transparent;
+    transition: $transition-base;
+
+    &:hover {
+        text-decoration-color: $primary;
+    }
+}

@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tax xmlns="http://www.demandware.com/xml/impex/tax/2007-02-14">
+    <tax-classes>
+        <tax-class class-id="100100">
+            <display-name>FOOTWEAR-SERVICE</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="100200">
+            <display-name>FOOTWEAR-CASUAL</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="100300">
+            <display-name>FOOTWEAR-WORK</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="100400">
+            <display-name>FOOTWEAR-SAFETY</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="100500" default="true">
+            <display-name>FOOTWEAR-LIFESTYLE</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="100600">
+            <display-name>FOOTWEAR-INDUSTRIAL RUBBER</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="100700">
+            <display-name>FOOTWEAR-HIKING</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="100800">
+            <display-name>FOOTWEAR-HUNTING</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="201800">
+            <display-name>FT ACC-INSOLES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="201900">
+            <display-name>FT ACC-CARE PRODUCTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="202000">
+            <display-name>FT ACC-REPLACE PARTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="202010">
+            <display-name>FT ACC-SHOE LACES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="202100">
+            <display-name>FT ACC-ZIPPERS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="202200">
+            <display-name>FT ACC-OVERSHOE/LINERS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="202210">
+            <display-name>FT ACC-YAK TRAX</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="202300">
+            <display-name>FT ACC-OIL REFILL</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="302700">
+            <display-name>APPAREL-SOCKS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="302800">
+            <display-name>APPAREL-BELTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="302900">
+            <display-name>APPAREL-GLOVES GENERAL</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303000">
+            <display-name>APPAREL-SLIPPERS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303100">
+            <display-name>APPAREL-SHIRTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303200">
+            <display-name>APPAREL-JACKETS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303300">
+            <display-name>APPAREL-PANTS &amp; SHORTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303400">
+            <display-name>APPAREL-COVERALLS &amp; BIBS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303500">
+            <display-name>APPAREL-CAPS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303600">
+            <display-name>APPAREL-SAFETY EQUIPMENT</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303700">
+            <display-name>APPAREL-GEAR</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="303800">
+            <display-name>APPAREL-BAGS, PURSES, WALLETS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="355500">
+            <display-name>PPE-COVERALLS &amp; BIBS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="355600">
+            <display-name>PPE-FR COVERALLS &amp; BIBS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="355700">
+            <display-name>PPE-JACKETS &amp; PARKAS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="355800">
+            <display-name>PPE-FR JACKETS &amp; PARKAS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="355900">
+            <display-name>PPE-JEANS &amp; PANTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356000">
+            <display-name>PPE-FR JEANS &amp; PANTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356100">
+            <display-name>PPE-SHIRTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356200">
+            <display-name>PPE-FR SHIRTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356300">
+            <display-name>PPE-UNDERWEAR</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356400">
+            <display-name>PPE-FR UNDERWEAR</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356500">
+            <display-name>PPE-LAB COAT</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356600">
+            <display-name>PPE-FR LAB COAT</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356700">
+            <display-name>PPE-RAINWEAR</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356800">
+            <display-name>PPE-FR RAINWEAR</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="356900">
+            <display-name>PPE-SAFETY EQUIPMENT</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357000">
+            <display-name>PPE-FR UNASSIGNED</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357100">
+            <display-name>PPE-GEAR</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357200">
+            <display-name>PPE-FR UNASSIGNED</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357300">
+            <display-name>PPE-GLOVES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357400">
+            <display-name>PPE-FR GLOVES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357500">
+            <display-name>PPE-OVERSHOES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357600">
+            <display-name>PPE-FR OVERSHOES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357700">
+            <display-name>PPE-CUSTOMIZATIONS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="357800">
+            <display-name>PPE-FR UNASSIGNED</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404200">
+            <display-name>MISC-GIFT CARD</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404300">
+            <display-name>MISC-GIFT CERTIFICATE</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404400">
+            <display-name>MISC-SHOE REPAIR PARTS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404500">
+            <display-name>MISC-SHOE REPAIR LABOR</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404600">
+            <display-name>MISC-FREIGHT</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404610">
+            <display-name>MISC-PICKUP IN STORE</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404700">
+            <display-name>MISC-MISC SERVICES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404710">
+            <display-name>MISC-PPE HEMMING</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404800">
+            <display-name>MISC-SERVICE CHARGES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="404900">
+            <display-name>MISC-TRUCK EXP REIMB</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="405000">
+            <display-name>MISC-SHOPPING BAGS</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="405100">
+            <display-name>MISC-TAXABLE OTHER</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="405200">
+            <display-name>MISC-NONTAX OTHER</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="505300">
+            <display-name>NON INV - ADV SUPPLIES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="505400">
+            <display-name>NON INV - OP SUPPLIES</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="505450">
+            <display-name>NON INV - HDR CHRG</display-name>
+            <description/>
+        </tax-class>
+    </tax-classes>
+</tax>

@@ -1,0 +1,3 @@
+<div class="c-product-tile__name pdp-link" itemprop="name" data-qa="plp-product-tile-name">
+    <span aria-level="2" class="c-product-tile__name__link" role="heading">${product.productName}</span>
+</div>

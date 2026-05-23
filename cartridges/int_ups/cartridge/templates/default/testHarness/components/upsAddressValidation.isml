@@ -1,0 +1,33 @@
+<isdecorate template="testHarness/layout">
+    <isset name="addressFields" value="${pdict.shippingForm.shippingAddress}" scope="page" />
+    <isset name="shippingModel" value="${pdict.shippingModel}" scope="page" />
+    <isset name="lineItem" value="{}" scope="page" />
+    <isset name="order" value="{}" scope="page" />
+
+    <div class="container">
+        <div class="row col">
+            <h3>
+                ${"UPS Address Validation"}
+            </h3>
+        </div>
+        <div class="row col">
+            <form name="ups-address-validation" action="${pdict.formAction}" method="get">
+                <isinclude template="checkout/shipping/shippingAddress" sf-toolkit="on" />
+                <div class="row col">
+                    <button id="submit-button" type="submit" value="submit">
+                        ${'Submit'}
+                    </button>
+                </div>
+            </form>
+        </div>
+        <isif condition="${pdict.avsResult}">
+            <div class="row col mt-4">
+                <div class="service-response alert alert-info" role="alert">
+                    <pre>${"avsResult: "}</pre>
+                    <hr/>
+                    <pre>${JSON.stringify(pdict.avsResult, null, 2)}</pre>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

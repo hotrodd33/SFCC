@@ -1,0 +1,66 @@
+/* ============================================================================
+Irish Setter Store Card
+============================================================================ */
+
+$ns: c-store-card;
+
+.#{$ns} {
+    border: 1px solid $alto;
+
+    @include media-breakpoint-up(sm) {
+        padding: 25px;
+    }
+
+    &__name {
+        font-family: $font-family-primary-bold;
+        font-size: 17px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(sm) {
+            font-size: 18px;
+        }
+    }
+    .c-drawer--store-drawer & {
+        &__link {
+            font-size: 14px;
+
+            @include media-breakpoint-up(sm) {
+                font-size: 16px;
+            }
+        }
+    }
+    &__check-other-stores-link {
+        font-size: 16px;
+    }
+    &__select-store {
+        font-size: 16px;
+    }
+    &__availability__status--green,
+    &__availability__status,
+    &__current-status {
+        font-family: $font-family-primary-bold;
+    }
+    &__current-status {
+        font-size: 14px;
+
+        @include media-breakpoint-up(sm) {
+            font-size: 16px;
+        }
+    }
+    &__details-link {
+        color: $black;
+        font-family: $font-family-primary;
+        font-size: 14px;
+    }
+    &__hours-table {
+        font-size: 14px;
+
+        @include media-breakpoint-up(sm) {
+            font-size: 16px;
+        }
+
+        li:first-of-type {
+            font-family: $font-family-primary-bold;
+        }
+    }
+}

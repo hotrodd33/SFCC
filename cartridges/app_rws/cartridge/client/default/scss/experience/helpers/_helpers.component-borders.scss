@@ -1,0 +1,21 @@
+@import "../variables";
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+.layout-border-before {
+    border-top: 1px solid $silver-chalice;
+    padding-top: 36px;
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 72px;
+    }
+}
+
+.layout-border-after {
+    border-bottom: 1px solid $silver-chalice;
+    padding-bottom: 36px;
+
+    @include media-breakpoint-up(lg) {
+        padding-bottom: 72px;
+    }
+}

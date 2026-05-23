@@ -1,0 +1,92 @@
+@import "variables";
+@import "bootstrap/scss/variables";
+@import 'helpers/helpers.variables-global';
+@import "bootstrap/scss/mixins/breakpoints";
+@import "components/formFields";
+
+.login-page {
+    margin-top: 1em;
+
+    .login-form-nav {
+        margin-bottom: 1.25em;
+
+        .nav-tabs {
+            border-bottom: none;
+
+            &--register-active {
+                .nav-item.active {
+                    order: 1;
+                }
+                .nav-item:not(.active) {
+                    order: 2;
+                }
+            }
+        }
+
+        .nav-item {
+            .nav-item-heading {
+                display: none;
+            }
+            &.active {
+                .nav-text,
+                .nav-link {
+                    display: none;
+                }
+                .nav-item-heading {
+                    display: block;
+                }
+            }
+        }
+
+        .nav-link,
+        .nav-link.active {
+            border: none;
+            color: $body-color;
+            display: inline-block;
+            font-size: 16px;
+            text-decoration: underline;
+            text-transform: none;
+        }
+
+        .tab-pane {
+            margin-top: 1em;
+        }
+    }
+
+    .login,
+    .registration {
+        margin-bottom: 24px;
+
+        .error-group {
+            display: none;
+        }
+    }
+
+    .add-to-email {
+        line-height: 1.2;
+
+        &::before {
+            flex-shrink: 0;
+            margin-right: 10px;
+        }
+    }
+}
+
+.registration-page {
+    .privacy-policy {
+        margin-top: 1rem;
+    }
+}
+
+.login-banner {
+    background-image: url('../images/account.jpg');
+    background-position-y: 40%;
+}
+
+.equal-height .card {
+    width: 100%;
+}
+
+.track-order-header {
+    font-size: 1.75rem;
+}

@@ -1,0 +1,84 @@
+#maincontent {
+    position: relative;
+}
+
+html {
+    overflow-x: hidden;  // Needed for drawer menu
+
+    @include media-breakpoint-up(sm) {
+        overflow: auto;
+    }
+}
+
+body {
+    overflow-x: hidden; // Needed for drawer menu - TODO reintroduce - needed overflow on next line for footer
+    overflow: initial;
+    right: 0;
+    text-rendering: optimizeLegibility;
+    transition: right 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @include media-breakpoint-up(xl) {
+        transition: none;
+    }
+
+    &::before {
+        background-color: rgba(42, 35, 25, 0);
+        content: "";
+        display: none;
+        height: 100%;
+        position: absolute;
+            z-index: 10000;
+        width: 100%;
+
+        @include media-breakpoint-up(xl) {
+            display: none;
+        }
+    }
+
+}
+
+
+html.is-active {
+    background-color: rgba(0, 0, 0, .9);
+
+    body {
+        background-color: white;
+        height: 100%;
+        position: relative;
+            right: 235px;
+        width: 100%;
+
+        @include media-breakpoint-up(xl) {
+            height: auto;
+            right: 0;
+        }
+
+        &::before {
+            background-color: rgba(42, 35, 25, .7);
+            display: block;
+
+            @include media-breakpoint-up(xl) {
+                display: none;
+            }
+        }
+    }
+}
+
+html.is-menu-active,
+html.is-site-search-active {
+    height: 100%;
+    overflow: hidden;
+
+    @include media-breakpoint-up(lg) {
+        height: auto;
+        overflow: visible;
+    }
+}
+
+b, strong, .font-weight-bold {
+    font-family: $font-family-sans-serif-secondary;
+    font-weight: normal;
+}
+

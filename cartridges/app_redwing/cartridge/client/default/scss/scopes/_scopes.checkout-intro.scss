@@ -1,0 +1,17 @@
+ /* ============================================================================
+Red Wing - Scope Checkout Intro
+============================================================================ */
+
+$ns: s-checkout-intro;
+
+.#{$ns} {
+    .content-asset {
+        p, button {
+            font-size: .875rem;
+        }
+        a, button {
+            font-family: $font-family-sans-serif-secondary;
+        }
+    }
+}
+

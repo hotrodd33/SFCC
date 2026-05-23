@@ -1,0 +1,182 @@
+@charset "UTF-8";
+@import "variables";
+
+.applied-promotion-discount {
+    font-family: $font-family-sans-serif-secondary;
+}
+
+.cart-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100px;
+
+    @include media-breakpoint-up(sm) {
+        min-height: 200px;
+    }
+
+    @include media-breakpoint-up(lg) {
+        max-width: 1440px;
+        min-height: 468px;
+    }
+}
+
+.coupon-applied,
+.applied-promotion-discount {
+    color: #417505;
+}
+
+.coupon-error {
+    color: $primary;
+    font-size: .75rem;
+}
+
+.coupon-missing-error {
+    display: none;
+}
+
+.coupon-not-applied {
+    color: $black;
+}
+
+.coupon-price-adjustment {
+    margin-bottom: 20px;
+}
+
+.coupon-promotion-relationship {
+    font-size: 16px;
+    padding-left: 0;
+}
+
+.coupons-and-promos {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.coupon-to-remove {
+    font-size: 1.125rem;
+    margin-bottom: 0;
+}
+
+.custom-select {
+    height: 35px;
+    min-width: 65px;
+}
+
+.grand-total,
+.shipping-cost,
+.shipping-discount-total,
+.sub-total,
+.tax-total {
+    font-family: $font-family-sans-serif-secondary;
+    font-size: 1.125rem;
+}
+
+.item-image {
+    height: auto;
+    margin-right: 20px;
+    width: 166px;
+
+    @include media-breakpoint-up(lg) {
+        width: 216px;
+    }
+}
+
+.line-item-name {
+    font-family: $font-family-sans-serif-secondary;
+    font-size: 1.125rem;
+
+    @include media-breakpoint-up(lg) {
+        font-size: 1.75rem;
+    }
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.line-item-price-info {
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.number-of-items {
+    margin-top: 2px;
+
+    @include media-breakpoint-up(md) {
+        margin-top: 0;
+    }
+}
+
+.optional-promo {
+    color: $black;
+    margin-bottom: 0;
+}
+
+.order-discount {
+    color: $body-color;
+}
+
+.order-discount-total {
+    color: $success;
+}
+
+.product-info {
+    border-top: 1px solid #d8d8d8;
+    border-radius: 0;
+    margin-bottom: 0;
+    margin-top: 0;
+    padding: 20px 0;
+
+    .strike-through,
+    .pricing,
+    .strike-through + .sales {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+
+        @include media-breakpoint-up(md) {
+            line-height: 1.5;
+        }
+    }
+
+    .strike-through + .pricing {
+        color: $primary;
+    }
+
+    .price {
+        display: block;
+    }
+
+    .pricing {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    .remove-btn {
+        color: $black;
+        font-size: 16px;
+        position: static;
+    }
+
+    .remove-btn-lg {
+        bottom: auto;
+    }
+}
+
+.quantity-form {
+    margin-top: 0;
+}
+
+.quantity {
+    width: auto;
+}
+
+.quantity-label {
+    color: $grey4;
+    font-size: .875rem;
+    text-transform: none;
+}
+
+.shipping-discount {
+    color: $body-color;
+}

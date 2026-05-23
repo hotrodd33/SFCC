@@ -1,0 +1,122 @@
+// Top corner square accents
+@mixin square-accents-top-grey {
+    position: relative;
+
+    &::before {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            top: 0;
+            left: 0;
+        width: 8px;
+    }
+
+    &::after {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            top: 0;
+            right: 0;
+        width: 8px;
+    }
+}
+
+// Bottom corner square accents
+@mixin square-accents-bottom-grey {
+    position: relative;
+
+    &::before {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            bottom: 0;
+            left: 0;
+        width: 8px;
+    }
+
+    &::after {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            bottom: 0;
+            right: 0;
+        width: 8px;
+    }
+}
+
+@mixin square-accents-top-short {
+    position: relative;
+
+    &::before {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            top: 0;
+            left: 0;
+        width: 8px;
+    }
+
+    &::after {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            top: 0;
+            right: 0;
+        width: 8px;
+    }
+}
+
+@mixin square-accents-bottom-short {
+    position: relative;
+
+    &::before {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            bottom: 0;
+            left: 0;
+        width: 8px;
+    }
+
+    &::after {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            bottom: 0;
+            right: 0;
+        width: 8px;
+    }
+}
+
+// For when we have black backgrounds and the squares need to be pushed off the left edge
+@mixin square-accents-offset-x {
+    &::before {
+        left: 20px;
+    }
+    &::after {
+        right: 20px;
+    }
+}
+
+
+
+
+
+
+

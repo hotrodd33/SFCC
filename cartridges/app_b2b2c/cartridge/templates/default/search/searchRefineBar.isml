@@ -1,0 +1,66 @@
+<isinclude template="components/modules"/>
+
+<div class="c-refinements col-12">
+    <!--- Close button --->
+    <div class="c-refinements__filter-header filter-header">
+        <div class="c-refinements__filter-header__header-bar header-bar d-md-none clearfix">
+            <button class="c-refinements__filter-header__close close pull-right">
+                <span>${Resource.msg('button.close', 'search', null)}</span>
+                <issvg classname="c-icon-close-dark pull-right" name="svg-close-dark" />
+            </button>
+        </div>
+    </div>
+
+    <isif condition="${!pdict.galleryPage}">
+        <isloop items="${pdict.productSearch.refinements}" var="refinement" status="loopState">
+            <isif condition="${refinement.isCategoryRefinement && pdict.productSearch.category && pdict.productSearch.category.isFamily}">
+                <iscomment>Don't show anything for categories when listing a family</iscomment>
+                <iselseif condition="${refinement.isCategoryRefinement && !pdict.galleryPage}">
+                    <!--- CATEGORY REFINEMENTS --->
+                    <div class="c-refinements__attribute--category">
+                        <isset name="categories" value="${refinement.values}" scope="page" />
+                        <isinclude template="search/refinements/categories" />
+                    </div>
+                <iselse>
+            </isif>
+        </isloop>
+    </isif>
+
+    <isif condition="${pdict.productSearch.productIds.length > 0 && pdict.productSearch.refinements.length > 0}">
+        <div class="c-refinements__remove-filters row">
+            <div class="col-12 col-sm-6 col-md-12">
+                <button class="c-button c-refinements__reset-button c-button--full-width reset" data-href="${pdict.productSearch.resetLink}" data-href="${pdict.productSearch.resetLink}">
+                    ${Resource.msg('link.reset', 'search', null)}
+                </button>
+            </div>
+        </div>
+    </isif>
+
+    <div class="refinements">
+        <isloop items="${pdict.productSearch.refinements}" var="refinement" status="loopState">
+                <isif condition="${loopState.index === 0}">
+                    <h2 class="c-refinements__attributes-header hidden-sm-down">
+                        ${Resource.msg('label.header.filters', 'search', null)}
+                    </h2>
+                </isif>
+                <isif condition="${refinement.displayName.toLowerCase().replace(/ /g, '-') !== 'byprogramid'}">
+                    <div class="c-refinements__attribute c-refinements__attribute--${refinement.displayName.toLowerCase().replace(/ /g, '-')} card collapsible-xl refinement refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}${refinement.isActive ? ' active' : ''}">
+                        <button class="c-refinements__attribute__header card-header" aria-expanded="true" aria-controls="refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}">
+                            ${refinement.displayName}
+                        </button>
+                        <div class="c-refinements__attribute__options card-body" id="refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}" aria-label="${Resource.msg('label.aria.refineby', 'search', null)}  ${refinement.displayName}">
+                            <!--- ATTRIBUTE REFINEMENTS --->
+                            <isif condition="${refinement.isAttributeRefinement}">
+                                <isinclude template="search/refinements/attributes" />
+                            </isif>
+                            <!--- PRICE REFINEMENTS --->
+                            <isif condition="${refinement.isPriceRefinement}">
+                                <isinclude template="search/refinements/prices" />
+                            </isif>
+                        </div>
+                    </div>
+                </isif>
+        </isloop>
+    </div>
+
+</div>

@@ -1,0 +1,77 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/modules"/>
+<isloop items="${pdict.totals.discounts}" var="discount">
+    <isif condition="${discount.type === 'coupon'}">
+        <div class="st-global-cart__totals__coupon-price-adjustment coupon-price-adjustment coupon-uuid-${discount.UUID}"
+             data-uuid="${discount.UUID}">
+            <div class="st-global-cart__totals__coupon-code coupon-code row">
+                <isif condition="${isRedWing}">
+                    <div class="col-12">
+                        <div class="border border-success d-flex align-items-center w-100">
+                            <div class="px-3">
+                                <issvg classname="c-icon-checkmark-green-sm" name="svg-checkmark-unfilled" />
+                            </div>
+                            <div>
+                                <div class="st-global-cart__totals__coupon-code__title d-block h6">${discount.couponCode}</div>
+                                <isloop items="${discount.relationship}" var="relatedPromotion">
+                                    <isif condition="${!empty(relatedPromotion.callOutMsg)}">
+                                        <div class="st-global-cart__totals__coupon-promotion-relationship__item">${relatedPromotion.callOutMsg}</div>
+                                    </isif>
+                                    <iscomment>Only want to display one of the same message for each promo</iscomment>
+                                    <isbreak/>
+                                </isloop>
+                            </div>
+                            <div class="ml-auto px-3 text-right">
+                                 <isif condition="${discount.applied}">
+                                    <button type="button" class="st-global-cart__totals__coupon-code__remove-coupon float-right js-remove-coupon"
+                                            data-code="${discount.couponCode}"
+                                            aria-label="${Resource.msgf('text.remove.coupon','cart', null, discount.couponCode)}"
+                                            data-toggle="modal"
+                                            data-target="#removeCouponModal"
+                                            data-uuid="${discount.UUID}">
+                                    </button>
+                                <iselse/>
+                                    <span class="st-global-cart__totals__coupon-code__coupon-not-applied float-right coupon-not-applied">${Resource.msg('msg.coupon.not.applied','cart',null)}</span>
+                                </isif>
+                            </div>
+                        </div>
+                    </div>
+                <iselse/>
+                    <div class="col-6 col-xl-7">
+                        <div class="st-global-cart__totals__coupon-code__title">${discount.couponCode}</div>
+                        <ul class="st-global-cart__totals__coupon-promotion-relationship coupon-promotion-relationship">
+                            <isloop items="${discount.relationship}" var="relatedPromotion">
+                                <isif condition="${!empty(relatedPromotion.callOutMsg)}">
+                                    <li class="st-global-cart__totals__coupon-promotion-relationship__item">${relatedPromotion.callOutMsg}</li>
+                                </isif>
+                                <iscomment>Only want to display one of the same message for each promo</iscomment>
+                                <isbreak/>
+                            </isloop>
+                        </ul>
+                    </div>
+                    <div class="st-global-cart__totals__coupon-code__status col-6 col-xl-5">
+                        <button type="button" class="st-global-cart__totals__coupon-code__remove-coupon float-right${isB2B ? ' remove-coupon' : ' js-remove-coupon'}"
+                                data-code="${discount.couponCode}"
+                                aria-label="${Resource.msgf('text.remove.coupon','cart', null, discount.couponCode)}"
+                                data-toggle="modal"
+                                data-target="#removeCouponModal"
+                                data-uuid="${discount.UUID}">
+                        </button>
+                        <isif condition="${discount.applied}">
+                            <span class="st-global-cart__totals__coupon-code__coupon-applied float-right coupon-applied">${Resource.msg('msg.coupon.applied','cart',null)}</span>
+                        <iselse/>
+                            <span class="st-global-cart__totals__coupon-code__coupon-not-applied float-right coupon-not-applied">${Resource.msg('msg.coupon.not.applied','cart',null)}</span>
+                        </isif>
+                    </div>
+                </isif>
+            </div>
+        </div>
+    <iselse/>
+        <div class="st-global-cart__totals__promotion-information promotion-information${isRedWing ? ' d-flex justify-content-between' : ''}">
+            <span class="promotion-name">${discount.lineItemText}</span>
+            <isif condition="${discount.promotionClass !== 'SHIPPING' || discount.discountType !== 'FREE'}">
+                <span class="applied-promotion-discount">${discount.price}</span>
+            </isif>
+        </div>
+    </isif>
+</isloop>

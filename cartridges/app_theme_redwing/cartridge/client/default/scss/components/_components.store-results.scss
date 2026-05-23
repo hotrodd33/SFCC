@@ -1,0 +1,12 @@
+/* ============================================================================
+Red Wing Theme Store Results Component
+============================================================================ */
+
+$ns: c-store-results;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-secondary;
+        font-size: 28px;
+    }
+}

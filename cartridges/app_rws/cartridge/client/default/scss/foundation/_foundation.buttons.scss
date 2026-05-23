@@ -1,0 +1,32 @@
+/* ============================================================================
+   Buttons
+   ============================================================================ */
+
+/*
+---
+name: FoundationalButton
+category: Buttons
+---
+
+Button minimal styles to reset browser defaults to align with site.
+```types.html
+<button id="jakesbutton">Hello World</button>
+```
+```types.js
+$('#jakesbutton').click(function() {
+    console.log("bob");
+});
+```
+```somesvg:/app_rws/cartridge/client/default/svg/search.svg
+```
+*/
+
+ $button-text-color: #FFF !default;
+
+ button {
+     border: 0;
+     color: $button-text-color;
+     font-family: $font-family-primary;
+     font-weight: 300;
+ }
+

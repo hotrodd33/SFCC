@@ -1,0 +1,172 @@
+/* ============================================================================
+    Red Wing - Search Suggestions
+    ============================================================================ */
+
+$ns: c-search-suggestions;
+
+.#{$ns} {
+    background-color: $white;
+    padding: 20px 0 250px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: start;
+    position: relative;
+        top: 0 !important; // Needed since we use the base search.js which will create a 120px gap that we don't want
+    width: 100%;
+
+
+    @include media-breakpoint-up(lg) {
+        min-height: 18rem;
+        padding: 40px 20px;
+
+        &::after {
+             width: calc(100vw - 40px);
+        }
+    }
+
+    &__wrapper {
+        background-color: $white;
+
+        &::after {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            content: '';
+            display: block;
+            height: 2px;
+            position: absolute;
+                bottom: 0;
+                left: 50%;
+                z-index: 150;
+            transform: translateX(-50%);
+            width: calc(100vw - 15px);
+        }
+
+        @include media-breakpoint-up(lg) {
+            min-height: 18rem;
+            position: absolute;
+                left: 50%;
+                z-index: 150;
+            transform: translateX(-50%);
+            width: calc(100vw - 15px);
+        }
+    }
+
+    &__section {
+        & + & {
+            margin-top: 20px;
+
+            @include media-breakpoint-up(lg) {
+                margin-top: 40px;
+            }
+        }
+
+        &--product-card {
+             @include media-breakpoint-up(lg) {
+                margin-left: 100px;
+                position: absolute;
+                    left: 268px;
+            }
+            .#{$ns}__items {
+                gap: 20px;
+            }
+            .#{$ns}__item {
+                flex-basis: 50%;
+                flex-shrink: 0;
+                max-width: 150px;
+
+                @include media-breakpoint-up(lg) {
+                    flex-basis: 150px;
+                }
+
+                + .#{$ns}__item {
+                    margin-top: 0;
+                }
+
+                .#{$ns}__name {
+                    font-size: .875rem;
+                    margin-top: 10px;
+                }
+            }
+        }
+        &--top-suggestions {
+            @include media-breakpoint-up(lg) {
+                max-width: 250px;
+            }
+        }
+        &--see-all {
+            @include media-breakpoint-up(lg) {
+                max-width: 250px;
+                order: 3;
+            }
+        }
+        &--content {
+            @include media-breakpoint-up(lg) {
+                max-width: 250px;
+                order: 2;
+            }
+        }
+    }
+
+    &__item {
+        & + & {
+            margin-top: 10px;
+        }
+    }
+
+    &__image {
+        display: block;
+        height: 150px;
+        width: 150px;
+    }
+
+    &__heading {
+        color: $grey4;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        text-transform: uppercase;
+    }
+
+    &__name {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+        line-height: 1;
+        margin-bottom: 0;
+    }
+
+    &__style {
+        color: $grey4;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+
+    &__price {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        margin-top: 10px;
+    }
+
+    &__link {
+        @include hover-underline-dark;
+    }
+
+    &__description {
+        color: $grey4;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+
+        @include media-breakpoint-up(lg) {
+            text-wrap: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    &__items {
+        margin-top: 20px;
+        padding-top: 0;
+    }
+
+    &__see-results-btn {
+        @include arrow-dark;
+    }
+}

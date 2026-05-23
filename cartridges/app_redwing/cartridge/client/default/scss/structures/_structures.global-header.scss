@@ -1,0 +1,289 @@
+/* ============================================================================
+Red Wing Global Header
+============================================================================ */
+
+$ns: st-global-header;
+
+.#{$ns} {
+    display: flex;
+    flex-direction: column;
+
+    .is-site-search-active & {
+        .c-icon-search,
+        .#{$ns}__search-icon {
+            display: none;
+        }
+
+        @include media-breakpoint-up(lg) {
+            padding-bottom: 0;
+        }
+    }
+
+    &__wrapper {
+        display: flex;
+            flex-direction: column;
+    }
+
+    &__banner {
+        order: 3;
+    }
+
+    &__top {
+        background-color: $body-color;
+
+        @include media-breakpoint-up(lg) {
+            .header-is-sticky & {
+                visibility: hidden;
+            }
+        }
+    }
+
+    &__brand-navigation {
+        position: relative;
+        z-index: 2;
+    }
+
+    &__bottom {
+        background-color: $white;
+        border-bottom: 1px solid $grey3;
+        order: 1;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 100%;
+        z-index: 10;
+
+        .is-sticky & {
+            z-index: 11;
+        }
+
+        .modal-open &,
+        .is-menu-active & {
+            z-index: 1040;
+        }
+
+        @include media-breakpoint-up(lg) {
+            order: unset;
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+            z-index: unset;
+
+            &.is-sticky {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                z-index: 1040 !important;
+                width: 100%;
+            }
+
+            .modal-open & {
+                z-index: unset;
+            }
+        }
+    }
+
+    &__bottom-secondary {
+        background-color: $white;
+        border-bottom: 1px solid $grey3;
+        color: $grey4;
+        cursor: pointer;
+        font-size: .875rem;
+        line-height: 1;
+        opacity: 0;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        pointer-events: none;
+        position: fixed;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        transform: translateY(-100%);
+        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+
+        &.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        &.hidden {
+            display: none;
+        }
+
+        &__product-name {
+            color: $black;
+            font-family: $font-family-sans-serif-secondary;
+            font-size: .875rem;
+            letter-spacing: unset;
+        }
+
+        .is-site-search-active & {
+            display: none !important;
+        }
+
+        .modal-open & {
+            z-index: 1039;
+        }
+    }
+
+    &:has(.c-navigation-global__item:hover) {
+        .st-global-header__bottom-secondary {
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+    }
+
+    &__logo-container {
+        position: absolute;
+        left: 50%;
+        top: auto;
+        transform: translateX(-50%);
+
+        @include media-breakpoint-up(lg) {
+            position: static;
+            transform: none;
+        }
+    }
+
+    &__logo {
+        height: 35.7px;
+        width: 53.6px;
+
+        @include media-breakpoint-up(lg) {
+            height: 33.7px;
+            width: 50.6px;
+        }
+    }
+
+    &__inner {
+        align-items: center;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    &__right {
+        margin-right: 5px;
+    }
+
+    &__search {
+        background-color: $white;
+        left: 50%;
+        top: 65px;
+        transform: translateX(-50%);
+        z-index: 100;
+
+        @include media-breakpoint-up(lg) {
+            top: 75px;
+        }
+
+        .is-site-search-active & {
+           width: 100vw;
+
+            @include media-breakpoint-up(lg) {
+                width: calc(100vw - 15px);
+            }
+        }
+    }
+
+    &__search-close {
+        align-items: center;
+        display: none;
+        height: 20px;
+        position: relative;
+        width: 20px;
+
+        &::before {
+            bottom: auto;
+            top: auto;
+        }
+
+        &::after {
+            top: auto;
+            transform: rotate(45deg);
+        }
+
+        &__bar,
+        &::before,
+        &::after {
+            border-radius: 5px;
+            display: block;
+            height: 2px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        &::before,
+        &::after {
+            background-color: $black;
+            content: '';
+            position: absolute;
+            left: 0;
+            transition: .25s transform;
+        }
+
+        &::before {
+            transform: rotate(-45deg);
+        }
+
+        &::after {
+            transform: rotate(45deg);
+        }
+
+        &__bar {
+            transition: .2s opacity;
+        }
+
+        .is-site-search-active & {
+            display: flex;
+
+            &__bar {
+                display: none;
+            }
+
+            .c-icon-search,
+            .#{$ns}__search-icon {
+                display: none;
+            }
+        }
+    }
+
+    &__navigation-primary {
+        background: $white;
+        border-top: 1px solid $border-color;
+        padding: 20px;
+
+        @include media-breakpoint-up(lg) {
+            background: transparent;
+            border-top: none;
+            padding: 0;
+        }
+    }
+
+    &__utility-navigation {
+        align-items: flex-end;
+        margin-bottom: 0;
+
+        &__item {
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns}--minimal {
+    border-bottom: 1px solid $border-color;
+    padding-top: 20px;
+    padding-bottom: 20px;
+
+    .#{$ns}__logo {
+        width: 50px;
+    }
+}

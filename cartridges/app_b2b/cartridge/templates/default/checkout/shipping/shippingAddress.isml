@@ -1,0 +1,184 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<isset name="addressFields" value="${pdict.forms.shippingForm.shippingAddress.addressFields}" scope="page"/>
+<isif condition="${shippingModel.shippingAddress}">
+    <isset name="shippingAddress" value="${shippingModel.shippingAddress}" scope="page" />
+<iselse/>
+    <isset name="shippingAddress" value="${{}}" scope="page" />
+</isif>
+
+<h3 class="st-global-checkout__legend">${Resource.msg('shipping.address','checkout',null)}</h3>
+
+<isif condition="${currentSite.getCustomPreferenceValue('enableShipmentType') && !pdict.isInternational}">
+    <isinclude template="checkout/shipping/shippingAddressType" />
+</isif>
+
+<div class="row">
+    <div class="col-sm-6">
+        <div class="form-group c-form-row required ${addressFields.firstName.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingFirstName${lineItem ? lineItem.UUID : 'default'}"  >
+                <isif condition="${!pdict.isInternational}">
+                    ${Resource.msg('field.shipping.address.first.name','address',null)}
+                <iselse/>
+                    ${Resource.msg('field.shipping.address.company.name','address',null)}
+                </isif>
+                <span class="required-indicator">*</span>
+            </label>
+            <input autofocus type="text" class="form-control shippingFirstName" id="shippingFirstName${lineItem ? lineItem.UUID : 'default'}" required aria-required="true" aria-describedby="${lineItem ? lineItem.UUID : 'default'}FirstName"
+                value="${shippingAddress.firstName||''}" <isprint value="${addressFields.firstName.attributes}" encoding="off"/>
+                autocomplete="shipping given-name" >
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}FirstName"><isprint value="${addressFields.firstName.error}" /></div>
+        </div>
+    </div>
+    <div class="col-sm-6">
+        <div class="form-group c-form-row required ${addressFields.lastName.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingLastName${lineItem ? lineItem.UUID : 'default'}">
+                <isif condition="${!pdict.isInternational}">
+                    ${Resource.msg('field.shipping.address.last.name','address',null)}
+                <iselse/>
+                    ${Resource.msg('field.shipping.address.attn','address',null)}
+                </isif>
+                <span class="required-indicator">*</span>
+            </label>
+            <input type="text" class="form-control shippingLastName" id="shippingLastName${lineItem ? lineItem.UUID : 'default'}" required aria-required="true" aria-describedby="${lineItem ? lineItem.UUID : 'default'}LastName"
+                value="${shippingAddress.lastName||''}" <isprint value="${addressFields.lastName.attributes}" encoding="off"/>
+                autocomplete="shipping family-name">
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}LastName"><isprint value="${addressFields.lastName.error}" ></div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="form-group c-form-row required ${addressFields.address1.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingAddressOne${lineItem ? lineItem.UUID : 'default'}">
+                ${Resource.msg('field.shipping.address.one','address',null)}
+                <span class="required-indicator">*</span>
+            </label>
+            <input type="text" class="form-control shippingAddressOne" id="shippingAddressOne${lineItem ? lineItem.UUID : 'default'}" required aria-required="true" aria-describedby="instructions ${lineItem ? lineItem.UUID : 'default'}AddressLine1"
+                value="${shippingAddress.address1||''}" <isprint value="${addressFields.address1.attributes}" encoding="off"/>
+                autocomplete="shipping address-line1">
+            <div id="instructions" class="d-none">${Resource.msg('assistive.autocomplete.instructions','forms',null)}</div>
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}AddressLine1"><isprint value="${addressFields.address1.error}" ></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="form-group c-form-row ${addressFields.address2.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">
+                ${Resource.msg('field.shipping.address.two','address',null)}
+            </label>
+            <input type="text" class="form-control shippingAddressTwo" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
+                value="${shippingAddress.address2||''}" <isprint value="${addressFields.address2.attributes}" encoding="off"/>
+                autocomplete="shipping address-line2">
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}AddressLine2"><isprint value="${addressFields.address2.error}" ></div>
+        </div>
+    </div>
+</div>
+
+<!--- make drop down--->
+<div class="row">
+    <div class="col-sm-6">
+        <div class="form-group c-form-row required ${addressFields.city.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingAddressCity${lineItem ? lineItem.UUID : 'default'}">
+                ${Resource.msg('field.shipping.address.city','address',null)}
+                <span class="required-indicator">*</span>
+            </label>
+            <input type="text" class="form-control shippingAddressCity" id="shippingAddressCity${lineItem ? lineItem.UUID : 'default'}" required aria-required="true" aria-describedby="${lineItem ? lineItem.UUID : 'default'}City"
+                value="${shippingAddress.city||''}" <isprint value="${addressFields.city.attributes}" encoding="off"/>
+                autocomplete="shipping address-level2">
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}City"><isprint value="${addressFields.city.error}"><isprint value="${addressFields.city.error}" ></div>
+        </div>
+    </div>
+
+    <iscomment>
+        Customization: Country code is a hidden input instead of <select>
+    </iscomment>
+    <isif condition="${!pdict.isInternational}">
+        <input class="form-control shippingCountry custom-select d-none" id="shippingCountry" type="hidden"
+            <isprint value=${addressFields.country.attributes} encoding="off"/> value="${(!empty(shippingAddress.countryCode) && !empty(shippingAddress.countryCode.value)) ? shippingAddress.countryCode.value : 'US'}" />
+    <iselse/>
+        <div class="col-sm-6">
+            <div class="form-group
+                ${addressFields.countries.countryCode.mandatory === true ? 'required' : ''}
+                ${addressFields.countries.countryCode.htmlName}">
+
+                <label class="c-form-row__label form-control-label" for="shippingCountry">
+                    ${Resource.msg('field.shipping.address.country','address',null)}
+                    <isif condition="${addressFields.countries.countryCode.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+
+                <isloop items=${addressFields.countries.countryCode.options} var="country">
+                    <isif condition="${shippingAddress.countryCode && shippingAddress.countryCode.value === country.id}">
+                        <iscomment>
+                            The checkout shipping service cannot pull the value from a disabled input so there is a hidden input that holds the value
+                        </iscomment>
+                        <input id="${country.id}" type="hidden" id="shippingCountry${lineItem ? lineItem.UUID : 'default'}"
+                            <isprint value=${addressFields.country.attributes} encoding="off"/> value="${country.htmlValue}" />
+                        <input id="shippingCountry" class="form-control shippingCountry" type="text" value="${country.htmlValue}" disabled />
+                    </isif>
+                </isloop>
+                <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}Country"><isprint value="${addressFields.countries.countryCode.error}" /></div>
+            </div>
+        </div>
+    </isif>
+
+
+    <isif condition="${!pdict.isInternational}">
+        <div class="col-sm-6">
+            <div class="form-group c-form-row required ${addressFields.states.stateCode.htmlName}">
+                <label class="c-form-row__label form-control-label" for="shippingState${lineItem ? lineItem.UUID : 'default'}">
+                    ${Resource.msg('field.shipping.address.state','address',null)}
+                    <span class="required-indicator">*</span>
+                </label>
+                <select class="form-control shippingState custom-select" required aria-required="true" id="shippingState${lineItem ? lineItem.UUID : 'default'}"
+                    <isprint value=${addressFields.states.stateCode.attributes} encoding="off"/>
+                    autocomplete="shipping address-level1"
+                    aria-describedby="${lineItem ? lineItem.UUID : 'default'}State">
+                    <isif condition="${shippingAddress.countryCode.value === 'US'}">
+                        <isloop items=${addressFields.states.stateCode.options} var="state">
+                            <option id="${state.id}" value="${state.htmlValue}" ${state.id===shippingAddress.stateCode ? 'selected' : ''}>${state.label || ' '}</option>
+                        </isloop>
+                    <iselseif condition="${!empty(shippingAddress.stateCode)}"/>
+                        <option id="${shippingAddress.stateCode}" value="${shippingAddress.stateCode}" ${'selected'}>${shippingAddress.stateCode}</option>
+                    </isif>
+                </select>
+                <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}State"><isprint value="${addressFields.states.stateCode.error}" ></div>
+            </div>
+        </div>
+    </isif>
+
+    <div class="col-sm-6">
+        <div class="form-group <isif condition="${!pdict.isInternational}">required</isif> ${addressFields.postalCode.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingZipCode${lineItem ? lineItem.UUID : 'default'}">
+                ${Resource.msg('field.shipping.address.zip.code','address',null)}
+                <isif condition="${!pdict.isInternational}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <input type="text" class="form-control shippingZipCode" id="shippingZipCode${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}ZipCode shipping-postal-ex"
+                value="${shippingAddress.postalCode||''}" <isprint value="${addressFields.postalCode.attributes}" encoding="off"/>
+                autocomplete="shipping postal-code">
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}ZipCode"><isprint value="${addressFields.postalCode.error}" ></div>
+            <span class="c-form-row__caption" id="shipping-postal-ex">${Resource.msg('example.postalcode','forms',null)}</span>
+        </div>
+    </div>
+    <div class="col-sm-6">
+        <div class="form-group c-form-row required ${addressFields.phone.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}">
+                ${Resource.msg('field.shipping.address.phone','address',null)}
+                <span class="required-indicator">*</span>
+            </label>
+            <input type="tel" class="form-control shippingPhoneNumber" id="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}" required aria-required="true" aria-describedby="${lineItem ? lineItem.UUID : 'default'}TelephoneNumber shipping-phone-ex"
+                value="${shippingAddress.phone||''}" <isprint value="${addressFields.phone.attributes}" encoding="off"/>
+                   autocomplete="shipping tel">
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}TelephoneNumber"><isprint value="${addressFields.phone.error}" ></div>
+            <span class="c-form-row__caption shipping-phone-number-caption" id="shipping-phone-ex">${Resource.msg('example.phone','forms',null)}</span>
+        </div>
+    </div>
+</div>

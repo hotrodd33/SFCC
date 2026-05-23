@@ -1,0 +1,27 @@
+/**
+ * Initialize HTTP and SFTP services for int_bazaarvoice
+ */
+
+var Site = require('dw/system/Site');
+var LocalServiceRegistry = require('dw/svc/LocalServiceRegistry');
+
+function get(request) {
+	return LocalServiceRegistry.createService(request, {
+		createRequest: function(svc, args){
+			if (svc.configuration.serviceType ===  'HTTP') {
+				svc.setRequestMethod('GET');
+			}
+			return svc;
+		},
+		parseResponse: function(svc, result) {
+			return result;
+		},
+		filterLogMessage: function (message) {
+			return message;
+		}
+	});
+}
+
+module.exports = {
+    get: get
+};

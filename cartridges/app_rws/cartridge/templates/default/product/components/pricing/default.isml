@@ -1,0 +1,57 @@
+<isset name="finalOrigPrice" value="${price}" scope="page" />
+
+<isif condition="${!empty(finalOrigPrice.list)}">
+    <isset name="price" value="${finalOrigPrice.list}" scope="page" />
+    <div class="c-product-price__strike-through c-card-product-info__price__strike-through list strike-through" data-qa="product-unit-price-adjusted">
+        <meta itemprop="priceCurrency" content="${price.currency}" />
+        <span class="value" itemprop="price" content="${price.decimalPrice}">
+            <span class="sr-only"> ${Resource.msg('label.product.original.price', 'product', null)}</span>
+            <isinclude template="/product/components/pricing/formatted" />
+        </span>
+    </div>
+</isif>
+
+<isset name="price" value="${finalOrigPrice && finalOrigPrice.sales}" scope="page" />
+
+<isif condition="${!empty(price)}">
+    <div class="c-product-price__sales c-card-product-info__price__sales pricing" data-qa="product-unit-price">
+        <meta itemprop="priceCurrency" content="${price.currency}" />
+        <isset name="contextProduct" value="${null}" scope="page" />
+        <isif condition="${typeof product !== 'undefined'}">
+            <isset name="contextProduct" value="${product}" scope="page" />
+        <iselseif condition="${typeof lineItem !== 'undefined'}"/>
+            <isset name="contextProduct" value="${lineItem}" scope="page" />
+        </isif>
+        <isset name="isWorkAuthConClassification" value="${!empty(contextProduct) ? contextProduct.isWorkAuthConClassification : false}" scope="page" />
+
+        <isif condition="${isWorkAuthConClassification || ((!empty(price.decimalPrice) && !empty(price.originalPrice)) && price.decimalPrice !== price.originalPrice)}">
+            <div class="c-product-price--program">
+                <div class="c-product-price--program__column">
+                    <div class="c-product-price--program__label">
+                        ${Resource.msg('product.price.label.msrp', 'product', null)}
+                    </div>
+                    ${price.formattedOriginalPrice}
+                </div>
+                <div class="c-product-price--program__column">
+                    <div class="c-product-price--program__label">
+                        ${Resource.msg('product.price.label.yourprice', 'product', null)}
+                    </div>
+                    ${price.formatted}
+                </div>
+            </div>
+        <iselse/>
+        <span class="sr-only"> ${Resource.msg('label.product.current.price', 'product', null)}</span>
+        <isif condition="${isLowPrice == 'range-low'}">
+            <span class="value" itemprop="lowprice" content="${price.decimalPrice}">
+        </isif>
+        <isif condition="${isLowPrice == 'range-high'}">
+            <span class="value" itemprop="highprice" content="${price.decimalPrice}">
+        </isif>
+        <isif condition="${isLowPrice == null}">
+            <span class="value" itemprop="price" content="${price.decimalPrice}">
+        </isif>
+        <isinclude template="/product/components/pricing/formatted" />
+        </span>
+        </isif>
+    </div>
+</isif>

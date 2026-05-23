@@ -1,0 +1,35 @@
+/* ============================================================================
+    Irish Setter Product Price
+    ============================================================================ */
+
+$ns: c-product-price;
+
+.#{$ns} {
+    font-family: $font-family-primary-bold;
+
+    &__strike-through + &__sales {
+        color: $primary-brand-color;
+    }
+}
+
+.#{$ns} {
+
+    .st-product-quickview &,
+    .st-product-detail & {
+        font-size: 18px;
+
+        @include media-breakpoint-up(sm) {
+            font-family: $font-family-primary-bold;
+            font-size: 36px;
+            margin-top: 20px;
+        }
+
+        &__strike-through {
+            margin-right: 10px;
+
+            @include media-breakpoint-up(sm) {
+                margin-right: 20px;
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+/* ============================================================================
+Red Wing Link Component
+============================================================================ */
+
+.link-dark-with-arrow {
+    @include arrow-dark;
+}
+
+.link-light-with-arrow {
+    @include arrow-light;
+}
+
+.link-light-hover-light {
+    @include hover-underline-light;
+}

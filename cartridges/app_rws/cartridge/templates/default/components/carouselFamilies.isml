@@ -1,0 +1,6 @@
+<isloop items="${products}" var="_product">
+    <isset name="productId" value="${empty(_product.ID) ? _product.id : _product.ID}" scope="page"/>
+    <div class="st-product-detail__carousel-item col-12 col-md-4">
+        <isinclude url="${URLUtils.url('Tile-Show', 'pid', productId, 'swatches', true, 'ratings', true, 'compare', false, 'showQuickView', false, 'isFamily', true)}" />
+    </div>
+</isloop>

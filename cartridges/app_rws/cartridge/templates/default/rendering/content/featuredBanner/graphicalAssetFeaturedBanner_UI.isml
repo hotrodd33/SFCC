@@ -1,0 +1,96 @@
+<isscript>
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+<style>
+    /**
+     * Background Image
+     */
+    <isif condition="${!empty(graphicalAsset.backgroundImage)}">
+        @media screen and (max-width: 768px) {
+            .c-featured-banner.${assetID} {
+                background-image: none;
+            }
+        }
+        @media screen and (min-width: 769px) {
+            .c-featured-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.MEDIUM)}');
+            }
+        }
+        @media screen and (min-width: 1201px) {
+            .c-featured-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.LARGE)}');
+            }
+        }
+        @media screen and (min-width: 1601px) {
+            .c-featured-banner.${assetID} {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.XLARGE)}');
+            }
+        }
+        <isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            @media screen and (min-width: 1201px) {
+                .c-featured-banner.${assetID} {
+                    background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, 1320)}');
+                }
+            }
+        </isif>
+
+    </isif>
+
+    /*
+     * Aligment
+     */
+     
+    <isif condition="${!empty(graphicalAsset.textAlign)}">
+        <isif condition="${graphicalAsset.textAlign.value}">
+            .${assetID} .c-featured-banner__content {
+                text-align: ${graphicalAsset.textAlign.value};
+            }
+        </isif>
+    </isif>
+
+    /*
+     * Colors
+     */
+
+    <isif condition="${!empty(graphicalAsset.backgroundColor)}">
+        .c-featured-banner.${assetID} .c-featured-banner__content__header-wrapper {
+            background-color: ${graphicalAsset.backgroundColor};
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.headingColor)}">
+        .c-featured-banner.${assetID} .c-featured-banner__content__heading {
+            color: ${graphicalAsset.headingColor} !important;
+        }
+    </isif>
+
+     <isif condition="${!empty(graphicalAsset.subheadingColor)}">
+        .c-featured-banner.${assetID} .c-featured-banner__content__subheading {
+            color: ${graphicalAsset.subheadingColor} !important;
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.mobileOnly) && graphicalAsset.mobileOnly}">
+        .c-featured-banner.${assetID} {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .c-featured-banner.${assetID} {
+                display: block !important;
+            }
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.tabletOnly) && graphicalAsset.tabletOnly}">
+        .c-featured-banner.${assetID} {
+            display: none !important;
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .c-featured-banner.${assetID} {
+                display: block !important;
+            }
+        }
+    </isif>
+</style>

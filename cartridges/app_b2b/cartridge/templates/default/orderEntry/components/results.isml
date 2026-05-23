@@ -1,0 +1,19 @@
+<div class="c-order-entry__results__product" role="alert">
+    <div class="container">
+        <div class="row justify-content-center position-relative">
+            <div class="c-order-entry__results__product__image">
+                <img alt="${pdict.product.productName}" src="${pdict.product.images.small[0].url}" />
+            </div>
+            <div>
+                <div class="c-order-entry__results__product-added">
+                    ${Resource.msgf('cart.updated','quickorder', null, pdict.product.productName, pdict.product.id)}
+                </div>
+                <a href="${URLUtils.https('Cart-Show')}">${Resource.msg('button.cart','cart',null)}</a>
+            </div>
+            <button type="button" class="c-order-entry__results__close js-close-panel c-button--transparent h-auto" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    </div>
+</div>
+

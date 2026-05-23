@@ -1,0 +1,25 @@
+<iscache type="relative" hour="12"/>
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/content.css');
+    </isscript>
+
+    <isprint value="${pdict.content.header}" encoding="off" />
+
+    <isif condition="${!empty(pdict.relatedProduct)}">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="c-related-product col-12">
+                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', pdict.relatedProduct.ID)}">
+                </div>
+            </div>
+        </div>
+    </isif>
+
+    <!-- dwMarker="content" dwContentID="${pdict.content.UUID}" -->
+    <isprint value="${pdict.content.body}" encoding="off" />
+    <!-- END_dwmarker -->
+
+    <isprint value="${pdict.content.footer}" encoding="off" />
+</isdecorate>

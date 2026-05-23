@@ -1,0 +1,56 @@
+<isdecorate template="common/layout/page">
+
+    <isslot id="order-entry-top" description="Order Entry Slot Top" context="global" />
+
+    <div class="c-order-entry js-order-entry">
+        <div class="c-order-entry__container container js-order-entry-container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="c-order-entry__search">
+                        <!-- Order Entry Search Form -->
+                        <div class="c-order-entry__search__form">
+                            <p class="font-weight-bold">${Resource.msg('quickorder.search.instructions','forms',null)}</p>
+                            <form class="js-order-entry-search d-flex w-100" role="form" action="${pdict.orderEntryFormSubmitUrl}" name="${pdict.orderEntryForm.htmlName}">
+                                <div class="flex-grow-1 form-group<isif condition=${pdict.orderEntryForm.pid.mandatory === true}> required</isif> ${pdict.orderEntryForm.pid.htmlName}">
+                                    <label class="sr-only form-control-label" for="productId">
+                                        ${Resource.msg('quickorder.field.item.number','forms',null)}
+                                        <isif condition="${pdict.orderEntryForm.pid.mandatory === true}">
+                                            <span class="required-indicator">*</span>
+                                        </isif>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        name="pid"
+                                        class="js-item-number-input form-control"
+                                        id="productId"
+                                            <isprint value="${pdict.orderEntryForm.pid.attributes}" encoding="off"/>>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <button type="submit" class="c-order-entry__search__submit c-button btn ml-2">${Resource.msg('quickorder.button.search','forms',null)}</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <!-- Order Entry Search Results -->
+                    <div class="js-order-entry-search-results u-visually-hidden">
+                        <div class="js-order-entry-table-container">
+                        </div>
+                    </div>
+                    <!-- Order Entry Browse Other Warehouses -->
+                    <div class="js-order-entry-search-results u-visually-hidden">
+                        <div class="js-order-entry-other-warehouses">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="js-order-entry-bottom-slot">
+            <isslot id="order-entry-bottom" description="Order Entry Slot Bottom" context="global" />
+        </div>
+    </div>
+    <isinclude template="components/modals/garmentModal" />
+</isdecorate>

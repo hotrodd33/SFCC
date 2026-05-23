@@ -1,0 +1,252 @@
+'use strict';
+
+var system = require( 'dw/system' );
+var campaignP = require( 'dw/campaign' ); 
+var catalog = require( 'dw/catalog' ); 
+
+var logger = system.Logger.getLogger( "Alerts.execute" );
+
+importPackage( dw.alert );
+
+/*
+  Job executor: run site-specific validations
+*/
+function doExecuteSite( parameters ) {
+
+    var validator = require('~/cartridge/scripts/site_validators');
+    var now = Date.now();
+
+    // validate all campaigns assigned to the site
+    if(parameters.checkForExpiredCampaigns || parameters.checkForDisabledCampaigns) {
+        var campaigns = campaignP.PromotionMgr.getCampaigns();
+        for each(var campaign in campaigns) {
+            
+            var proceed = false;
+            if (parameters.excludePatternCampaigns == undefined){
+                proceed = true;
+            } else {
+                var re = new RegExp(parameters.excludePatternCampaigns, 'g');
+                if(campaign.match(re)){
+                    proceed = true;
+                } else {
+                    logger.info(campaign.getID() + " excluded because of exclusion matching from " + parameters.excludePatternCampaigns);
+                }
+            }
+            
+            if(proceed) {
+                if(parameters.checkForExpiredCampaigns){
+                    if(campaign.isEnabled()) {
+                        Alerts.revalidateAlert('CampaignExpired', campaign, campaign.getID(), validator.checkCampaignExpired, [campaign.getID()]);
+                    } else {
+                        Alerts.removeAlert('CampaignExpired', campaign);
+                    }
+                }
+                if(parameters.checkForDisabledCampaigns) {
+                    Alerts.revalidateAlert('CampaignDisabled', campaign, campaign.getID(), validator.checkCampaignDisabled, [campaign.getID()]);
+                }
+            }
+        }
+    }
+
+    // validate all promotions assigned to the site
+    if(parameters.checkForExpiredPromotions || parameters.checkForDisabledPromotions  || parameters.checkForUnusedPromotions) {
+        var promotions = campaignP.PromotionMgr.getPromotions();
+        for each(var promotion in promotions) {
+            
+            var proceed = false;
+            if (parameters.excludePatternPromotions == undefined){
+                proceed = true;
+            } else {
+                var re = new RegExp(parameters.excludePatternPromotions, 'g');
+                if(promotion.match(re)){
+                    proceed = true;
+                } else {
+                    logger.info(promotion.getID() + " excluded because of exclusion matching from " + parameters.excludePatternPromotions);
+                }
+            }
+
+            if(proceed) {
+                if(parameters.checkForExpiredPromotions){
+                    if(promotion.isEnabled()) {
+                        Alerts.revalidateAlert('PromotionExpired', promotion, promotion.getID(), validator.checkPromoExpired, [promotion.getID()]);
+                    } else {
+                        Alerts.removeAlert('PromotionExpired', promotion);
+                    }
+                }
+                if(parameters.checkForDisabledPromotions) {
+                    Alerts.revalidateAlert('PromotionDisabled', promotion, promotion.getID(), validator.checkPromoDisabled, [promotion.getID()]);
+                }
+                if(parameters.checkForUnusedPromotions) {
+                    Alerts.revalidateAlert('PromotionNoActiveAssignments', promotion, promotion.getID(), validator.checkPromoCampaignAssignment, [promotion.getID()]);    
+                }
+            }
+        }
+    }
+
+    // validate all coupons assigned to the site
+    if(parameters.checkForDisabledCoupons || parameters.checkForUnusedCoupons) {
+        var coupons = campaignP.CouponMgr.getCoupons();
+        for each(var coupon in coupons) {
+            
+            var proceed = false;
+            if (parameters.excludePatternCoupons == undefined){
+                proceed = true;
+            } else {
+                var re = new RegExp(parameters.excludePatternCoupons, 'g');
+                if(coupon.match(re)){
+                    proceed = true;
+                } else {
+                    logger.info(coupon.getID() + " excluded because of exclusion matching from " + parameters.excludePatternCoupons);
+                }
+            }
+            
+            if(proceed) {
+                if(parameters.checkForUnusedCoupons) {
+                    if(coupon.isEnabled()) {
+                        Alerts.revalidateAlert('CouponNoActivePromotions', coupon, coupon.getID(), validator.checkCouponNoActivePromotions, [coupon.getID()]);
+                    } else {
+                        Alerts.removeAlert('CouponNoActivePromotions', coupon);
+                    }
+                }
+                if(parameters.checkForDisabledCoupons) {
+                    Alerts.revalidateAlert('CouponDisabled', coupon, coupon.getID(), validator.checkCouponDisabled, [coupon.getID()]);
+                }
+            }
+        }
+    }
+
+    if(parameters.checkForExpiredPricebooks || parameters.checkForDisabledPricebooks) {
+        var pricebooks = catalog.PriceBookMgr.getAllPriceBooks();
+        for each(var pricebook in pricebooks) {
+            
+            var proceed = false;
+            if (parameters.excludePatternPricebooks == undefined){
+                proceed = true;
+            } else {
+                var re = new RegExp(parameters.excludePatternPricebooks, 'g');
+                if(pricebook.match(re)){
+                    proceed = true;
+                } else {
+                    logger.info(pricebook.getID() + " excluded because of exclusion matching from " + parameters.excludePatternPricebooks);
+                }
+            }
+            
+            if(proceed) {
+                if(parameters.checkForExpiredPricebooks) {
+                    Alerts.revalidateAlert('PricebookExpired', pricebook, pricebook.getID(), validator.checkPricebookExpired, [pricebook.getID()]);
+                }
+                if(parameters.checkForDisabledPricebooks) {
+                    Alerts.revalidateAlert('PricebookDisabled', pricebook, pricebook.getID(), validator.checkPricebookDisabled, [pricebook.getID()]);
+                }
+            }
+        }
+    }
+
+    if(parameters.checkForRetentionSettings) {
+        Alerts.revalidateAlert('QuestionableRetentionSettings', validator.checkSitePreferencesRetentionSettings, []);
+    }
+
+}
+
+/*
+  Job executor: run org-specific validations
+*/
+function doExecuteOrg( parameters ) {
+
+    var validator = require('~/cartridge/scripts/org_validators');
+
+    if(parameters.checkForObsoletePricebooks) {
+        var pricebooks = catalog.PriceBookMgr.getAllPriceBooks();
+        for each(var pricebook in pricebooks) {
+            
+            var proceed = false;
+            if (parameters.excludePatternPricebooks == undefined){
+                proceed = true;
+            } else {
+                var re = new RegExp(parameters.excludePatternPricebooks, 'g');
+                if(pricebook.match(re)){
+                    proceed = true;
+                } else {
+                    logger.info(pricebook.getID() + " excluded because of exclusion matching from " + parameters.excludePatternPricebooks);
+                }
+            }
+            
+            if(proceed) {
+                Alerts.revalidateAlert('PricebookObsolete', pricebook, pricebook.getID(), validator.checkPricebookUnused, [pricebook.getID()]);
+            }
+        }
+    }
+
+    if(parameters.checkForCompatabilityMode) {
+        Alerts.revalidateAlert('OutdatedCompatibilityMode', validator.checkOutdatedCompatabilityMode, [system.System.getCompatibilityMode()]);
+    }
+
+}
+
+/*
+  Job executor: run remove Alerts
+*/
+function doRemoveAlerts( parameters ) {
+
+    if(parameters.removeAlertForExpiredCampaigns) {
+        Alerts.removeAlert('CampaignExpired');
+    }
+
+    if(parameters.removeAlertForDisabledCampaigns) {
+        Alerts.removeAlert('CampaignDisabled');
+    }
+
+    if(parameters.removeAlertForDisabledPromotions) {
+        Alerts.removeAlert('PromotionDisabled');
+    }
+
+    if(parameters.removeAlertForExpiredPromotions) {
+        Alerts.removeAlert('PromotionExpired');
+    }
+
+    if(parameters.removeAlertForDisabledCoupons) {
+        Alerts.removeAlert('CouponDisabled');
+    }
+
+    if(parameters.removeAlertForUnusedCoupons) {
+        Alerts.removeAlert('CouponNoActivePromotions');
+    }
+
+    if(parameters.removeAlertForObsoletePricebooks) {
+        Alerts.removeAlert('PricebookUnused');
+    }
+
+    if(parameters.removeAlertForExpiredPricebooks) {
+        Alerts.removeAlert('PricebookExpired');
+    }
+
+    if(parameters.removeAlertForDisabledPricebooks) {
+        Alerts.removeAlert('PricebookDisabled');
+    }
+
+    if(parameters.removeAlertForCompatabilityMode) {
+        Alerts.removeAlert('OutdatedCompatibilityMode');
+    }
+
+}
+
+exports.evaluateSiteAlerts = function( parameters, stepExecution ) {
+
+    doExecuteSite( parameters );
+    return new system.Status(system.Status.OK);
+
+}
+
+exports.evaluateOrgAlerts = function( parameters, stepExecution ) {
+
+    doExecuteOrg( parameters );
+    return new system.Status(system.Status.OK);
+
+}
+
+exports.removeAlerts = function( parameters, stepExecution ) {
+
+    doRemoveAlerts( parameters );
+    return new system.Status(system.Status.OK);
+
+}

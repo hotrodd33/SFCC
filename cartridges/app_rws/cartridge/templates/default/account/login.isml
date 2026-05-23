@@ -1,0 +1,110 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="components/modules"/>
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/login.css');
+        assets.addJs('/js/login.js');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+    <isif condition="${isRedWing}">
+        <div class="c-heading-banner">
+            <div class="container">
+                <div class="c-heading-banner__container">
+                    <div class="c-heading-banner__container-inner">
+                        <div class="c-heading-banner__row row">
+                            <div class="col-12 col-md-8">
+                                <div class="c-heading-banner__content">
+                                    <isif condition="${pdict.navTabValue === 'register'}">
+                                        <h1 class="js-header-banner-heading c-heading-banner__heading">Create Account</h1>
+                                    <iselse/>
+                                        <h1 class="js-header-banner-heading c-heading-banner__heading">Sign In</h1>
+                                    </isif>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <iselse/>
+        <isslot id="account-login" description="Account Login Slot" context="global" />
+    </isif>
+
+    <div class="container login-page">
+        <isif condition="${!isB2B && !isDTI && !isRedWing}">
+            <!---Breadcrumbs--->
+            <div class="row">
+                <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+            </div>
+        </isif>
+        <div class="row justify-content-center">
+            <div class="col-12 ${!isRedWing ? 'col-md-8 col-lg-6' : 'col-lg-6'} justify-content-center">
+                <isif condition="${!isB2B && !isDTI}">
+                    <div class="login-form-nav ${!isRedWing ? 'mt-4' : ''}">
+                        <isinclude template="account/components/navTabs" />
+                    </div>
+                    <isif condition="${!empty(pdict.validatedSuccessMsg) || !empty(pdict.validatedFailMsg)}">
+                        <div class="mt-4">
+                            <isif condition="${!empty(pdict.validatedSuccessMsg)}">
+                                    <isif condition="${isRedWing}">
+                                        <div class="border border-success d-flex align-items-center py-2">
+                                            <div class="px-3">
+                                                <issvg classname="c-icon-checkmark-green-sm" name="svg-checkmark-unfilled" />
+                                            </div>
+                                            <div>
+                                                <h2 class="st-account__subheading d-block h6 mb-0">${pdict.validatedSuccessMsg.header}</h2>
+                                                <span>${pdict.validatedSuccessMsg.message}</span>
+                                            </div>
+                                        </div>
+                                    <iselse/>
+                                        <div class="border border-success text-center pt-3">
+                                            <issvg classname="c-icon-checkmark-green" name="svg-checkmark-green" />
+                                            <h2 class="st-account__subheading h3 pt-3">${pdict.validatedSuccessMsg.header}</h2>
+                                            <p>${pdict.validatedSuccessMsg.message}</p>
+                                        </div>
+                                    </isif>
+                            <iselseif condition="${!empty(pdict.validatedFailMsg)}" />
+                                <div class="border border-danger text-center pt-3">
+                                    <h2 class="st-account__subheading h3 pt-3">${pdict.validatedFailMsg.header}</h2>
+                                    <p>${pdict.validatedFailMsg.message}</p>
+                                    <p><a class="c-link--underline-secondary" href="${URLUtils.https('Account-ResubmitRegistration', 'email', pdict.email, 'resendemail', 'true')}">${Resource.msg('link.text.resend.email', 'login', null)}</a></p>
+                                </div>
+                            </isif>
+                        </div>
+                    </isif>
+                </isif>
+                <div class="card ${!isB2B && !isDTI && !isRedWing ? 'c-card--background mb-5' : ''}">
+                    <div class="card-body ${!isRedWing ? 'p-4' : ''}">
+                        <div class="tab-content pt-2">
+                            <small class="d-block mb-3${isRedWing ? ' text-center' : ''}">${Resource.msg('label.required', 'login', null)}</small>
+                            <div class="tab-pane${isRedWing ? ' pb-5 mb-5' : ''}${pdict.navTabValue === 'login' ? ' active' : ''}" id="login">
+                                <div class="form-container mx-auto">
+                                    <isinclude template="account/components/loginForm" />
+
+                                    <isif condition="${isB2B || isDTI}">
+                                        <p class="text-right mt-4">${Resource.msg('text.need.account', 'login', null)}  <a href="${URLUtils.url('Page-Show', 'cid', 'contact-us')}">${Resource.msg('link.login.contactus', 'login', null)}</a></p>
+                                    </isif>
+
+                                    <isinclude template="account/password/requestPasswordResetModal"/>
+                                    <isif condition="${!isB2B && !isDTI}">
+                                        <div class="${isRedWing ? 'login mt-4' : 'd-block'}">
+                                            <isinclude template="account/components/oauth" />
+                                        </div>
+                                    </isif>
+                                </div>
+                            </div>
+                            <isif condition="${!isB2B && !isDTI}">
+                                <div class="tab-pane ${pdict.navTabValue === "register" ? 'active' : ''} ${isRedWing ? 'pb-5 mb-5' : ''}" id="register">
+                                    <div class="form-container mx-auto">
+                                        <isinclude template="account/components/registerForm" />
+                                    </div>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

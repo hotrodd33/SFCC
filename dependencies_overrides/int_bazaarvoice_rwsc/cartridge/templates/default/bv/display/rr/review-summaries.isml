@@ -1,0 +1,36 @@
+<!--- TEMPLATENAME: review-summaries.isml --->
+
+<isset name="productID" value="${pdict.product.id}" scope="page" />
+<isif condition="${productID != null && dw.system.Site.getCurrent().getCustomPreferenceValue('bvEnableInlineRatings_C2013')}">
+	<isscript>
+		var BV_Constants = require('int_bazaarvoice/cartridge/scripts/lib/libConstants').getConstants();
+		var BVHelper = require('int_bazaarvoice/cartridge/scripts/lib/libBazaarvoice').getBazaarVoiceHelper();
+		var ProductMgr = require('dw/catalog/ProductMgr');
+		var URLUtils = require('dw/web/URLUtils');
+
+		var bvproduct = ProductMgr.getProduct(productID);
+		var currentProduct = bvproduct;
+		var productVariationsIter = bvproduct.getVariants().iterator();
+		var bvPID = '';
+		if(BV_Constants.EnableProductFamiliesForInlineRatings) {
+			if(productVariationsIter.hasNext()) {
+				currentProduct = productVariationsIter.next();
+			}
+		}
+		else if(bvproduct.variant)  {
+			currentProduct = bvproduct.variationModel.master;
+		}
+
+		bvPID = currentProduct.ID.toLowerCase();
+		bvPID = BVHelper.replaceIllegalCharacters(bvPID);
+		var productURL = URLUtils.abs('Product-Show', 'pid', bvPID);
+
+	</isscript>
+
+	<isif condition="${BVHelper.isRREnabled()}">
+		<!-- Review Summaries -->
+		<div data-bv-show="review-summaries" data-bv-product-id="${bvPid}" data-bv-type="inline">
+		</div>
+		<!-- End Review Summaries -->
+	</isif>
+</isif>

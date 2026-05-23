@@ -1,0 +1,13 @@
+<isif condition="${!empty(pdict.stores)}">
+    <isif condition="${pdict.stores.length > 0}">
+        <ul class="list-unstyled">
+            <isloop items="${pdict.stores}" var="store" status="loopState">
+                <li class="c-store-card store-locator__result card-body" id="${store.ID}" role="group" aria-label="store">
+                    <isinclude template="storeDrawer/storeDrawerDetail" />
+                </li>
+            </isloop>
+        </ul>
+    </isif>
+<iselse/>
+    <isinclude template="storeDrawer/storeDrawerNoResults" />
+</isif>

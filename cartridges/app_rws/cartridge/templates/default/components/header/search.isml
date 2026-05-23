@@ -1,0 +1,32 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div role="region" aria-label="${Resource.msg('label.aria.region', 'search', null)}">
+    <div id="site-search" class="js-search-container c-search-form site-search ${isRedWing ? 'container' : ''}">
+        <form role="search" action="${URLUtils.url('Search-Show')}" method="get" name="simpleSearch" data-suggestions="${isRedWing ? URLUtils.url('SearchServices-Suggestions') : ''}">
+            <isif condition="${!isRedWing}">
+                <issvg classname="c-icon-search-mobile" name="svg-search" />
+            </isif>
+            <div id="instructions" class="sr-only">
+                ${Resource.msg('message.searchassistivetext', 'common', null)}
+            </div>
+            <label class="sr-only" for="search">${Resource.msg('label.header.searchwatermark', 'common', null)}</label>
+            <input class="c-search-form__input form-control search-field js-search-field"
+                type="search"
+                name="q"
+                value=""
+                id="search"
+                placeholder="${Resource.msg('label.header.searchwatermark', 'common', null)}"
+                autocomplete="off"
+                aria-describedby="instructions" />
+            <button class="c-search-form__submit btn" name="search-button" type="submit">
+                <span class="sr-only">${Resource.msg('label.header.searchwatermark', 'common', null)}</span>
+                <isif condition="${!isRedWing}">
+                    <issvg classname="c-icon-search-desktop" name="svg-search-white" />
+                </isif>
+            </button>
+            <div id="suggestions" aria-live="assertive" class="c-search-suggestions__wrapper suggestions-wrapper"
+                data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"
+                data-min="${require('*/cartridge/config/preferences').minTermLength}">
+            </div>
+        </form>
+    </div>
+</div>

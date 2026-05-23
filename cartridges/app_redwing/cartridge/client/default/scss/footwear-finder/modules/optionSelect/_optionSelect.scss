@@ -1,0 +1,250 @@
+﻿.option-select {
+    display: flex;
+    justify-content: center;
+    padding-left: 0;
+    width: 100%;
+
+    & + & {
+        margin-top: 40px;
+    }
+}
+
+.option-select_list {
+    padding-top: 10px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.option-select_list_li {
+    text-align: center;
+    cursor: pointer;
+    margin: 5px 5px 5px 4px;
+}
+
+.option-select_list_li .bootselector-tooltip {
+    margin-left: 10px;
+    position: relative;
+}
+
+.option-select_list_li .c-form-element__label::before {
+    margin-right: 10px;
+}
+
+.option-select_list_li-active .c-form-element__label::after {
+    background-color: $black;
+    content: '';
+    height: 7px;
+    position: absolute;
+        top: 7px;
+        left: 3px;
+    width: 7px;
+}
+
+.sizeSelectOptionsContainer {
+    margin: 0 auto;
+}
+
+.sizeSelectOptions .option-select_list {
+    display: flex;
+        flex-direction: column;
+    margin: 0 auto;
+}
+
+.sizeSelectOptions .option-select-width .option-select_list,
+.sizeSelectOptions .option-select-size .option-select_list {
+    flex-direction: row;
+}
+
+.sizeSelectOptions .option-select_list_li .bootselector-tooltip,
+.sizeSelectOptions .option-select_list_li:hover .bootselector-tooltip,
+.sizeSelectOptions .option-select_list_li.option-select_list_li-active .bootselector-tooltip {
+    margin: 0 auto;
+}
+
+.option-select_list_li_contents--no-icon {
+    justify-content: center;
+}
+
+.option-select_list_li_contents--no-icon .option-select_list_li_contents_label {
+    padding: 5px 0 0;
+}
+
+.option-select_list_li_contents_label {
+    flex-basis: 100%;
+    padding: 5px 0 10px;
+}
+
+.sizeSelectOptions .option-select {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+}
+
+.option-select-size .option-select_list {
+    display: flex;
+        align-items: center;
+        justify-content: center;
+    flex-wrap: wrap;
+    margin: 0 auto;
+}
+
+.option-select-size-widget {
+    padding-left: 0;
+
+    @include media-breakpoint-up(sm) {
+        padding-left: 10px;
+    }
+}
+
+.option-select-width .option-select_list_li {
+    border: 1px solid $border-color;
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .875rem;
+    height: 28px;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 5px 0;
+    width: 100%;
+
+    @include media-breakpoint-up(sm) {
+        padding: 5px 15px;
+    }
+}
+
+.option-select.option-select-width .option-select_list {
+    margin: 0;
+    padding-top: .25rem;
+    padding-bottom: 0;
+
+    @include media-breakpoint-up(sm) {
+        margin: 0 25px 0;
+    }
+}
+
+.option-select-size .option-select_list_li {
+    border: 1px solid $border-color;
+    color: $body-color;
+    display: flex;
+        align-items: center;
+        justify-content: center;
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .875rem;
+    height: 28px;
+    margin: 0;
+    width: 53px;
+}
+
+.option-select-size .option-select_list_li:hover,
+.option-select-size .option-select_list_li-active,
+.option-select-width .option-select_list_li:hover,
+.option-select-width .option-select_list_li-active {
+    background-color: $body-color;
+    color: $white;
+}
+
+.option-select-size .option-select_list_li_contents_label,
+.option-select-width .option-select_list_li_contents_label {
+    justify-content: center;
+    padding: 0;
+}
+
+.option-select-width .option-select_list_li_contents_label {
+    line-height: 1.2em;
+}
+
+.sizeSelectOptions .option-select-width .option-select_list {
+    padding-bottom: 0;
+}
+
+.option-select-width .option-select_list_li {
+    margin-bottom: 0px;
+}
+
+.widthselect_list {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding-top: 10px;
+    padding-left: 0;
+
+    @include media-breakpoint-up(sm) {
+        margin: 0 auto;
+    }
+}
+
+.widthselect_list li {
+    font-size: .875rem;
+    margin-left: 0;
+    margin-right: 0;
+    width: 130px;
+
+    @include media-breakpoint-up(sm) {
+        width: 150px;
+    }
+}
+
+.widthselect_list_li_contents_label {
+    text-align: center;
+    width: 100%;
+}
+
+.sizeselect_list {
+    font-size: .875rem;
+    //padding: 15px 0; Removing until we bring volumental back
+    margin: 0 auto;
+    max-width: 450px;
+    text-align: left;
+}
+
+.option-select_title {
+    font-family: $font-family-sans-serif-secondary;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0 25px 0;
+    text-align: left;
+}
+
+.option-select-size .option-select_title {
+    margin: 0;
+
+    @include media-breakpoint-up(sm) {
+        margin: 0 10px;
+    }
+}
+
+.option-select-width .option-select_title {
+    margin-left: 0;
+
+    @include media-breakpoint-up(sm) {
+        margin: 0 25px 0;
+    }
+}
+
+.option-select.option-select-size .option-select_list {
+    padding-bottom: 20px;
+    justify-content: left;
+
+    @include media-breakpoint-up(sm) {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+.size-width-selection {
+    display: block;
+
+    @include media-breakpoint-up(sm) {
+        display: flex;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .sizeSelectOptions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sizeSelectOptions .option-select.option-select-size {
+        flex: 0 0 calc(100% - 19px);
+    }
+}

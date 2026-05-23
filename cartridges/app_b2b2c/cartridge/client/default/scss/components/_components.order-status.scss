@@ -1,0 +1,35 @@
+/* ============================================================================
+    Authenticated Consumer Order Status
+    ============================================================================ */
+
+$ns: c-order-status;
+
+.#{$ns} {
+    // Order Status and Returns
+
+    &__top-links {
+        &__link {
+            line-height: 1.2;
+        }
+        &__button {
+            color: $primary-brand-color;
+            font-family: $font-family-primary;
+            line-height: 1.2;
+            letter-spacing: normal;
+        }
+    }
+
+    .c-checkout-order-summary__total-price-row {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .line-item-unit-price {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .c-product-price--program__label {
+        padding-bottom: 12px;
+    }
+}

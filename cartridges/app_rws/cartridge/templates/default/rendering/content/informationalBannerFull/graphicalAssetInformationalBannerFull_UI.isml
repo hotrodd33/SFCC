@@ -1,0 +1,110 @@
+<isscript>
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+<style>
+
+    /**
+     * Background Image
+     */
+
+    <isif condition="${!empty(graphicalAsset.backgroundImage) || empty(graphicalAsset.mobileImage)}">
+        .c-info-banner.${assetID} .c-info-banner__image {
+            background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.SMALL)}');
+        }
+
+        @media screen and (min-width: 769px) {
+            .c-info-banner.${assetID} .c-info-banner__image {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.MEDIUM)}');
+            }
+        }
+
+        @media screen and (min-width: 1201px) {
+            .c-info-banner.${assetID} .c-info-banner__image {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.LARGE)}');
+            }
+        }
+        @media screen and (min-width: 1601px) {
+            .c-info-banner.${assetID} .c-info-banner__image {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, ImageUtils.XLARGE)}');
+            }
+        }
+
+        <isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            @media screen and (min-width: 1201px) {
+                .c-info-banner.${assetID}  .c-info-banner__image {
+                    background-image: url('${ImageUtils.transformImage(graphicalAsset.backgroundImage, 1320)}');
+                }
+            }
+        </isif>
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.mobileImage)}">
+        @media screen and (max-width: 768px) {
+            .c-info-banner.${assetID} .c-info-banner__image {
+                background-image: url('${ImageUtils.transformImage(graphicalAsset.mobileImage, ImageUtils.SMALL)}');
+            }
+        }
+    </isif>
+
+    /**
+     * Background Color for Content Block
+     */
+
+    <isif condition="${!empty(graphicalAsset.backgroundColor)}">
+        .c-info-banner.${assetID} .c-info-banner__content {
+            background-color: ${graphicalAsset.backgroundColor};
+        }
+    </isif>
+
+    /**
+     * Text Align /  Title and Subtitle
+     */
+
+    <isif condition="${!empty(graphicalAsset.textAlign)}">
+        .c-info-banner.${assetID} .c-info-banner__content {
+            text-align: ${graphicalAsset.textAlign};
+        }
+    </isif>
+
+    /**
+     * Text Heading /  Title Color
+     */
+
+    <isif condition="${!empty(graphicalAsset.headingColor)}">
+        .c-info-banner.${assetID} .c-info-banner__content__heading {
+            color: ${graphicalAsset.headingColor};
+        }
+    </isif>
+
+    /**
+     * Text Subheading Color
+     */
+
+    <isif condition="${!empty(graphicalAsset.subheadingColor)}">
+        .c-info-banner.${assetID} .c-info-banner__content__subheading {
+            color: ${graphicalAsset.subheadingColor};
+        }
+    </isif>
+
+    /**
+    * Text Subheading Color
+    */
+
+    <isif condition="${!empty(graphicalAsset.bodyColor)}">
+        .c-info-banner.${assetID} .c-info-banner__content__body {
+            color: ${graphicalAsset.bodyColor};
+        }
+    </isif>
+
+    
+    /**
+     * Border (top and bottom: declare "none;" if the design calls for no border)
+     */
+
+    <isif condition="${!empty(graphicalAsset.topBottomBorder)}">
+        .c-info-banner.${assetID} .c-info-banner__content__wrapper {
+            border: ${graphicalAsset.topBottomBorder};
+        }
+    </isif>
+    
+</style>

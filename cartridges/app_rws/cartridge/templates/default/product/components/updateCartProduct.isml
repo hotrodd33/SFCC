@@ -1,0 +1,12 @@
+<div class="row cart-and-ipay">
+    <div class="col-sm-12">
+        <input type="hidden" class="update-cart-url" value="${pdict.updateCartUrl}" 
+               data-selected-quantity="${pdict.selectedQuantity}" data-selected-option="${pdict.selectedOptionValueId}" data-uuid="${pdict.uuid}">
+        <button class="update-cart-product-global btn btn-primary c-button--full-width"
+                data-pid="${product.id}"
+                ${!product.readyToOrder || !product.available ? "disabled" : ""}>
+            
+            ${Resource.msg('button.update', 'common', null)}
+        </button>
+    </div>
+</div>

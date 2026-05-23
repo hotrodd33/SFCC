@@ -1,0 +1,71 @@
+<isset name="hx1" value="${pdict.featureCardData.cardHeadingType}" scope="page" />
+
+<isif condition="${!empty(pdict.featureCardData.headingText)}">
+    <h2 class="c-feature-card__container-heading mb-3 mb-lg-4">${pdict.featureCardData.headingText}</h2>
+</isif>
+
+<isif condition="${!empty(pdict.cards)}">
+    <div class="c-feature-card__container${pdict.featureCardData.containerClasses}">
+        <isloop items="${pdict.cards}" var="card">
+            <isif condition="${!empty(card.link)}">
+                <a class="c-feature-card__link-cover" href="<isprint value="${card.link}" encoding="off"/>"<isif condition="${(card.linkExternalOption)}"> target="_blank"</isif>>
+            </isif>
+            <div class="c-feature-card${pdict.featureCardData.cardClasses} c-feature-card--${card.colorTheme} c-feature-card--${card.fontTheme}">
+
+                <div class="c-feature-card__foreground-container">
+                    <div class="c-feature-card__text">
+                        <isif condition="${!empty(card.eyebrow)}">
+                            <div class="c-feature-card__eyebrow mb-1">${card.eyebrow}</div>
+                        </isif>
+                        <isif condition="${!empty(card.heading)}">
+                            <${hx1} class="c-feature-card__heading h2 mb-0"><isprint value="${card.heading}" encoding="off" /></${hx1}>
+                        </isif>
+                        <isif condition="${!empty(card.linkText)}">
+                            <span class="c-feature-card__cta ${(pdict.featureCardData.buttonClasses)} mt-4">
+                                ${card.linkText}
+                            </span>
+                        </isif>
+                    </div>
+                </div>
+                <div class="c-feature-card__background-container">
+                    <iscomment>We have retina desktop and mobile images</iscomment>
+                    <isif condition="${!empty(card.desktopImage) && !empty(card.retinaDesktopImage) && !empty(card.mobileImage) && !empty(card.retinaMobileImage)}">
+                        <picture>
+                            <source srcset="<isprint value="${card.desktopImage}" encoding="off"/> 1x,
+                                <isprint value="${card.retinaDesktopImage}" encoding="off"/> 2x"
+                                media="(min-width: 768px)"
+                            />
+
+                            <source srcset="<isprint value="${card.mobileImage}" encoding="off"/> 1x,
+                                <isprint value="${card.retinaMobileImage}" encoding="off"/> 2x"
+                            />
+
+                            <img src="<isprint value="${card.desktopImage}">"
+                                alt="${card.imageAlt ? card.imageAlt : ''}"
+                                loading="lazy"
+                                class="js-image-transition c-image-transition c-feature-card__image"
+                            />
+                        </picture>
+
+                    <iscomment>We have desktop retina and standard images and no mobile image</iscomment>
+                    <iselseif condition="${!empty(card.desktopImage) && !empty(card.retinaDesktopImage) && empty(card.mobileImage)}" />
+                        <img srcset="<isprint value="${card.retinaDesktopImage}" encoding="off"/> 2x"
+                            src="<isprint value="${card.desktopImage}" encoding="off"/>"
+                            alt="${card.imageAlt ? card.imageAlt : ''}"
+                            loading="lazy"
+                            class="js-image-transition c-image-transition c-feature-card__image" />
+                    </isif>
+                </div>
+
+            </div>
+            <isif condition="${!empty(card.link)}">
+                </a>
+            </isif>
+        </isloop>
+    </div>
+</isif>
+
+
+
+
+

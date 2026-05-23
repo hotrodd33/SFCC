@@ -1,0 +1,21 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<nav class="c-navigation-global__navbar navbar navbar-expand-lg col-12" aria-label="Main">
+    <iscomment>ADA Close Button for Mobile Navigation</iscomment>
+    <div class="close-menu d-lg-none d-flex justify-content-end w-100">
+        <button class="js-close-hidden c-button--transparent st-global-header__close-button close-button" type="button" aria-label="Close mobile navigation">
+            <span class="sr-only">Menu Close</span>
+            <div class="c-mobile-nav-toggle">
+                <span class="c-mobile-nav-toggle__bar"></span>
+            </div>
+        </button>
+    </div>
+    <div class="menu-group">
+        <ul class="c-navigation-global__navbar__nav nav navbar-nav">
+            <isslot id="global-navigation" description="Global Navigation for the Site" context="global" />
+
+            <isif condition="${pdict.name === null && !isB2B && !isDTI && !isAuthCon}">
+                <isinclude url="${URLUtils.url('Account-Header', 'mobile', true)}" />
+            </isif>
+        </ul>
+    </div>
+</nav>

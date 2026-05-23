@@ -1,0 +1,36 @@
+/* ============================================================================
+    Irish Setter Marketing Tile Component
+    ============================================================================ */
+
+$ns: c-marketing-tile;
+
+.#{$ns} {
+    background-color: $secondary-brand-color;
+
+    &__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 30px;
+            line-height: 1;
+            text-transform: uppercase;
+
+        @include media-breakpoint-up(xl) {
+            font-family: $font-family-primary-bold;
+            font-size: 50px;
+        }
+    }
+
+    &__subheading {
+        font-family: $font-family-primary-bold;
+        font-size: 20px;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+
+    &__links a,
+    &__links span {
+
+        @include media-breakpoint-up(lg) {
+            font-size: 16px;
+         }
+    }
+}

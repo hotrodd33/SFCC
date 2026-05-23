@@ -1,0 +1,31 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/content.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+    <isif condition="${isRedWing}">
+        <isinclude template="content/components/headingBanner"/>
+    <iselse/>
+        <div class="c-category-banner content-page-image">
+            <div class="c-category-banner__content">
+                <div class="c-category-banner__header">
+                    <h1 class="c-category-banner__heading">${pdict.content.name}</h1>
+                </div>
+            </div>
+        </div>
+    </isif>
+    <div class="st-content-page container">
+        <div class="st-content-page__breadcrumbs">
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+        <div class="st-content-page__main row">
+            <div class="st-content-page__content col-12 content-asset-container">
+                <!-- dwMarker="content" dwContentID="${pdict.content.UUID}" -->
+                <isprint value="${pdict.content.body}" encoding="off" />
+                <!-- END_dwmarker -->
+            </div>
+        </div>
+    </div>
+</isdecorate>

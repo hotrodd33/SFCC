@@ -1,0 +1,153 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<isloop items="${layout}" var="layoutObj" status="loopstatus">
+    <iscomment>Initialize row and column attributes</iscomment>
+    <isset name="orderEntryAttributes" value="${layoutObj.productPivotTable.orderEntryAttributes}" scope="page" />
+    <isset name="orderEntryConfig" value="${layoutObj.productPivotTable.orderEntryConfig}" scope="page" />
+    <isset name="orderEntryModel" value="${layoutObj.productPivotTable.orderEntryModel}" scope="page" />
+
+    <iscomment>Assign row and column attributes</iscomment>
+    <isset name="rowAttributes" value="${orderEntryAttributes[1]}" scope="page" />
+    <isset name="columnAttributes" value="${orderEntryAttributes[0]}" scope="page" />
+    <div class="c-card-product-info c-card-product-info--grid product-info card">
+        <!--- name and remove buttons --->
+        <isif condition="${layoutObj.product.isBonusProductLineItem}">
+            <div>${Resource.msg('msg.bonus.product','cart',null)}</div>
+        </isif>
+        <div class="d-flex flex-wrap flex-sm-nowrap">
+            <div class="item-attributes d-flex flex-column">
+                <div class="c-card-product-info__item-image item-image flex-column mr-2">
+                    <isif condition="${!empty(layoutObj.product.images.small)}">
+                        <img class="product-image" src="${layoutObj.product.images.small[0].url}" alt="${layoutObj.product.images.small[0].alt}" title="${layoutObj.product.images.small[0].title}" />
+                    <iselse/>
+                        <img class="c-card-product-info__item-image item-image flex-column mr-2"
+                        src="${URLUtils.staticURL('images/missing_image.png')}"
+                        itemprop="image"/>
+                    </isif>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-grow-1">
+                <div class="c-line-item-header line-item-header">
+                    <h2 class="line-item-name">
+                        <isif condition="${!layoutObj.product.invalidCartItem && !empty(pdict.layout)}">
+                            <a href="${URLUtils.https('Product-Show','pid',layoutObj.product.id)}">
+                                ${layoutObj.product.productName}
+                            </a>
+                        <iselse/>
+                            ${layoutObj.product.productName}
+                        </isif>
+                    </h2>
+                </div>
+                <isif condition="${!empty(layoutObj.product.id)}">
+                    <dl class="c-card-product-info__line-item-attributes line-item-attributes">
+                        <dt>
+                        <isif condition="${!empty(layoutObj.product.productTagline)}">
+                            ${layoutObj.product.productTagline} -
+                        <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(layoutObj.product.brandLabel)}" />
+                            ${layoutObj.product.brandLabel} -
+                        </isif>
+                        ${Resource.msg('info.style', 'product', null)}:</dt> <dd>${layoutObj.product.id}</dd>
+                    </dl>
+                </isif>
+                <isif condition="${pdict.action && pdict.action === 'Cart-Show'}">
+                    <isinclude template="cart/productCard/cartProductCardEdit" />
+                </isif>
+            </div>
+            <div class="c-card-product-info__item-pricing">
+                <div class="c-card-product-info__item-attributes item-attributes d-flex flex-column align-items-end flex-grow-1 mr-4">
+                    <span class="c-card-product-info__price-info line-item-price-info">
+                        ${Resource.msg('field.selectquantity','cart',null)}
+                    </span>
+                    <span class="c-card-product-info__total-price-amount pricing js-line-item-total-price-amount line-item-total-price-amount ">
+                        <isprint value="${layoutObj.quantity}" formatter="#"/>
+                    </span>
+                </div>
+                <div class="c-card-product-info__item-attributes item-attributes d-flex flex-column align-items-end">
+                    <span class="c-card-product-info__price-info line-item-price-info">
+                        ${Resource.msg('label.total.price','cart',null)}
+                    </span>
+                    <span class="c-card-product-info__total-price-amount pricing js-line-item-total-price-amount line-item-total-price-amount ">
+                        ${layoutObj.priceTotal.price}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <iscomment>Start variation table</iscomment>
+        <div class="table table-responsive">
+            <table class="c-order-entry-table c-order-entry-table--checkout">
+                <thead>
+                    <tr>
+                        <iscomment>Check to see if the product is a singleton, if it is not then create and empty th for formatting purposes</iscomment>
+                        <isif condition="${rowAttributes.values[0].id.length < 20}">
+                            <th class="c-order-entry-table__heading--blank"></th>
+                        </isif>
+                        <th class="c-order-entry-table__heading--x" scope="col" colspan="${orderEntryConfig.columnValues.length.toFixed(0)}">
+                            <isprint value="${layoutObj.product.productType !== 'standard' ? columnAttributes.displayName : 'Quantity'}" encoding="on" />
+                        </th>
+                        <tr>
+                            <iscomment>Check to see if the product is a singleton, if it is not then display the attribute header</iscomment>
+                            <isif condition="${rowAttributes.values.length > 1 || rowAttributes.values[0].id.length < 20}">
+                                <th class="c-order-entry-table__heading--x">${rowAttributes.displayName}</th>
+                            </isif>
+                            <isloop items="${orderEntryConfig.columnValues}" var="columnValue">
+                                <th class="c-order-entry-table__heading--x${layoutObj.product.productType === 'standard' ? ' d-none' : ''}" scope="col">
+                                    <isprint value="${layoutObj.product.productType !== 'standard' ? columnValue.displayValue : ''}" encoding="on" />
+                                </th>
+                            </isloop>
+                        </tr>
+                    </tr>
+                </thead>
+                <tbody>
+                    <isloop items="${rowAttributes.values}" var="rowAttribute">
+                        <tr class="c-order-entry-table__row">
+                            <isif condition="${layoutObj.product.productType !== 'standard' && rowAttribute.displayValue.length < 20}">
+                                <th class="c-order-entry-table__heading--y" scope="row">
+                                    <isprint value="${rowAttribute.displayValue}" encoding="on" />
+                                </th>
+                            </isif>
+                            <isloop items="${orderEntryConfig.columnValues}" var="columnValue">
+                                <isset name="currentColumn" value="${orderEntryModel[rowAttribute.id][columnValue.id]}" scope="page" />
+                                <td class="c-order-entry-table__cell">
+                                    <isif condition="${!empty(currentColumn.products)}">
+                                        <isloop items="${currentColumn.products}" var="currentCell">
+                                            <isif condition="${!empty(currentCell) && !empty(currentCell.sku)}">
+                                                <isprint value="${currentCell.quantity || currentCell.quantityInCart}" style="INTEGER" />
+                                            </isif>
+                                        </isloop>
+                                    </isif>
+                                </td>
+                            </isloop>
+                        </tr>
+                    </isloop>
+                </tbody>
+            </table>
+
+            <isif condition="${!empty(layoutObj.product.options)}">
+                <div class="w-100">
+                    <div class="c-card-product-info__line-item-options">
+                        <h3 class="mb-3 mt-4">${Resource.msg('product.heading.customizations', 'product', null)}</h3>
+                        <isif condition="${!empty(layoutObj.product.logoPackage)}">
+                            <p class="c-card-product-info__line-item-attributes line-item-attributes mb-4">
+                                <span class="font-weight-bold">${Resource.msg('product.heading.logoPackage', 'product', null)}</span>&nbsp;${layoutObj.product.logoPackage}
+                            </p>
+                        </isif>
+                        <isloop items="${layoutObj.product.options}" var="option">
+                            <isif condition="${(!!option) && option.selectedValueId !== "00000"}" >
+                                <p class="c-card-product-info__line-item-attributes line-item-attributes mb-4"  data-option-id="${option.optionId}" data-value-id="${option.selectedValueId}">
+                                    <span class="tstar-heavy">${option.displayLocation}:</span>&nbsp;${option.displayOption}
+                                    <isif condition="${option.price.value !== 0}">
+                                        &nbsp;&plus; ${option.price.formatted}
+                                    </isif>
+                                    <isif condition="${!empty(option.stringValue)}">
+                                        <br /><i>${Resource.msg('label.product.option.namepatch', 'product', null)}</i> ${option.stringValue}
+                                    </isif>
+                                </p>
+                            </isif>
+                        </isloop>
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </div>
+</isloop>

@@ -1,0 +1,14 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isif condition="${lineItem.isBonusProductLineItem}" >
+	<div>${Resource.msg('msg.bonus.product','cart',null)}</div>
+</isif>
+
+<isif condition="${!lineItem.invalidCartItem && isDTI}">
+    <div class="c-line-item-header line-item-header">
+        <h2 class="line-item-name">
+            <a href="${URLUtils.https('Product-Show','pid',lineItem.id,'uuid',lineItem.UUID)}">
+                ${lineItem.productName}
+            </a>
+        </h2>
+    </div>
+</isif>

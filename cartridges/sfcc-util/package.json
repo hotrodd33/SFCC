@@ -1,0 +1,27 @@
+{
+  "name": "sfcc-util",
+  "version": "0.0.1",
+  "description": "This repository contains a cartridge (`lib_util`) with a number of utility functions.",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha test/**/*.js",
+    "doc": "jsdoc -R README.md -r -c .jsdoc.json -d docs"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "eslint": "^3.2.2",
+    "eslint-config-airbnb-base": "^5.0.1",
+    "eslint-loader": "^2.1.0",
+    "eslint-plugin-import": "^1.12.0",
+    "eslint-plugin-react": "^7.11.1",
+    "eslint-plugin-sitegenesis": "~1.0.0",
+    "ink-docstrap": "^1.3.2",
+    "jsdoc": "^3.5.5",
+    "mocha": "^5.2.0",
+    "mocha-junit-reporter": "^1.18.0",
+    "proxyquire": "^2.1.0",
+    "rewire": "^4.0.1"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,3 @@
+<isif condition="${pdict.display.ratings}">
+    <isinclude template="bv/display/rr/inlineratings-hosted" />
+</isif>

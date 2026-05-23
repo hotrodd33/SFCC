@@ -1,0 +1,210 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<!--- Subtotal --->
+<div class="row subtotal-item ${!isRedWing ? 'mb-1' : ''}">
+    <div class="col-6">
+        <span>${Resource.msg('label.order.subtotal','confirmation', null)}</span>
+    </div>
+    <div class="col-6 text-right">
+        <span class="c-checkout-order-summary__pricing sub-total" data-qa="order-subtotal">${pdict.order.totals.subTotal.formatted}</span>
+    </div>
+</div>
+
+<!--- Order Discount --->
+<isif condition="${pdict.order.totals.orderLevelDiscountTotal && pdict.order.totals.orderLevelDiscountTotal.value > 0}">
+    <div class="row ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span>${Resource.msg('label.order.discount', 'common', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing order-discount-total" data-qa="order-discount-total">-${pdict.order.totals.orderLevelDiscountTotal.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Shipping Cost --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.shippingTotal && pdict.order.totals.shippingTotal.value > 0}">
+    <div class="row shipping-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span>${Resource.msg('label.order.shipping.cost','confirmation', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing shipping-total-cost" data-qa="order-shipping-total">${pdict.order.totals.shippingTotal.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Shipping Discount --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.shippingDiscount && pdict.order.totals.shippingDiscount.value !== 0}">
+    <div class="row ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span>${Resource.msg('label.shipping.discount', 'common', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing shipping-discount-total" data-qa="order-shipping-discount">${pdict.order.totals.shippingDiscount.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<div class="row ${!isRedWing ? 'mb-1' : ''} ${isPickup ? '' : ' d-none'}">
+    <div class="col-6">
+        <span>${Resource.msg('label.fulfillment.method.orderpickup', 'instorePickup', null)}</span>
+    </div>
+    <div class="col-6 text-right">
+        <span class="c-checkout-order-summary__pricing" data-qa="order-pick-up-total">$0.00</span>
+    </div>
+</div>
+
+<!--- Sales Tax --->
+<isif condition="${pdict.order.totals.totalTax.value > 0}">
+    <div class="row sales-tax-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span>${Resource.msg('label.order.sales.tax','confirmation', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing tax-total" data-qa="order-tax-total">${pdict.order.totals.totalTax.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Voucher Info --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.availableVoucherBalance && pdict.order.totals.availableVoucherBalance.value > 0}">
+    <div class="row voucher-line-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6 col-md-5 col-lg-6">
+            <span>${Resource.msg('label.voucher.amount','common', null)}</span>
+        </div>
+        <div class="col-6 col-md-7 col-lg-6 text-right">
+            <span class="c-checkout-order-summary__pricing voucher-amount" data-qa="order-available-voucher-balance">-${pdict.order.totals.availableVoucherBalance.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Grand Total --->
+<div class="mx-0 c-checkout-order-summary__total-price-row row grand-total${isRedWing ? ' mt-3 px-0' : ''}">
+    <div class="col-6${isRedWing ? ' pl-0' : ''}">
+        <p class="c-checkout-order-summary__total-price-label c-order-status__total-price-label"><span>${Resource.msg('label.total.price','cart',null)}</span></p>
+    </div>
+    <div class="col-6${isRedWing ? ' pr-0' : ''}">
+        <p class="text-right"><span class="c-checkout-order-summary__total-price grand-total-sum" data-qa="order-grand-total">${pdict.order.totals.grandTotal.formatted}</span></p>
+    </div>
+</div>
+
+<!--- Cancelled --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.cancelledSubTotal && pdict.order.totals.cancelledSubTotal.value > 0}">
+    <div class="row cancelled-line-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span class="line-item-adjustment">${Resource.msg('label.order.cancelled','confirmation', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing line-item-adjustment cancelled-line-item-total" data-qa="order-cancelled-subtotal">-${pdict.order.totals.cancelledSubTotal.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Cancelled Tax --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.cancelledTax && pdict.order.totals.cancelledTax.value > 0}">
+    <div class="row cancelled-sales-tax-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span class="line-item-adjustment">${Resource.msg('label.order.cancelled.tax','confirmation', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing line-item-adjustment" data-qa="order-cancelled-tax">-${pdict.order.totals.cancelledTax.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Cancelled Discount --->
+<isif condition="${pdict.order.totals.cancelledDiscount.value > 0}">
+    <div class="row cancelled-discount-tax-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span class="line-item-adjustment">${Resource.msg('label.order.cancelled.discount','confirmation', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing line-item-adjustment" data-qa="order-cancelled-discount">${pdict.order.totals.cancelledDiscount.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Cancelled Voucher --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.cancelledVoucher && pdict.order.totals.cancelledVoucher.value > 0}">
+    <div class="row voucher-line-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6 col-md-5 col-lg-6">
+            <span>${Resource.msg('label.voucher.amount.cancelled','common', null)}</span>
+        </div>
+        <div class="col-6 col-md-7 col-lg-6 text-right">
+            <span class="c-checkout-order-summary__pricing voucher-amount" data-qa="order-cancelled-voucher-amount">${pdict.order.totals.cancelledVoucher.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Adjusted Total --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.cancelledSubTotal && pdict.order.totals.cancelledSubTotal.value > 0}">
+    <div class="mx-0 c-checkout-order-summary__total-price-row row grand-total${isRedWing ? ' mt-3 px-0' : ''}">
+        <div class="col-6">
+            <p class="c-checkout-order-summary__total-price-label c-order-status__total-price-label"><span>${Resource.msg('label.order.adjusted.total','confirmation', null)}</span></p>
+        </div>
+        <div class="col-6">
+            <p class="text-right"><span class="c-checkout-order-summary__total-price grand-total-sum" data-qa="order-cancelled-subtotal">${pdict.order.totals.adjustedTotal.formatted}</span></p>
+        </div>
+    </div>
+</isif>
+
+<!--- Order Appeasement --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.orderAppeasement && pdict.order.totals.orderAppeasement.value > 0}">
+    <div class="row subtotal-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span>${Resource.msg('label.order.appeasement', 'order', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing order-appeasement-total" data-qa="order-appeasement-total">${pdict.order.totals.orderAppeasement.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Returned --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.returnedSubTotal && pdict.order.totals.returnedSubTotal.value > 0}">
+    <div class="row subtotal-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span>${Resource.msg('label.order.returned.subtotal','confirmation', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing return-line-item-total" data-qa="order-returned-subtotal">${pdict.order.totals.returnedSubTotal.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Returned Tax --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.returnedTax && pdict.order.totals.returnedTax.value > 0}">
+    <div class="row subtotal-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span>${Resource.msg('label.order.returned.tax','confirmation', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing return-line-item-tax" data-qa="order-returned-tax">${pdict.order.totals.returnedTax.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Returned Discount --->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.returnedDiscount && pdict.order.totals.returnedDiscount.value > 0}">
+    <div class="row returned-sales-discount-item ${!isRedWing ? 'mb-1' : ''}">
+        <div class="col-6">
+            <span class="line-item-adjustment">${Resource.msg('label.order.returned.discount','confirmation', null)}</span>
+        </div>
+        <div class="col-6 text-right">
+            <span class="c-checkout-order-summary__pricing line-item-adjustment" data-qa="order-returned-discount">-${pdict.order.totals.returnedDiscount.formatted}</span>
+        </div>
+    </div>
+</isif>
+
+<!--- Returned Total--->
+<isif condition="${pdict.order && pdict.order.totals && pdict.order.totals.returnedTotal && pdict.order.totals.returnedTotal.value > 0}">
+    <div class="mx-0 c-checkout-order-summary__total-price-row row grand-total${isRedWing ? ' pt-0 px-0' : ''}">
+        <div class="col-6${isRedWing ? ' pl-0' : ''}">
+            <p class="c-checkout-order-summary__total-price-label c-order-status__total-price-label"><span>${Resource.msg('label.order.returned.total','confirmation', null)}</span></p>
+        </div>
+        <div class="col-6${isRedWing ? ' pr-0' : ''}">
+            <p class="text-right"><span class="c-checkout-order-summary__total-price grand-total-sum" data-qa="order-returned-total">${pdict.order.totals.returnedTotal.formatted}</span></p>
+        </div>
+    </div>
+</isif>

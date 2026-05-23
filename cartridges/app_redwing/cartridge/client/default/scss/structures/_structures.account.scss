@@ -1,0 +1,29 @@
+/* ============================================================================
+    Red Wing Account
+   ============================================================================ */
+
+$ns: st-account;
+
+.#{$ns} {
+    &__heading {
+        font-size: 2.625rem;
+        margin-bottom: 0;
+
+        @include media-breakpoint-up(xl) {
+            font-size: 3.5rem;
+        }
+
+        &--grey {
+            color: $grey4;
+            font-size: 2.625rem;
+
+            @include media-breakpoint-up(xl) {
+                font-size: 3.5rem;
+            }
+        }
+    }
+
+    &__subheading {
+        font-family: $font-family-sans-serif-secondary;
+    }
+}

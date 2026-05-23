@@ -1,0 +1,23 @@
+<isset name="shipmentTypeField" value="${pdict.forms.shippingForm.shippingAddress.shipmentType}" scope="page"/>
+<div class="row">
+    <div class="col-sm-6">
+        <div class="form-group c-form-row
+            ${shipmentTypeField.mandatory === true ? 'required' : ''}
+            ${shipmentTypeField.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shipmentType${lineItem ? lineItem.UUID : 'default'}">
+                ${Resource.msg('label.input.shipmentType','forms',null)}
+                <isif condition="${shipmentTypeField.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <select class="form-control custom-select" id="shipmentType${lineItem ? lineItem.UUID : 'default'}"
+                <isprint value=${shipmentTypeField.attributes} encoding="off"/>
+        aria-describedby="${lineItem ? lineItem.UUID : 'default'}ShipmentType">
+                <isloop items=${shipmentTypeField.options} var="shipmentType">
+                    <option id="${shipmentType.id}" value="${shipmentType.htmlValue}" ${shipmentType.id === shippingModel.shipmentType ? 'selected' : ''}>${shipmentType.label || ' '}</option>
+                </isloop>
+            </select>
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}ShipmentType"><isprint value="${shipmentTypeField.error}" ></div>
+        </div>
+    </div>
+</div>

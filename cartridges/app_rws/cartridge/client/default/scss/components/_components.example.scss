@@ -1,0 +1,25 @@
+
+/*
+---
+name: ExampleComponent
+category: Components
+---
+
+Jake can be used with `<a>`, `<button>`, and `<input>` elements.
+
+Types of buttons:
+- Default: Standard button
+- Primary: Provides extra visual weight and identifies the primary action in a set of buttons
+- Success: Indicates a successful or positive action
+
+```types.html
+<div class="c-example">Hello World</button>
+```
+*/
+$ns: c-example;
+
+.#{$ns} {
+    width: 200px;
+    height: 50px;
+    background-color: red;
+}

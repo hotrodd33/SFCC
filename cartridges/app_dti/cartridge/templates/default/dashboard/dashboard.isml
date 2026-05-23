@@ -1,0 +1,11 @@
+<iscache type="relative" minute="0">
+
+<isdecorate template="common/layout/page">
+    <div class="<isif condition="${!empty(session.custom.navigationCategories)}"> ${session.custom.navigationCategories}</isif>">
+        <isslot id="dashboard-a" description="Dashboard Content Slot A" context="global" />
+
+        <isslot id="dashboard-b" description="Dashboard Content Slot B" context="global" />
+
+        <isslot id="dashboard-c" description="Dashboard Content Slot C" context="global" />
+    </div>
+</isdecorate>

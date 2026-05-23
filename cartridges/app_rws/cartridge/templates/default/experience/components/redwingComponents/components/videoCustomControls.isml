@@ -1,0 +1,3 @@
+<button class="js-custom-video-control c-video-custom-control__button" aria-pressed="false">
+    <span class="sr-only">${Resource.msg('video.pause.play.video', 'experience', null)}</span>
+</button>

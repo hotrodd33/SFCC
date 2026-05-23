@@ -1,0 +1,58 @@
+/* ============================================================================
+    Red Wing Authenticated Consumer - Voucher Banner
+    ============================================================================ */
+
+$ns: c-voucher-banner;
+
+.#{$ns} {
+    background-color: $boulder;
+    color: $white;
+    padding-top: 9px;
+    padding-bottom: 9px;
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    &__heading {
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        display: block;
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        letter-spacing: .89px;
+        padding: 5px 0;;
+        position: relative;
+        text-align: left;
+        width: 100%;
+
+        &:focus {
+            border-radius: none;
+            outline: solid 1px white;
+        }
+    }
+
+    &__label {
+        color: $white;
+    }
+
+    &__value {
+        font-family: $font-family-primary-bold;
+        letter-spacing: .89px;
+        margin-left: 12px;
+
+        @include media-breakpoint-up(lg) {
+            margin-left: 5px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            margin-left: 15px;
+        }
+
+        &--voucher {
+            font-size: 20px;
+        }
+    }
+}

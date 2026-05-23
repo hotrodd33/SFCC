@@ -1,0 +1,110 @@
+@charset "UTF-8";
+
+/**
+ * CONTENTS
+ * ============================================================================
+ *
+ * COMPONENTS
+ * Compare Bucket......................Compare Bucket Component
+ * Refinements.........................Refinements Component
+ * Search Header.......................Search Header Component
+ * Marketing Tile......................Marketing Tile Component
+ *
+ * STRUCTURES
+ * Compare.............................Compare Page Structure
+ */
+
+@import 'helpers/helpers.variables-global';
+
+@import '~rws/search';
+
+// COMPONENTS
+// ============================================================================
+
+@import 'components/components.compare-bucket';
+@import 'components/components.refinements';
+@import 'components/components.search-header';
+@import 'components/components.marketing-tile';
+
+// Structures
+// ============================================================================
+
+@import 'structures/structures.compare';
+
+.filter-bar {
+    li {
+        &.filter-value {
+            background-color: $grey8;
+            border: none;
+            color: $white;
+            font-family: $font-family-primary-bold;
+            font-size: 12px;
+            text-transform: uppercase;
+
+            a {
+                color: $white;
+                font-family: serif;
+                font-size: 18px;
+                line-height: 14px;
+
+            }
+        }
+    }
+}
+
+.show-more-btn {
+    border: 2px solid $black;
+    border-radius: 0;
+    color: $black;
+    font-size: 18px;
+    text-transform: uppercase;
+
+    &:hover {
+        background-color: $abbey;
+        border-color: $abbey;
+        color: $white;
+    }
+}
+
+.sort-order-dropdown {
+    border: 1px solid $nevada;
+    color: $black;
+    font-size: 14px;
+    height: 44px;
+    padding: 10px;
+}
+
+.search-keywords {
+    font-size: 36px;
+    font-family: $font-family-primary-bold;
+}
+
+.search-nav {
+    .nav-tabs-wrapper {
+        .nav-tabs {
+            border-bottom: 1px solid $gray;
+
+            @include media-breakpoint-up(md) {
+                border-bottom: none;
+            }
+        }
+    }
+}
+
+.nav-tabs .nav-link {
+    color: $black;
+    font-size: 18px;
+
+    @include media-breakpoint-up(lg) {
+        font-size: 24px;
+    }
+}
+
+.nav-tabs .nav-link.active {
+    border-bottom: 3px solid $primary-brand-color;
+    color: #000;
+
+    @include media-breakpoint-up(lg) {
+        border-bottom-width: 5px;
+    }
+}

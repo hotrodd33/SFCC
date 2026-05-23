@@ -1,0 +1,44 @@
+/* ============================================================================
+Core Content Page
+============================================================================ */
+
+$ns: st-content-page;
+
+.#{$ns} {
+    padding-bottom: 30px;
+
+    &__main {
+        margin-top: 44px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 30px;
+        }
+    }
+
+    &__breadcrumbs {
+        border-bottom: 1px solid $black;
+        display: none;
+
+        @include media-breakpoint-up(lg) {
+            display: block;
+            margin-top: 10px;
+            padding-bottom: 5px;
+        }
+    }
+
+    &__content {
+        margin-top: 17px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 0;
+        }
+    }
+
+    .c-content-navigation__header {
+        display: none;
+
+        @include media-breakpoint-up(lg) {
+            display: block;
+        }
+    }
+}

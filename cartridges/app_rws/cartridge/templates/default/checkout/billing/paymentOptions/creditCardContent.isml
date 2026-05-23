@@ -1,0 +1,42 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="isCartridgeEnabled" value="${currentSite.getCustomPreferenceValue('Cybersource_CartridgeEnabled')}" scope="page" />
+<isset name="isTokenizationEnabled" value="${currentSite.getCustomPreferenceValue('Cybersource_TokenizationEnabled')}" scope="page" />
+<iscomment> RWS Customization for cybersource API bug unable to save payments with flexMicroform. </iscomment>
+<isset name="isSaveCardEnabled" value="${false}" scope="page" />
+<!--- applicable credit cards--->
+<iscomment>Customization: Add aria-labelledby</iscomment>
+<div class="tab-pane active credit-card-content" id="credit-card-content" role="tabpanel" aria-labelledby="payment-tab1">
+    <fieldset class="payment-form-fields">
+
+        <!--- payment method is credit card --->
+        <input type="hidden" class="form-control"
+               name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+               value="CREDIT_CARD"
+        >
+
+        <!--- register/authenticated user --->
+        <isif condition="${isSaveCardEnabled && isCartridgeEnabled && isTokenizationEnabled && pdict.customer.registeredUser}">
+            <div class="user-payment-instruments ${pdict.customer.registeredUser && pdict.customer.customerPaymentInstruments.length ? '' : 'checkout-hidden'}">
+                <!--- Stored user payments --->
+                <div class="stored-payments">
+                    <isinclude template="checkout/billing/storedPaymentInstruments" />
+                </div>
+
+                <!--- Add new credit card button --->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <button class="c-button--link btn add-payment" type="button">${Resource.msg('button.add.payment', 'checkout', null)}</button>
+                    </div>
+                </div>
+            </div>
+        </isif>
+
+        <fieldset class="credit-card-form ${isSaveCardEnabled && isCartridgeEnabled && isTokenizationEnabled && pdict.customer.registeredUser && pdict.customer.customerPaymentInstruments.length ? 'checkout-hidden' : ''}">
+            <isinclude template="checkout/billing/creditCardForm" />
+            <isif condition="${isSaveCardEnabled && pdict.customer.registeredUser}">
+                <button class="mb-4 btn-cancel-payment cancel-new-payment ${isCartridgeEnabled && isTokenizationEnabled && pdict.customer.registeredUser && pdict.customer.customerPaymentInstruments.length ? '' : 'checkout-hidden'}" type="button">${Resource.msg('button.back.to.stored.payments', 'checkout', null)}</button>
+            </isif>
+        </fieldset>
+
+    </fieldset>
+</div>

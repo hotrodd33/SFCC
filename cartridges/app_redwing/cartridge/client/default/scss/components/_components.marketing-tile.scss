@@ -1,0 +1,44 @@
+/* ============================================================================
+Red Wing Marketing Tile Component
+============================================================================ */
+
+$ns: c-marketing-tile;
+
+.#{$ns} {
+    &__content {
+        padding: 10px;
+
+        @include media-breakpoint-up(xl) {
+            padding: 20px;
+        }
+
+    }
+
+    &__eyebrow {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 5px;
+        padding-left: 15px;
+        position: relative;
+
+        &::before {
+            content: '';
+            display: inline-block;
+            height: 8px;
+            margin-right: 5px;
+            position: absolute;
+                top: 4px;
+                left: 0;
+            width: 8px;
+        }
+    }
+
+    &__heading {
+        @include pxl-heading(h5);
+        margin-bottom: 10px;
+
+        @include media-breakpoint-up(lg) {
+            @include pxl-heading(h4);
+        }
+    }
+}

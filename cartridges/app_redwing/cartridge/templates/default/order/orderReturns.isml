@@ -1,0 +1,23 @@
+<isloop items="${pdict.order.returns}" var="returnrequest" status="loopstatus">
+    <isif condition="${!empty(returnrequest.trackingNumbers)}">
+        <h2 class="c-order-status__card__subheading">
+            ${Resource.msg('label.return.code.header', 'ups', null)}
+        </h2>
+        <isbreak/>
+    </isif>
+</isloop>
+
+<isloop items="${pdict.order.returns}" var="returnrequest" status="loopstatus">
+    <isif condition="${!empty(returnrequest.trackingNumbers)}">
+        <isloop items="${returnrequest.trackingNumbers}" var="trackingNumber" status="loopstatus">
+            <div class="mt-2">
+                <button class="js-ups-label-recovery btn btn-link" type="button" data-url="${URLUtils.url('UPS-PrintLabel', 'trackingNumber', trackingNumber.trackingNumber)}">
+                    ${trackingNumber.trackingNumber}
+                </button>
+                <div class="js-ups-label-recovery-error d-none">
+                </div>
+            </div>
+        </isloop>
+    </isif>
+</isloop>
+

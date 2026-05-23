@@ -1,0 +1,11 @@
+<style>
+      /*
+     * Eyebrow Color
+     */
+    <isif condition="${!empty(graphicalAsset.eyebrowColor)}">
+            .${assetID} .c-call-to-action-block__eyebrow {
+                color: ${graphicalAsset.eyebrowColor};
+            }
+    </isif>
+
+</style>

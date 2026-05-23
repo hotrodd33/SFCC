@@ -1,0 +1,134 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" />
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/cart.css');
+        assets.addJs('/js/cart.js');
+    </isscript>
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+    <div class="st-global-cart pb-5 mb-5">
+        <div class="cart-error-messaging cart-error">
+            <isif condition="${pdict.valid && pdict.valid.error && pdict.items.length !== 0}">
+                <div class="alert alert-danger alert-dismissible valid-cart-error fade show pr-0" role="alert">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12 d-flex justify-content-between">
+                                ${pdict.valid.message}
+                                <button type="button" class="btn-close close position-static" data-dismiss="alert" aria-label="Close">
+                                    <span class="sr-only" aria-hidden="true">
+                                        ${Resource.msg('link.header.menu.close', 'commmon', null)}
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </isif>
+        </div>
+        <isif condition="${pdict.items.length === 0}">
+            <div class="st-global-cart__cart-empty container cart-empty">
+                <div class="st-global-cart__container">
+                    <div class="st-global-cart__container-inner">
+                        <h1 class="st-global-cart__cart-empty__heading text-center">
+                            ${Resource.msg('info.cart.empty.msg','cart',null)}
+                        </h1>
+                        <div class="text-center">
+                            <a class="st-global-cart__cart-empty__continue-shopping-link c-button continue-shopping-link" href="${URLUtils.url('Home-Show')}" title="${Resource.msg('link.continue.shopping','cart',null)}">
+                                ${Resource.msg('link.continue.shopping','cart',null)}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <iselse/>
+            <isslot id="cart-top" description="Cart Slot at the top of the cart with products" context="global" />
+            <div class="container cart cart-page">
+                <div class="row pt-4 pt-lg-5">
+                    <!---product cards--->
+                    <div class="col-xl-8">
+                        <isif condition="${pdict.numItems.toFixed(0) > 1}">
+                            <h2 class="h4 number-of-items">
+                                ${Resource.msgf('label.number.items.in.cart','cart', null, pdict.numItems)}
+                            </h2>
+                        <iselse/>
+                            <h2 class="h4 number-of-items">
+                                ${Resource.msgf('label.number.item.in.cart','cart', null, pdict.numItems)}
+                            </h2>
+                        </isif>
+                        <isloop items="${pdict.shipping}" var="shipment">
+                            <isif condition="${shipment.productLineItems.items.length > 0.0}">
+                                <div class="js-product-card-container c-card-product-info__container ml-lg-3 mr-lg-5 mt-lg-3 mb-5${pdict.shipping.length < 2 ? ' c-card-product-info__container--single' : ''}">
+                                    <isinclude template="cart/components/cartShipmentHeader" />
+                                    <ul class="list-unstyled">
+                                        <isloop items="${shipment.productLineItems.items}" var="lineItem">
+                                            <isif condition="${lineItem.productType === 'bundle'}">
+                                                <isinclude template="cart/productCard/cartBundleCard" />
+                                            <iselse/>
+                                                <isif condition="${lineItem.noProduct === true}">
+                                                    <isinclude template="cart/productCard/uncategorizedCartProductCard" />
+                                                <iselse/>
+                                                    <isinclude template="cart/productCard/cartProductCard" />
+                                                </isif>
+                                            </isif>
+                                        </isloop>
+                                    </ul>
+                                </div>
+                            </isif>
+                        </isloop>
+                        <isinclude template="cart/cartApproachingDiscount" />
+                    </div>
+
+                    <!---totals, and checkout actions--->
+                    <div class="st-global-cart__totals col-xl-4 totals">
+                        <h3 class="st-global-cart__totals__title-totals h4">
+                            ${Resource.msg('title.order.summary','cart',null)}
+                        </h3>
+                        <isinclude template="cart/cartPromoCode" />
+
+                        <hr />
+                        <isif condition="${pdict.idmeEnabled}">
+                            <isinclude url="${URLUtils.url('IDMe-Show')}" />
+                        </isif>
+                        <div class="st-global-cart__totals__shipping-wrapper p-3">
+                            <div class="row">
+                                <div class="col-8">
+                                    <span>
+                                        ${Resource.msg('label.order.subtotal','confirmation', null) + ':'}
+                                    </span>
+                                </div>
+                                <div class="col-4">
+                                    <p class="st-global-cart__totals__shipping__total sub-total text-right">
+                                        ${pdict.totals.subTotal}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row st-global-cart__totals__shipping-selection js-shipping-method-selection-cart ${pdict.totals.cartType.isBopisOnlyOrder ? 'd-none' : ''}">
+                                <isinclude template="cart/cartShippingMethodSelection" />
+                            </div>
+                            <isinclude template="cart/cartTotals" />
+                        </div>
+                        <div class="row">
+                            <div class="st-global-cart__totals__checkout-continue col-12 checkout-continue">
+                                <isinclude template="cart/checkoutButtons" />
+                            </div>
+                        </div>
+                        <div class="st-global-cart__totals__marketing mt-2">
+                            <isslot id="cart-summary-marketing-area" description="Cart Order Summary Marketing Area" context="global" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <isinclude template="cart/cartRemoveCouponModal"/>
+        </isif>
+        <div class="st-global-cart__recommendations container">
+            <isslot id="cart-recommendations-m" description="Recommended products" context="global" context-object="${pdict.productCollection}" />
+        </div>
+    </div>
+    <isif condition="${currentSite.getCustomPreferenceValue('enableStorePickUp')}">
+        <isinclude template="/storeDrawer/storeDrawer" />
+    </isif>
+</isdecorate>

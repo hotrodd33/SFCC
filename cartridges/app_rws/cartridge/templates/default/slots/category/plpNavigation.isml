@@ -1,0 +1,57 @@
+<isinclude template="components/modules"/>
+<isif condition="${!empty(slotcontent)}">
+    <div class="js-plp-navigation c-plp-navigation d-flex mb-4 mt-3${slotcontent.content.length > 3 ? ' c-plp-navigation--scrollable' : ''}">
+        <ul class="js-scroll-carousel-row js-plp-nav-slides c-plp-navigation__inner d-flex list-unstyled mb-0">
+            <isloop items="${slotcontent.content}" var="category">
+                <isscript>
+                    var WidenImage = require('*/cartridge/scripts/widen/WidenImage');
+                    var generateRetinaUrl = require('*/cartridge/scripts/util/responsiveImageUtils.js').generateRetinaUrl;
+                    var card = {};
+                    var widenImage = new WidenImage(category.custom.cardImage);
+                    card.image = widenImage;
+                    var mobileImageUrl = card.image.getAbsImageURL({
+                        width: 115, height: 125, crop: true});
+                    var tabletImageUrl = card.image.getAbsImageURL({
+                        width: 450, height: 450, crop: true});
+                </isscript>
+
+                <isif condition="${category.online}">
+                    <li class="js-plp-navigation__item c-plp-navigation__item">
+                        <a href="${URLUtils.url('Search-Show', 'cgid', category.ID)}">
+                            <isif condition="${'cardImage' in category.custom && category.custom.cardImage}">
+                                <picture>
+                                    <source srcset="<isprint value="${category.custom.cardImage}" encoding="off"/> 1x, ${generateRetinaUrl(category.custom.cardImage)} 2x" media="(min-width: 768px)"/>
+                                    <source srcset="<isprint value="${tabletImageUrl}" encoding="off"/> 1x, ${generateRetinaUrl(tabletImageUrl)} 2x" media="(min-width: 376px)"/>
+                                    <img src="<isprint value="${mobileImageUrl}" encoding="off"/> 1x, ${generateRetinaUrl(mobileImageUrl)} 2x"
+                                    alt="Go to ${category.displayName}"
+                                    class="js-image-transition c-image-transiton c-plp-navigation__image" />
+                                </picture>
+                            </isif>
+                        </a>
+                        <div class="c-plp-navigation__content">
+                            <isif condition="${'cardHeading' in category.custom && category.custom.cardHeading}">
+                                <div class="c-plp-navigation__heading">
+                                    <a class="c-plp-navigation__link" href="${URLUtils.url('Search-Show', 'cgid', category.ID)}">
+                                        ${category.custom.cardHeading}
+                                    </a>
+                                </div>
+                            <iselse/>
+                                <div class="c-plp-navigation__heading">
+                                    <a class="c-plp-navigation__link" href="${URLUtils.url('Search-Show', 'cgid', category.ID)}">
+                                        <isprint value="${category.displayName}" encoding="htmlcontent"/>
+                                    </a>
+                                </div>
+                            </isif>
+                        </div>
+                    </li>
+                </isif>
+            </isloop>
+        </ul>
+        <isif condition="${!empty(slotcontent.content) && slotcontent.content.length > 3}">
+            <button class="js-scroll-recommender-button c-plp-navigation__scroll-button c-plp-navigation__scroll-button">
+                <span class="sr-only">${Resource.msg('recommender.scroll.forward', 'experience', null)}</span>
+                <issvg classname="c-icon-arrow" name="svg-arrow-dark-right" />
+            </button>
+        </isif>
+    </div>
+</isif>

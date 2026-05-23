@@ -1,0 +1,25 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+<iscache type="relative" hour="12" varyby="price_promotion"/>
+
+<isif condition="${!empty(slotcontent) && !empty(slotcontent.content)}">
+    <div class="c-spliced-header">
+        <div class="c-spliced-header__wrapper">
+            <h2 class="c-spliced-header__heading">
+                <isif condition="${!empty(slotcontent.calloutMsg)}">
+                    <isprint value="${slotcontent.calloutMsg}" encoding="off"/>
+                <iselse>
+                    <isprint value="${Resource.msg('label.recommendations', 'product', null)}" encoding="off"/>
+                </isif>
+            </h2>
+        </div>
+    </div>
+    <!-- product 1x4 -->
+    <div class="c-recommendation">
+        <div class="c-recommendation__content st-product-grid product-grid-1x4 row">
+            <isset name="end" value="${3}" scope="page"/>
+            <isset name="products" value="${slotcontent.content}" scope="page">
+            <isinclude template="components/products" />
+        </div>
+    </div>
+    <!-- END: product 1x4 -->
+</isif>

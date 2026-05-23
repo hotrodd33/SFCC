@@ -1,0 +1,80 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+
+<isslot id="home-a" description="Homepage Content Slot A" context="global" />
+
+<div class="c-auth-login s-login">
+    <div class="container">
+        <div class="row">
+            <isslot id="home-b" description="Homepage Content Slot B" context="global" />
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-4">
+                <div class="c-auth-login__form">
+                    <div class="c-auth-login__form__required">
+                        <span class="c-auth-login__form__required__asterisk">
+                            ${Resource.msg('authgate.label.required.indicator', 'forms', null)}
+                        </span>
+                        ${Resource.msg('authgate.label.required', 'forms', null)}
+                    </div>
+                    <form class="js-auth-form" method="post" data-action="${URLUtils.https('Login-Submit')}">
+                        <div class="form-group c-form-row required">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <label class="form-control-label" for="${pdict.authorizationForm.lastname.htmlName}">
+                                    ${pdict.authorizationForm.lastname.label}
+                                    <span class="required-indicator">
+                                        ${Resource.msg('authgate.label.required.indicator', 'forms', null)}
+                                    </span>
+                                </label>
+                                <span tabindex="0" class="info-icon">
+                                    <span class="sr-only">
+                                        ${Resource.msg('label.info.tooltip', 'forms', null)}
+                                    </span>
+                                    <issvg classname="c-icon-info c-icon-info--red" name="svg-info" />
+                                    <div class="c-form-element__tooltip tooltip d-none">
+                                        <iscontentasset aid="login-voucher-lastname-tooltip" />
+                                    </div>
+                                </span>
+                            </div>
+                            <input type="text" id="lastName" placeholder="${Resource.msg('authgate.placeholder.lastname', 'forms', null)}" name="lastName" required />
+                            <div class="field-error invalid-feedback">
+                            </div>
+                        </div>
+                        <div class="form-group c-form-row required">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <label class="form-control-label" for="${pdict.authorizationForm.vouchercode.htmlName}">
+                                    ${pdict.authorizationForm.vouchercode.label}
+                                    <span class="required-indicator">
+                                        ${Resource.msg('authgate.label.required.indicator', 'forms', null)}
+                                    </span>
+                                </label>
+                                <a href="#voucherInfoModal" class="c-auth-login__form__help-link" aria-label="Close" data-toggle="modal" data-target="#voucherInfoModal">
+                                    ${Resource.msg('authgate.voucherinfo.link', 'forms', null)}
+                                </a>
+                            </div>
+                            <input type="text" id="voucherCode" placeholder="${Resource.msg('authgate.placeholder.vouchercode', 'forms', null)}" name="voucherCode" required />
+                            <div class="field-error invalid-feedback">
+                            </div>
+                        </div>
+
+                        <button class="button btn btn-primary btn-block js-login-button" type="submit"
+                            name="${pdict.authorizationForm.base.submit.htmlName}" value="${Resource.msg('authgate.button.label.signin', 'forms', null)}"
+                            data-sitekey="${recaptchaSiteKey}"
+                        >
+                            ${Resource.msg('authgate.button.label.signin', 'forms', null)}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <isslot id="home-c" description="Homepage Content Slot C" context="global" />
+        </div>
+    </div>
+</div>
+
+<isinclude template="authorizationgate/voucherInfoModal"/>
+<isinclude template="authorizationgate/voucherAuthenticationModal"/>

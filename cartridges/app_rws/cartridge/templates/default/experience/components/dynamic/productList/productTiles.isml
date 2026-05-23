@@ -1,0 +1,15 @@
+<isloop items="${pdict.productSearch.productIds}" var="product" status="loopState">
+    <isif condition="${pdict.regions['gridRegion' + loopState.count]}">
+        <isif condition="${pdict.regions['gridRegion' + loopState.count].region.size > 0}">
+            <isprint value="${pdict.regions['gridRegion' + loopState.count].setClassName(pdict.gridClassName).render()}" encoding="off"/>
+        </isif>
+        <isif condition="${pdict.isEditMode && pdict.regions['gridRegion' + loopState.count].region.size === 0}">
+            <isprint value="${pdict.regions['gridRegion' + loopState.count].setClassName('emptyListRegion').render()}" encoding="off"/>
+        </isif>
+        <isobject object="${product.productSearchHit}" view="searchhit">
+            <li class="js-product-grid-item st-product-grid__item ${isFamily ? 'col-12' : 'col-6'} col-sm-4" data-gtm-current-position="${loopState.count}">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true)}" />
+            </li>
+        </isobject>
+    </isif>
+</isloop>

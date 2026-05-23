@@ -1,0 +1,20 @@
+<isset name="product" value="${typeof product === 'undefined' || empty(product) ? pdict.product : product}" scope="page" />
+<isif condition="${product.promotions}">
+    <ul class="pl-0 list-unstyled">
+        <isloop items="${product.promotions}" var="promotion">
+            <isif condition="${!empty(promotion.calloutMsg)}">
+                <li class="c-product-promo callout">
+                    <isprint value="${promotion.calloutMsg}" encoding="off">
+                    <isif condition="${!empty(promotion.details)}">
+                        <a class="c-product-promo__details-link js-toggle-modal" href="${'#'}" data-modal-header="<h1 class='modal-title c-product-promo__modal-header'>${Resource.msg('link.promo.details.header', 'product', null)}</h1>">
+                            ${Resource.msg('link.promo.details', 'product', null)}
+                            <div class="c-product-promo__details-wrapper js-toggle-content">
+                                <div class="c-product-promo__details"><isprint value="${promotion.details}" encoding="off"></div>
+                            </div>
+                        </a>
+                    </isif>
+                </li>
+            </isif>
+        </isloop>
+    </ul>
+</isif>

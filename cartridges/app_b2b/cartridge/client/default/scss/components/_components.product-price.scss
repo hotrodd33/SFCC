@@ -1,0 +1,12 @@
+$ns: c-product-price;
+
+.#{$ns} {
+
+    .st-product-detail & {
+        font-size: 16px;
+
+        @include media-breakpoint-up(sm) {
+            font-size: 16px;
+        }
+    }
+}

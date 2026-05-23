@@ -1,0 +1,80 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/footwear.js');
+        assets.addJs('/js/tooltipster.bundle.min.js');
+        assets.addCss('/css/footwear-finder.css');
+        assets.addJs('/js/rangeslider.min.js');
+    </isscript>
+
+    <isinclude url="${URLUtils.url('Volumental-Script','location', 'finder')}" />
+    <isslot id="footwear-finder" description="Content on the top of the Footwear Finder Page" context="global" />
+
+    <div class="container js-footwear-container c-footwear-finder pb-4 pb-lg-5" data-config-url="${pdict.configUrl}" data-action-url="${pdict.formAction}" data-start-url="${pdict.formStart}" data-volumental-url="${pdict.volumentalUrl}">
+        <form name="footwear-finder" method="post" action="${URLUtils.https('Footwear-Submit')}" id="footwear-finder">
+            <div id="app-root-body" class="container"></div>
+            <div class="col-lg-3 mx-auto mb-5 mt-3 d-flex justify-content-center">
+                <button disabled class="c-button btn btn-primary see-results">
+                    ${Resource.msg('btn.see.your.results', 'footwear', null)}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal fade js-bad-selection-modal" tabindex="-1" role="dialog" aria-labelledby="badSelectionModal">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="badSelectionModal" class="modal-title">
+                        ${Resource.msg('bad.selection.modal.title', 'footwear', null)}
+                    </h2>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            &times;
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="js-bad-selection-message"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">
+                        ${Resource.msg('link.header.menu.close', 'common', null)}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="u-visually-hidden js-footwear-icons">
+        <!-- SVG Icons -->
+        <img class="c-footwear-icon option-select_list_li_contents_img js-CSA" src="${URLUtils.staticURL('/images/CSA.svg')}" alt="Canadian Standards Association logo" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-carpet" src="${URLUtils.staticURL('/images/carpet.svg')}" alt="Icon of a house" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-chemicals" src="${URLUtils.staticURL('/images/chemicals.svg')}" alt="Beaker with liquid and bubbles" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-cold" src="${URLUtils.staticURL('/images/cold.svg')}" alt="Thermometer showing cold temperature" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-concrete" src="${URLUtils.staticURL('/images/concrete.svg')}" alt="Icon of a house frame with blocks of smooth concrete" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-cool" src="${URLUtils.staticURL('/images/cool.svg')}" alt="Cloud icon" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-dry" src="${URLUtils.staticURL('/images/dry.svg')}" alt="Icon of person on dry ground" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-electrical-hazard" src="${URLUtils.staticURL('/images/electrical-hazard.svg')}" alt="Person falling to the floor while getting electrocuted" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-grass" src="${URLUtils.staticURL('/images/grass.svg')}" alt="Icon of wheelbarrow full of dirt" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-heat" src="${URLUtils.staticURL('/images/heat.svg')}" alt="Hot flames icon" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-lace" src="${URLUtils.staticURL('/images/lace.svg')}" alt="Boot icon with laces" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-metatarsal" src="${URLUtils.staticURL('/images/metatarsal.svg')}" alt="Boot icon with a metatarsal guard" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-nails" src="${URLUtils.staticURL('/images/nails.svg')}" alt="Icon showing 3 nails" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-oil" src="${URLUtils.staticURL('/images/oil.svg')}" alt="Icon of oil canister with dripping oil" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-puncture" src="${URLUtils.staticURL('/images/puncture.svg')}" alt="Boot icon with nail underneath" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-rough" src="${URLUtils.staticURL('/images/rough.svg')}" alt="Icon showing rough terrain" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-rw_ultimate-fit-badge" src="${URLUtils.staticURL('/images/rw_ultimate-fit-badge.svg')}" alt="Ultimate Fit Experience Badge" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-safety-soft" src="${URLUtils.staticURL('/images/safety-soft.svg')}" alt="Icon of two boots, one with a safety toe" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-safety-toe" src="${URLUtils.staticURL('/images/safety-toe.svg')}" alt="Icon of boot with a safety toe" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-slip" src="${URLUtils.staticURL('/images/slip.svg')}" alt="Icon of person falling on a slippery surface" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-soft-toe" src="${URLUtils.staticURL('/images/soft-toe.svg')}" alt="Icon of boot with a soft toe" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-standing-water" src="${URLUtils.staticURL('/images/standing-water.svg')}" alt="Icon of a person standing in water" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-static" src="${URLUtils.staticURL('/images/static.svg')}" alt="Icon of static electricity" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-tall-boot" src="${URLUtils.staticURL('/images/tall-boot.svg')}" alt="Icon of tall boot" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-walking-water" src="${URLUtils.staticURL('/images/walking-water.svg')}" alt="Icon of person walking through water" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-warm" src="${URLUtils.staticURL('/images/warm.svg')}" alt="Icon of a sun" />
+        <img class="c-footwear-icon option-select_list_li_contents_img js-hot" src="${URLUtils.staticURL('/images/hot.svg')}" alt="Icon of thermometer with high temp" />
+        <img class="bootselector-tooltip js-tooltip-icon" src="${URLUtils.staticURL('/images/footwear-finder/info.svg')}" alt="Question mark icon" />
+    </div>
+</isdecorate>

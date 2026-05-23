@@ -1,0 +1,3 @@
+<isloop items="${pdict.orderHistoryList}" var="order">
+    <isinclude template="account/order/orderHistoryCard"/>
+</isloop>

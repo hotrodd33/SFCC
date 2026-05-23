@@ -1,0 +1,26 @@
+<isdecorate template="testHarness/layout">
+    <div class="container">
+        <div class="row col">
+            <h3>
+                ${"Create New UPS Shipment"}
+            </h3>
+        </div>
+        <div class="row col">
+            <form name="ups-oauth" action="${pdict.formAction}" method="get">
+                <input type="text" id="orderNumber" required aria-required="true" name="orderNumber" value="${pdict.orderNo}"/>
+                <button id="submit-button" type="submit" value="submit">
+                    ${'Submit'}
+                </button>
+            </form>
+        </div>
+        <isif condition="${pdict.returnShipment}">
+            <div class="row col mt-3">
+                <div class="service-response alert alert-info" role="alert">
+                    <pre>${"Shipment Response Model: "}</pre>
+                    <hr/>
+                    <pre>${JSON.stringify(pdict.returnShipment, null, 2)}</pre>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

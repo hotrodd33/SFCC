@@ -1,0 +1,14 @@
+/*  ============================================================================
+    Red Wing Authenticated Consumer - Product Details
+    ============================================================================ */
+
+$ns: c-product-details;
+
+.#{$ns} {
+
+    &__content__caption {
+        font-size: 14px;
+        letter-spacing: 1px;
+        margin-top: 10px;
+    }
+}

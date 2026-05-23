@@ -1,0 +1,34 @@
+/* ============================================================================
+Red Wing Authenticated Consumer - Card
+============================================================================ */
+
+$ns: c-card;
+
+.#{$ns} {
+
+   &__heading {
+       color: $secondary-brand-color;
+       font-family: $font-family-primary-bold;
+       font-size: 20px;
+       letter-spacing: 1.5px;
+       text-transform: uppercase;
+
+       @include media-breakpoint-up(lg) {
+            font-size: 28px;
+        }
+   }
+
+   &__link {
+        border-bottom: 3px solid $primary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        padding-bottom: 2px;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            border-bottom: 3px solid $secondary-brand-color;
+        }
+   }
+}

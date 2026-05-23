@@ -1,0 +1,39 @@
+<isinclude template="components/modules"/>
+
+<isdecorate template="common/layout/page">
+    <isslot id="account-selection" description="Account Selection Top Banner" context="global" />
+    <div class="container py-5">
+        <isif condition="${!empty(pdict.error) && pdict.error}">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="alert alert-danger error-message" role="alert">
+                        <p class="error-message-text"><isprint value="${pdict.errorMessage}" encoding="off" /></p>
+                    </div>
+                </div>
+            </div>
+        <iselse>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <iscontentasset aid="account-selection-top" />
+
+                    <div class="alert alert-danger error-message d-none" role="alert">
+                        <p class="error-message-text"></p>
+                    </div>
+
+                    <div class="pt-4 c-form-row form-group">
+                        <label class="form-control-label" for="account-filter">
+                            ${Resource.msg('label.account.selection.filter', 'account', null)}
+                        </label>
+                        <input id="account-filter" class="js-account-filter form-control" placeholder="${Resource.msg('accountlist.filter.placeholder', 'account', null)}" type="text" name="query" value="" />
+                    </div>
+                </div>
+            </div>
+
+            <isinclude template="account/components/accountTable" />
+
+            <isif condition="${pdict.showWarehouseModal}">
+                <input class="js-show-warehouses" type="hidden" data-action="${URLUtils.https('Login-CheckWarehouse')}" value="${pdict.showWarehouseModal}" />
+            </isif>
+        </isif>
+    </div>
+</isdecorate>

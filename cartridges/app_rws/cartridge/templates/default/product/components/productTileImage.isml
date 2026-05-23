@@ -1,0 +1,26 @@
+<div class="c-product-tile__image-container">
+    <isif condition="${product.images.medium[0]}">
+        <img class="tile-image"
+            src="${product.images.medium[0].url}"
+            alt="${Resource.msgf('img.alt.producttile', 'search', null, product.imgAltAttribute)}"
+            title="${product.images.medium[0].title}"
+            itemprop="image"/>
+    <iselse/>
+        <img class="tile-image"
+            alt="${Resource.msgf('img.alt.producttile', 'search', null, product.imgAltAttribute)}"
+            src="${URLUtils.staticURL('images/missing_image.png')}"
+            itemprop="image"/>
+    </isif>
+</div>
+<iscomment>
+    <isif condition="${showQuickView && !pdict.display.quickViewBottom}">
+        <a class="c-product-tile__quick-view quickview c-button c-button--secondary hidden-sm-down" href="${pdict.urls.quickView}"
+        data-toggle="modal"
+        data-target="#quickViewModal"
+        title="${Resource.msgf('button.quickview', 'common', null, product.productName)}"
+        aria-label="${Resource.msgf('button.quickview', 'common', null, product.productName)}"
+    >
+            ${Resource.msg('button.quickview', 'common', null)}
+        </a>
+    </isif>
+</iscomment>

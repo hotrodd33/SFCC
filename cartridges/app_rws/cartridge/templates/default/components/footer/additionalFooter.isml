@@ -1,0 +1,5 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<!-- additional footer -->
+<isif condition="${currentSite.getCustomPreferenceValue('enableLiveAgent')}">
+   <isinclude template="/liveagent/liveagent" />
+</isif>

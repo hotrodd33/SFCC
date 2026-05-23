@@ -1,0 +1,153 @@
+/* ============================================================================
+Red Wing Postcard Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.postcard';
+
+$ns: c-postcard;
+
+.#{$ns} {
+
+    &__eyebrow {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 10px;
+    }
+
+    &__heading {
+        margin-bottom: 0;
+    }
+
+    &__caption {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 8px;
+        padding-left: 20px;
+
+        &::before {
+            background-color: $grey7;
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                top: 4px;
+                left: 0;
+            width: 8px;
+        }
+    }
+    &__video {
+        max-width: 930px;
+    }
+    &__links {
+        display: flex;
+            flex-wrap: wrap;
+        margin-top: 40px;
+
+        .#{$ns}--text-align-center & {
+            justify-content: center;
+        }
+
+        .#{$ns}__link {
+
+            + .#{$ns}__link {
+                margin-left: 15px;
+            }
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Font Theme
+    &--font-sans-serif-alt  .#{$ns}__heading {
+        font-family: $font-family-sans-serif-tertiary;
+    }
+    // Color Theme
+    &--color-light .#{$ns}__content {
+        color: $white;
+    }
+    // Body Font Size
+    &--font-normal .#{$ns}__body {
+        font-size: 1rem;
+    }
+    &--font-large .#{$ns}__body {
+        font-size: 1.125rem;
+    }
+    &--font-sans-serif-alt .#{$ns}__heading {
+        font-family: $font-family-sans-serif-tertiary;
+    }
+    // Heading Size
+    &--heading-small .#{$ns}__heading {
+        @include pxl-heading(h4);
+    }
+    &--heading-normal .#{$ns}__heading {
+        @include pxl-heading(h1);
+    }
+    // Content positioned at the top of the card
+    &--content-top {
+        .#{$ns}__content-inner {
+            @include media-breakpoint-up(xxl) {
+                max-width: 50%;
+            }
+        }
+    }
+    // Split Layout (Eyebrow and Heading are at the top of the card and body and CTA are at the bottom)
+    &--content-split {
+        .#{$ns}__content-inner {
+            @include media-breakpoint-up(lg) {
+                display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                height: 100%;
+            }
+
+            @include media-breakpoint-up(xxl) {
+                max-width: 50%;
+            }
+        }
+        .#{$ns}__content-inner-top {
+            @include media-breakpoint-up(xxl) {
+                padding-top: 40px;
+            }
+        }
+        .#{$ns}__content-inner-bottom {
+            @include media-breakpoint-up(xxl) {
+                align-self: flex-end;
+            }
+        }
+    }
+    // Center Left (content is centered vertically and aligned to the left)
+    &--content-bottom-left {
+        .#{$ns}__content {
+            display: flex;
+        }
+        .#{$ns}__content-inner {
+            display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+
+            @include media-breakpoint-up(xxl) {
+                max-width: 50%;
+            }
+        }
+    }
+    &--content-center {
+        .#{$ns}__eyebrow {
+            margin-bottom: 40px;
+        }
+        .#{$ns}__content {
+            width: 100%;
+            @include media-breakpoint-up(xl) {
+                max-width: 50%;
+                padding-left: 80px;
+                padding-right: 80px;
+                width: 50%;
+            }
+        }
+    }
+}
+
+

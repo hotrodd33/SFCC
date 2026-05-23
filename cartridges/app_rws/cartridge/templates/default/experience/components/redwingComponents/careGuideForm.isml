@@ -1,0 +1,34 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+
+<div class="c-care-guide-form${pdict.careGuideFormData.containerClasses}">
+    <div class="c-care-guide-form__inner">
+        <div class="c-care-guide-form__eyebrow">${Resource.msg('care.caresearch.eyebrow', 'care', null)}</div>
+        <h2 class="text-uppercase">${Resource.msg('care.caresearch.heading', 'care', null)}</h2>
+
+        <form id="careSearch" action="${URLUtils.https('Content-CareSearch')}" method="post" name="care-search-form">
+            <div class="c-care-guide-form__error alert alert-danger error-group js-form-error" role="alert">
+                <p class="error-message-text"></p>
+            </div>
+            <div class="form-group${pdict.careGuideForm.pid.mandatory === true ? ' required' : ''}">
+                <label class="c-care-guide-form__label form-control-label" for="caresearchpid">
+                    <isprint value="${pdict.careGuideForm.pid.label}" encoding="htmlcontent" />
+                    <isif condition="${pdict.careGuideForm.pid.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="caresearchpid"
+                    aria-describedby="caresearchInvalidMessage"
+                    placeholder="${Resource.msg('caresearch.pid.placeholder', 'forms', null)}"
+                    <isprint value="${pdict.careGuideForm.pid.attributes}" encoding="off"/>>
+                <div class="invalid-feedback text-left" id="caresearchInvalidMessage" role="alert"></div>
+            </div>
+            <button type="submit" class="js-submit-form g-recaptcha btn btn-light-with-search" data-sitekey="${recaptchaSiteKey}">
+                ${Resource.msg('care.caresearch.search', 'care', null)}
+            </button>
+        </form>
+    </div>
+</div>

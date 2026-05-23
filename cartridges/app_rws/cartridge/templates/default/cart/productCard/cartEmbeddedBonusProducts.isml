@@ -1,0 +1,24 @@
+<isloop items="${lineItem.bonusProducts}" var="productLineItem" status="loopState">
+    <isif condition="${loopState.first}">
+        <div class="bonus-line-item-msg">${Resource.msg('text.lineitem.bonus.msg','cart',null)}:</div>
+    </isif>
+    <isinclude template="cart/productCard/cartNestedBonusProductCard" />
+</isloop>
+<isloop items="${lineItem.discountLineItems}" var="discountLineItem" status="loopState">
+    <div
+        class="card bonus-product-button d-block"
+        data-duuid="${discountLineItem.uuid}"
+        data-pliuuid="${discountLineItem.pliuuid}"
+        data-maxpids="${discountLineItem.maxpids}"
+        data-pageStart="0"
+        data-pageSize="0"
+        data-url="${discountLineItem.url}"
+    >
+        <button class="btn c-button c-button--outline" data-toggle="modal" data-target="#chooseBonusProductModal">${discountLineItem.msg}</button>
+    </div>
+
+    <isif condition="${loopState.last}" >
+        <div class="bundled-line-item clearfix"></div>
+        <div class="bundled-line-item clearfix"></div>
+    </isif>
+</isloop>

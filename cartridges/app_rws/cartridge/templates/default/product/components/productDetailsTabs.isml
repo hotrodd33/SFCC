@@ -1,0 +1,140 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isscript>
+    var ContentMgr = require('dw/content/ContentMgr');
+    var careOptionsContent = ContentMgr.getContent('pdp-care-options');
+    var shippingAndReturnsContent = ContentMgr.getContent('pdp-shipping-and-returns');
+</isscript>
+<isif condition="${!empty(product.technicalSpecifications) || (product.family.isPartOfFamily && empty(product.colorways)) || (!empty(shippingAndReturnsContent) && !empty(shippingAndReturnsContent.name))}">
+    <div class="c-product-details" id="product-tech-details">
+        <h2 class="c-product-details__heading">${Resource.msg('product.productdetails', 'product', null)}</h2>
+
+        <div class="js-details-tabs js-tabs">
+            <ul class="c-product-details__tabs nav nav-tabs border-0" role="tablist">
+                <isif condition="${!empty(product.technicalSpecifications)}">
+                    <li class="c-product-details__tab js-tab-item nav-item">
+                        <button class="c-product-details__tab__link c-button--link js-tab-link nav-link active" id="pdp-tech-specs-tab" data-target="${'#pdp-tech-specs'}" data-toggle="tab" role="tab" aria-controls="pdp-tech-specs">
+                        ${Resource.msg('product.techspecs.card.title', 'product', null)}
+                        </button>
+                    </li>
+                </isif>
+                <isif condition="${product.family.isPartOfFamily && empty(product.colorways)}">
+                    <li class="c-product-details__tab js-tab-item js-has-carousel-tab nav-item">
+                        <button class="c-product-details__tab__link c-button--link js-tab-link nav-link<isif condition="${empty(product.technicalSpecifications)}"> active</isif>" id="pdp-available-styles-tab" data-target="${'#pdp-available-styles'}" data-toggle="tab" aria-controls="pdp-available-styles">
+                        ${Resource.msg('product.availablestyles.card.title', 'product', null)}
+                        </button>
+                    </li>
+                </isif>
+                <iscomment>
+                    <isif condition="${!empty(careOptionsContent) && !empty(careOptionsContent.name)}">
+                        <li class="nav-item c-product-details__tab">
+                            <button class="c-product-details__tab__link" id="pdp-care-options-tab" data-target="${'#pdp-care-options'}" data-toggle="tab" aria-controls="pdp-care-options" aria-selected="false">
+                                <isprint value="${careOptionsContent.name}" encoding="off"/>
+                            </button>
+                        </li>
+                    </isif>
+                </iscomment>
+                <isif condition="${!empty(shippingAndReturnsContent) && !empty(shippingAndReturnsContent.name)}">
+                    <li class="c-product-details__tab js-tab-item nav-item">
+                        <button class="c-product-details__tab__link c-button--link js-tab-link nav-link<isif condition="${empty(product.technicalSpecifications) && !product.family.isPartOfFamily}"> active</isif>" id="pdp-shipping-and-returns-tab" data-target="${'#pdp-shipping-and-returns'}" data-toggle="tab" role="tab" aria-controls="pdp-shipping-and-returns">
+                            <isprint value="${shippingAndReturnsContent.name}" encoding="off"/>
+                        </button>
+                    </li>
+                </isif>
+            </ul>
+
+            <div class="c-product-details__tab-content tab-content">
+                <isif condition="${!empty(product.technicalSpecifications)}">
+                    <div id="pdp-tech-specs" class="c-product-details__card tab-pane collapsible-md" role="tabpanel" aria-labelledby="pdp-tech-specs-tab" tabindex="0">
+                        <div class="c-product-details__card__header title">
+                            ${Resource.msg('product.techspecs.card.title', 'product', null)}
+                        </div>
+                        <div class="c-product-details__card__body content">
+                            <div class="c-product-details__content">
+                                <h3 class="c-product-details__content__heading c-product-details__content__heading--center">
+                                    <isprint value="${product.technicalSpecifications.title}" encoding="off" />
+                                    -
+                                    ${Resource.msgf('product.techspecs', 'product', null, product.productName, product.style)}
+                                </h3>
+
+                                <isif condition="${!empty(product.technicalSpecifications.attributes)}">
+                                <div class="c-product-details__content__tech-specs">
+                                    <dl class="c-product-details__content__tech-specs__list">
+                                        <isif condition="${!empty(product.protectionStandards) && !empty(product.protectionStandards.attributes)}">
+                                            <dt class="c-product-details__content__tech-specs__attr"><strong><isprint value="${product.protectionStandards.title}" encoding="off" /></strong></dt>
+                                            <dd class="c-product-details__content__tech-specs__value">
+                                                <isloop items="${product.protectionStandards.attributes}" var="attribute" status="level2LoopState">
+                                                    <isif condition="${!level2LoopState.first}"><br />
+                                                    </isif>
+                                                    <isprint value="${attribute.name}" encoding="off" />
+                                                </isloop>
+                                            </dd>
+                                        </isif>
+                                        <isloop items="${product.technicalSpecifications.attributes}" var="attribute" status="level2LoopState">
+                                            <dt class="c-product-details__content__tech-specs__attr"><strong><isprint value="${attribute.name}" encoding="off" /></strong></dt>
+                                            <dd class="c-product-details__content__tech-specs__value">
+                                                <isif condition="${attribute.multiValueType}">
+                                                    <isloop items="${attribute.value}" var="value" status="level3LoopState">
+                                                        <isif condition="${attribute.name === 'PPE Specifications'}">
+                                                            <isif condition="${level3LoopState.first}">
+                                                                <ul class="c-product-details__content__tech-specs__value__list">
+                                                            </isif>
+                                                                <li>${value}</li>
+                                                            <isif condition="${level3LoopState.last}">
+                                                                </ul>
+                                                            </isif>
+                                                        <iselse>
+                                                            ${value}<br/>
+                                                        </isif>
+                                                    </isloop>
+                                                <iselse/>
+                                                    <isprint value="${attribute.value}" encoding="off" />
+                                                </isif>
+                                            </dd>
+                                        </isloop>
+                                    </dl>
+                                    </div>
+                                </isif>
+                            </div>
+                        </div>
+                    </div>
+                </isif>
+
+                <isif condition="${product.family.isPartOfFamily && empty(product.colorways)}">
+                    <div id="pdp-available-styles" class="c-product-details__card tab-pane collapsible-md<isif condition="${empty(product.technicalSpecifications)}"> active</isif>" role="tabpanel" aria-labelledby="pdp-available-styles-tab" tabindex="0">
+                        <div class="c-product-details__card__header js-has-carousel-tab title">
+                            ${Resource.msg('product.availablestyles.card.title', 'product', null)}
+                        </div>
+                        <div class="c-product-details__card__body content">
+                            <h3 class="c-product-details__content__heading c-product-details__content__heading--center">
+                                <isif condition="${product.family.members.length > 1}">
+                                    ${Resource.msgf('product.availablestyles', 'product', null, product.productName, product.family.members.length)}
+                                <iselse>
+                                    ${Resource.msgf('product.availablestyle', 'product', null, product.productName, product.family.members.length)}
+                                </isif>
+                            </h3>
+                            <div class="s-slick s-slick--pdp-tabs c-recommendation c-recommendation--slick-uninitialized">
+                                <isset name="products" value="${product.family.members}" scope="page"/>
+                                <div class="c-recommendation__content st-product-grid js-products-carousel row">
+                                    <isset name="end" value="${products.length}" scope="page"/>
+                                    <isloop items="${products}" var="_product" begin="0" end="${end}" status="status">
+                                        <isset name="productId" value="${empty(_product.ID) ? _product.id : _product.ID}" scope="page"/>
+                                        <div class="c-recommendation__content__item st-product-grid__item col-6 col-md-3" data-gtm-current-position="${status.count}">
+                                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', productId, 'swatches', true, 'ratings', true, 'compare', false, 'showQuickView', false)}" />
+                                        </div>
+                                    </isloop>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </isif>
+
+                <iscomment>
+                    <iscontentasset aid="pdp-care-options" />
+                </iscomment>
+
+                <iscontentasset aid="pdp-shipping-and-returns" />
+
+            </div>
+        </div>
+    </div>
+</isif>

@@ -1,0 +1,93 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<div class="store-details" data-store-id="${store.ID}">
+    <h3 class="c-store-card__name mb-4">
+        ${Resource.msgf('address.store.name', 'storeDrawer', null, store.city)}
+    </h3>
+
+    <div class="c-store-card__availability">
+        <isif condition="${store.productAvailabilityIcon}">
+            <issvg classname="${store.productAvailabilityIcon.className}" name="${store.productAvailabilityIcon.name}" />
+        </isif>
+        <span class="js-product-availability ${store.productAvailabilityClasses} ">
+            <isprint value="${store.productAvailabilityMessage}" encoding="off" />
+        </span>
+    </div>
+
+    <address class="c-store-card__address mb-4">
+        <a class="c-store-card__link" target='_blank' href="${store.url}">
+            ${store.address1}
+            <isif condition="${store.address2}">
+                <br />
+                ${store.address2}
+            </isif>
+            <isif condition="${store.city}">
+                <br />
+                ${store.city},
+            </isif>
+            <isif condition="${store.stateCode}">
+                ${store.stateCode}
+            </isif>
+            ${store.postalCode}
+        </a>
+        <isif condition="${store.phone}">
+            <a class="c-store-card__link d-block mt-3" href="tel:${store.phone}"> ${store.phone}</a>
+        </isif>
+    </address>
+
+    <isif condition="${!pdict.isCart || (pdict.isCart && store.productAvailability === 'available')}">
+        <button class="c-store-card__select-store js-select-store-link ${!isRedWing ? 'btn-block' : ''} btn ${(!pdict.isCart && store.isSelectable) || (pdict.isCart && store.isPickupInStoreEnabled) ? '' : 'd-none'}"
+            id="input-${store.ID}"
+            name="store-${store.ID}"
+            type="submit"
+            data-action-url="${URLUtils.https('StoreDrawer-Select', 'storeID', store.ID)}"
+            data-store-id="${store.ID}"
+        >
+            ${Resource.msg('button.select.store', 'instorePickup', null)}
+        </button>
+    </isif>
+
+    <isif condition="${store.website && store.storeHours.length > 0}">
+        <div class="d-flex justify-content-between mt-4">
+            <isif condition="${!empty(store.currentStatus)}">
+                <div class="c-store-card__current-status">
+                    <isprint value="${store.currentStatus}" encoding="on" />
+                </div>
+            </isif>
+            <button class="c-store-card__details-link" data-toggle="collapse"
+                data-target=".storeDetails-${store.ID}"
+                aria-expanded="false"
+                aria-controls="storeDetails"
+                type="button">
+                ${Resource.msg('button.store.info', 'instorePickup', null)}
+                <issvg classname="c-icon-caret" name="svg-caret" />
+            </button>
+        </div>
+        <div class="c-store-card__details collapse storeDetails-${store.ID}">
+            <isif condition="${store.storeHours.length > 0}">
+                <ul class="c-store-card__hours-table pl-0">
+                    <isloop items="${store.storeHours}" var="storeHours">
+                        <li class="c-store-card__hours-table__row list-unstyled">
+                            <span class="c-store-card__hours-table__day d-inline-block mr-2">
+                                ${storeHours.dayOfWeek}
+                            </span>
+                            ${storeHours.hours}
+                        </li>
+                    </isloop>
+                </ul>
+            </isif>
+            <isif condition="${store.website}">
+                <a class="c-store-card__link d-inline-block mt-4" href="${store.website}" target="_blank">
+                    ${Resource.msg('link.go.to.store.website', 'instorePickup', null)}
+                    <issvg classname="c-icon-open-in-new" name="svg-open-in-new" />
+                </a>
+            </isif>
+        </div>
+    <iselseif condition="${store.website && store.storeHours.length === 0}" />
+        <a class="c-store-card__link d-inline-block mt-4" href="${store.website}" target="_blank">
+            ${Resource.msg('link.go.to.store.website', 'instorePickup', null)}
+            <issvg classname="c-icon-open-in-new" name="svg-open-in-new" />
+        </a>
+    </isif>
+</div>

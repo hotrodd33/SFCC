@@ -1,0 +1,61 @@
+<li
+    data-store-id="${store.ID}"
+    data-store-index="${String(storeIndex)}"
+    class="store-locator__result card-body store-locator__result-id-${store.ID} ${store.jsFilters} js-store-id-${store.ID}"
+    role="group"
+    aria-label="${Resource.msg('label.store.details','storeLocator',null)}">
+    <div class="d-flex">
+        <div class="store-details" data-store-id="${store.ID}">
+            <div class="store-name mb-2">
+                <span class="h6" role="heading" aria-level="3">${store.name}</span>
+            </div>
+            <address>
+                <a class="store-map" target='_blank' href="${store.url}">
+                    ${store.address1}
+                    <isif condition="${store.address2}">
+                        <br />
+                        ${store.address2}
+                    </isif>
+                    <isif condition="${store.city}">
+                        <br />
+                        ${store.city},
+                    </isif>
+                    <isif condition="${store.stateCode}">
+                        ${store.stateCode}
+                    </isif>
+                    ${store.postalCode}
+                </a>
+                <isif condition="${store.storeEvents}">
+                    <div class="store-events">
+                        <isprint value="${store.storeEvents}" encoding="off"/>
+                    </div>
+                </isif>
+            </address>
+            <isif condition="${store.brands.store && store.brands.store.length > 0}">
+                <div class="store-locator__brand-header mb-2">
+                    <span role="heading" aria-level="4">${Resource.msg('label.store.Products', 'storeLocator', null)}</span>
+                </div>
+                <ul class="mb-0 pl-0">
+                    <isloop items="${store.brands.store}" var="storeBrand">
+                        <li class="store-locator__product">
+                            ${Resource.msg('label.storeBrand.' + storeBrand, 'storeLocator', null)}
+                        </li>
+                    </isloop>
+                </ul>
+            </isif>
+            <div class="store-locator__links">
+                <isif condition="${store.phone}">
+                    <a class="store-locator__link" href="tel:${store.phone}"> ${store.phone}</a>
+                </isif>
+                <isif condition="${store.url}">
+                    <a class="store-locator__link" href="${store.url}" target="_blank">${Resource.msg('label.store.directions', 'storeLocator', null)}</a>
+                </isif>
+                <isif condition="${store.website}">
+                    <a class="store-locator__link" href="${store.website}" target="_blank">${Resource.msg('label.store.website', 'storeLocator', null)}</a>
+                </isif>
+            </div>
+        </div>
+        <span class="store-locator__${store.icon}">
+        </span>
+    </div>
+</li>

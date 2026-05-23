@@ -1,0 +1,9 @@
+@charset "UTF-8";
+
+@import "~base/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import 'helpers/helpers.variables-global';
+
+@import 'components/components.content-navigation';
+
+@import 'structures/structures.content-page';

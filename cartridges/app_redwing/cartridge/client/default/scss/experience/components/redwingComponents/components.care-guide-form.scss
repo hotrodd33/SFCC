@@ -1,0 +1,39 @@
+/* ============================================================================
+Red Wing Care Guide Form Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-care-guide-form;
+
+.#{$ns} {
+   background-color: $grey1;
+   padding: 50px;
+   text-align: center;
+
+   &__inner {
+      @include media-breakpoint-up(xl) {
+            max-width: 36%;
+            margin: 0 auto;
+        }
+   }
+
+   &__eyebrow {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+   }
+
+   &__error {
+        display: none;
+   }
+
+   &__label {
+        margin-bottom: 20px;
+   }
+}

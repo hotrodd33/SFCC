@@ -1,0 +1,14 @@
+<isif condition="${pdict.content.name !== null}">
+    <div id="${pdict.content.ID}" class="c-product-details__card tab-pane collapsible-md" role="tabpanel" aria-labelledby="${pdict.content.ID}-tab" tabindex="0">
+        <h3 class="c-product-details__card__header title">
+            <isprint value="${pdict.content.name}" encoding="off"/>
+        </h3>
+        <div class="c-product-details__card__body c-product-details__card__body--content content">
+            <isif condition="${pdict.content.body !== null}">
+                <isprint value="${pdict.content.body}" encoding="off"/>
+            <iselse/>
+                ${Resource.msg('global.nocontent','common',null)}
+            </isif>
+        </div>
+    </div>
+</isif>

@@ -1,0 +1,79 @@
+/* ============================================================================
+    Red Wing Icons
+    ============================================================================ */
+
+$ns: c-icon;
+
+.#{$ns} {
+    // Back to Top
+    &-backtotop,
+    &-arrow {
+        height: 9px;
+        opacity: 0.6;
+        transform: none;
+        width: 9px;
+    }
+    // Minicart Bag
+    &-bag {
+        height: 21px;
+        position: relative;
+            top: -1px;
+        width: 20px;
+    }
+    // Header Search Icon
+    &-search {
+        height: 21px;
+        width: 20px;
+    }
+    // Header Account Icon
+    &-account {
+        height: 21px;
+        width: 20px;
+    }
+    // Header Promo
+    &-close-light {
+        height: 10px;
+        vertical-align: middle;;
+        width: 10px;
+    }
+    &-close-modal-white {
+        height: 18px;
+        width: 18px;
+    }
+    &-close-dark {
+        height: 20px;
+        vertical-align: middle;
+        width: 20px;
+    }
+    &-truck, &-store-product-card {
+        color: $primary;
+        height: 22px;
+        margin-right: .5rem;
+    }
+    &-location {
+        height: 13px;
+        margin-left: 5px;
+        vertical-align: baseline;
+        width: 10px;
+    }
+    &-red-thick-x {
+        height: 10px;
+        margin-bottom: 3px;
+        width: 10px;
+        vertical-align: middle;
+
+    }
+    &-checkmark-green-sm {
+        height: 16px;
+        margin-bottom: 3px;
+        width: 16px;
+        vertical-align: middle;
+    }
+    &-checkmark-green-md {
+        height: 20px;
+        margin-bottom: 3px;
+        min-width: 20px;
+        width: 20px;
+        vertical-align: middle;
+    }
+}

@@ -1,0 +1,52 @@
+<isscript>
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+<isset name="assetID" value="${contentAsset.ID}" scope="page" />
+<isset name="TwoUpOverlayLarge" value="${typeof TwoUpOverlayLarge !== 'undefined' && TwoUpOverlayLarge === true}" scope="page">
+
+    <isif condition="${!empty(assetID) && (!empty(graphicalAsset.heading) || !empty(graphicalAsset.links))}">
+        <!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+
+            <div class="c-2UP-overlay <isif condition="${TwoUpOverlayLarge}">c-2UP-overlay--large</isif> s-graphical-asset ${!empty(graphicalAsset.contentYPosition) ? 'c-2UP-overlay--vertical-' + graphicalAsset.contentYPosition : ''}">
+                 <isif condition="${!empty(graphicalAsset.imageLink)}">
+                    <isprint value="${graphicalAsset.imageLink}" encoding="off" />
+                </isif>
+
+                <isif condition="${!empty(graphicalAsset.mobileImage)}">
+                    <isset name="responsiveImage" value="${ImageUtils.transformImage(graphicalAsset.mobileImage, ImageUtils.SMALL)}" scope="page" />
+                        <img class="d-block d-md-none"
+                            src="${responsiveImage}"
+                            srcset="${responsiveImage}"
+                            alt="${graphicalAsset.imageAlt ? graphicalAsset.imageAlt : ''}"
+                            title="${graphicalAsset.heading ? graphicalAsset.heading : ''}" />
+                </isif>
+
+                 <isif condition="${!empty(graphicalAsset.image)}">
+                    <isset name="responsiveImage" value="${ImageUtils.transformImage(graphicalAsset.image)}" scope="page" />
+
+                    <div>
+                            <img class="d-none d-md-block" src="${responsiveImage}"
+                                srcset="${responsiveImage}"
+                                alt="${graphicalAsset.imageAlt ? graphicalAsset.imageAlt : ''}"
+                                title="${graphicalAsset.heading ? graphicalAsset.heading : ''}" />
+                    </div>
+                </isif>
+
+                <div class="c-2UP-overlay__content-wrapper">
+                    <isif condition="${!empty(graphicalAsset.heading)}">
+                        <h2 class="c-2UP-overlay__heading"><isprint value="${graphicalAsset.heading}" encoding="off" /></h2>
+                    </isif>
+                    <isif condition="${!empty(graphicalAsset.links)}">
+                        <div class="c-2UP-overlay__links">
+                            <isprint value="${graphicalAsset.links}" encoding="off" />
+                        </div>
+                    </isif>
+                </div>
+
+                <isif condition="${!empty(graphicalAsset.imageLink)}">
+                    </a>
+                </isif>
+            </div>
+        </isif>
+
+<!-- END_dwmarker -->

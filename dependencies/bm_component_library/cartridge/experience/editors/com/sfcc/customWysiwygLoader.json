@@ -1,0 +1,12 @@
+{
+  "name": "Custom WYSIWYG Breakout",
+  "description": "Popout editor for the custom WYSIWYG",
+  "resources": {
+    "scripts": [
+      "/experience/editors/com/sfcc/customWysiwygLoader_editor.js"
+    ],
+    "styles": [
+      "https://cdnjs.cloudflare.com/ajax/libs/design-system/2.9.4/styles/salesforce-lightning-design-system.min.css"
+    ]
+  }
+}

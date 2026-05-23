@@ -1,0 +1,30 @@
+/* ============================================================================
+    Red Wing Navigation Secondary
+    ============================================================================ */
+
+$ns: c-navigation-secondary;
+
+.#{$ns} {
+    position: relative;
+    z-index: 2;
+
+    &__nav-item {
+
+        &:first-child::after {
+            border-right: 1px solid $white;
+            content: '';
+            display: inline-block;
+            height: 12px;
+            padding-right: 10px;
+            position: relative;
+                top: 1px;
+        }
+    }
+
+    &__nav-link {
+        @include hover-underline-light;
+        color: $white;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+}

@@ -1,0 +1,139 @@
+<isinclude template="components/modules" />
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets');
+    assets.addJs('/js/search.js');
+    assets.addCss('/css/experience/components/commerceLayouts/layout.css');
+    assets.addCss('/css/search.css');
+    assets.addCss('/css/experience/components/commerceLayouts/productList.css');
+</isscript>
+
+<div class="c-search-results container search-results ${pdict.category && pdict.productSearch.category.isHeritageFootwear ? 'c-search-results--is-heritage-footwear' : ''}">
+    <isif condition="${pdict.productSearch.isCategorySearch}">
+        <div class="c-search-results__breadcrumbs row">
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
+        </div>
+    </isif>
+    <isif condition="${!pdict.productSearch.isCategorySearch}">
+        <div class="c-search-results__header row">
+            <div class="c-search-results__result-count result-count col-12 col-xs-9 col-md-12${!isRedWing ? ' mb-3 mb-lg-4' : ''}">
+                <isinclude template="search/resultsCount" />
+            </div>
+            <isif condition="${pdict.showTabs}">
+                <div class="c-search-results__search-nav js-tabs search-nav ${isRedWing ? 'col-12' : 'col-xs-3 col-lg-5'}">
+                    <div class="js-nav-tabs-wrapper nav-tabs-wrapper">
+                        <ul class="c-search-results__search-nav__nav-tabs nav nav-tabs nav-fill" role="tablist">
+                            <li class="c-search-results__search-nav__nav-item js-tab-item nav-item is-first-child">
+                                <a href="#product-search-results" id="product-search" class="js-tab-link c-search-results__search-nav__nav-item__nav-link nav-tab active product-search" data-toggle="tab" role="tab" aria-selected="true" aria-controls="product-search-results">${Resource.msg('tab.nav.search.productsresults', 'search', null)}
+                                </a>
+                            </li>
+                            <li class="c-search-results__search-nav__nav-item js-tab-item nav-item is-last-child">
+                                <a href="#content-search-results-pane" data-url="${URLUtils.url('Search-Content', 'q', pdict.productSearch.searchKeywords, 'startingPage', 0)}" id="content-search" class="js-tab-link js-tab-link-content c-search-results__search-nav__nav-item__nav-link nav-tab content-search" data-toggle="tab" role="tab" aria-selected="false" aria-controls="content-search-results-pane">${Resource.msg('tab.nav.search.contentresults', 'search', null)}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </isif>
+    <div class="c-search-results__results ${pdict.productSearch.productIds.length === 0 ? 'justify-content-center' : ''}">
+        <div class="tab-content">
+           <div class="c-search-results__tab-pane tab-pane ${!pdict.hasOnlyContent ? 'active' : ''}" id="product-search-results" role="${pdict.showTabs ? 'tabpanel' : ''}" aria-labelledby="${pdict.showTabs ? 'product-search' : ''}">
+                <isif condition="${pdict.productSearch.isCategorySearch}">
+                    <div class="c-search-header row grid-header">
+                        <div class="result-count col-12 mt-3">
+                            <isinclude template="search/resultsCount" />
+                        </div>
+                    </div>
+                    <isif condition="${pdict.regions['bannerRegion'].region.size > 0}">
+                        <isprint value="${pdict.regions['bannerRegion'].render()}" encoding="off"/>
+                    </isif>
+                </isif>
+                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                    <isif condition="${isRedWing}">
+                        <iscomment> Selected filters bar </iscomment>
+                        <div class="js-filter-bar row filter-bar">
+                            <isinclude template="search/filterBar" />
+                        </div>
+                    </isif>
+                    <div class="row mb-3">
+                        <isif condition="${!isRedWing}">
+                            <div class="c-search-header__filter col-6 d-md-none order-md-2">
+                                <button type="button" class="c-search-header__filter__button filter-results col-12">
+                                    <issvg classname="c-icon-filter" name="svg-filter" />
+                                    <span>${Resource.msg('button.filter', 'search', null)}</span>
+                                </button>
+                            </div>
+                        </isif>
+                        <div class="c-search-header__sort ${isRedWing ? 'd-flex col' : 'col-6 d-md-none order-md-2'}">
+                            <isif condition="${isRedWing}">
+                                <iscomment>Close Filter Panel</iscomment>
+                                <button class="c-search-header__close-refinement-button js-refinement-toggle js-refinement-toggle--close btn btn-outline-dark-with-close">
+                                    ${Resource.msg('button.close.filters', 'search', null)}
+                                </button>
+
+                                <iscomment>Mobile Open Filter Panel</iscomment>
+                                <button class="c-search-header__open-refinement-button--mobile btn btn-outline-dark-with-plus filter-results d-md-none">
+                                    ${Resource.msg('button.open.filters', 'search', null)}
+                                </button>
+
+                                <iscomment>Desktop Open Filter Panel</iscomment>
+                                <button class="c-search-header__open-refinement-button js-refinement-toggle js-refinement-toggle--open btn btn-outline-dark-with-plus">
+                                    ${Resource.msg('button.open.filters', 'search', null)}
+                                </button>
+                            </isif>
+                            <isinclude template="search/sortOrderMenu" />
+                        </div>
+                    </div>
+                </isif>
+                <isif condition="${!pdict.productSearch.productIds.length}">
+                    <isinclude template="search/noResultsProduct" />
+                </isif>
+                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                    <iscomment> Refinement bar </iscomment>
+                    <div class="row">
+                        <div class="js-refinement-panel c-search-header__refinement-wrapper show col-md-3" role="region" aria-label="${Resource.msg('label.aria.filters', 'search', null)}">
+                            <span id="refinements" class="sr-only">${Resource.msg('label.aria.refinements', 'search', null)}</span>
+                            <div class="${isRedWing ? 'd-none' : 'hidden-tablet-down'}">
+                                <isinclude template="search/sortOrderMenu" />
+                            </div>
+                            <div class="js-refinement-bar refinement-bar${isIrishSetter ? ' px-2 px-xl-0' : ''}">
+                                <isinclude template="search/searchRefineBar" />
+                            </div>
+                        </div>
+
+                        <div class="js-grid-container col-12 col-md-9">
+                            <isif condition="${!isRedWing}">
+                                <iscomment> Selected filters bar </iscomment>
+                                <div class="js-filter-bar row filter-bar d-md-none">
+                                    <isinclude template="search/filterBar" />
+                                </div>
+                            </isif>
+
+                            <iscomment> Product Grid </iscomment>
+                            <ul class="st-product-grid row product-grid list-unstyled mb-0" itemtype="http://schema.org/SomeProducts" itemid="#product">
+                                <isinclude template="search/productGrid" />
+                            </ul>
+                        </div>
+                    </div>
+                </isif>
+            </div>
+
+            <iscomment> Content Grid </iscomment>
+            <div class="tab-pane container content-search-results ${pdict.hasOnlyContent ? 'active' : ''}" id="content-search-results-pane" role="${pdict.showTabs ? 'tabpanel' : ''}" aria-labelledby="${pdict.showTabs ? 'content-search' : ''}">
+                <div id="content-search-results" class="row content-grid-header align-items-center content-search-results__container">
+                    <isinclude template="/search/contentGrid" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <isif condition="${pdict.productSearch.isCategorySearch && !empty(pdict.productSearch.category.seoDescription)}">
+        <div class="c-search-results__category-description s-category-description row">
+            <div class="col-12 col-md-9 offset-md-3">
+                <isprint value="${pdict.productSearch.category.seoDescription}" encoding="off" />
+            </div>
+        </div>
+    </isif>
+</div>

@@ -1,0 +1,138 @@
+/* ============================================================================
+Core Feature Card Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+@import '../../../helpers/helpers.svg-url';
+@import '../../../helpers/helpers.svg-inline';
+
+$ns: c-feature-card;
+
+.#{$ns} {
+    overflow: hidden;
+    position: relative;
+
+    & + & {
+        margin-top: 24px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 0;
+        }
+    }
+
+    &__container {
+        @include media-breakpoint-up(md) {
+            display: flex;
+                justify-content: space-between;
+                gap: 16px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            gap: 36px;
+        }
+    }
+
+    &__foreground-container {
+        display: flex;
+            flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+        padding: 36px;
+        position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        width: 100%;
+    }
+
+    &__background-container {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__image {
+        height: auto;
+        width: 100%;
+    }
+
+    &__link {
+        display: inline-block;
+
+        &-cover {
+            display: block;
+
+            & + & {
+                margin-top: 24px;
+
+                @include media-breakpoint-up(md) {
+                    margin-top: 0;
+                }
+            }
+        }
+    }
+
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    // Text Position
+    &--text-bottom-left .#{$ns}__foreground-container {
+        justify-content: flex-end;
+    }
+
+    // Show Arrow
+    &--no-cta {
+        .#{$ns}__heading {
+            background-position: 100%;
+            background-repeat: no-repeat;
+        }
+        .#{$ns}--dark-text .#{$ns}__heading {
+            @include background-svg($svg-arrow-forward-dark);
+        }
+        .#{$ns}--light-text .#{$ns}__heading {
+            @include background-svg($svg-arrow-forward);
+        }
+    }
+
+    // Underlay
+    &--text-underlay .#{$ns}--text-bottom-left {
+        .#{$ns}__foreground-container {
+            padding: 36px 0 0 0;
+        }
+
+        .#{$ns}__text {
+            background-color: rgba(0, 0, 0, .5);
+            padding: 36px;
+        }
+    }
+
+    &--text-center {
+        .#{$ns}__text {
+            text-align: center;
+        }
+        .#{$ns}__foreground-container {
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        .#{$ns}__heading {
+            text-transform: uppercase;
+        }
+    }
+
+    // Hover Effect
+    &--hover-effect {
+        .#{$ns}__image {
+            transition: transform .8s;
+            transform: scale(1);
+        }
+        &__link-cover:hover .#{$ns}__image {
+            transform: scale(1.05);
+        }
+    }
+}
+

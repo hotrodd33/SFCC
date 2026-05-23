@@ -1,0 +1,13 @@
+// ============================================================================
+// Red Wing - Helpers Overlay
+// ============================================================================
+
+$overlay-themes: (10, 20, 30, 40, 50, 60, 70, 80, 90, 100);
+
+// Overlay Opacity
+@each $value in $overlay-themes {
+    .component-theme-overlay-#{$value} .overlay-wrapper::before,
+    .component-theme-overlay-#{$value}.overlay-wrapper::before {
+        background-color: rgba(41, 39, 35, $value/100);
+    }
+}

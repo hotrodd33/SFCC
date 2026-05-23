@@ -1,0 +1,35 @@
+ /* ============================================================================
+Red Wing - Scope Email Signup
+============================================================================ */
+
+$ns: s-email-signup;
+
+.#{$ns} {
+    .content-asset {
+        // Newsletter Signup Heading
+        h2 {
+            color: $grey1;
+            font-family: $font-family-sans-serif;
+            font-size: .875rem;
+            margin-bottom: 0;
+        }
+
+        // Newsletter Signup Disclaimer
+        span {
+            display: block;
+            font-size: .75rem;
+            margin-top: 10px;
+        }
+
+        // Newsletter Signup Disclaimer Links
+        a {
+            color: $grey3;
+            text-decoration: underline;
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+}
+

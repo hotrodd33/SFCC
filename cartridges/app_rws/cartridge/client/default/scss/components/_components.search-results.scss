@@ -1,0 +1,89 @@
+/* ============================================================================
+Core Search Results Page
+============================================================================ */
+
+$ns: c-search-results;
+
+.#{$ns} {
+
+    &__category-description {
+        justify-content: center;
+        margin-top: 28px;
+        margin-bottom: 16px;
+    }
+
+    &__results-for {
+        display: none;
+
+        @include media-breakpoint-up(md) {
+            display: block;
+            padding-bottom: 10px;
+        }
+    }
+
+    &__results {
+        padding-bottom: 0;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 15px;
+            padding-bottom: 15px;
+        }
+    }
+
+    &__tab-pane {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    &__result-count {
+        line-height: 26px;
+        margin: 0 auto;
+        padding-bottom: 11px;
+
+        @include media-breakpoint-up(lg) {
+            line-height: 24px;
+            margin: 0;
+            padding-bottom: 0;
+            text-align: left;
+            width: 100%;
+        }
+    }
+
+    & &__search-nav {
+
+        &__nav-item {
+            @include media-breakpoint-up(md) {
+                flex-grow: 0;
+                width: auto;
+            }
+            &__nav-link {
+                display: inline-block;
+                padding-bottom: 4px;
+            }
+        }
+    }
+
+    &__search-tips {
+        margin-bottom: 248px;
+        margin-top: 66px;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 248px;
+            margin-top: 145px;
+        }
+
+        &__title {
+            margin-bottom: 15px;
+        }
+
+        &__list {
+            list-style-type: none;
+
+            &__item {
+                padding-bottom: 2px;
+            }
+        }
+    }
+}

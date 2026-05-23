@@ -1,0 +1,49 @@
+/* ============================================================================
+Red Wing Product Grid
+============================================================================ */
+
+$ns: st-product-grid;
+
+.#{$ns} {
+    padding-left: 10px;
+    padding-right: 10px;
+
+    &__item {
+        margin-bottom: 15px;
+        padding-left: 5px;
+        padding-right: 5px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 30px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        > div {
+            background-color: $grey1;
+            height: 100%;
+        }
+    }
+}
+
+/* ============================================================================
+Modifiers
+============================================================================ */
+
+.#{$ns}--finder {
+    border-top: 1px solid $border-color;
+    margin-top: 20px;
+    padding-top: 50px;
+
+    @include media-breakpoint-up(md) {
+        margin-top: 100px;
+    }
+
+    &__results {
+        margin-top: 20px;
+    }
+
+    &__tiles {
+        padding: 0 10px;
+    }
+}

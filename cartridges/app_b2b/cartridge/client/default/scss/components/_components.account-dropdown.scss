@@ -1,0 +1,22 @@
+/* ============================================================================
+    Red Wing B2B Account Dropdown
+============================================================================ */
+
+$ns: c-account-dropdown;
+
+.#{$ns} {
+    &__header-link {
+        color: $secondary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: uppercase;
+    }
+    &__menu-item__link {
+        letter-spacing: normal;
+        text-decoration: none;
+
+        &:hover {
+            color: $secondary-brand-color;
+        }
+    }
+}

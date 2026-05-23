@@ -1,0 +1,31 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <div class="st-error container">
+        <div class="c-square-accents">
+            <div class="c-square-accents__inner">
+                <h1 class="st-error__heading text-center">
+                    <isprint value="${pdict.message}" encoding="xmlcomment" />
+                </h1>
+                <isif condition="${pdict.showError}">
+                    <div class="service-response alert alert-info" role="alert">
+                        <pre>${JSON.stringify(pdict.error, null, 2)}</pre>
+                    </div>
+                </isif>
+                <div class="row justify-content-center">
+                    <div class="${isRedWing ? 'col-md-6 col-xl-3' : 'col-lg-9'} text-center">
+                        <h2 class='st-error__message text-center error-message'>
+                            ${Resource.msg('message.page.general.error', 'error', null)}
+                        </h2>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-sm-6 col-md-4 text-center">
+                        <a href="${URLUtils.url('Home-Show')}" class="${isRedWing ? 'btn btn-outline-dark-with-arrow' : 'button btn btn-primary btn-block'} error continue-shopping" role="button" aria-pressed="true">
+                            ${Resource.msg('button.continue.shopping', 'confirmation', null)}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

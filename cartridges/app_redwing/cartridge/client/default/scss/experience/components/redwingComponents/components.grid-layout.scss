@@ -1,0 +1,28 @@
+/* ============================================================================
+Red Wing Grid Layout
+============================================================================ */
+
+@import '../../../variables';
+@import '~rws/experience/components/redwingComponents/components.grid-layout';
+
+$ns: c-grid-layout;
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    // Background Color
+    &--background-dark {
+
+        &::before {
+            background-color: $grey7;
+        }
+
+        .#{$ns}__row {
+            background-color: $grey7;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+    }
+}
+

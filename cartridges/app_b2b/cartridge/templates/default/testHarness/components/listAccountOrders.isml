@@ -1,0 +1,28 @@
+<isdecorate template="testHarness/layout">
+    <div class="list-accounts-container container">
+        <h1>List Account Orders Web Service</h1>
+        <form action="${URLUtils.https('TestHarness-GetAccountOrders')}" method="get">
+            <div class="text">
+                <label for="customerNumber">Account Number</label>
+                <input type="text" name="customerNumber" id="customerNumber" value="${pdict.customerNumber ? pdict.customerNumber : ''}" />
+            </div>
+            <div class="text">
+                <label for="customerNumber">History Days</label>
+                <input type="text" name="historyDays" id="historyDays" value="${pdict.historyDays ? pdict.historyDays : ''}" />
+            </div>
+            <div class="text">
+                <button>Submit</button>
+            </div>
+        </form>
+    </div>
+    <div class="list-accounts-container container">
+        <isif condition="${pdict.submitted}">
+            <h2>Account Number</h2>
+            <div class="alert alert-success">
+                <div class="service-response">
+                    <pre><isprint value="${JSON.stringify(pdict.accountOrders, null, 1)}" /></pre>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

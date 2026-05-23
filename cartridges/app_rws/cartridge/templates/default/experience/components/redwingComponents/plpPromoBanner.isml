@@ -1,0 +1,67 @@
+<isscript>
+    var GetResponsiveImage = require('*/cartridge/scripts/util/responsiveImageUtils.js').transformImage;
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+
+<isset name="hx1" value="${pdict.plpPromoBannerData.headingType}" scope="page" />
+
+
+<isif condition="${!empty(pdict.plpPromoBannerData.link)}">
+    <a href="<isprint value="${pdict.plpPromoBannerData.link}" encoding="off"/>" <isif condition="${(pdict.plpPromoBannerData.linkExternalOption)}"> target="_blank"</isif>>
+</isif>
+    <div class="c-plp-promo-banner
+    ${pdict.plpPromoBannerData.containerClasses}
+    c-plp-promo-banner--${pdict.plpPromoBannerData.fontTheme}
+    c-plp-promo-banner--${pdict.plpPromoBannerData.colorTheme}
+    c-plp-promo-banner--content-${pdict.plpPromoBannerData.contentAlignment}
+    c-plp-promo-banner--content-width-${pdict.plpPromoBannerData.contentWidth}
+    c-plp-promo-banner--mobile-position-${pdict.plpPromoBannerData.contentPositionMobile}
+    c-plp-promo-banner--text-${pdict.plpPromoBannerData.alignment}
+    ">
+        <isif condition="${!empty(pdict.plpPromoBannerData.heading) || !empty(pdict.plpPromoBannerData.bodyText) || !empty(pdict.plpPromoBannerData.imageOverlay)}">
+            <div class="c-plp-promo-banner__foreground-container${pdict.plpPromoBannerData.overlayClasses}">
+                <div class="c-plp-promo-banner__content">
+                    <isif condition="${!empty(pdict.plpPromoBannerData.imageOverlay)}">
+                        <div class="c-plp-promo-banner__foreground-image">
+                            <img src="<isprint value="${pdict.plpPromoBannerData.imageOverlay}" encoding="off"/>" alt="">
+                        </div>
+                    </isif>
+                    <isif condition="${!empty(pdict.plpPromoBannerData.eyebrow)}">
+                        <div class="c-plp-promo-banner__eyebrow">
+                            <isprint value="${pdict.plpPromoBannerData.eyebrow}" encoding="off"/>
+                        </div>
+                    </isif>
+                    <isif condition="${!empty(pdict.plpPromoBannerData.heading)}">
+                        <${hx1} class="c-plp-promo-banner__heading">
+                            <isprint value="${pdict.plpPromoBannerData.heading}" encoding="off"/>
+                        </${hx1}>
+                    </isif>
+                    <isif condition="${!empty(pdict.plpPromoBannerData.bodyText)}">
+                        <div class="c-plp-promo-banner__body">
+                            <isprint value="${pdict.plpPromoBannerData.bodyText}" encoding="off"/>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </isif>
+        <isif condition="${!empty(pdict.plpPromoBannerData.image)}">
+            <div class="c-plp-promo-banner__background-container">
+                <isif condition="${!empty(pdict.plpPromoBannerData.mobileImage)}">
+                    <picture>
+                        <source srcset="<isprint value="${pdict.plpPromoBannerData.image}" encoding="off"/>" media="(min-width: 544px)"/>
+                        <img src="<isprint value="${pdict.plpPromoBannerData.mobileImage}" encoding="off"/>"
+                        alt="${pdict.plpPromoBannerData.imageAlt ? pdict.plpPromoBannerData.imageAlt : ''}"
+                        class="c-plp-promo-banner__image" />
+                    </picture>
+                <iselse/>
+                    <img src="<isprint value="${pdict.plpPromoBannerData.image}" encoding="off"/>"
+                        alt="${pdict.plpPromoBannerData.imageAlt ? pdict.plpPromoBannerData.imageAlt : ''}"
+                        class="c-plp-promo-banner__image" />
+                </isif>
+            </div>
+        </isif>
+    </div>
+<isif condition="${!empty(pdict.plpPromoBannerData.link)}">
+    </a>
+</isif>
+

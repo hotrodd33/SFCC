@@ -1,0 +1,165 @@
+/* ============================================================================
+Red Wing Authenticated Consumer Marketing Banner
+============================================================================ */
+
+$ns: c-marketing-banner;
+$ns-work: redwing-work;
+
+.#{$ns} {
+
+    &__container {
+
+        @include media-breakpoint-up(xl) {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    &__content-wrapper {
+        background-color: $quinary-brand-color;
+        padding: 30px;
+        text-align: center;
+
+        @include media-breakpoint-up(md) {
+            justify-content: center;
+            padding: 50px 55px;
+            text-align: left;
+        }
+    }
+
+    &__content {
+
+        &__header {
+            margin-bottom: 10px;
+            margin-top: 10px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: 15px;
+                margin-top: 15px;
+            }
+        }
+
+        &__heading {
+            color: $white;
+            font-family: $font-family-secondary;
+            font-size: 34px;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 80px;
+            }
+        }
+
+        &__eyebrow {
+            color: $white;
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        &__subheading {
+            color: $white;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    &__links {
+        display: flex;
+            justify-content: center;
+        margin-top: 0;
+
+        @include media-breakpoint-up(md) {
+            justify-content: flex-start;
+        }
+
+        a {
+            border-bottom: 3px solid $primary-brand-color;
+            color: $white;
+            font-family: $font-family-primary-bold;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            text-transform: uppercase;
+            width: auto;
+
+            &:hover {
+                border-bottom: 3px solid $white;
+            }
+
+            + a {
+                margin-top: 0;
+                margin-left: 15px;
+            }
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--half-width {
+    .#{$ns} {
+
+        @include media-breakpoint-up(xl) {
+            &__image-wrapper,
+            &__content-wrapper {
+                flex-basis: 50%;
+                max-width: 50%;
+            }
+        }
+
+        @include media-breakpoint-up(xxl) {
+            &__image-wrapper,
+            &__content-wrapper {
+                flex-basis: 50%;
+                flex-shrink: 0;
+                max-width: 50%;
+            }
+        }
+    }
+}
+
+.#{$ns}--one-third-width {
+    .#{$ns} {
+
+        @include media-breakpoint-up(xl) {
+            &__image-wrapper {
+                flex-basis: 57.35%;
+                max-width: 57.35%;
+            }
+            &__content-wrapper {
+                flex-basis: 42.65%;
+                max-width: 42.65%;
+            }
+        }
+
+        @include media-breakpoint-up(xxl) {
+
+            &__image-wrapper {
+                flex-basis: 57.35%;
+                max-width: 57.35%;
+            }
+            &__content-wrapper {
+                flex-basis: 42.65%;
+                max-width: 42.65%;
+            }
+        }
+
+        &__content {
+            @include media-breakpoint-up(lg) {
+                &__header {
+                    padding-bottom: 15px;
+                    padding-top: 15px;
+                }
+
+                &__heading{
+                    font-size: 55px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+<!--- Edit product --->
+<div class="c-card-product-info__product-edit product-edit mt-0">
+    <isif condition="${!lineItem.isBonusProductLineItem}"/>
+        <div class="c-card-product-info__remove-line-item">
+            <button type="button" class="js-remove-product c-card-product-info__remove-btn${isRedWing ? ' btn btn-link' : ''}"
+                    data-pid="${lineItem.id}"
+                    data-name="${lineItem.productName}"
+                    data-action="${pdict.actionUrls.removeProductLineItemUrl}"
+                    data-uuid="${lineItem.UUID}"
+                    aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}">
+                ${Resource.msg('button.remove', 'cart',null)}
+            </button>
+        </div>
+    </isif>
+</div>

@@ -1,0 +1,39 @@
+<iscache type="relative" hour="24" varyby="price_promotion"/>
+<isscript>
+    var GraphicalAssetUtils = require("~/cartridge/scripts/util/graphicalAssetUtils");
+</isscript>
+
+<isif condition="${!empty(slotcontent)}">
+    <div>
+        <isif condition="${slotcontent.content.length > 1}" >
+            <isset name="slotID" value="${slotcontent.slotID}" scope="page" />
+            <div class="s-slick">
+                <isloop items="${slotcontent.content}" var="contentAsset">
+                    <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                    <isset name="assetID" value="${contentAsset.ID}" scope="page" />
+                    <isinclude template="rendering/content/marketingBanner/graphicalAssetMarketingBanner_UI" />
+                </isloop>
+                <div class="c-image-carousel js-image-carousel ${slotID}">
+                    <isloop items="${slotcontent.content}" var="contentAsset">
+                        <isif condition="${!empty(contentAsset)}">
+                            <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                            <isset name="assetID" value="${contentAsset.ID}" scope="page" />
+                            <isinclude template="rendering/content/marketingBanner/graphicalAssetMarketingBanner" />
+                        </isif>
+                    </isloop>
+                </div>
+            </div>
+        <iselse/>
+            <isloop items="${slotcontent.content}" var="contentAsset">
+                <isif condition="${!empty(contentAsset)}">
+                    <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                    <isset name="assetID" value="${contentAsset.ID}" scope="page" />
+                    <isif condition="${!empty(graphicalAsset)}">
+                        <isinclude template="rendering/content/marketingBanner/graphicalAssetMarketingBanner_UI" />
+                        <isinclude template="rendering/content/marketingBanner/graphicalAssetMarketingBanner" />
+                    </isif>
+                </isif>
+            </isloop>
+        </isif>
+    </div>
+</isif>

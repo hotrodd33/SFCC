@@ -1,0 +1,109 @@
+// ============================================================================
+// Irish Setter Global Variables
+// ============================================================================
+
+
+// Typography
+// ============================================================================
+
+/// Primary font family of design
+/// @group Styling
+$font-family-primary: 'ModeratBook', sans-serif;
+
+/// Primary bold font family of design
+/// @group Styling
+$font-family-primary-bold: 'ModeratBold', sans-serif;
+
+/// Secondary bold font family of design
+/// @group Styling
+$font-family-secondary: 'ArgesNormalBlack', sans-serif;
+
+// NEW
+$arges-normal-extra-bold: 'ArgesNormalExtraBold';
+
+
+// Layout
+// ============================================================================
+
+/// Page-level constraining and wrapping width
+/// @group Layout
+$wrapper-max-width: 960px !default;
+
+/// Sets the width of a single grid gutter.
+/// @group Layout
+$setting-gutter: 20px !default;
+
+$em-base: 16px !default;
+
+
+// Color Names
+// ============================================================================
+
+// All color variable names should be named using
+// http://chir.ag/projects/name-that-color/
+//
+// For more information, please see https://davidwalsh.name/sass-color-variables-dont-suck
+
+$pavlova: #D9C79E;
+$salad-green: #417505;
+$concrete: #F2F2F2;
+
+// Rebrand
+$monza: #D6001A;
+$red: #FF0000;
+$milano-red: #AB2000;
+$maroon: #7F0000;
+$black-haze: #ECEDED;
+$silver-sand: #B7B9BB;
+$nevada: #656E76;
+$abbey: #58595B;
+$chelsea-cucumber: #94A95E;
+$green-kelp: #25341B;
+$pistachio: #97CE00;
+
+// Primary Brand Color
+$primary-brand-color: $monza;
+
+// Secondary Brand Color
+$secondary-brand-color: $green-kelp;
+
+// Tertiary Brand Color
+$tertiary-brand-color: $pistachio;
+
+// Quaternary Brand Color
+$quaternary-brand-color: $concrete;
+
+// Quinary Brand Color
+$quinary-brand-color: $black-haze;
+
+// Senary Brand Color
+$senary-brand-color: $milano-red;
+
+
+// Animation
+// ============================================================================
+
+/// Primary transition
+/// @group Animation
+$transition-primary: none !default;
+
+
+// Z-Index
+// ============================================================================
+
+$z-index-dialog: 9999;
+$z-index-header: 200;
+$z-index-main: 0;
+$z-index-tooltip: 999;
+
+
+// Header
+// ============================================================================
+
+$global-header-height: 60px !default;
+$global-header-height--md-up: 75px !default;
+
+/// Global Header Navigation Height
+/// @group styling
+/// This sets the height for the global header navigation. It is shared across multiple partials.
+$global-header-navigation-height: 54px !default;

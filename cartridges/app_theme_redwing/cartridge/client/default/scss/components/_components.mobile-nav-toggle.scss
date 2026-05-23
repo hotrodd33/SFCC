@@ -1,0 +1,13 @@
+/* ============================================================================
+    Red Wing Theme Mobile Nav Toggle
+    ============================================================================ */
+
+$ns: c-mobile-nav-toggle;
+
+.#{$ns} {
+    &__bar,
+    &::before,
+    &::after {
+        background-color: $secondary-brand-color;
+    }
+}

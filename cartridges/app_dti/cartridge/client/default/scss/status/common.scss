@@ -1,0 +1,45 @@
+.alert-success {
+    background-color: rgba(51,153,51,.2);
+    text-transform: none;
+}
+
+.description {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    width: 50%;
+}
+
+.api {
+    margin-top: 20px;
+    width: 100%;
+
+    &__info {
+        display: flex;
+        flex-direction: row;
+        width: 50%;
+
+        .name {
+            width: 40%;
+        }
+
+        .message {
+            margin-left: 50px;
+        }
+    }
+
+    .status-bar {
+        &__container {
+            border: 1px solid #000;
+            height: 25px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            width: 50%;
+        }
+
+        &__bar {
+            background-color: #00a1e0;
+            height: 100%;
+            width: 0px;
+        }
+    }
+}

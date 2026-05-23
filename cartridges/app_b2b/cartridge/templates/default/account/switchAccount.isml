@@ -1,0 +1,10 @@
+<div class="c-card--account card">
+    <div class="c-card__header card-header clearfix">
+        <h2 class="c-card__heading pull-left profile-header">${Resource.msg('dashboard.card.title.switch.account','account',null)}</h2>
+    </div>
+    <div class="card-body">
+        <a href="${URLUtils.https('Login-Interstitial')}">
+            ${Resource.msg('dashboard.card.title.switch.account.desc','account',null)}
+        </a>
+    </div>
+</div>

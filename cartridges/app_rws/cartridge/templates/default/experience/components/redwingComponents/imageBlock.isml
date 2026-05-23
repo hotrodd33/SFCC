@@ -1,0 +1,33 @@
+<isif condition="${!empty(pdict.imageBlockData.desktopImageURL)}">
+    <div class="c-image-block d-flex justify-content-center${pdict.imageBlockData.containerClasses}">
+        <div>
+            <picture>
+                <isif condition="${!empty(pdict.imageBlockData.mobileImageURL)}">
+                   <source srcset="<isprint value="${pdict.imageBlockData.desktopImageURL}" encoding="off"/> 1x,
+                        <isprint value="${pdict.imageBlockData.retinaImage}" encoding="off"/> 2x"
+                        media="(min-width: 768px)"
+                    />
+
+                    <source srcset="<isprint value="${pdict.imageBlockData.mobileImageURL}" encoding="off"/> 1x,
+                        <isprint value="${pdict.imageBlockData.retinaMobileImage}" encoding="off"/> 2x"
+                    />
+
+                    <img src="<isprint value="${pdict.imageBlockData.desktopImageURL}">"
+                        alt="${pdict.imageBlockData.imageAlt ? pdict.imageBlockData.imageAlt : ''}"
+                        loading="lazy"
+                    />
+                <iselse/>
+                    <img srcset="<isprint value="${pdict.imageBlockData.retinaImage}" encoding="off"/> 2x"
+                    src="<isprint value="${pdict.imageBlockData.desktopImageURL}" encoding="off"/>"
+                    alt="${pdict.imageBlockData.imageAlt ? pdict.imageBlockData.imageAlt : ''}"
+                   />
+                </isif>
+            </picture>
+            <isif condition="${!empty(pdict.imageBlockData.caption)}">
+                <div class="c-image-block__caption">
+                    ${(pdict.imageBlockData.caption)}
+                </div>
+            </isif>
+        </div>
+    </div>
+</isif>

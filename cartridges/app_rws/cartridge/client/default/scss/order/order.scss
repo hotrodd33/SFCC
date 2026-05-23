@@ -1,0 +1,17 @@
+/* ============================================================================
+    Core Order Lookup
+   ============================================================================ */
+
+$ns: 'order-status-form';
+
+.#{$ns} {
+    &__title {
+        margin-top: 1em;
+        margin-bottom: 1em;
+    }
+
+    &__submit-button {
+        cursor: pointer;
+        margin-bottom: 6.25em;
+    }
+}

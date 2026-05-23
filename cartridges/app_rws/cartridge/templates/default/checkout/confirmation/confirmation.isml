@@ -1,0 +1,37 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/checkout/checkout.css');
+        assets.addJs('/js/checkoutRegistration.js');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+    <isset name="isPunchOut" value="${false}" scope="page" />
+
+    <div class="container receipt thanks-box <isif condition="${pdict.order.shipping.length > 1}">multi-ship</isif>">
+        <div class="st-global-checkout__top">
+
+            <h1 class="st-global-checkout__heading">${Resource.msg('title.order.confirmation','confirmation',null)}</h1>
+
+            <div class="row hidden-lg-down">
+                <div class="col-12 col-sm-5 offset-sm-7 col-md-5 offset-md-7">
+                    <div class="st-global-checkout__help text-right">
+                        <span>${Resource.msg('info.need.help','cart',null)}</span>
+                        <span><a href="tel:${Resource.msg('info.phone.number','common',null)}">${Resource.msg('info.phone.number','common',null)}</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-checkout-stage row mb-5" data-checkout-stage="submitted">
+            <isinclude template="checkout/confirmation/confirmationDetails" />
+        </div>
+        <iscomment>Bazaarvoice track transaction include </iscomment>
+        <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+            <isinclude template="bv/bvpixel/tracktransaction"/>
+        </isif>
+    </div>
+</isdecorate>

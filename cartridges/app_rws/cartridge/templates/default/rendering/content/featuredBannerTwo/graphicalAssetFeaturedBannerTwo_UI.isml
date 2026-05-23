@@ -1,0 +1,88 @@
+<style>
+
+    /*
+     * Aligment
+     */
+    <isif condition="${!empty(graphicalAsset.textAlign)}">
+        <isif condition="${graphicalAsset.textAlign.value}">
+            .${assetID} .c-featured-banner-alt__content {
+                text-align: ${graphicalAsset.textAlign.value};
+            }
+        </isif>
+    </isif>
+
+    /*
+     * Colors
+     */
+    <isif condition="${!empty(graphicalAsset.contentColor)}">
+        .c-featured-banner-alt.${assetID} {
+            color: ${graphicalAsset.contentColor};
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.backgroundColor)}">
+        .c-featured-banner-alt.${assetID} {
+            background-color: ${graphicalAsset.backgroundColor};
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.headingColor)}">
+        .c-featured-banner-alt.${assetID} .c-featured-banner-alt__heading {
+            color: ${graphicalAsset.headingColor} !important;
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.bodyColor)}">
+        .c-featured-banner-alt.${assetID} .c-featured-banner-alt__body {
+            color: ${graphicalAsset.bodyColor} !important;
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.primaryButtonColor)}">
+        .c-featured-banner-alt.${assetID} .s-graphical-asset__links a {
+            color: ${graphicalAsset.primaryButtonColor};
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.primaryButtonBackgroundColor)}">
+        .c-featured-banner-alt.${assetID} .s-graphical-asset__links a {
+            background-color: ${graphicalAsset.primaryButtonBackgroundColor};
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.secondaryButtonColor)}">
+        .c-featured-banner-alt.${assetID} .s-graphical-asset__links a.secondary {
+            color: ${graphicalAsset.secondaryButtonColor};
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.secondaryButtonBackgroundColor)}">
+        .c-featured-banner-alt.${assetID} .s-graphical-asset__links a.secondary {
+            background-color: ${graphicalAsset.secondaryButtonBackgroundColor};
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.mobileOnly) && graphicalAsset.mobileOnly}">
+        .c-featured-banner-alt.${assetID} {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .c-featured-banner-alt.${assetID} {
+                display: block !important;
+            }
+        }
+    </isif>
+
+    <isif condition="${!empty(graphicalAsset.tabletOnly) && graphicalAsset.tabletOnly}">
+        .c-featured-banner-alt.${assetID} {
+            display: none !important;
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .c-featured-banner-alt.${assetID} {
+                display: block !important;
+            }
+        }
+    </isif>
+</style>

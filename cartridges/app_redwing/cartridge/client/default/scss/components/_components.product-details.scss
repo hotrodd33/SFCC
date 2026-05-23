@@ -1,0 +1,162 @@
+/*  ============================================================================
+    Red Wing - Product Details
+    ============================================================================ */
+
+$ns: c-product-details;
+
+.#{$ns} {
+    padding-top: 40px;
+    padding-bottom: 60px;
+
+    @include media-breakpoint-up(xl) {
+        padding-top: 60px;
+    }
+
+    &__product-name {
+        @include pxl-heading(h4);
+        margin-bottom: 0;
+
+        &--heritage {
+            font-family: $font-family-sans-serif-tertiary;
+            letter-spacing: -1px;
+        }
+    }
+
+    &__product-style {
+        color: $grey4;
+        display: block;
+    }
+
+    &__product-info {
+        @include media-breakpoint-up(lg) {
+            flex-basis: 25%;
+        }
+    }
+
+    &__navigation {
+        margin-top: 40px;
+
+        @include media-breakpoint-up(lg) {
+            display: flex;
+                flex-basis: 25%;
+                justify-content: center;
+            margin-top: 0;
+        }
+    }
+
+    &__tabs {
+        margin-bottom: 0;
+
+        @include media-breakpoint-up(lg) {
+            min-width: calc(30% + 40px)
+        }
+    }
+
+    &__tab + .#{$ns}__tab {
+        margin-top: 5px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 0;
+        }
+    }
+
+    &__tab-content {
+        flex-basis: 50%;
+        margin-top: 20px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 0;
+        }
+    }
+
+     // Using important to override the accordion styles on mobile (the tab-pane's there should always show)
+     &__tab-content > div:not(.active),
+     &__tab-content > div:first-child:has(~ .active) {
+        display: none !important;
+     }
+
+     &__tab-content > div:first-child,
+     &__tab-content > div:first-child > div {
+         display: block !important;
+     }
+
+    &__card {
+        display: block !important;
+
+        &__header {
+            border-bottom: 1px solid $border-color;
+            font-family: $font-family-sans-serif-secondary;
+            font-size: 1.125rem;
+            margin-bottom: 10px;
+            padding-bottom: 20px;
+
+        }
+
+        &__body {
+            font-size: .875rem;
+        }
+    }
+
+    &__tab__link.nav-link {
+        @include hover-underline-dark;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        padding: 0;
+
+        &.active {
+            @include hover-underline-primary;
+            color: $primary;
+            padding-left: 13px;
+            position: relative;
+
+            &::before {
+                background-color: $primary;
+                content: '';
+                display: block;
+                height: 8px;
+                position: absolute;
+                    top: 6px;
+                    left: 0;
+                width: 8px;
+            }
+        }
+    }
+
+    &__content__tech-specs {
+        display: flex;
+        justify-content: center;
+
+        &__list {
+            display: grid;
+                grid-template-columns: 35% 65%;
+            line-height: 1;
+            margin: auto;
+            width: 100%;
+
+            @include media-breakpoint-up(sm) {
+                grid-template-columns: 25% 75%;
+            }
+        }
+
+        &__value {
+            margin-bottom: 0;
+            text-transform: capitalize;
+
+            &__list {
+                line-height: 1.5;
+                padding-left: 10px;
+            }
+        }
+
+        &__attr {
+            color: $grey4;
+        }
+
+        &__attr,
+        &__value {
+            border-top: 1px solid $border-color;
+            font-size: .875rem;
+            padding: 10px 10px 10px 0;
+        }
+    }
+}

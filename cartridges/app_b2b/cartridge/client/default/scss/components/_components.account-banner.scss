@@ -1,0 +1,33 @@
+/* ============================================================================
+Red Wing B2B - Account Banner
+============================================================================ */
+
+$ns: c-account-banner;
+
+
+.#{$ns} {
+    background-color: $boulder;
+    color: $white;
+    padding-top: 9px;
+    padding-bottom: 9px;
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    &__label {
+        font-family: $font-family-primary-bold;
+        letter-spacing: .89px;
+         // Prevent iOS from formatting some of the account numbers as phone numbers
+         a {
+            color: inherit;
+            text-decoration: none;
+            font-size: inherit;
+            font-family: inherit;
+            font-weight: inherit;
+            line-height: inherit;
+        }
+    }
+}
+

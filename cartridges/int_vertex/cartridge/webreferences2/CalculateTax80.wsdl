@@ -1,0 +1,43 @@
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:tns1="http://www.vertexinc.com/oseries/services/CalculateTax80"
+    xmlns:vev="urn:vertexinc:o-series:tps:8:0"
+    xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://www.vertexinc.com/oseries/services/CalculateTax80">
+    <wsdl:types>
+        <xsd:schema>
+            <xsd:import namespace="urn:vertexinc:o-series:tps:8:0" schemaLocation="xsd/8.0/VertexInc_Envelope.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+
+    <wsdl:message name="calculateTaxRequest">
+        <wsdl:part element="vev:VertexEnvelope" name="part"/>
+    </wsdl:message>
+    <wsdl:message name="calculateTaxResponse">
+        <wsdl:part element="vev:VertexEnvelope" name="VertexEnvelope"/>
+    </wsdl:message>
+    <wsdl:portType name="CalculateTaxWS80">
+        <wsdl:operation name="calculateTax80">
+            <wsdl:input message="tns1:calculateTaxRequest" name="calculateTaxRequest"/>
+            <wsdl:output message="tns1:calculateTaxResponse" name="calculateTaxResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="CalculateTax80SoapBinding" type="tns1:CalculateTaxWS80">
+        <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="calculateTax80">
+            <wsdlsoap:operation soapAction=""/>
+            <wsdl:input name="calculateTaxRequest">
+                <wsdlsoap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="calculateTaxResponse">
+                <wsdlsoap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="CalculateTaxWSService80">
+        <wsdl:port binding="tns1:CalculateTax80SoapBinding" name="CalculateTax80">
+            <wsdlsoap:address location="https://vertexservices.tst.redwingshoes.com/v8/vertex-ws/services/CalculateTax80"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

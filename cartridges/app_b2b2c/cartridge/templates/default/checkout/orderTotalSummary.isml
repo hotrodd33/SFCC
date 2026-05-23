@@ -1,0 +1,85 @@
+<!--- Subtotal --->
+<div class="row leading-lines subtotal-item">
+    <div class="col-6">
+        <p class="order-receipt-label"><span>${Resource.msg('label.order.subtotal','confirmation', null)}</span></p>
+    </div>
+    <div class="col-6">
+        <p class="text-right"><span class="c-checkout-order-summary__pricing sub-total">${pdict.order.totals.subTotal}</span></p>
+    </div>
+</div>
+
+<!--- Order Discount --->
+<div class="row leading-lines order-discount <isif condition="${pdict.order.totals.orderLevelDiscountTotal.value === 0}">hide-order-discount</isif>">
+    <div class="col-6">
+        <p class="order-receipt-label"><span>${Resource.msg('label.order.discount', 'common', null)}</span></p>
+    </div>
+    <div class="col-6">
+        <p class="text-right"><span class="c-checkout-order-summary__pricing order-discount-total">- ${pdict.order.totals.orderLevelDiscountTotal.formatted}</span></p>
+    </div>
+</div>
+
+<!--- Shipping Cost --->
+<div class="row leading-lines shipping-item${!pdict.order.isBopisOnlyOrder ? '' : ' d-none'}">
+    <div class="col-6">
+        <p class="order-receipt-label"><span>${Resource.msg('label.order.shipping.cost','confirmation', null)}</span></p>
+    </div>
+    <div class="col-6">
+        <p class="text-right"><span class="c-checkout-order-summary__pricing shipping-total-cost">${pdict.order.totals.totalShippingCost}</span></p>
+    </div>
+</div>
+
+<!--- Shipping Discount --->
+<div class="row leading-lines mb-1 shipping-discount${!pdict.order.isBopisOnlyOrder ? '' : ' d-none'} <isif condition="${pdict.order.totals.shippingLevelDiscountTotal.value === 0}">hide-shipping-discount</isif>">
+    <div class="col-6">
+        <p class="order-receipt-label">${Resource.msg('label.shipping.discount', 'common', null)}</p>
+    </div>
+    <div class="col-6 text-right">
+        <isif condition="${pdict.order.totals.shippingLevelDiscountTotal.value > 0}">
+            <span class="c-checkout-order-summary__pricing shipping-discount-total">- ${pdict.order.totals.shippingLevelDiscountTotal.formatted}</span>
+        <iselse/>
+            <span class="c-checkout-order-summary__pricing shipping-discount-total">${pdict.order.totals.shippingLevelDiscountTotal.formatted}</span>
+        </isif>
+    </div>
+</div>
+
+<div class="js-order-pickup-line-item-total row leading-lines shipping-item${pdict.order.isBopisOnlyOrder || pdict.order.isMixedCart ? '' : ' d-none'}">
+    <div class="col-6">
+        <p class="order-receipt-label">${Resource.msg('label.fulfillment.method.orderpickup', 'instorePickup', null)}</p>
+    </div>
+    <div class="col-6">
+       <p class="text-right"><span class="c-checkout-order-summary__pricing">$0.00</span></p>
+    </div>
+</div>
+
+<!--- Sales Tax --->
+<div class="row leading-lines sales-tax-item">
+    <div class="col-6">
+        <p class="order-receipt-label"><span>${Resource.msg('label.order.sales.tax','confirmation', null)}</span></p>
+    </div>
+    <div class="col-6">
+        <p class="text-right"><span class="c-checkout-order-summary__pricing tax-total">${pdict.order.totals.totalTax}</span></p>
+    </div>
+</div>
+
+<!--- Voucher Info --->
+<isif condition="${!empty(pdict.order.totals.availableVoucherBalance.value)}">
+    <div class="row leading-lines voucher-line-item">
+        <div class="col-6 col-md-5 col-lg-6">
+            <p class="order-receipt-label"><span>${Resource.msg('label.voucher.amount','common', null)}</span></p>
+        </div>
+        <div class="col-6 col-md-7 col-lg-6">
+            <p class="text-right"><span class="c-checkout-order-summary__pricing voucher-total"> - ${pdict.order.totals.availableVoucherBalance.formatted}</span></p>
+        </div>
+    </div>
+</isif>
+
+<!--- Grand Total --->
+<div class="c-checkout-order-summary__total-price-row row grand-total leading-lines">
+    <div class="col-6">
+        <p class="c-checkout-order-summary__total-price-label before-review-order-stage-label order-receipt-label"><span>${Resource.msg('label.estimatedtotal','cart',null)}</span></p>
+        <p class="c-checkout-order-summary__total-price-label review-order-stage-label order-receipt-label"><span>${Resource.msg('label.total.price','cart',null)}</span></p>
+    </div>
+    <div class="col-6">
+        <p class="text-right"><span class="c-checkout-order-summary__total-price grand-total-sum">${!empty(pdict.order.totals.adjustedGrandTotal) ? pdict.order.totals.adjustedGrandTotal : pdict.order.totals.grandTotal}</span></p>
+    </div>
+</div>

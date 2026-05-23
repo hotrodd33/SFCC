@@ -1,0 +1,54 @@
+/* ============================================================================
+    Core Video Banner
+    ============================================================================ */
+
+$ns: c-video-banner;
+
+.#{$ns} {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+        flex-direction: column;
+        align-items: center;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 2000px;
+    min-height: 350px;
+
+    @include media-breakpoint-up(md) {  
+        min-height: 480px;
+        height: 480px;
+    }
+
+    &__content {
+
+        &__video-link {
+            display: flex;
+                justify-content: center;
+            margin-top: 45px;
+
+            @include media-breakpoint-up(md) {
+                margin-top: 24px;
+            }
+
+            & .video-link {
+                display: flex;
+                    align-items: center;
+                    flex-direction: column;
+            }
+        }
+    }
+
+    &--center {
+        justify-content: center;
+    }
+
+    &--left {
+        justify-content: flex-start;
+    }
+
+    &--right {
+        justify-content: flex-end;
+    }
+}

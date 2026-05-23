@@ -1,0 +1,25 @@
+<isif condition="${!empty(pdict.warning) || !empty(pdict.info) || !empty(pdict.error)}">
+    <div class="c-flash">
+        <isif condition="${!empty(pdict.info)}">
+            <isloop items="${pdict.info}" alias="message">
+                <div class="flash alert alert-info alert-dismissible text-center" role="alert">
+                    <isprint value="${message}" encoding="htmlunquote" />
+                </div>
+            </isloop>
+        </isif>
+        <isif condition="${!empty(pdict.warning)}">
+            <isloop items="${pdict.warning}" alias="message">
+                <div class="flash alert alert-warning alert-dismissible text-center" role="alert">
+                    <isprint value="${message}" encoding="htmlunquote" />
+                </div>
+            </isloop>
+        </isif>
+        <isif condition="${!empty(pdict.error)}">
+            <isloop items="${pdict.error}" alias="message">
+                <div class="flash alert alert-danger alert-dismissible text-center" role="alert">
+                    <isprint value="${message}" encoding="htmlunquote" />
+                </div>
+            </isloop>
+        </isif>
+    </div>
+</isif>

@@ -1,0 +1,15 @@
+<div class="c-order-entry__toggle ${empty(pdict.warehouses) || empty(pdict.otherAvailableWarehouses) ? 'd-none' : ''}">
+    <button class="js-browse-other-warehouses-button c-button--transparent c-order-entry__toggle__button w-100">
+        ${Resource.msg('link.browser.other.warehouses', 'quickorder', null)}
+    </button>
+</div>
+<div class="js-browse-other-warehouses-container d-none">
+    <isloop items="${pdict.warehouses}" var="warehouse" status="loopstatus">
+        <div class="mt-5">
+            <isset name="pdict" value="${warehouse}" scope="page" />
+            <isset name="hideAddButton" value="true" scope="page" />
+            <isset name="hideInputField" value="false" scope="page" />
+            <isinclude template="orderEntry/components/browseWarehouseTable" />
+        </div>
+    </isloop>
+</div>

@@ -1,0 +1,42 @@
+<isif condition="${pdict.name === null}">
+    <ul class="list-unstyled">
+        <li class="c-navigation-global__mobile-nav-bottom__item">
+            <a class="c-navigation-global__mobile-nav-bottom__link" href="${URLUtils.https('Login-Show')}" aria-label="${Resource.msg('label.header.signinbutton', 'account', null)}" title="${Resource.msg('label.header.signinbutton', 'account', null)}">
+                ${Resource.msg('label.mobile.navigation.signin', 'account', null)}
+            </a>
+        </li>
+        <li class="c-navigation-global__mobile-nav-bottom__item">
+            <a class="c-navigation-global__mobile-nav-bottom__link" href="${URLUtils.https('Order-Status')}" aria-label="${Resource.msg('label.header.order.status', 'account', null)}" title="${Resource.msg('label.header.order.statu', 'account', null)}">
+                ${Resource.msg('label.mobile.navigation.guest.orderstatus', 'account', null)}
+            </a>
+        </li>
+        <li class="c-navigation-global__mobile-nav-bottom__item">
+            <a class="c-navigation-global__mobile-nav-bottom__link" href="${URLUtils.url('Stores-Find')}">
+                ${Resource.msg('heading.findastore', 'storeLocator', null)}
+            </a>
+        </li>
+    </ul>
+<iselse/>
+    <ul class="list-unstyled">
+        <li class="c-navigation-global__mobile-nav-bottom__item">
+            <a class="c-navigation-global__mobile-nav-bottom__link" href="${URLUtils.https('Account-Show')}">
+                ${Resource.msg('link.header.myaccount', 'account', null)}
+            </a>
+        </li>
+        <li class="c-navigation-global__mobile-nav-bottom__item">
+            <a class="c-navigation-global__mobile-nav-bottom__link" href="${URLUtils.url('Order-HistoryList')}">
+                ${Resource.msg('label.myorders', 'account', null)}
+            </a>
+        </li>
+        <li class="c-navigation-global__mobile-nav-bottom__item">
+            <a class="c-navigation-global__mobile-nav-bottom__link mt-4" href="${URLUtils.url('Stores-Find')}">
+                ${Resource.msg('heading.findastore', 'storeLocator', null)}
+            </a>
+        </li>
+        <li class="c-navigation-global__mobile-nav-bottom__item">
+            <a class="c-navigation-global__mobile-nav-bottom__link mt-4" href="${URLUtils.url('Login-Logout')}">
+                ${Resource.msg('link.text.signout', 'common', null)}
+            </a>
+        </li>
+    </ul>
+</isif>

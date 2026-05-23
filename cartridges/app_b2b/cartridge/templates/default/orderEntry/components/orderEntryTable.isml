@@ -1,0 +1,175 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<isset name="product" value="${pdict.product}" scope="page" />
+<isset name="orderEntryAttributes" value="${product.orderEntry.orderEntryAttributes}" scope="page" />
+<isset name="orderEntryConfig" value="${product.orderEntry.orderEntryConfig}" scope="page" />
+<isset name="orderEntryModel" value="${product.orderEntry.orderEntryModel}" scope="page" />
+<isset name="apiResults" value="${product.orderEntry.apiResults}" scope="page" />
+
+<iscomment>Assign row and column attributes</iscomment>
+<isset name="rowAttributes" value="${orderEntryAttributes[1]}" scope="page" />
+<isset name="columnAttributes" value="${orderEntryAttributes[0]}" scope="page" />
+<isset name="isFactoryDirect" value="${pdict.accountDetails.selectedWarehouseDetails.factoryDirect}" scope="page" />
+
+<form role="form" class="d-flex flex-column js-order-entry__product-form"
+    action="${URLUtils.https('OrderEntry-Submit')}"
+    data-refresh-form="${URLUtils.https('OrderEntry-AddProduct')}"
+    data-price-update-url="${URLUtils.https('OrderEntry-CalculateTotals')}"
+    name="order-entry-product-form">
+
+    <iscomment>Show Product Search Result Info</iscomment>
+    <div class="c-order-entry__search-result">
+        <div>
+            <isif condition="${!empty(product.images.small)}">
+                <img class="c-order-entry__search-result__product-image" src="${product.images.small[0].url}"
+                    alt="${product.productName}" />
+                <iselse/>
+                <img class="c-order-entry__search-result__product-image"
+                    src="${URLUtils.staticURL('images/missing_image.png')}"
+                    itemprop="image"/>
+            </isif>
+        </div>
+        <div class="c-order-entry__search-result__details">
+            <div class="c-order-entry__search-result__product-name">
+                ${product.productName}
+            </div>
+
+            <isif condition="${!empty(product.style)}">
+                <dl class="d-flex mb-0">
+                    <dt>
+                        <isif condition="${!empty(product.productTagline)}">
+                            ${product.productTagline} -
+                            <iselseif
+                                condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(product.brandLabel)}" />
+                            ${product.brandLabel} -
+                        </isif>
+                        ${Resource.msg('info.style', 'product', null)}
+                    </dt>
+                    <dd class="mb-0">&nbsp;${product.style}</dd>
+                </dl>
+            </isif>
+
+            <isif condition="${!empty(product.unitOfMeasure)}">
+                <div class="mb-2">
+                    ${Resource.msgf('heading.wholesale.price', 'pricing', null, product.unitOfMeasure)}
+                </div>
+            </isif>
+
+            <a href="${URLUtils.https('Product-Show', 'pid', product.id)}">
+                ${Resource.msg('link.see.product.details', 'quickorder', null)}
+            </a>
+        </div>
+    </div>
+
+    <input type="hidden" name="productId" value="${product.id}" data-min-quantity="${(new Number(product.minOrderQuantity)).toFixed(0)}" />
+
+    <div class="c-order-entry__table-wrapper">
+        <iscomment>Selected Warehouse Details</iscomment>
+        <isif condition="${pdict.accountDetails.customerGroup === '105' && !empty(pdict.accountDetails.selectedWarehouseDetails)}">
+            <isinclude template="orderEntry/components/warehouseDetails" />
+        </isif>
+        <div class="row">
+            <div class="w-100 text-center">
+                <isif condition="${!empty(apiResults.price) && apiResults.price.error}">
+                    <div class="alert alert-danger m-3">${Resource.msgf('label.warehouse.price.error','quickorder',null, apiResults.price.errorCode)}</div>
+                </isif>
+                <div class="alert m-3 alert-secondary js-instructions-alert<isprint value="${product.productClassification === 'footwear' ? ' d-none' : ''}" />">
+                    <isprint value="${product.productClassification !== 'footwear' ? Resource.msg('table.accessories.eaches', 'quickorder', null) : ''}" />
+                </div>
+                <div class="alert m-3 alert-danger js-validation-danger d-none"></div>
+                <div class="alert m-3 alert-warning js-validation-warning d-none"></div>
+            </div>
+        </div>
+
+        <iscomment>Visibility Toggles</iscomment>
+        <div class="row p-3">
+            <isinclude template="orderEntry/components/visibilityToggles" />
+        </div>
+        <div class="row justify-content-center px-3">
+            <div class="table table-responsive">
+                <table class="table-striped c-order-entry-table js-order-entry-table"
+                    data-class-category="${product.productClassification}">
+                    <caption class="sr-only">${Resource.msg('table.caption', 'quickorder', null)}</caption>
+                    <thead>
+                        <tr>
+                            <iscomment>Check to see if the product is a singleton, if it is not then create and empty th for formatting purposes</iscomment>
+                            <isif condition="${rowAttributes.values[0].id.length < 20}">
+                                <th class="c-order-entry-table__heading--blank"></th>
+                            </isif>
+                            <th class="c-order-entry-table__heading--x" scope="col" colspan="${orderEntryConfig.columnValues.length.toFixed(0)}">
+                                <isprint value="${product.uuid !== columnAttributes.displayName ? columnAttributes.displayName : Resource.msg('label.quantity', 'common', null)}" encoding="on" />
+                            </th>
+                            <tr>
+                            <iscomment>Check to see if the product is a singleton, if it is not then display the attribute header</iscomment>
+                            <isif condition="${rowAttributes.values.length > 1 || rowAttributes.values[0].id.length < 20}">
+                                <th class="c-order-entry-table__heading--x">${rowAttributes.displayName}</th>
+                            </isif>
+                            <isloop items="${orderEntryConfig.columnValues}" var="columnValue">
+                                <th class="c-order-entry-table__heading--x${product.uuid === columnAttributes.displayName ? ' d-none' : ''}" scope="col">
+                                    <isprint value="${product.uuid !== columnValue.displayValue ? columnValue.displayValue : ''}" encoding="on" />
+                                </th>
+                            </isloop>
+                            </tr>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <isloop items="${rowAttributes.values}" var="rowAttribute">
+                            <tr class="c-order-entry-table__row${orderEntryConfig.columnValues.length > 1 ? ' js-is-variation-master' : ''}" />
+                                <isif condition="${product.uuid === rowAttribute.displayValue}">
+                                <iselseif condition="${product.uuid !== rowAttribute.displayValue}" />
+                                    <th class="c-order-entry-table__heading--y" scope="row">
+                                        <isprint value="${product.uuid !== rowAttribute.displayValue ? rowAttribute.displayValue : ''}" encoding="on" />
+                                    </th>
+                                </isif>
+                                <isloop items="${orderEntryConfig.columnValues}" var="columnValue">
+                                    <isset name="currentColumn" value="${orderEntryModel[rowAttribute.id][columnValue.id]}" scope="page" />
+                                    <td class="c-order-entry-table__cell">
+                                        <isif condition="${!empty(currentColumn.products)}">
+                                            <isloop items="${currentColumn.products}" var="currentCell">
+                                                <isif condition="${!empty(currentCell) && !empty(currentCell.sku) && currentCell.availability !== 'none'}">
+                                                    <input
+                                                        class="c-order-entry-table__input${(currentCell.minQuantity && currentCell.minQuantity.toFixed(0) > 1) || currentCell.stepQuantity ? ' js-has-qty-limiters' : ''}"
+                                                        type="number"
+                                                        title= "${currentCell.minQuantity > 1 ? 'Min qty: ' + currentCell.minQuantity : ''}&#013;${!empty(currentCell.stepQuantity) ? 'Step qty: ' + currentCell.stepQuantity : ''}"
+                                                        name="${currentCell.sku}" id="${currentCell.sku}"
+                                                        value="<isprint value=" ${currentCell.quantityInCart}" formatter="#" />"
+                                                        data-original-value="<isprint value=" ${currentCell.quantityInCart}" formatter="#" />"
+                                                        ${apiResults.price && apiResults.price.error ? 'disabled' : ''} />
+                                                    <div class="js-inventory ${pdict.gridToggles.showInventory ? '' : 'd-none'}" >
+                                                        <label class="c-order-entry-table__label">
+                                                                <isprint value="${!isFactoryDirect ? currentCell.inventory : '-'}" style="INTEGER" />
+                                                        </label>
+                                                    </div>
+                                                    <div class="js-pricing ${pdict.gridToggles.showPricing ? '' : 'd-none'}">
+                                                        <label class="c-order-entry-table__label"
+                                                            for="${currentCell.sku}"
+                                                            title="Unit Price: ">
+                                                                <isprint value="${currentCell.price}" style="INTEGER" />
+                                                        </label>
+                                                    </div>
+                                                </isif>
+                                            </isloop>
+                                        </isif>
+                                    </td>
+                                </isloop>
+                            </tr>
+                        </isloop>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <isif condition="${!empty(product.isCustomizable) && product.isCustomizable}">
+            <div class="c-product-customizations--order-entry">
+                <isinclude template="product/components/productCustomizations" />
+            </div>
+        </isif>
+        <div class="row">
+            <div class="col-12 mt-4 d-flex flex-column align-items-end">
+                <div class="c-order-entry__totals js-order-entry__totals d-flex flex-column align-items-end"></div>
+                <isif condition="${typeof hideAddButton === 'undefined' || !hideAddButton}">
+                    <isinclude template="orderEntry/components/addToCartButton" />
+                </isif>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,126 @@
+/* ============================================================================
+Core Postcard Component
+============================================================================ */
+
+@import '../../variables';
+@import '../../../helpers/helpers.variables-global';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+@import '../../../scopes/scopes.postcard';
+
+$ns: c-postcard;
+
+.#{$ns} {
+  display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+  @include media-breakpoint-up(lg) {
+    flex-direction: row;
+  }
+
+  // Flip the order of the image and content on the non-reverse layout
+  &:not(.#{$ns}--reverse) {
+    .#{$ns}__content {
+      order: 2;
+
+      @include media-breakpoint-up(lg) {
+        order: unset;
+      }
+    }
+
+    .#{$ns}__image {
+      order: 1;
+
+        @include media-breakpoint-up(lg) {
+            order: unset;
+        }
+    }
+  }
+
+  &__content {
+    z-index: 1;
+
+    @include media-breakpoint-up(lg) {
+        flex-grow: 1;
+        max-width: 50%;
+    }
+  }
+
+  &__image {
+    @include media-breakpoint-up(lg) {
+      max-width: 50%;
+    }
+    @include media-breakpoint-up(xxl) {
+      max-width: unset;
+    }
+  }
+
+  &__image {
+    position: relative;
+
+    @include media-breakpoint-up(xxxl) {
+        flex-shrink: 0;
+    }
+  }
+
+  &__caption {
+    margin-top: 4px;
+
+    @include media-breakpoint-up(lg) {
+        position: absolute;
+    }
+  }
+
+  &__video {
+    flex: 1 1 0;
+    max-width: 825px;
+
+    &__inner {
+        position: relative;
+    }
+  }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    // Component Orientation
+    &--reverse {
+      flex-direction: column-reverse;
+
+        @include media-breakpoint-up(lg) {
+          flex-direction: row-reverse;
+      }
+    }
+
+    // Component Layout
+    &--space-between {
+        justify-content: space-between;
+    }
+
+    &--align-center {
+        justify-content: center;
+    }
+
+    // Text Alignement
+    &--text-align-center .#{$ns}__content {
+        text-align: center;
+    }
+
+    &--text-align-right .#{$ns}__content {
+        text-align: right;
+    }
+
+    // Text Vertical Alignement
+    &--content-center {
+        align-items: center;
+    }
+
+    // Font Sizing
+    &--font-large .#{$ns}__body {
+      font-size: 20px;
+    }
+  }
+

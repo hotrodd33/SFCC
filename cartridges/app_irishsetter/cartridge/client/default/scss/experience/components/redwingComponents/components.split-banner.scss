@@ -1,0 +1,75 @@
+/* ============================================================================
+Irish Setter Split Banner Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.split-banner';
+
+$ns: c-split-banner;
+
+.#{$ns} {
+
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: uppercase;
+    }
+
+    &__heading {
+        color: $black;
+    }
+
+    .#{$ns}__cta-link {
+
+        &:hover  {
+            border-bottom: 3px solid $black;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Font Theme (Using the same styles for each font theme since Setter only has one font option.
+    &--sans-serif,
+    &--sans-serif-alt,
+    &--serif {
+        .#{$ns}__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 36px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 48px;
+            }
+        }
+
+        .#{$ns}__subheading {
+            font-family: $font-family-primary-bold;
+            font-size: 20px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 32px;
+            }
+        }
+    }
+
+    // Color Theme
+    &--theme-primary {
+        .#{$ns}__content {
+            background-color: $secondary-brand-color;
+            color: $white;
+        }
+        .#{$ns}__heading {
+            color: $white;
+        }
+        .#{$ns}__eyebrow {
+            color: $white;
+        }
+    }
+    &--theme-secondary {
+        .#{$ns}__content {
+            background-color: $black;
+        }
+    }
+}

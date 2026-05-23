@@ -1,0 +1,116 @@
+/* ============================================================================
+   Red Wing Theme Form Elements
+   ============================================================================ */
+
+/**
+ * Form element styles for text, radio, checkbox, select, and textarea fields.
+ * This also includes label styles.
+ */
+
+/**
+ * 1. Enforces input to be block level
+ * 2. Bases form elements at 16px to avoid mobile zoom
+ * 3. Enables tranitions between default and focus states
+ * 4. Makes inputs responsive
+ * 5. Replaces browser default focus
+ */
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="email"],
+select {
+    color: $secondary-brand-color;
+    display: block; /* [1] */
+    font-size: 16px; /* [2] */
+    font-weight: 400;
+    height: 50px;
+    letter-spacing: .3px;
+    padding: 3px 10px 0;
+    transition: $transition-primary; /* [3] */
+    width: 100%; /* [4] */
+
+    &:disabled {
+        opacity: .5;
+
+        &:hover {
+            cursor: not-allowed;
+        }
+    }
+
+    &:focus-visible {
+        border-color: $secondary-brand-color;
+    }
+}
+
+select {
+    padding-right: 0px; // For IE
+}
+
+/**
+ * 1. Separates select from text inputs
+ */
+
+select {
+    background-color: lightgray; /* [1] */
+}
+
+
+/**
+ * 1. Creates separtation between input and label text
+ */
+
+input[type="checkbox"],
+input[type="radio"] {
+    margin-right: 12px; /* [1] */
+}
+
+
+/**
+ * 1. Separates labels from body text
+ */
+
+label {
+    font-weight: 400; /* [1] */
+    line-height: 1.5;
+}
+
+label[for=shippingMethods] {
+    font-weight: 400;
+}
+
+
+textarea {
+    border: 2px solid gray;
+    border-radius: 3px;
+    display: block; /* [1] */
+    font-size: 16px; /* [2] */
+    font-weight: 400;
+    padding: 10px;
+    transition: $transition-primary; /* [3] */
+    width: 100%; /* [4] */
+
+    &:focus-visible {
+        border-color: $black; /* [5] */
+        outline: 0;
+    }
+
+    &:disabled {
+        opacity: .5;
+
+        &:hover {
+            cursor: not-allowed;
+        }
+    }
+
+    &::placeholder {
+        color: $boulder;
+    }
+}
+
+
+fieldset {
+    border: 0;
+}

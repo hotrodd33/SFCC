@@ -1,0 +1,218 @@
+/* ============================================================================
+Core Featured Banner
+============================================================================ */
+
+$ns: c-featured-banner;
+
+.#{$ns} {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0 0;
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 2000px;
+    position: relative;
+
+    // Suppress heading hover style when full component link is implemented
+    > a,
+    > a:hover,
+    > a:active,
+    > a:focus {
+        text-decoration: none;
+    }
+
+    > a:focus .#{$ns}__content__links span.btn {
+        @extend %primary-hover !optional;
+    }
+
+    &.video-paused,
+    &.video-disabled {
+        background-color: $black;
+        background-size: cover;
+    }
+
+    &__video-background {
+        background-color: $black;
+        height: 100%;
+        overflow: hidden;
+        position: absolute;
+            left: 0;
+            top: 0;
+        width: 100%;
+        z-index: -99;
+    }
+
+    &__embedded-video {
+        margin: auto;
+        opacity: 0;
+        position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        transition: opacity 0.5s;
+
+        &.active {
+            opacity: 0.45;
+        }
+    }
+
+    &__cover {
+        display: flex;
+        justify-content: center;
+        max-width: 1320px;
+
+        @include media-breakpoint-up(md) {
+            margin-left: 10%;
+            margin-right: 10%;
+            padding-bottom: 5%;
+            padding-top: 5%;
+            width: 100%;
+        }
+
+        &-wrapper {
+            background-color: $black;
+            display: flex;
+                align-items: center;
+                justify-content: center;
+            width: 100%;
+            height: 440px;
+            min-height: 440px;
+
+                @include media-breakpoint-up(md) {
+                    background-color: transparent;
+                    min-height: 720px;
+                }
+        }
+    }
+
+    &__content {
+
+        &__header {
+            padding-bottom: 18px;
+            padding-top: 18px;
+
+            @include media-breakpoint-up(lg) {
+                padding-bottom: 30px;
+                padding-top: 40px;
+            }
+
+            &-wrapper {
+                padding: 20px;
+            }
+        }
+
+        &__links {
+            display: flex;
+            margin-bottom: 15px;
+            margin-top: 15px;
+            padding-right: 10px;
+            padding-left: 10px;
+
+            @include media-breakpoint-up(sm) {
+                flex-direction: row;
+                justify-content: space-around;
+                padding-right: 0;
+                padding-left: 0;
+            }
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: 25px;
+                margin-top: 25px;
+            }
+
+            a {
+                + a {
+                    margin-left: 0;
+                    margin-top: 10px;
+
+                    @include media-breakpoint-up(sm) {
+                        margin-top: 0;
+                    }
+                }
+            }
+        }
+
+        &__video-link {
+            .video-link {
+                @include background-svg($svg-play-icon);
+                background-position: 0 0;
+                background-repeat: no-repeat;
+                display: inline-block;
+                min-height: 25px;
+                padding-left: 34px;
+            }
+            .video-pause-link {
+                display: none;
+
+                @include media-breakpoint-up(md) {
+                    @include background-svg($svg-pause-icon);
+                    background-position: 0 0;
+                    background-repeat: no-repeat;
+                    display: inline-block;
+                    margin-left: 20px;
+                    min-height: 25px;
+                    padding-left: 34px;
+                }
+            }
+        }
+    }
+}
+
+/* ============================================================================
+Modifiers
+============================================================================ */
+
+.#{$ns}--left {
+    .#{$ns} {
+        &__cover {
+            @include media-breakpoint-up(md) {
+                justify-content: flex-start;
+            }
+        }
+    }
+}
+
+.#{$ns}--right {
+    .#{$ns} {
+        &__cover {
+            @include media-breakpoint-up(md) {
+                justify-content: flex-end;
+            }
+        }
+    }
+}
+
+.#{$ns}--vertical-top {
+    .#{$ns} {
+        @include media-breakpoint-up(md) {
+            &__cover {
+                align-items: flex-start;
+                height: fill-available;
+            }
+        }
+    }
+}
+
+.#{$ns}--vertical-middle {
+    .#{$ns} {
+        @include media-breakpoint-up(md) {
+            &__cover {
+                align-items: center;
+                height: fill-available;
+            }
+        }
+    }
+}
+
+.#{$ns}--vertical-bottom {
+    .#{$ns} {
+        @include media-breakpoint-up(md) {
+            &__cover {
+                align-items: flex-end;
+                height: fill-available;
+            }
+        }
+    }
+}

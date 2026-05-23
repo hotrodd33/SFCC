@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shipping xmlns="http://www.demandware.com/xml/impex/shipping/2007-03-31">
+    <shipping-method method-id="URG-USD" default="false">
+        <display-name xml:lang="x-default">UPS Residential Ground</display-name>
+        <description xml:lang="x-default">Simplified freight shipping to a residence</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>BW</value>
+                <value>HBW</value>
+                <value>HLD</value>
+                <value>PKU</value>
+                <value>UPS</value>
+                <value>URG</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">URG</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Residential</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="UPC-USD" default="false">
+        <display-name xml:lang="x-default">UPS Collect</display-name>
+        <description xml:lang="x-default">Shipping to your store using your UPS account number</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>UPC</value>
+                <value>UTG</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">UPC</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="UTG-USD" default="false">
+        <display-name xml:lang="x-default">UPS Residential-3rd Party-Ground</display-name>
+        <description xml:lang="x-default">Shipping to a residence using your account number</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>U3G</value>
+                <value>UPC</value>
+                <value>UTG</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">UTG</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Residential</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="FRG-USD" default="false">
+        <display-name xml:lang="x-default">Customer FedEx Residential Ground</display-name>
+        <description xml:lang="x-default">Shipping to a residence using customers Fed Ex account number</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>FXG</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">FRG</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="U3G-USD" default="false">
+        <display-name xml:lang="x-default">UPS 3rd Party Ground</display-name>
+        <description xml:lang="x-default">Shipping to a business using your UPS account number</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>U3G</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">U3G</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="PKU-USD" default="false">
+        <display-name xml:lang="x-default">Pickup at Warehouse</display-name>
+        <description xml:lang="x-default">Pickup at Warehouse</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">PKU</custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="PAI-USD" default="false">
+        <display-name xml:lang="x-default">Priority Air Mail Insured</display-name>
+        <description xml:lang="x-default">Use when Shipping to a post office box, and for AK, HI</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>PAI</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">PAI</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+                <value>Residential</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="FXG-USD" default="false">
+        <display-name xml:lang="x-default">Fed Ex Ground</display-name>
+        <description xml:lang="x-default">Fed Ex Ground</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>FXG</value>
+                <value>FTG</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">FXG</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="FCG-USD" default="false">
+        <display-name xml:lang="x-default">Fed Ex Collect Ground</display-name>
+        <description xml:lang="x-default">Charged to your Fed Ex Account to your store</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>FCG</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">FCG</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="F3G-USD" default="false">
+        <display-name xml:lang="x-default">Fed Ex 3rd Party Ground</display-name>
+        <description xml:lang="x-default">Shipping to a business using your Fed Ex account number</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>F3G</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">F3G</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="FTG-USD" default="false">
+        <display-name xml:lang="x-default">Fed Ex Residential-3rd Party-Ground</display-name>
+        <description xml:lang="x-default">Shipping to a residence using your Fed Ex account number</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>F3G</value>
+                <value>FCG</value>
+                <value>FTG</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">FTG</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Residential</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="CBK-USD" default="false">
+        <display-name xml:lang="x-default">See Book</display-name>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>CBK</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">CBK</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="AIR-USD" default="false">
+        <display-name xml:lang="x-default">Air Freight</display-name>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">AIR</custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="COU-USD" default="false">
+        <display-name xml:lang="x-default">Courier</display-name>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">COU</custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="KHN-USD" default="false">
+        <display-name xml:lang="x-default">Kuehne &amp; Nagel</display-name>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">KHN</custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="OCF-USD" default="false">
+        <display-name xml:lang="x-default">Ocean Freight</display-name>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                </condition-group>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">OCF</custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="UPS-CAD" default="true">
+        <display-name xml:lang="x-default">UPS Ground</display-name>
+        <description xml:lang="x-default">Shipping to a business using RWS UPS account number</description>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">UPS</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>CAD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="UPC-CAD" default="false">
+        <display-name xml:lang="x-default">UPS Collect</display-name>
+        <description xml:lang="x-default">Shipping to your store using your UPS account number</description>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">UPC</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>CAD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="HLD-CAD" default="false">
+        <display-name xml:lang="x-default">Hold</display-name>
+        <description xml:lang="x-default">Special shipping instructions - this information must be programmed in RWS System to be used</description>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">HLD</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>CAD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="HBW-CAD" default="false">
+        <display-name xml:lang="x-default">Hold Best Way</display-name>
+        <description xml:lang="x-default">Special shipping instructions - this information must be programmed in RWS System in order to use</description>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">HBW</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>CAD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="PAI-CAD" default="false">
+        <display-name xml:lang="x-default">Priority Air Mail Insured</display-name>
+        <description xml:lang="x-default">Use when Shipping to a post office box, and for AK, HI</description>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Commercial</string>
+                    </condition>
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">PAI</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+                <value>Residential</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>CAD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="BW-EUR" default="true">
+        <display-name xml:lang="x-default">Best Way</display-name>
+        <description xml:lang="x-default">Simplified freight to your store</description>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">BW</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>EUR</currency>
+    </shipping-method>
+
+    <shipping-method method-id="HLD-EUR" default="false">
+        <display-name xml:lang="x-default">Hold</display-name>
+        <description xml:lang="x-default">Special shipping instructions - this information must be programmed in RWS System to be used</description>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">HLD</custom-attribute>
+        </custom-attributes>
+        <currency>EUR</currency>
+    </shipping-method>
+
+    <shipping-method method-id="HLD-NOK" default="true">
+        <display-name xml:lang="x-default">Hold</display-name>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">HLD</custom-attribute>
+        </custom-attributes>
+        <currency>NOK</currency>
+    </shipping-method>
+
+    <shipping-method method-id="HLD-GBP" default="true">
+        <display-name xml:lang="x-default">Hold</display-name>
+        <online-flag>true</online-flag>
+        <tax-class-id>404600</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="shipmentId">HLD</custom-attribute>
+        </custom-attributes>
+        <currency>GBP</currency>
+    </shipping-method>
+
+    <shipping-method method-id="BW-USD" default="true">
+        <display-name xml:lang="x-default">Best Way</display-name>
+        <description xml:lang="x-default">Simplified freight to your store</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>BW</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">BW</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="HBW-USD" default="false">
+        <display-name xml:lang="x-default">Hold Best Way</display-name>
+        <description xml:lang="x-default">Special shipping instructions - this information must be programmed in RWS System in order to use</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>HBW</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">HBW</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="HLD-USD" default="false">
+        <display-name xml:lang="x-default">Hold</display-name>
+        <description xml:lang="x-default">Special shipping instructions - this information must be programmed in RWS System to be used</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>HLD</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">HLD</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+    <shipping-method method-id="UPS-USD" default="false">
+        <display-name xml:lang="x-default">UPS Ground</display-name>
+        <description xml:lang="x-default">Shipping to a business using RWS UPS account number</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="all">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.shipmentType</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>Residential</string>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="accountShipmentId">
+                <value>PKU</value>
+                <value>UPS</value>
+                <value>URG</value>
+            </custom-attribute>
+            <custom-attribute attribute-id="shipmentId">UPS</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="supportedShipmentTypes">
+                <value>Commercial</value>
+            </custom-attribute>
+        </custom-attributes>
+        <currency>USD</currency>
+    </shipping-method>
+
+</shipping>

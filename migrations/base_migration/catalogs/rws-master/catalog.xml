@@ -1,0 +1,2575 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="http://www.demandware.com/xml/impex/catalog/2006-10-31" catalog-id="rws-master">
+    <header>
+        <image-settings>
+            <external-location>
+                <http-url>http://embed.widencdn.net/</http-url>
+                <https-url>https://embed.widencdn.net/</https-url>
+            </external-location>
+            <view-types>
+                <view-type>default</view-type>
+                <view-type>swatch</view-type>
+                <view-type>large</view-type>
+            </view-types>
+            <alt-pattern>${productname}</alt-pattern>
+            <title-pattern>${productname}</title-pattern>
+        </image-settings>
+    </header>
+
+    <product-option option-id="Arms">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="XXCUTSS" default="false">
+                <display-value xml:lang="x-default">CUT TO SHORT SLEEVE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Back">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67062" default="false">
+                <display-value xml:lang="x-default">PATCH, NOV, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67176" default="false">
+                <display-value xml:lang="x-default">HT, CAMP FS, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67190" default="false">
+                <display-value xml:lang="x-default">HT, SLB, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67193" default="false">
+                <display-value xml:lang="x-default">HT, CELSIUS ENERGY, LRG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67250" default="false">
+                <display-value xml:lang="x-default">HT, EXTREME, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67267" default="false">
+                <display-value xml:lang="x-default">HT, INNOVEX, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67283" default="false">
+                <display-value xml:lang="x-default">HT, OCEANEERING, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67294" default="false">
+                <display-value xml:lang="x-default">HT, OCEANEERING NFR, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67349" default="false">
+                <display-value xml:lang="x-default">HT, GARMENT EMERSON LRG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67352" default="false">
+                <display-value xml:lang="x-default">HT, VEST EMERSON LRG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67436" default="false">
+                <display-value xml:lang="x-default">HT, MD TOTCO, LRG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67453" default="false">
+                <display-value xml:lang="x-default">HT, TECHNIPFMC, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67454" default="false">
+                <display-value xml:lang="x-default">HT, TECHNIPFMC, LRG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67543" default="false">
+                <display-value xml:lang="x-default">HT, SUBSEA 7, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Flap (Bags Only)">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67294" default="false">
+                <display-value xml:lang="x-default">HT, OCEANEERING NFR, LARGE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67350" default="false">
+                <display-value xml:lang="x-default">HT, BAG EMERSON LRG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Left Arm Cuff">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67521" default="false">
+                <display-value xml:lang="x-default">PATCH, WATCH YOUR HANDS, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Left Arm Shoulder">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67012" default="false">
+                <display-value xml:lang="x-default">PATCH, AMERICAN FLAG, 2 X 3.5</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67063" default="false">
+                <display-value xml:lang="x-default">PATCH, NOV RIG SLTN HSE, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67356" default="false">
+                <display-value xml:lang="x-default">HT, USA FLAG, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Left Chest">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67061" default="false">
+                <display-value xml:lang="x-default">PATCH, NOV, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67169" default="false">
+                <display-value xml:lang="x-default">HT, CENOVUS, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67175" default="false">
+                <display-value xml:lang="x-default">HT, CAMP FS, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67188" default="false">
+                <display-value xml:lang="x-default">HT, INNOVEX, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67189" default="false">
+                <display-value xml:lang="x-default">HT, SLB, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67194" default="false">
+                <display-value xml:lang="x-default">HT, CELSIUS ENERGY, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67251" default="false">
+                <display-value xml:lang="x-default">HT, EXTREME, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67262" default="false">
+                <display-value xml:lang="x-default">HT, HORIZONTAL WIRELINE, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67284" default="false">
+                <display-value xml:lang="x-default">HT, OCEANEERING, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67348" default="false">
+                <display-value xml:lang="x-default">HT, GARMENT EMERSON SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67351" default="false">
+                <display-value xml:lang="x-default">HT, VEST EMERSON SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67435" default="false">
+                <display-value xml:lang="x-default">HT, MD TOTCO, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67453" default="false">
+                <display-value xml:lang="x-default">HT, TECHNIPFMC, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67510" default="false">
+                <display-value xml:lang="x-default">PATCH, NOV MD TOTCO, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67542" default="false">
+                <display-value xml:lang="x-default">HT, SUBSEA 7, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="77003" default="false">
+                <display-value xml:lang="x-default">LABEL, IFR HEAT SEAL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P112561BAK" default="false">
+                <display-value xml:lang="x-default">PATCH, BAKER HUGHES, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P112561TWL" default="false">
+                <display-value xml:lang="x-default">PATCH, THINK WORK LIVE SAFE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P114061MPD" default="false">
+                <display-value xml:lang="x-default">PATCH, MPOWERD, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P114061REE" default="false">
+                <display-value xml:lang="x-default">PATCH, NOV REED HYCALOG, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Legs">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="XXHEMLEG" default="false">
+                <display-value xml:lang="x-default">HEM LEGS (3")</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Reflective Tape - Back">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67017" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK-WHT W/BLK BORDER</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67067" default="false">
+                <display-value xml:lang="x-default">NAME BADGE, RED W/RED BORDER</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67069" default="false">
+                <display-value xml:lang="x-default">NAME BADGE, NOMEX RED W/RED</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67018" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK NOMEX ROYAL W/ROY</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67575" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK NOMEX GREY</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67576" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK INDURA GREY</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P102154BLV" default="false">
+                <display-value xml:lang="x-default">PATCH, NAME, ROYAL BLUE, BLANK</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P102176BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK, LT GRAY, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P102553BL1" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK, NAVY/WHITE, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P104053BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, NAME, NAVY, BLANK</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P104055BLV" default="false">
+                <display-value xml:lang="x-default">PATCH, NAME, RED, BLANK W/VELC</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P104061BL5" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK, WHITE/GREEN</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S022561BL1" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK WHT/BLACK SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S022561BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S024055BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S024056BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S024061BL1" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK WHITE/BLACK SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S024061BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK-WHT W/WHT BORDER</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S024061BL2" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK WHITE/ROYAL SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S024061BL3" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK WHITE/NAVY SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S024061BL4" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK WHITE/RED SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S132154BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S132154SLB" default="false">
+                <display-value xml:lang="x-default">PATCH, SCHLUMBERGER SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S132157SLB" default="false">
+                <display-value xml:lang="x-default">PATCH, SCHLUMBERGER SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="S132157BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, BLANK SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Reflective Tape-Arms">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67100" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, ARMS - 1 INCH</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67101" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, ARMS - 2 INCH</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Reflective Tape-Arms/Back">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Reflective Tape-Arms/Legs">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Reflective Tape-Arms/Shoulders">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67108" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, COMBO - 1 INCH</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67109" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, COMBO - 2 INCH</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67114" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, ARM/SHLDR - 2 IN</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Reflective Tape-Arms/Shoulders/Legs">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67112" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, ARM/LEG/SHL-1 IN</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67113" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, ARM/LEG/SHL-2 IN</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67122" default="false">
+                <display-value xml:lang="x-default">STRIPING, NON-FR, A/L/S-2 IN</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67129" default="false">
+                <display-value xml:lang="x-default">STRIPING, NON-FR, A/L/S-1 IN</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Reflective Tape-Legs">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67102" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, LEGS - 1 INCH</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67103" default="false">
+                <display-value xml:lang="x-default">STRIPING, FR, LEGS - 2 INCH</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Right Arm Cuff">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67247" default="false">
+                <display-value xml:lang="x-default">HT, NORTH DAKOTA FLAG, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67521" default="false">
+                <display-value xml:lang="x-default">PATCH, WATCH YOUR HANDS, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Right Arm Shoulder">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67020" default="false">
+                <display-value xml:lang="x-default">PATCH, TEXAS FLAG, 2.375x3.375</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67024" default="false">
+                <display-value xml:lang="x-default">PATCH, LOUISIANA FLAG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67025" default="false">
+                <display-value xml:lang="x-default">PATCH, OKLAHOMA FLAG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67028" default="false">
+                <display-value xml:lang="x-default">PATCH, COLORADO FLAG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67029" default="false">
+                <display-value xml:lang="x-default">PATCH, NEW MEXICO FLAG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67032" default="false">
+                <display-value xml:lang="x-default">PATCH, WYOMING FLAG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67064" default="false">
+                <display-value xml:lang="x-default">PATCH, NOV SAFETY 24/7, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67247" default="false">
+                <display-value xml:lang="x-default">HT, NORTH DAKOTA FLAG, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67257" default="false">
+                <display-value xml:lang="x-default">HT, 7 WORK SAFE-HOME SAFE, LRG</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67282" default="false">
+                <display-value xml:lang="x-default">HT, OCEANEER, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67455" default="false">
+                <display-value xml:lang="x-default">HT, GEMINI, SMALL</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P114061NOD" default="false">
+                <display-value xml:lang="x-default">PATCH, NORTH DAKOTA FLAG, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <product-option option-id="Right Chest">
+        <sort-mode>price</sort-mode>
+        <option-values>
+            <option-value value-id="00000" default="true">
+                <display-value xml:lang="x-default">NONE</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67181" default="false">
+                <display-value xml:lang="x-default">HT NAME</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="67293" default="false">
+                <display-value xml:lang="x-default">PATCH, NAME WHT W/WHT BORDER</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P112561OXY" default="false">
+                <display-value xml:lang="x-default">PATCH, OXY RECTANGLE, WHT, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+            <option-value value-id="P114076BLN" default="false">
+                <display-value xml:lang="x-default">PATCH, NAME GREY, SML</display-value>
+                <option-value-prices>
+                    <option-value-price currency="USD">0.00</option-value-price>
+                </option-value-prices>
+            </option-value>
+        </option-values>
+    </product-option>
+
+    <variation-attribute attribute-id="ASIA" variation-attribute-id="ASIA">
+        <display-name xml:lang="x-default">ASIA</display-name>
+        <variation-attribute-values>
+            <variation-attribute-value value="AR2X">
+                <display-value xml:lang="x-default">AR2X</display-value>
+                <description xml:lang="x-default">AR2X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AR3X">
+                <display-value xml:lang="x-default">AR3X</display-value>
+                <description xml:lang="x-default">AR3X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AR4X">
+                <display-value xml:lang="x-default">AR4X</display-value>
+                <description xml:lang="x-default">AR4X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AR5X">
+                <display-value xml:lang="x-default">AR5X</display-value>
+                <description xml:lang="x-default">AR5X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AR6X">
+                <display-value xml:lang="x-default">AR6X</display-value>
+                <description xml:lang="x-default">AR6X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ARXS">
+                <display-value xml:lang="x-default">ARXS</display-value>
+                <description xml:lang="x-default">ARXS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ARVS">
+                <display-value xml:lang="x-default">ARVS</display-value>
+                <description xml:lang="x-default">ARVS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ARSM">
+                <display-value xml:lang="x-default">ARSM</display-value>
+                <description xml:lang="x-default">ARSM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ARMD">
+                <display-value xml:lang="x-default">ARMD</display-value>
+                <description xml:lang="x-default">ARMD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ARLG">
+                <display-value xml:lang="x-default">ARLG</display-value>
+                <description xml:lang="x-default">ARLG</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ARXL">
+                <display-value xml:lang="x-default">ARXL</display-value>
+                <description xml:lang="x-default">ARXL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AS2X">
+                <display-value xml:lang="x-default">AS2X</display-value>
+                <description xml:lang="x-default">AS2X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AS3X">
+                <display-value xml:lang="x-default">AS3X</display-value>
+                <description xml:lang="x-default">AS3X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AS4X">
+                <display-value xml:lang="x-default">AS4X</display-value>
+                <description xml:lang="x-default">AS4X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AS5X">
+                <display-value xml:lang="x-default">AS5X</display-value>
+                <description xml:lang="x-default">AS5X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AS6X">
+                <display-value xml:lang="x-default">AS6X</display-value>
+                <description xml:lang="x-default">AS6X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ASVS">
+                <display-value xml:lang="x-default">ASVS</display-value>
+                <description xml:lang="x-default">ASVS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ASSM">
+                <display-value xml:lang="x-default">ASSM</display-value>
+                <description xml:lang="x-default">ASSM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ASMD">
+                <display-value xml:lang="x-default">ASMD</display-value>
+                <description xml:lang="x-default">ASMD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ASLG">
+                <display-value xml:lang="x-default">ASLG</display-value>
+                <description xml:lang="x-default">ASLG</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ASXL">
+                <display-value xml:lang="x-default">ASXL</display-value>
+                <description xml:lang="x-default">ASXL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ASXS">
+                <display-value xml:lang="x-default">ASXS</display-value>
+                <description xml:lang="x-default">ASXS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AT2X">
+                <display-value xml:lang="x-default">AT2X</display-value>
+                <description xml:lang="x-default">AT2X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AT3X">
+                <display-value xml:lang="x-default">AT3X</display-value>
+                <description xml:lang="x-default">AT3X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AT4X">
+                <display-value xml:lang="x-default">AT4X</display-value>
+                <description xml:lang="x-default">AT4X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AT5X">
+                <display-value xml:lang="x-default">AT5X</display-value>
+                <description xml:lang="x-default">AT5X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AT6X">
+                <display-value xml:lang="x-default">AT6X</display-value>
+                <description xml:lang="x-default">AT6X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ATXS">
+                <display-value xml:lang="x-default">ATXS</display-value>
+                <description xml:lang="x-default">ATXS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ATVS">
+                <display-value xml:lang="x-default">ATVS</display-value>
+                <description xml:lang="x-default">ATVS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ATSM">
+                <display-value xml:lang="x-default">ATSM</display-value>
+                <description xml:lang="x-default">ATSM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ATMD">
+                <display-value xml:lang="x-default">ATMD</display-value>
+                <description xml:lang="x-default">ATMD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ATLG">
+                <display-value xml:lang="x-default">ATLG</display-value>
+                <description xml:lang="x-default">ATLG</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ATXL">
+                <display-value xml:lang="x-default">ATXL</display-value>
+                <description xml:lang="x-default">ATXL</description>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Color" variation-attribute-id="Color">
+        <variation-attribute-values>
+            <variation-attribute-value value="Tan">
+                <display-value xml:lang="x-default">Tan</display-value>
+                <description xml:lang="x-default">51 - Tan</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Petro Blue">
+                <display-value xml:lang="x-default">Petro Blue</display-value>
+                <description xml:lang="x-default">52 - Petro Blue</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Navy Blue">
+                <display-value xml:lang="x-default">Navy Blue</display-value>
+                <description xml:lang="x-default">53 - Navy Blue</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Royal Blue">
+                <display-value xml:lang="x-default">Royal Blue</display-value>
+                <description xml:lang="x-default">54 - Royal Blue</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Red" default="true">
+                <display-value xml:lang="x-default">Red</display-value>
+                <description xml:lang="x-default">55 - Red</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Graphite Gray">
+                <display-value xml:lang="x-default">Graphite Gray</display-value>
+                <description xml:lang="x-default">56 - Graphite Gray</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Orange">
+                <display-value xml:lang="x-default">Orange</display-value>
+                <description xml:lang="x-default">57 - Orange</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Black">
+                <display-value xml:lang="x-default">Black</display-value>
+                <description xml:lang="x-default">58 - Black</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Yellow">
+                <display-value xml:lang="x-default">Yellow</display-value>
+                <description xml:lang="x-default">59 - Yellow</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Multi (Org/Blk)">
+                <display-value xml:lang="x-default">Multi (Org/Blk)</display-value>
+                <description xml:lang="x-default">60 - Multi (Org/Blk)</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="White">
+                <display-value xml:lang="x-default">White</display-value>
+                <description xml:lang="x-default">61 - White</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Multi (Blk/Red)">
+                <display-value xml:lang="x-default">Multi (Blk/Red)</display-value>
+                <description xml:lang="x-default">62 - Multi (Blk/Red)</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="High Vis Orange">
+                <display-value xml:lang="x-default">High Vis Orange</display-value>
+                <description xml:lang="x-default">63 - High Vis Orange</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Forest Green">
+                <display-value xml:lang="x-default">Forest Green</display-value>
+                <description xml:lang="x-default">65 - Forest Green</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Plum Red">
+                <display-value xml:lang="x-default">Plum Red</display-value>
+                <description xml:lang="x-default">66 - Plum Red</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Kiwi Green">
+                <display-value xml:lang="x-default">Kiwi Green</display-value>
+                <description xml:lang="x-default">67 - Kiwi Green</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Petro Blue/Navy">
+                <display-value xml:lang="x-default">Petro Blue/Navy</display-value>
+                <description xml:lang="x-default">68 - Petro Blue/Navy</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Multi Pink/Gray">
+                <display-value xml:lang="x-default">Multi Pink/Gray</display-value>
+                <description xml:lang="x-default">72 - Multi Pink/Gray</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="High Vis Yellow">
+                <display-value xml:lang="x-default">High Vis Yellow</display-value>
+                <description xml:lang="x-default">73 - High Vis Yellow</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Navy/Royal Blue">
+                <display-value xml:lang="x-default">Navy/Royal Blue</display-value>
+                <description xml:lang="x-default">75 - Navy/Royal Blue</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Light Gray">
+                <display-value xml:lang="x-default">Light Gray</display-value>
+                <description xml:lang="x-default">76 - Light Gray</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Butterscotch">
+                <display-value xml:lang="x-default">Butterscotch</display-value>
+                <description xml:lang="x-default">77 - Butterscotch</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="HV Yel/HV Navy">
+                <display-value xml:lang="x-default">HV Yel/HV Navy</display-value>
+                <description xml:lang="x-default">80 - HV Yel/HV Navy</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Dark Green">
+                <display-value xml:lang="x-default">Dark Green</display-value>
+                <description xml:lang="x-default">81 - Dark Green</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="HV Yel/RWA  Blu">
+                <display-value xml:lang="x-default">HV Yel/RWA  Blu</display-value>
+                <description xml:lang="x-default">86 - HV Yel/RWA  Blu</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Hi Vis Yell/Red">
+                <display-value xml:lang="x-default">Hi Vis Yell/Red</display-value>
+                <description xml:lang="x-default">87 - Hi Vis Yell/Red</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="RWA Navy Blue">
+                <display-value xml:lang="x-default">RWA Navy Blue</display-value>
+                <description xml:lang="x-default">88 - RWA Navy Blue</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Hi Vis Yell/Blu">
+                <display-value xml:lang="x-default">Hi Vis Yell/Blu</display-value>
+                <description xml:lang="x-default">91 - Hi Vis Yell/Blu</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ORG/HI VIS YELL">
+                <display-value xml:lang="x-default">ORG/HI VIS YELL</display-value>
+                <description xml:lang="x-default">92 - ORG/HI VIS YELL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Gray/Black">
+                <display-value xml:lang="x-default">Gray/Black</display-value>
+                <description xml:lang="x-default">93 - Gray/Black</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Kelly Green">
+                <display-value xml:lang="x-default">Kelly Green</display-value>
+                <description xml:lang="x-default">95 - Kelly Green</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Hi Vis Yel/L Gr">
+                <display-value xml:lang="x-default">Hi Vis Yel/L Gr</display-value>
+                <description xml:lang="x-default">96 - Hi Vis Yel/L Gr</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Multi Purp/Lave">
+                <display-value xml:lang="x-default">Multi Purp/Lave</display-value>
+                <description xml:lang="x-default">98 - Multi Purp/Lave</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Clear">
+                <display-value xml:lang="x-default">Clear</display-value>
+                <description xml:lang="x-default">CL - Clear</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Amber">
+                <display-value xml:lang="x-default">Amber</display-value>
+                <description xml:lang="x-default">AM - Amber</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Smoke">
+                <display-value xml:lang="x-default">Smoke</display-value>
+                <description xml:lang="x-default">SK - Smoke</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Indoor/Outdoor">
+                <display-value xml:lang="x-default">Indoor/Outdoor</display-value>
+                <description xml:lang="x-default">IO - Indoor/Outdoor</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="Verdant Green">
+                <display-value xml:lang="x-default">Verdant Green</display-value>
+                <description xml:lang="x-default">G1 - Verdant Green</description>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Country of Origin" variation-attribute-id="Country of Origin">
+        <display-name xml:lang="x-default">Country of Origin</display-name>
+        <variation-attribute-values>
+            <variation-attribute-value value="China">
+                <display-value xml:lang="x-default">China</display-value>
+            </variation-attribute-value>
+            <variation-attribute-value value="Dominican Republic">
+                <display-value xml:lang="x-default">Dominican Republic</display-value>
+            </variation-attribute-value>
+            <variation-attribute-value value="Egypt">
+                <display-value xml:lang="x-default">Egypt</display-value>
+            </variation-attribute-value>
+            <variation-attribute-value value="Indonesia">
+                <display-value xml:lang="x-default">Indonesia</display-value>
+            </variation-attribute-value>
+            <variation-attribute-value value="Mexico">
+                <display-value xml:lang="x-default">Mexico</display-value>
+            </variation-attribute-value>
+            <variation-attribute-value value="Pakistan">
+                <display-value xml:lang="x-default">Pakistan</display-value>
+            </variation-attribute-value>
+            <variation-attribute-value value="Poland">
+                <display-value xml:lang="x-default">Poland</display-value>
+            </variation-attribute-value>
+            <variation-attribute-value value="United States">
+                <display-value xml:lang="x-default">United States</display-value>
+            </variation-attribute-value>
+            <variation-attribute-value value="Vietnam">
+                <display-value xml:lang="x-default">Vietnam</display-value>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Design" variation-attribute-id="Design">
+        <display-name xml:lang="x-default">Design</display-name>
+        <variation-attribute-values>
+            <variation-attribute-value value="ACA">
+                <display-value xml:lang="x-default">ACA</display-value>
+                <description xml:lang="x-default">ACA</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ALF">
+                <display-value xml:lang="x-default">ALF</display-value>
+                <description xml:lang="x-default">ALF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ALH">
+                <display-value xml:lang="x-default">ALH</display-value>
+                <description xml:lang="x-default">ALH</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ALP">
+                <display-value xml:lang="x-default">ALP</display-value>
+                <description xml:lang="x-default">ALP</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AMF">
+                <display-value xml:lang="x-default">AMF</display-value>
+                <description xml:lang="x-default">AMF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="APP">
+                <display-value xml:lang="x-default">APP</display-value>
+                <description xml:lang="x-default">APP</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AR">
+                <display-value xml:lang="x-default">AR</display-value>
+                <description xml:lang="x-default">AR</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ARF">
+                <display-value xml:lang="x-default">ARF</display-value>
+                <description xml:lang="x-default">ARF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ARL">
+                <display-value xml:lang="x-default">ARL</display-value>
+                <description xml:lang="x-default">ARL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ASE">
+                <display-value xml:lang="x-default">ASE</display-value>
+                <description xml:lang="x-default">ASE</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AZT">
+                <display-value xml:lang="x-default">AZT</display-value>
+                <description xml:lang="x-default">AZT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BAK">
+                <display-value xml:lang="x-default">BAK</display-value>
+                <description xml:lang="x-default">BAK</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BAR">
+                <display-value xml:lang="x-default">BAR</display-value>
+                <description xml:lang="x-default">BAR</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BDX">
+                <display-value xml:lang="x-default">BDX</display-value>
+                <description xml:lang="x-default">BDX</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BHG">
+                <display-value xml:lang="x-default">BHG</display-value>
+                <description xml:lang="x-default">BHG</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BHN">
+                <display-value xml:lang="x-default">BHN</display-value>
+                <description xml:lang="x-default">BHN</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BL1">
+                <display-value xml:lang="x-default">BL1</display-value>
+                <description xml:lang="x-default">BL1</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BL2">
+                <display-value xml:lang="x-default">BL2</display-value>
+                <description xml:lang="x-default">BL2</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BL3">
+                <display-value xml:lang="x-default">BL3</display-value>
+                <description xml:lang="x-default">BL3</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BL4">
+                <display-value xml:lang="x-default">BL4</display-value>
+                <description xml:lang="x-default">BL4</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BL5">
+                <display-value xml:lang="x-default">BL5</display-value>
+                <description xml:lang="x-default">BL5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BLN">
+                <display-value xml:lang="x-default">BLN</display-value>
+                <description xml:lang="x-default">BLN</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="BLV">
+                <display-value xml:lang="x-default">BLV</display-value>
+                <description xml:lang="x-default">BLV</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CAF">
+                <display-value xml:lang="x-default">CAF</display-value>
+                <description xml:lang="x-default">CAF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CAM">
+                <display-value xml:lang="x-default">CAM</display-value>
+                <description xml:lang="x-default">CAM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CAY">
+                <display-value xml:lang="x-default">CAY</display-value>
+                <description xml:lang="x-default">CAY</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CDF">
+                <display-value xml:lang="x-default">CDF</display-value>
+                <description xml:lang="x-default">CDF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CHI">
+                <display-value xml:lang="x-default">CHI</display-value>
+                <description xml:lang="x-default">CHI</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CMP">
+                <display-value xml:lang="x-default">CMP</display-value>
+                <description xml:lang="x-default">CMP</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CNF">
+                <display-value xml:lang="x-default">CNF</display-value>
+                <description xml:lang="x-default">CNF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="COF">
+                <display-value xml:lang="x-default">COF</display-value>
+                <description xml:lang="x-default">COF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CP">
+                <display-value xml:lang="x-default">CP</display-value>
+                <description xml:lang="x-default">CP</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="CTS">
+                <display-value xml:lang="x-default">CTS</display-value>
+                <description xml:lang="x-default">CTS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DLM">
+                <display-value xml:lang="x-default">DLM</display-value>
+                <description xml:lang="x-default">DLM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DM">
+                <display-value xml:lang="x-default">DM</display-value>
+                <description xml:lang="x-default">DM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DRF">
+                <display-value xml:lang="x-default">DRF</display-value>
+                <description xml:lang="x-default">DRF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DRI">
+                <display-value xml:lang="x-default">DRI</display-value>
+                <description xml:lang="x-default">DRI</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DRP">
+                <display-value xml:lang="x-default">DRP</display-value>
+                <description xml:lang="x-default">DRP</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DT">
+                <display-value xml:lang="x-default">DT</display-value>
+                <description xml:lang="x-default">DT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DTR">
+                <display-value xml:lang="x-default">DTR</display-value>
+                <description xml:lang="x-default">DTR</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DYD">
+                <display-value xml:lang="x-default">DYD</display-value>
+                <description xml:lang="x-default">DYD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="EMS">
+                <display-value xml:lang="x-default">EMS</display-value>
+                <description xml:lang="x-default">EMS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="EPW">
+                <display-value xml:lang="x-default">EPW</display-value>
+                <description xml:lang="x-default">EPW</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ERM">
+                <display-value xml:lang="x-default">ERM</display-value>
+                <description xml:lang="x-default">ERM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="EXE">
+                <display-value xml:lang="x-default">EXE</display-value>
+                <description xml:lang="x-default">EXE</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="EXT">
+                <display-value xml:lang="x-default">EXT</display-value>
+                <description xml:lang="x-default">EXT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="GEO">
+                <display-value xml:lang="x-default">GEO</display-value>
+                <description xml:lang="x-default">GEO</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="GES">
+                <display-value xml:lang="x-default">GES</display-value>
+                <description xml:lang="x-default">GES</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="GET">
+                <display-value xml:lang="x-default">GET</display-value>
+                <description xml:lang="x-default">GET</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="HBR">
+                <display-value xml:lang="x-default">HBR</display-value>
+                <description xml:lang="x-default">HBR</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="HUN">
+                <display-value xml:lang="x-default">HUN</display-value>
+                <description xml:lang="x-default">HUN</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="HYD">
+                <display-value xml:lang="x-default">HYD</display-value>
+                <description xml:lang="x-default">HYD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="IPM">
+                <display-value xml:lang="x-default">IPM</display-value>
+                <description xml:lang="x-default">IPM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="LAF">
+                <display-value xml:lang="x-default">LAF</display-value>
+                <description xml:lang="x-default">LAF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="LIR">
+                <display-value xml:lang="x-default">LIR</display-value>
+                <description xml:lang="x-default">LIR</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MCI">
+                <display-value xml:lang="x-default">MCI</display-value>
+                <description xml:lang="x-default">MCI</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MEG">
+                <display-value xml:lang="x-default">MEG</display-value>
+                <description xml:lang="x-default">MEG</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MES">
+                <display-value xml:lang="x-default">MES</display-value>
+                <description xml:lang="x-default">MES</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MIS">
+                <display-value xml:lang="x-default">MIS</display-value>
+                <description xml:lang="x-default">MIS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MPD">
+                <display-value xml:lang="x-default">MPD</display-value>
+                <description xml:lang="x-default">MPD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MSF">
+                <display-value xml:lang="x-default">MSF</display-value>
+                <description xml:lang="x-default">MSF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MSQ">
+                <display-value xml:lang="x-default">MSQ</display-value>
+                <description xml:lang="x-default">MSQ</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MSS">
+                <display-value xml:lang="x-default">MSS</display-value>
+                <description xml:lang="x-default">MSS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MUC">
+                <display-value xml:lang="x-default">MUC</display-value>
+                <description xml:lang="x-default">MUC</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NEW">
+                <display-value xml:lang="x-default">NEW</display-value>
+                <description xml:lang="x-default">NEW</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NIF">
+                <display-value xml:lang="x-default">NIF</display-value>
+                <description xml:lang="x-default">NIF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NMF">
+                <display-value xml:lang="x-default">NMF</display-value>
+                <description xml:lang="x-default">NMF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NMT">
+                <display-value xml:lang="x-default">NMT</display-value>
+                <description xml:lang="x-default">NMT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NOD">
+                <display-value xml:lang="x-default">NOD</display-value>
+                <description xml:lang="x-default">NOD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NOR">
+                <display-value xml:lang="x-default">NOR</display-value>
+                <description xml:lang="x-default">NOR</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NOS">
+                <display-value xml:lang="x-default">NOS</display-value>
+                <description xml:lang="x-default">NOS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NOV">
+                <display-value xml:lang="x-default">NOV</display-value>
+                <description xml:lang="x-default">NOV</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="NPS">
+                <display-value xml:lang="x-default">NPS</display-value>
+                <description xml:lang="x-default">NPS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="OKF">
+                <display-value xml:lang="x-default">OKF</display-value>
+                <description xml:lang="x-default">OKF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ONE">
+                <display-value xml:lang="x-default">ONE</display-value>
+                <description xml:lang="x-default">ONE</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ONS">
+                <display-value xml:lang="x-default">ONS</display-value>
+                <description xml:lang="x-default">ONS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="OSV">
+                <display-value xml:lang="x-default">OSV</display-value>
+                <description xml:lang="x-default">OSV</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="OXY">
+                <display-value xml:lang="x-default">OXY</display-value>
+                <description xml:lang="x-default">OXY</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PAF">
+                <display-value xml:lang="x-default">PAF</display-value>
+                <description xml:lang="x-default">PAF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PAR">
+                <display-value xml:lang="x-default">PAR</display-value>
+                <description xml:lang="x-default">PAR</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PAT">
+                <display-value xml:lang="x-default">PAT</display-value>
+                <description xml:lang="x-default">PAT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PDL">
+                <display-value xml:lang="x-default">PDL</display-value>
+                <description xml:lang="x-default">PDL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PET">
+                <display-value xml:lang="x-default">PET</display-value>
+                <description xml:lang="x-default">PET</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PHP">
+                <display-value xml:lang="x-default">PHP</display-value>
+                <description xml:lang="x-default">PHP</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PLS">
+                <display-value xml:lang="x-default">PLS</display-value>
+                <description xml:lang="x-default">PLS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PMI">
+                <display-value xml:lang="x-default">PMI</display-value>
+                <description xml:lang="x-default">PMI</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PRP">
+                <display-value xml:lang="x-default">PRP</display-value>
+                <description xml:lang="x-default">PRP</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PRT">
+                <display-value xml:lang="x-default">PRT</display-value>
+                <description xml:lang="x-default">PRT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PUL">
+                <display-value xml:lang="x-default">PUL</display-value>
+                <description xml:lang="x-default">PUL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="PWS">
+                <display-value xml:lang="x-default">PWS</display-value>
+                <description xml:lang="x-default">PWS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="RAN">
+                <display-value xml:lang="x-default">RAN</display-value>
+                <description xml:lang="x-default">RAN</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="RCF">
+                <display-value xml:lang="x-default">RCF</display-value>
+                <description xml:lang="x-default">RCF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="REE">
+                <display-value xml:lang="x-default">REE</display-value>
+                <description xml:lang="x-default">REE</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ROU">
+                <display-value xml:lang="x-default">ROU</display-value>
+                <description xml:lang="x-default">ROU</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SAP">
+                <display-value xml:lang="x-default">SAP</display-value>
+                <description xml:lang="x-default">SAP</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SAX">
+                <display-value xml:lang="x-default">SAX</display-value>
+                <description xml:lang="x-default">SAX</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SEN">
+                <display-value xml:lang="x-default">SEN</display-value>
+                <description xml:lang="x-default">SEN</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SFT">
+                <display-value xml:lang="x-default">SFT</display-value>
+                <description xml:lang="x-default">SFT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SHE">
+                <display-value xml:lang="x-default">SHE</display-value>
+                <description xml:lang="x-default">SHE</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SLB">
+                <display-value xml:lang="x-default">SLB</display-value>
+                <description xml:lang="x-default">SLB</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SLI">
+                <display-value xml:lang="x-default">SLI</display-value>
+                <description xml:lang="x-default">SLI</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SMB">
+                <display-value xml:lang="x-default">SMB</display-value>
+                <description xml:lang="x-default">SMB</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SWE">
+                <display-value xml:lang="x-default">SWE</display-value>
+                <description xml:lang="x-default">SWE</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SWS">
+                <display-value xml:lang="x-default">SWS</display-value>
+                <description xml:lang="x-default">SWS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TAZ">
+                <display-value xml:lang="x-default">TAZ</display-value>
+                <description xml:lang="x-default">TAZ</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TEC">
+                <display-value xml:lang="x-default">TEC</display-value>
+                <description xml:lang="x-default">TEC</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TEM">
+                <display-value xml:lang="x-default">TEM</display-value>
+                <description xml:lang="x-default">TEM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TER">
+                <display-value xml:lang="x-default">TER</display-value>
+                <description xml:lang="x-default">TER</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TES">
+                <display-value xml:lang="x-default">TES</display-value>
+                <description xml:lang="x-default">TES</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TET">
+                <display-value xml:lang="x-default">TET</display-value>
+                <description xml:lang="x-default">TET</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TE">
+                <display-value xml:lang="x-default">TE</display-value>
+                <description xml:lang="x-default">TE</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="THT">
+                <display-value xml:lang="x-default">THT</display-value>
+                <description xml:lang="x-default">THT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TOS">
+                <display-value xml:lang="x-default">TOS</display-value>
+                <description xml:lang="x-default">TOS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TOT">
+                <display-value xml:lang="x-default">TOT</display-value>
+                <description xml:lang="x-default">TOT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TSV">
+                <display-value xml:lang="x-default">TSV</display-value>
+                <description xml:lang="x-default">TSV</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TWL">
+                <display-value xml:lang="x-default">TWL</display-value>
+                <description xml:lang="x-default">TWL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TXF">
+                <display-value xml:lang="x-default">TXF</display-value>
+                <description xml:lang="x-default">TXF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="VE1">
+                <display-value xml:lang="x-default">VE1</display-value>
+                <description xml:lang="x-default">VE1</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="VEL">
+                <display-value xml:lang="x-default">VEL</display-value>
+                <description xml:lang="x-default">VEL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="VIT">
+                <display-value xml:lang="x-default">VIT</display-value>
+                <description xml:lang="x-default">VIT</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WEA">
+                <display-value xml:lang="x-default">WEA</display-value>
+                <description xml:lang="x-default">WEA</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WES">
+                <display-value xml:lang="x-default">WES</display-value>
+                <description xml:lang="x-default">WES</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WHA">
+                <display-value xml:lang="x-default">WHA</display-value>
+                <description xml:lang="x-default">WHA</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WIN">
+                <display-value xml:lang="x-default">WIN</display-value>
+                <description xml:lang="x-default">WIN</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WI">
+                <display-value xml:lang="x-default">WI</display-value>
+                <description xml:lang="x-default">WI</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WL">
+                <display-value xml:lang="x-default">WL</display-value>
+                <description xml:lang="x-default">WL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WOM">
+                <display-value xml:lang="x-default">WOM</display-value>
+                <description xml:lang="x-default">WOM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WOS">
+                <display-value xml:lang="x-default">WOS</display-value>
+                <description xml:lang="x-default">WOS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WRL">
+                <display-value xml:lang="x-default">WRL</display-value>
+                <description xml:lang="x-default">WRL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WSV">
+                <display-value xml:lang="x-default">WSV</display-value>
+                <description xml:lang="x-default">WSV</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WS">
+                <display-value xml:lang="x-default">WS</display-value>
+                <description xml:lang="x-default">WS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WTE">
+                <display-value xml:lang="x-default">WTE</display-value>
+                <description xml:lang="x-default">WTE</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WYF">
+                <display-value xml:lang="x-default">WYF</display-value>
+                <description xml:lang="x-default">WYF</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="WYH">
+                <display-value xml:lang="x-default">WYH</display-value>
+                <description xml:lang="x-default">WYH</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XTR">
+                <display-value xml:lang="x-default">XTR</display-value>
+                <description xml:lang="x-default">XTR</description>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Fabric" variation-attribute-id="Fabric">
+        <display-name xml:lang="x-default">Fabric</display-name>
+        <variation-attribute-values>
+            <variation-attribute-value value="AL">
+                <display-value xml:lang="x-default">AL</display-value>
+                <description xml:lang="x-default">AL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="AW">
+                <display-value xml:lang="x-default">AW</display-value>
+                <description xml:lang="x-default">AW</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="DC">
+                <display-value xml:lang="x-default">DC</display-value>
+                <description xml:lang="x-default">DC</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SA">
+                <display-value xml:lang="x-default">SA</display-value>
+                <description xml:lang="x-default">SA</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SM">
+                <display-value xml:lang="x-default">SM</display-value>
+                <description xml:lang="x-default">SM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SU">
+                <display-value xml:lang="x-default">SU</display-value>
+                <description xml:lang="x-default">SU</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TS">
+                <display-value xml:lang="x-default">TS</display-value>
+                <description xml:lang="x-default">TS</description>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Length" variation-attribute-id="Length">
+        <display-name xml:lang="x-default">Length</display-name>
+        <variation-attribute-values>
+            <variation-attribute-value value="24">
+                <display-value xml:lang="x-default">24</display-value>
+                <description xml:lang="x-default">24</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="26">
+                <display-value xml:lang="x-default">26</display-value>
+                <description xml:lang="x-default">26</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="28">
+                <display-value xml:lang="x-default">28</display-value>
+                <description xml:lang="x-default">28</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="30">
+                <display-value xml:lang="x-default">30</display-value>
+                <description xml:lang="x-default">30</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="32">
+                <display-value xml:lang="x-default">32</display-value>
+                <description xml:lang="x-default">32</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="34">
+                <display-value xml:lang="x-default">34</display-value>
+                <description xml:lang="x-default">34</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="36">
+                <display-value xml:lang="x-default">36</display-value>
+                <description xml:lang="x-default">36</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="38">
+                <display-value xml:lang="x-default">38</display-value>
+                <description xml:lang="x-default">38</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="40">
+                <display-value xml:lang="x-default">40</display-value>
+                <description xml:lang="x-default">40</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="42">
+                <display-value xml:lang="x-default">42</display-value>
+                <description xml:lang="x-default">42</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="44">
+                <display-value xml:lang="x-default">44</display-value>
+                <description xml:lang="x-default">44</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="46">
+                <display-value xml:lang="x-default">46</display-value>
+                <description xml:lang="x-default">46</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="48">
+                <display-value xml:lang="x-default">48</display-value>
+                <description xml:lang="x-default">48</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="50">
+                <display-value xml:lang="x-default">50</display-value>
+                <description xml:lang="x-default">50</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="52">
+                <display-value xml:lang="x-default">52</display-value>
+                <description xml:lang="x-default">52</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="54">
+                <display-value xml:lang="x-default">54</display-value>
+                <description xml:lang="x-default">54</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="56">
+                <display-value xml:lang="x-default">56</display-value>
+                <description xml:lang="x-default">56</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="58">
+                <display-value xml:lang="x-default">58</display-value>
+                <description xml:lang="x-default">58</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="60">
+                <display-value xml:lang="x-default">60</display-value>
+                <description xml:lang="x-default">60</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="62">
+                <display-value xml:lang="x-default">62</display-value>
+                <description xml:lang="x-default">62</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="64">
+                <display-value xml:lang="x-default">64</display-value>
+                <description xml:lang="x-default">64</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="66">
+                <display-value xml:lang="x-default">66</display-value>
+                <description xml:lang="x-default">66</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="68">
+                <display-value xml:lang="x-default">68</display-value>
+                <description xml:lang="x-default">68</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="70">
+                <display-value xml:lang="x-default">70</display-value>
+                <description xml:lang="x-default">70</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="V">
+                <display-value xml:lang="x-default">V</display-value>
+                <description xml:lang="x-default">V</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="P">
+                <display-value xml:lang="x-default">P</display-value>
+                <description xml:lang="x-default">Petite</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="S">
+                <display-value xml:lang="x-default">S</display-value>
+                <description xml:lang="x-default">Short</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ST">
+                <display-value xml:lang="x-default">ST</display-value>
+                <description xml:lang="x-default">Short</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="R">
+                <display-value xml:lang="x-default">R</display-value>
+                <description xml:lang="x-default">Regular</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="RG">
+                <display-value xml:lang="x-default">RG</display-value>
+                <description xml:lang="x-default">Regular</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="M">
+                <display-value xml:lang="x-default">M</display-value>
+                <description xml:lang="x-default">M</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="L">
+                <display-value xml:lang="x-default">L</display-value>
+                <description xml:lang="x-default">Long</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="LG">
+                <display-value xml:lang="x-default">LG</display-value>
+                <description xml:lang="x-default">Long</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="T">
+                <display-value xml:lang="x-default">T</display-value>
+                <description xml:lang="x-default">Tall</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="TL">
+                <display-value xml:lang="x-default">TL</display-value>
+                <description xml:lang="x-default">Tall</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XT">
+                <display-value xml:lang="x-default">XT</display-value>
+                <description xml:lang="x-default">Xtall</description>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Singleton" variation-attribute-id="Singleton">
+        <variation-attribute-values>
+            <variation-attribute-value value="true" default="true">
+                <display-value xml:lang="x-default">Singleton Item</display-value>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Size" variation-attribute-id="Size">
+        <display-name xml:lang="x-default">Size</display-name>
+        <variation-attribute-values>
+            <variation-attribute-value value="010">
+                <display-value xml:lang="x-default">1</display-value>
+                <description xml:lang="x-default">Size 1</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="020">
+                <display-value xml:lang="x-default">2</display-value>
+                <description xml:lang="x-default">Size 2</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="030">
+                <display-value xml:lang="x-default">3</display-value>
+                <description xml:lang="x-default">Size 3</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="040">
+                <display-value xml:lang="x-default">4</display-value>
+                <description xml:lang="x-default">Size 4</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="045">
+                <display-value xml:lang="x-default">4.5</display-value>
+                <description xml:lang="x-default">Size 4.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="050">
+                <display-value xml:lang="x-default">5</display-value>
+                <description xml:lang="x-default">Size 5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="055">
+                <display-value xml:lang="x-default">5.5</display-value>
+                <description xml:lang="x-default">Size 5.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="6">
+                <display-value xml:lang="x-default">6</display-value>
+                <description xml:lang="x-default">Size 6</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="060">
+                <display-value xml:lang="x-default">6</display-value>
+                <description xml:lang="x-default">Size 6</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="065">
+                <display-value xml:lang="x-default">6.5</display-value>
+                <description xml:lang="x-default">Size 6.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="070">
+                <display-value xml:lang="x-default">7</display-value>
+                <description xml:lang="x-default">Size 7</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="075">
+                <display-value xml:lang="x-default">7.5</display-value>
+                <description xml:lang="x-default">Size 7.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="080">
+                <display-value xml:lang="x-default">8</display-value>
+                <description xml:lang="x-default">Size 8</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="8">
+                <display-value xml:lang="x-default">8</display-value>
+                <description xml:lang="x-default">Size 8</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="8R">
+                <display-value xml:lang="x-default">8R</display-value>
+                <description xml:lang="x-default">Size 8R</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="085">
+                <display-value xml:lang="x-default">8.5</display-value>
+                <description xml:lang="x-default">Size 8.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="090">
+                <display-value xml:lang="x-default">9</display-value>
+                <description xml:lang="x-default">Size 9</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="095">
+                <display-value xml:lang="x-default">9.5</display-value>
+                <description xml:lang="x-default">Size 9.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="100">
+                <display-value xml:lang="x-default">10</display-value>
+                <description xml:lang="x-default">Size 10</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="105">
+                <display-value xml:lang="x-default">10.5</display-value>
+                <description xml:lang="x-default">Size 10.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="110">
+                <display-value xml:lang="x-default">11</display-value>
+                <description xml:lang="x-default">Size 11</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="115">
+                <display-value xml:lang="x-default">11.5</display-value>
+                <description xml:lang="x-default">Size 11.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="120">
+                <display-value xml:lang="x-default">12</display-value>
+                <description xml:lang="x-default">Size 12</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="125">
+                <display-value xml:lang="x-default">12.5</display-value>
+                <description xml:lang="x-default">Size 12.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="130">
+                <display-value xml:lang="x-default">13</display-value>
+                <description xml:lang="x-default">Size 13</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="135">
+                <display-value xml:lang="x-default">13.5</display-value>
+                <description xml:lang="x-default">Size 13.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="140">
+                <display-value xml:lang="x-default">14</display-value>
+                <description xml:lang="x-default">Size 14</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="150">
+                <display-value xml:lang="x-default">15</display-value>
+                <description xml:lang="x-default">Size 15</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="155">
+                <display-value xml:lang="x-default">15.5</display-value>
+                <description xml:lang="x-default">Size 15.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="160">
+                <display-value xml:lang="x-default">16</display-value>
+                <description xml:lang="x-default">Size 16</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="165">
+                <display-value xml:lang="x-default">16.5</display-value>
+                <description xml:lang="x-default">Size 16.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="170">
+                <display-value xml:lang="x-default">17</display-value>
+                <description xml:lang="x-default">Size 17</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="175">
+                <display-value xml:lang="x-default">17.5</display-value>
+                <description xml:lang="x-default">Size 17.5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="180">
+                <display-value xml:lang="x-default">18</display-value>
+                <description xml:lang="x-default">Size 18</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="190">
+                <display-value xml:lang="x-default">19</display-value>
+                <description xml:lang="x-default">Size 19</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="200">
+                <display-value xml:lang="x-default">20</display-value>
+                <description xml:lang="x-default">Size 20</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="240">
+                <display-value xml:lang="x-default">24</display-value>
+                <description xml:lang="x-default">Size 24</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="260">
+                <display-value xml:lang="x-default">26</display-value>
+                <description xml:lang="x-default">Size 26</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="280">
+                <display-value xml:lang="x-default">28</display-value>
+                <description xml:lang="x-default">Size 26</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="350">
+                <display-value xml:lang="x-default">35</display-value>
+                <description xml:lang="x-default">Size 35</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="360">
+                <display-value xml:lang="x-default">36</display-value>
+                <description xml:lang="x-default">Size 36</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="370">
+                <display-value xml:lang="x-default">37</display-value>
+                <description xml:lang="x-default">Size 37</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="380">
+                <display-value xml:lang="x-default">38</display-value>
+                <description xml:lang="x-default">Size 38</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="390">
+                <display-value xml:lang="x-default">39</display-value>
+                <description xml:lang="x-default">Size 39</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="400">
+                <display-value xml:lang="x-default">40</display-value>
+                <description xml:lang="x-default">Size 40</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="410">
+                <display-value xml:lang="x-default">41</display-value>
+                <description xml:lang="x-default">Size 41</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="420">
+                <display-value xml:lang="x-default">42</display-value>
+                <description xml:lang="x-default">Size 42</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="430">
+                <display-value xml:lang="x-default">43</display-value>
+                <description xml:lang="x-default">Size 43</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="440">
+                <display-value xml:lang="x-default">44</display-value>
+                <description xml:lang="x-default">Size 44</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="450">
+                <display-value xml:lang="x-default">45</display-value>
+                <description xml:lang="x-default">Size 45</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="460">
+                <display-value xml:lang="x-default">46</display-value>
+                <description xml:lang="x-default">Size 46</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="470">
+                <display-value xml:lang="x-default">47</display-value>
+                <description xml:lang="x-default">Size 47</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="480">
+                <display-value xml:lang="x-default">48</display-value>
+                <description xml:lang="x-default">Size 48</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="490">
+                <display-value xml:lang="x-default">49</display-value>
+                <description xml:lang="x-default">Size 49</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="500">
+                <display-value xml:lang="x-default">50</display-value>
+                <description xml:lang="x-default">Size 50</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="510">
+                <display-value xml:lang="x-default">51</display-value>
+                <description xml:lang="x-default">Size 51</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="520">
+                <display-value xml:lang="x-default">52</display-value>
+                <description xml:lang="x-default">unknown+H84</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="03060">
+                <display-value xml:lang="x-default">3-6</display-value>
+                <description xml:lang="x-default">Size 3-6</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="04070">
+                <display-value xml:lang="x-default">4-7</display-value>
+                <description xml:lang="x-default">Size 4-7</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="06090">
+                <display-value xml:lang="x-default">6-9</display-value>
+                <description xml:lang="x-default">Size 6-9</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="07100">
+                <display-value xml:lang="x-default">7-10</display-value>
+                <description xml:lang="x-default">Size 7-10</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="09120">
+                <display-value xml:lang="x-default">9-12</display-value>
+                <description xml:lang="x-default">Size 9-12</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="10130">
+                <display-value xml:lang="x-default">10-13</display-value>
+                <description xml:lang="x-default">Size 10-13</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="12140">
+                <display-value xml:lang="x-default">12-14</display-value>
+                <description xml:lang="x-default">Size 12-14</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="12150">
+                <display-value xml:lang="x-default">12-15</display-value>
+                <description xml:lang="x-default">Size 12-15</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="12160">
+                <display-value xml:lang="x-default">12-16</display-value>
+                <description xml:lang="x-default">Size 12-16</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="2/5">
+                <display-value xml:lang="x-default">2/5</display-value>
+                <description xml:lang="x-default">Size 2/5</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="04">
+                <display-value xml:lang="x-default">04</display-value>
+                <description xml:lang="x-default">04</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="06">
+                <display-value xml:lang="x-default">06</display-value>
+                <description xml:lang="x-default">06</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="08">
+                <display-value xml:lang="x-default">08</display-value>
+                <description xml:lang="x-default">08</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="10">
+                <display-value xml:lang="x-default">10</display-value>
+                <description xml:lang="x-default">10</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="12">
+                <display-value xml:lang="x-default">12</display-value>
+                <description xml:lang="x-default">12</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="14">
+                <display-value xml:lang="x-default">14</display-value>
+                <description xml:lang="x-default">14</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="16">
+                <display-value xml:lang="x-default">16</display-value>
+                <description xml:lang="x-default">16</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="18">
+                <display-value xml:lang="x-default">18</display-value>
+                <description xml:lang="x-default">18</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="20">
+                <display-value xml:lang="x-default">20</display-value>
+                <description xml:lang="x-default">20</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="22">
+                <display-value xml:lang="x-default">22</display-value>
+                <description xml:lang="x-default">22</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="24">
+                <display-value xml:lang="x-default">24</display-value>
+                <description xml:lang="x-default">24</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="26">
+                <display-value xml:lang="x-default">26</display-value>
+                <description xml:lang="x-default">26</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="28">
+                <display-value xml:lang="x-default">28</display-value>
+                <description xml:lang="x-default">28</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="29">
+                <display-value xml:lang="x-default">29</display-value>
+                <description xml:lang="x-default">Size 29</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="30">
+                <display-value xml:lang="x-default">30</display-value>
+                <description xml:lang="x-default">Size 30</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="31">
+                <display-value xml:lang="x-default">31</display-value>
+                <description xml:lang="x-default">Size 31</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="32">
+                <display-value xml:lang="x-default">32</display-value>
+                <description xml:lang="x-default">Size 32</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="33">
+                <display-value xml:lang="x-default">33</display-value>
+                <description xml:lang="x-default">Size 33</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="34">
+                <display-value xml:lang="x-default">34</display-value>
+                <description xml:lang="x-default">Size 34</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="35">
+                <display-value xml:lang="x-default">35</display-value>
+                <description xml:lang="x-default">Size 35</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="36">
+                <display-value xml:lang="x-default">36</display-value>
+                <description xml:lang="x-default">Size 36</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="38">
+                <display-value xml:lang="x-default">38</display-value>
+                <description xml:lang="x-default">Size 38</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="40">
+                <display-value xml:lang="x-default">40</display-value>
+                <description xml:lang="x-default">Size 40</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="42">
+                <display-value xml:lang="x-default">42</display-value>
+                <description xml:lang="x-default">Size 42</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="44">
+                <display-value xml:lang="x-default">44</display-value>
+                <description xml:lang="x-default">44</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="46">
+                <display-value xml:lang="x-default">46</display-value>
+                <description xml:lang="x-default">46</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="48">
+                <display-value xml:lang="x-default">48</display-value>
+                <description xml:lang="x-default">48</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="50">
+                <display-value xml:lang="x-default">50</display-value>
+                <description xml:lang="x-default">50</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="52">
+                <display-value xml:lang="x-default">52</display-value>
+                <description xml:lang="x-default">52</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="54">
+                <display-value xml:lang="x-default">54</display-value>
+                <description xml:lang="x-default">54</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="56">
+                <display-value xml:lang="x-default">56</display-value>
+                <description xml:lang="x-default">56</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="58">
+                <display-value xml:lang="x-default">58</display-value>
+                <description xml:lang="x-default">58</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="60">
+                <display-value xml:lang="x-default">60</display-value>
+                <description xml:lang="x-default">60</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="62">
+                <display-value xml:lang="x-default">62</display-value>
+                <description xml:lang="x-default">62</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="64">
+                <display-value xml:lang="x-default">64</display-value>
+                <description xml:lang="x-default">64</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="66">
+                <display-value xml:lang="x-default">66</display-value>
+                <description xml:lang="x-default">66</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="68">
+                <display-value xml:lang="x-default">68</display-value>
+                <description xml:lang="x-default">68</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="70">
+                <display-value xml:lang="x-default">70</display-value>
+                <description xml:lang="x-default">70</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W28">
+                <display-value xml:lang="x-default">28</display-value>
+                <description xml:lang="x-default">Waist Size 28</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W30">
+                <display-value xml:lang="x-default">30</display-value>
+                <description xml:lang="x-default">Waist Size 30</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W32">
+                <display-value xml:lang="x-default">32</display-value>
+                <description xml:lang="x-default">Waist Size 32</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W34">
+                <display-value xml:lang="x-default">34</display-value>
+                <description xml:lang="x-default">Waist Size 34</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W36">
+                <display-value xml:lang="x-default">36</display-value>
+                <description xml:lang="x-default">Waist Size 36</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W38">
+                <display-value xml:lang="x-default">38</display-value>
+                <description xml:lang="x-default">Waist Size 38</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W40">
+                <display-value xml:lang="x-default">40</display-value>
+                <description xml:lang="x-default">Waist Size 40</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W42">
+                <display-value xml:lang="x-default">42</display-value>
+                <description xml:lang="x-default">Waist Size 42</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W44">
+                <display-value xml:lang="x-default">44</display-value>
+                <description xml:lang="x-default">Waist Size 44</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W46">
+                <display-value xml:lang="x-default">46</display-value>
+                <description xml:lang="x-default">Waist Size 46</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W48">
+                <display-value xml:lang="x-default">48</display-value>
+                <description xml:lang="x-default">Waist Size 48</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W50">
+                <display-value xml:lang="x-default">50</display-value>
+                <description xml:lang="x-default">Waist Size 50</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W52">
+                <display-value xml:lang="x-default">52</display-value>
+                <description xml:lang="x-default">Waist Size 52</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W54">
+                <display-value xml:lang="x-default">54</display-value>
+                <description xml:lang="x-default">Waist Size 54</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="OS">
+                <display-value xml:lang="x-default">OS</display-value>
+                <description xml:lang="x-default">One Size Fits All</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="OSFA">
+                <display-value xml:lang="x-default">OS</display-value>
+                <description xml:lang="x-default">One Size Fits All</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="VS">
+                <display-value xml:lang="x-default">VS</display-value>
+                <description xml:lang="x-default">VS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XXS">
+                <display-value xml:lang="x-default">XXS</display-value>
+                <description xml:lang="x-default">XXS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XS">
+                <display-value xml:lang="x-default">XS</display-value>
+                <description xml:lang="x-default">XS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XSM">
+                <display-value xml:lang="x-default">XSM</display-value>
+                <description xml:lang="x-default">Size XSM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XSMS">
+                <display-value xml:lang="x-default">XSMS</display-value>
+                <description xml:lang="x-default">XSMS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SM">
+                <display-value xml:lang="x-default">SM</display-value>
+                <description xml:lang="x-default">SM</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SML">
+                <display-value xml:lang="x-default">SML</display-value>
+                <description xml:lang="x-default">Size SML</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SMLS">
+                <display-value xml:lang="x-default">SMLS</display-value>
+                <description xml:lang="x-default">SMLS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SMMED">
+                <display-value xml:lang="x-default">SMMED</display-value>
+                <description xml:lang="x-default">Small/Med</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="SMD">
+                <display-value xml:lang="x-default">SMD</display-value>
+                <description xml:lang="x-default">SMD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="S/X">
+                <display-value xml:lang="x-default">S/X</display-value>
+                <description xml:lang="x-default">S/X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MD">
+                <display-value xml:lang="x-default">MD</display-value>
+                <description xml:lang="x-default">MD</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MED">
+                <display-value xml:lang="x-default">MED</display-value>
+                <description xml:lang="x-default">Size MED</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="MEDS">
+                <display-value xml:lang="x-default">MEDS</display-value>
+                <description xml:lang="x-default">MEDS</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="ML">
+                <display-value xml:lang="x-default">ML</display-value>
+                <description xml:lang="x-default">Medium/Large</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="M/L">
+                <display-value xml:lang="x-default">M/L</display-value>
+                <description xml:lang="x-default">Medium/Large</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="LG">
+                <display-value xml:lang="x-default">LG</display-value>
+                <description xml:lang="x-default">LG</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="LRG">
+                <display-value xml:lang="x-default">LRG</display-value>
+                <description xml:lang="x-default">Size LRG</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="LXL">
+                <display-value xml:lang="x-default">LXL</display-value>
+                <description xml:lang="x-default">Large/Xlarge</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="L/XL">
+                <display-value xml:lang="x-default">L/XL</display-value>
+                <description xml:lang="x-default">Large/Xlarge</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="LGXLG">
+                <display-value xml:lang="x-default">LGXLG</display-value>
+                <description xml:lang="x-default">Large/Xlarge</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XL">
+                <display-value xml:lang="x-default">XL</display-value>
+                <description xml:lang="x-default">XL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XLG">
+                <display-value xml:lang="x-default">XLG</display-value>
+                <description xml:lang="x-default">Size XLG</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="XXL">
+                <display-value xml:lang="x-default">XXL</display-value>
+                <description xml:lang="x-default">Size XXL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="2X">
+                <display-value xml:lang="x-default">2X</display-value>
+                <description xml:lang="x-default">2X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="2XL">
+                <display-value xml:lang="x-default">2XL</display-value>
+                <description xml:lang="x-default">2XL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="3X">
+                <display-value xml:lang="x-default">3X</display-value>
+                <description xml:lang="x-default">3X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="3XL">
+                <display-value xml:lang="x-default">3XL</display-value>
+                <description xml:lang="x-default">3XL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="4X">
+                <display-value xml:lang="x-default">4X</display-value>
+                <description xml:lang="x-default">4X</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="4XL">
+                <display-value xml:lang="x-default">4XL</display-value>
+                <description xml:lang="x-default">4XL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="5X">
+                <display-value xml:lang="x-default">5X</display-value>
+                <description xml:lang="x-default">5XL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="5XL">
+                <display-value xml:lang="x-default">5XL</display-value>
+                <description xml:lang="x-default">5XL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="6X">
+                <display-value xml:lang="x-default">6X</display-value>
+                <description xml:lang="x-default">6XL</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="6XL">
+                <display-value xml:lang="x-default">6XL</display-value>
+                <description xml:lang="x-default">6XL</description>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Width" variation-attribute-id="Width">
+        <display-name xml:lang="x-default">Width</display-name>
+        <variation-attribute-values>
+            <variation-attribute-value value="A">
+                <display-value xml:lang="x-default">A</display-value>
+                <description xml:lang="x-default">Narrow</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="A2">
+                <display-value xml:lang="x-default">AA</display-value>
+                <description xml:lang="x-default">Narrow</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="A3">
+                <display-value xml:lang="x-default">AAA</display-value>
+                <description xml:lang="x-default">Narrow</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="B">
+                <display-value xml:lang="x-default">B</display-value>
+                <description xml:lang="x-default">Narrow</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="C">
+                <display-value xml:lang="x-default">C</display-value>
+                <description xml:lang="x-default">Narrow</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="D">
+                <display-value xml:lang="x-default">D</display-value>
+                <description xml:lang="x-default">Regular</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="E">
+                <display-value xml:lang="x-default">E</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="E2">
+                <display-value xml:lang="x-default">EE</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="E3">
+                <display-value xml:lang="x-default">EEE</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="E4">
+                <display-value xml:lang="x-default">EEEE</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="E5">
+                <display-value xml:lang="x-default">EEEEE</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="H">
+                <display-value xml:lang="x-default">H</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="M">
+                <display-value xml:lang="x-default">M</display-value>
+                <description xml:lang="x-default">Regular</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="N">
+                <display-value xml:lang="x-default">N</display-value>
+                <description xml:lang="x-default">Narrow</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W">
+                <display-value xml:lang="x-default">W</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W2">
+                <display-value xml:lang="x-default">W2</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+            <variation-attribute-value value="W3">
+                <display-value xml:lang="x-default">W3</display-value>
+                <description xml:lang="x-default">Wide</description>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+    <variation-attribute attribute-id="Color" variation-attribute-id="swatchColor">
+        <display-name xml:lang="x-default">Color</display-name>
+        <variation-attribute-values>
+            <variation-attribute-value value="51">
+                <display-value xml:lang="x-default">https://embed.widencdn.net/img/redwing/2gt7ezdsfd/2048x1275px/Red Wing Logo (Primary).jpeg?position=c&amp;crop=no&amp;color=ffffffff&amp;quality=100&amp;u=mztfl2</display-value>
+                <description xml:lang="x-default">image</description>
+            </variation-attribute-value>
+        </variation-attribute-values>
+    </variation-attribute>
+
+</catalog>

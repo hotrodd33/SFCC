@@ -1,0 +1,19 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/search.js');
+        assets.addCss('/css/search.css');
+    </isscript>
+
+    <isinclude template="search/searchResultsFamilies" />
+
+    <iscomment>
+        <isslot
+            id="category-plp-top-banner"
+            context="category"
+            description="Banner at the top of Category Landing Pages"
+            context-object="${pdict.category}"
+        />
+    </iscomment>
+
+</isdecorate>

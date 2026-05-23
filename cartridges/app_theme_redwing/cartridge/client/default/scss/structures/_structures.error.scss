@@ -1,0 +1,26 @@
+/* ============================================================================
+Red Wing Theme Error Page
+============================================================================ */
+
+$ns: st-error;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-secondary;
+        letter-spacing: 1px;
+        font-size: 22px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(md) {
+            font-size: 48px;
+        }
+    }
+
+    &__message {
+        font-size: 20px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 28px;
+        }
+    }
+}

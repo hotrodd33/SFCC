@@ -1,0 +1,36 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+
+<isset name="loginEmail" value="${pdict.devAccount.login}" scope="page" />
+<isset name="loginPassword" value="${pdict.devAccount.password}" scope="page" />
+
+<form action="${pdict.actionUrl}" class="login" method="POST" name="login-form" id="${siteId}_testharness_signin">
+    <div class="c-form-row form-group required d-none" title="required">
+        <label class="form-control-label" for="login-form-email">
+            ${Resource.msg('label.input.login.email', 'login', null)}
+            <span class="required-indicator">*</span>
+        </label>
+        <input type="email" id="login-form-email" required aria-required="true" class="form-control required" aria-describedby="form-email-error" name="loginEmail" value="${loginEmail}" />
+        <div class="invalid-feedback" id="form-email-error"></div>
+    </div>
+
+    <div class="c-form-row form-group required d-none" title="required">
+        <div class="d-flex justify-content-between">
+            <label class="form-control-label" for="login-form-password">
+                ${Resource.msg('label.input.login.password', 'login', null)}
+                <span class="required-indicator">*</span>
+            </label>
+        </div>
+        <input type="password" id="login-form-password" required aria-required="true" class="form-control required" aria-describedby="form-password-error" name="loginPassword" value="${loginPassword}" />
+        <div class="invalid-feedback" id="form-password-error"></div>
+    </div>
+
+    <div class="c-form-row form-group required" title="required">
+    </div>
+
+    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+    <button type="submit" class="btn btn-block btn-primary col-12 col-lg-6 ml-auto" data-sitekey="${recaptchaSiteKey}">
+        ${Resource.msg('button.text.loginform', 'login', null)}
+    </button>
+</form>

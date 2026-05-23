@@ -1,0 +1,9 @@
+<li class="js-tab-item nav-item" data-method-id="${paymentOption.ID}" role="presentation">
+    <a class="js-tab-link js-tab-link-vertical nav-link purchase-order-tab active"
+        data-toggle="tab" id="payment-tab2" href="#purchase-order-content" role="tab"
+        aria-controls="purchase-order-content" aria-selected="true">
+        <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option">
+            ${Resource.msg('label.purchase.order', 'checkout', null)}
+        </label>
+    </a>
+</li>

@@ -1,0 +1,29 @@
+/* ============================================================================
+   Core Account Dropdown
+    ============================================================================ */
+
+    $ns: c-account-dropdown;
+
+    .#{$ns} {
+        &__header-link {
+            background-color: transparent;
+            border: none;
+            font-size: 14px;
+            height: auto;
+            line-height: 1;
+            text-decoration: none;
+            text-transform: none;
+        }
+
+        &__menu-item {
+
+            & + & {
+                margin-top: 8px;
+            }
+
+            &__link {
+                letter-spacing: normal;
+                text-decoration: none;
+            }
+        }
+    }

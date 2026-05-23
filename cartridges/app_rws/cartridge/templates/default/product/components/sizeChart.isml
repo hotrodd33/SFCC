@@ -1,0 +1,3 @@
+<button class="c-product-attribute__size-chart__link size-chart-link ${isRedWing ? 'btn btn-link' : 'c-button--link'}" data-href="${URLUtils.url('Product-SizeChart', 'cid', product.sizeChartId)}">
+    ${Resource.msg('link.size_chart', 'product', null)}
+</button>

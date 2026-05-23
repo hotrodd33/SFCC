@@ -1,0 +1,38 @@
+
+<isif condition="${customer.registered && pdict.isAccountActive}">
+    <div class="c-account-banner">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 col-md-4">
+                    ${Resource.msg('label.header.accountbanner.account.name', 'account', null)}&nbsp;
+                    <span class="c-account-banner__label">${pdict.accountDetails.customerName}</span><br />
+                    ${Resource.msg('label.header.accountbanner.account.number', 'account', null)}&nbsp;
+                    <span class="c-account-banner__label">${pdict.accountDetails.customerNumber}</span>
+                </div>
+                <div class="col-sm-6 col-md-4 d-flex">
+                    <div class="mr-2">
+                        ${Resource.msg('label.header.accountbanner.account.address', 'account', null)}
+                    </div>
+                    <isif condition="${!empty(pdict.accountDetails.physicalAddress)}">
+                        <div>
+                            ${pdict.accountDetails.physicalAddress.address1}<br />
+                            <isif condition="${!empty(pdict.accountDetails.physicalAddress.address2)}">
+                                ${pdict.accountDetails.physicalAddress.address2}<br />
+                            </isif>
+                            ${pdict.accountDetails.physicalAddress.city}, ${pdict.accountDetails.physicalAddress.stateCode} ${pdict.accountDetails.physicalAddress.postalCode}
+                        </div>
+                    </isif>
+                </div>
+
+                <isif condition="${pdict.accountDetails && pdict.accountDetails.customerGroup === '105'}">
+                    <div class="col-sm-6 col-md-4 d-flex">
+                        <div class="mr-2">
+                            ${Resource.msg('label.header.accountbanner.account.warehouse', 'account', null)}
+                        </div>
+                        ${pdict.accountDetails.selectedWarehouseDetails.description}
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </div>
+</isif>

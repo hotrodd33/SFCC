@@ -1,0 +1,15 @@
+/* ============================================================================
+    Irish Setter Cart Product Card Header
+    ============================================================================ */
+
+$ns: c-line-item-header;
+
+.#{$ns} {
+    font-family: $font-family-primary-bold;
+    font-size: 18px;
+    text-transform: uppercase;
+
+    @include media-breakpoint-up(md) {
+        font-size: 24px;
+    }
+}

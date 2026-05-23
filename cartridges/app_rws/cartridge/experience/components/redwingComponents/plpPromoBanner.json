@@ -1,0 +1,195 @@
+{
+    "name": "PLP Promo Banner",
+    "description": "Banner with Image Background, Heading, Eyebrow and Subheading (all optional)",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "plpPromoBannerSettings",
+            "name": "Settings",
+            "description": "Settings for the PLP Promo Banner",
+            "attribute_definitions": [
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentAlignment",
+                    "name": "Content Alignment",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "right",
+                    "required": false
+                },
+                {
+                    "id": "contentPositionMobile",
+                    "name": "Content Position Mobile",
+                    "type": "enum",
+                    "values": [
+                        "overlay",
+                        "below"
+                    ],
+                    "default_value": "overlay",
+                    "required": false
+                },
+                {
+                    "id": "contentWidth",
+                    "name": "Content Width",
+                    "type": "enum",
+                    "values": [
+                        "one-third",
+                        "half",
+                        "full"
+                    ],
+                    "default_value": "one-third",
+                    "required": false
+                },
+                {
+                    "id": "colorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-text",
+                        "dark-text"
+                    ],
+                    "default_value": "light-text",
+                    "required": false
+                },
+                {
+                    "id": "fontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "serif",
+                        "sans-serif"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                },
+                {
+                    "id": "overlayTheme",
+                    "name": "Overlay Theme",
+                    "type": "enum",
+                    "values": [
+                        "0",
+                        "10",
+                        "20",
+                        "40",
+                        "60",
+                        "80"
+                    ],
+                    "default_value": "0",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "plpPromoBannerImage",
+            "name": "Image",
+            "description": "The visual display of the banner image in the background.",
+            "attribute_definitions": [
+                {
+                    "id": "image",
+                    "name": "Desktop Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "mobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageOverlay",
+                    "name": "Image Overlay URL",
+                    "description": "Image that appears above the text content",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "plpPromoBannerText",
+            "name": "Text",
+            "description": "The overlay text on top of the banner image.",
+            "attribute_definitions": [
+                {
+                    "id": "alignment",
+                    "name": "Text Alignment",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "left",
+                    "required": false
+                },
+                {
+                    "id": "eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "headingType",
+                    "name": "Heading Type",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h1",
+                    "required": false
+                },
+                {
+                    "id": "bodyText",
+                    "name": "Body Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "link",
+                    "name": "Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

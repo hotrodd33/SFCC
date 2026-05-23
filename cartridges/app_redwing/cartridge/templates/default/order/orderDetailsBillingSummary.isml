@@ -1,0 +1,25 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="isPaypal" value="${!empty(pdict.paymentClass) && (pdict.paymentClass === 'paypal' || pdict.paymentClass === 'place-order')}" scope="page" />
+
+<isif condition="${!empty(pdict.order)}">
+    <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="paymentInstrument">
+        <isif condition="${paymentInstrument.paymentMethod === 'PayPal'}" >
+            <isset name="isPaypal" value="${paymentInstrument.paymentMethod === 'PayPal'}" scope="page" />
+            <isset name="payment" value="${paymentInstrument}" scope="page" />
+        </isif>
+    </isloop>
+</isif>
+
+<isif condition="${pdict.order.billing.billingAddress.address !== null}">
+    <isset name="address" value="${pdict.order.billing.billingAddress.address}" scope="page"/>
+<iselse/>
+    <isset name="address" value="{}" scope="page"/>
+</isif>
+
+<h3 class="js-billing-address-label c-order-status__card__subheading ${isPaypal || pdict.order.salesType === 'POS' ? 'd-none' : ''}">
+    ${Resource.msg('label.order.billing.address', 'confirmation', null)}
+</h3>
+
+<div class="js-billing-summary pb-5${isPaypal ? ' d-none' : ''}">
+    <isinclude template="order/orderDetailsAddressSummary" />
+</div>

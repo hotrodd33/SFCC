@@ -1,0 +1,483 @@
+/* ============================================================================
+Red Wing Hero Banner Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/buttons';
+@import '../../../mixins/links';
+@import '~rws/experience/components/redwingComponents/components.hero-banner';
+
+$ns: c-hero-banner;
+
+$tablet-min-height: 50.8vw;
+
+.#{$ns} {
+
+    @include media-breakpoint-up(tablet) {
+        min-height: $tablet-min-height;
+    }
+
+    @include media-breakpoint-up(xl) {
+        height: 820px;
+    }
+
+    // Targeting components used in the main section and not in the grid layout on the homepage
+    .experience-main &:not(#homepage, .experience-redwingLayouts-gridLayout &) {
+        @include media-breakpoint-up(xl) {
+           height: 685px;
+        }
+    }
+
+    &__eyebrow {
+        display: inline-block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 10px;
+        padding-left: 20px;
+        position: relative;
+
+        &::before {
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                top: 4px;
+                left: 0;
+            width: 8px;
+        }
+    }
+
+    &__heading {
+        @include pxl-heading('h4');
+        letter-spacing: -1px;
+    }
+
+    &__subheading {
+        @include pxl-heading('h4');
+        margin-top: 0;
+    }
+
+    &__body {
+        font-size: .875rem;
+        margin-top: 20px;
+    }
+
+    &__content {
+        @include media-breakpoint-up(xxl) {
+            margin-right: 118px;
+            margin-left: 118px;
+        }
+    }
+
+    &__links {
+        margin-top: 20px;
+
+        &--two {
+            display: flex;
+              justify-content: space-between;
+
+            @include media-breakpoint-up(xs) {
+                justify-content: flex-start;
+            }
+
+            // On these buttons we need to reduce the left and right padding to fit on mobile
+            .btn-outline-dark-with-arrow,
+            .btn-outline-light-with-arrow {
+                padding-right: .7rem;
+                padding-left: .7rem;
+
+                @include media-breakpoint-up(sm) {
+                    padding-right: 1rem;
+                    padding-left: 1rem;
+                }
+            }
+        }
+    }
+
+    &__link-cover:focus-visible .#{$ns}--mobile-position-overlay.#{$ns}--light-text-grey-subheading .#{$ns}__link,
+    &__link-cover:focus-visible .#{$ns}--mobile-position-overlay.#{$ns}--light-text .#{$ns}__link {
+        outline: 2px solid $white;
+    }
+
+    &__link-cover:focus-visible:not(.#{$ns}--mobile-position-overlay).#{$ns}--light-text-grey-subheading .#{$ns}__link,
+    &__link-cover:focus-visible:not(.#{$ns}--mobile-position-overlay).#{$ns}--light-text .#{$ns}__link {
+        @include media-breakpoint-up(md) {
+            outline: 2px solid $white;
+        }
+    }
+
+    &__cta + .#{$ns}__cta {
+        margin-left: 15px;
+
+        @include media-breakpoint-up(sm) {
+            margin-left: 20px;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    // Mobile Overlay
+    &--mobile-position-overlay {
+        min-height: 175.123vw;
+
+        @include media-breakpoint-up(tablet) {
+            min-height: $tablet-min-height;
+        }
+
+        @include media-breakpoint-up(xl) {
+            min-height: unset;
+        }
+    }
+
+    &--mobile-position-below,
+    &--mobile-position-above {
+        @include media-breakpoint-up(tablet) {
+            min-height: $tablet-min-height;
+        }
+
+        @include media-breakpoint-up(xl) {
+            min-height: unset;
+        }
+
+        .#{$ns}__content {
+            padding-top: 20px;
+            padding-bottom: 20px;
+
+            @include media-breakpoint-up(tablet) {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+        }
+    }
+
+    // Text Alignment
+    &--text-center {
+        .#{$ns}__content {
+            @include media-breakpoint-up(md) {
+                text-align: center;
+            }
+        }
+    }
+    &--mobile-position-below.#{$ns}--position-y-top.#{$ns}--position-x-left .#{$ns}__content,
+    &--mobile-position-above.#{$ns}--position-y-top.#{$ns}--position-x-left .#{$ns}__content,
+    &--mobile-position-overlay.#{$ns}--position-y-top.#{$ns}--position-x-left .#{$ns}__content {
+        @include media-breakpoint-up(tablet) {
+            margin-left: 0;
+            padding-top: 20px;
+        }
+    }
+    &--heading-large .#{$ns}__heading {
+        @include pxl-heading('h2');
+    }
+    &--heading-xlarge .#{$ns}__heading {
+        @include pxl-heading('h1');
+    }
+    &--dark-text,
+    &--dark-text-grey-subheading {
+        .#{$ns}__eyebrow {
+            position: relative;
+
+            &::before {
+                background-color: $grey7;
+            }
+        }
+        .#{$ns}__link {
+            @include arrow-dark;
+        }
+    }
+
+    &--dark-heading-light-body {
+        .#{$ns}__eyebrow,
+        .#{$ns}__heading,
+        .#{$ns}__subheading {
+            color: $grey7
+        }
+        .#{$ns}__eyebrow {
+            &::before {
+                background-color: $grey7;
+            }
+        }
+        .#{$ns}__body {
+            @include media-breakpoint-up(xl) {
+                color: $white;
+            }
+        }
+        .#{$ns}__link {
+            @include arrow-light;
+        }
+    }
+
+    &--light-text,
+    &--light-text-grey-subheading {
+        .#{$ns}__content {
+            color: $white;
+        }
+
+        .#{$ns}__eyebrow::before {
+            background-color: $white;
+        }
+
+        // If the content is not overlayed on mobile, use dark arrow
+        &:not(.#{$ns}--mobile-position-overlay) .#{$ns}__link {
+            @include arrow-dark;
+
+            @include media-breakpoint-up(md) {
+                @include arrow-light;
+            }
+        }
+
+        // If the content is overlayed on mobile, use light arrow
+        &.#{$ns}--mobile-position-overlay .#{$ns}__link {
+            @include arrow-light;
+        }
+
+        &.#{$ns}--mobile-position-below,
+        &.#{$ns}--mobile-position-above {
+            .#{$ns}__content {
+                color: $body-color;
+
+                @include media-breakpoint-up(md) {
+                    color: $white;
+                }
+            }
+            .#{$ns}__eyebrow::before {
+                background-color: $grey7;
+
+                @include media-breakpoint-up(md) {
+                    background-color: $white;
+                }
+            }
+        }
+    }
+
+    &--light-heading-dark-body {
+        .#{$ns}__eyebrow,
+        .#{$ns}__heading,
+        .#{$ns}__subheading,
+        .#{$ns}__body {
+            @include media-breakpoint-up(md) {
+                color: $white;
+            }
+        }
+        .#{$ns}__eyebrow::before {
+
+            @include media-breakpoint-up(md) {
+                background-color: $white;
+            }
+        }
+        .#{$ns}__body {
+            @include media-breakpoint-up(xl) {
+                color: $body-color;
+            }
+        }
+    }
+
+    &--dark-text-grey-subheading .#{$ns}__subheading {
+        color: $grey4;
+    }
+
+    &--light-text-grey-subheading .#{$ns}__subheading {
+        color: $grey3;
+    }
+
+    // Mobile Background Color
+    &--mobile-background-light:not(.#{$ns}--mobile-position-overlay) {
+        background-color: $grey1;
+    }
+
+    &--mobile-background-transparent:not(.#{$ns}--mobile-position-overlay){
+        background-color: transparent;
+
+        .#{$ns}__content-wrapper {
+            padding-right: 0;
+            padding-left: 0;
+
+              @include media-breakpoint-up(md) {
+                padding-right: $grid-gutter-width/2;
+                padding-left: $grid-gutter-width/2;
+              }
+        }
+    }
+
+    // GT-Ultra-Regular
+    &--sans-serif-alt {
+        .#{$ns}__heading {
+           font-family: $font-family-sans-serif-tertiary;
+        }
+    }
+
+    // Split Layout (Red Wing Only)
+    &--split-layout {
+        .#{$ns}__content {
+            @include media-breakpoint-up(xl) {
+                display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+            }
+        }
+        .#{$ns}__split-left {
+            @include media-breakpoint-up(xl) {
+                max-width: 1164px;
+            }
+            @include media-breakpoint-up(xxxl) {
+                max-width: 1568px;
+            }
+        }
+        .#{$ns}__split-right {
+            @include media-breakpoint-up(xl) {
+                max-width: 350px;
+            }
+        }
+        .#{$ns}__body {
+            @include media-breakpoint-up(xl) {
+                margin-top: 0;
+            }
+        }
+    }
+
+    // Inset Padding (Red Wing Only)
+    &--inset-padding {
+        margin-top: 20px;
+    }
+
+    // Bottom
+    &--position-y-top .#{$ns}__content {
+        padding-top: 0;
+
+        @include media-breakpoint-up(tablet) {
+            padding-top: 2.5rem;
+        }
+
+        @include media-breakpoint-up(lg) {
+            padding-top: 5rem;
+        }
+    }
+
+    // Mobile Button Theme Classes
+    &--mobile-btn-primary {
+        @include media-breakpoint-down(tablet) {
+            .#{$ns}__cta {
+                @include btn-primary;
+            }
+        }
+    }
+
+    &--mobile-btn-secondary {
+        @include media-breakpoint-down(tablet) {
+            .#{$ns}__cta {
+                @include btn-outline-dark-with-arrow;
+            }
+        }
+    }
+
+    &--mobile-btn-tertiary {
+        @include media-breakpoint-down(tablet) {
+            .#{$ns}__cta {
+                @include btn;
+                @include btn-outline-light-with-arrow;
+            }
+        }
+    }
+
+    &--mobile-btn-quaternary {
+        @include media-breakpoint-down(tablet) {
+            .#{$ns}__cta {
+                @include btn-light-with-arrow-dark;
+            }
+        }
+    }
+
+    &--mobile-btn-quinary {
+        @include media-breakpoint-down(tablet) {
+            .#{$ns}__cta {
+                @include btn-light-with-arrow-dark;
+                @include btn-light-with-arrow-dark-hover-dark-bg;
+            }
+        }
+    }
+
+     //  Button Theme Classes
+    &--btn-primary:not(.#{$ns}--no-mobile-btn-theme) {
+        @include media-breakpoint-up(tablet) {
+            .#{$ns}__cta {
+                @include btn;
+                @include btn-primary;
+            }
+        }
+    }
+
+    &--btn-primary.#{$ns}--no-mobile-btn-theme {
+        .#{$ns}__cta {
+            @include btn;
+            @include btn-primary;
+        }
+    }
+
+    &--btn-secondary:not(.#{$ns}--no-mobile-btn-theme) {
+        @include media-breakpoint-up(tablet) {
+            .#{$ns}__cta {
+                @include btn-outline-dark-with-arrow;
+            }
+        }
+    }
+
+    &--btn-secondary.#{$ns}--no-mobile-btn-theme {
+        .#{$ns}__cta {
+            @include btn-outline-dark-with-arrow;
+        }
+    }
+
+    &--btn-tertiary:not(.#{$ns}--no-mobile-btn-theme) {
+        @include media-breakpoint-up(tablet) {
+            .#{$ns}__cta {
+                @include btn;
+                @include btn-outline-light-with-arrow;
+            }
+        }
+    }
+
+    &--btn-tertiary.#{$ns}--no-mobile-btn-theme {
+        .#{$ns}__cta {
+            @include btn;
+            @include btn-outline-light-with-arrow;
+        }
+    }
+
+    &--btn-quaternary:not(.#{$ns}--no-mobile-btn-theme) {
+        @include media-breakpoint-up(tablet) {
+            .#{$ns}__cta {
+                @include btn;
+                @include btn-light-with-arrow-dark;
+            }
+        }
+    }
+
+    &--btn-quaternary.#{$ns}--no-mobile-btn-theme {
+        .#{$ns}__cta {
+            @include btn;
+            @include btn-light-with-arrow-dark;
+        }
+    }
+
+    &--btn-quinary:not(.#{$ns}--no-mobile-btn-theme) {
+        @include media-breakpoint-up(tablet) {
+            .#{$ns}__cta {
+                @include btn-light-with-arrow-dark;
+                @include btn-light-with-arrow-dark-hover-dark-bg;
+            }
+        }
+    }
+
+    &--btn-quinary.#{$ns}--no-mobile-btn-theme {
+        .#{$ns}__cta {
+            @include btn-light-with-arrow-dark;
+            @include btn-light-with-arrow-dark-hover-dark-bg;
+        }
+    }
+}
+
+

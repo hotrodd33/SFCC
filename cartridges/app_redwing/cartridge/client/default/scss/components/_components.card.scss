@@ -1,0 +1,92 @@
+/* ============================================================================
+Red Wing Card
+============================================================================ */
+
+$ns: c-card;
+
+.#{$ns} {
+
+    &__header {
+        border-bottom: 1px solid $border-color;
+        display: flex;
+            align-items: center;
+            justify-content: space-between;
+        font-family: $font-family-sans-serif-secondary;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+
+        &__right {
+            font-size: .875rem;
+
+            &:hover {
+                text-decoration-color: transparent;
+            }
+        }
+    }
+
+    &__footer {
+        font-size: .875rem;
+
+        &__link {
+            font-family: $font-family-sans-serif-secondary;
+            text-decoration: underline;
+
+            &:hover {
+                text-decoration-color: transparent;
+            }
+        }
+    }
+
+    &__heading {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.2rem;
+    }
+
+    &__subheading {
+        color: $grey5;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns} {
+    &--background {
+        background-color: $grey1;
+    }
+    &--checkout-confirmation .#{$ns}__heading {
+        font-size: 1.75rem;
+    }
+}
+
+.#{$ns}--account {
+    &__header {
+        border-bottom: 1px solid $border-color;
+        display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: space-between;
+        font-family: $font-family-sans-serif-secondary;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+
+        @include media-breakpoint-up(md) {
+            align-items: center;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        &__right {
+            font-size: .875rem;
+            margin-top: 8px;
+
+            &:hover {
+                text-decoration-color: transparent;
+            }
+        }
+    }
+}

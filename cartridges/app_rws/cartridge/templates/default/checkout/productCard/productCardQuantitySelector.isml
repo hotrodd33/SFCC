@@ -1,0 +1,26 @@
+<div class="quantity-form">
+    <isif condition="${!lineItem.isBonusProductLineItem}"/>
+    <label class="line-item-pricing-info quantity-label d-block" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
+    <select class="form-control quantity custom-select"
+            data-uuid="${lineItem.UUID}"
+            data-pid="${lineItem.id}"
+            data-action="${pdict.updateCartQtyUrl}"
+            data-pre-select-qty="${lineItem.quantity}"
+            id="quantity-${lineItem.UUID}"
+            name="quantity-${lineItem.UUID}"
+            data-qa="minicart-product-quantity">
+        <isloop begin="${lineItem.quantityOptions.minOrderQuantity}"
+                end="${lineItem.quantityOptions.maxOrderQuantity}"
+                status="status">
+            <isif condition="${lineItem.quantity === status.index}">
+                <option selected>${status.index}</option>
+            <iselse/>
+                <option>${status.index}</option>
+            </isif>
+        </isloop>
+    </select>
+    <iselse>
+    <div class="line-item-total-text qty-card-quantity-label">${Resource.msg('field.selectquantity','cart',null)}</div>
+    <div class="pricing qty-card-quantity-count js-card-quantity-count" data-qa="minicart-product-quantity"><isprint value="${lineItem.quantity}" formatter="##" /></div>
+    </isif>
+</div>

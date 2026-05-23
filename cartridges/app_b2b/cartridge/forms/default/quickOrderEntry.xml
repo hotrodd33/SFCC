@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+    <!-- field for pid -->
+
+    <field formid="pid" label="orderentry.pid" type="string" mandatory="true" binding="pid"
+        missing-error="error.orderentry.info.missing.email"
+        value-error="ValueErrorText" required="" />
+</form>

@@ -1,0 +1,30 @@
+ /* ============================================================================
+Red Wing - Klarna
+============================================================================ */
+
+$ns: s-klarna;
+
+.#{$ns} {
+    &::part(osm-container) {
+        border-color: $grey3;
+        color: $grey7;
+        font-family: $font-family-sans-serif;
+        line-height: 1.5;
+    }
+    &::part(osm-message) {
+        font-size: 1rem;
+        font-weight: normal;
+    }
+    &::part(osm-cta) {
+        color: $grey7;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1rem;
+        text-decoration: underline;
+        text-decoration-color: black;
+        transition: $transition-base;
+
+        &:hover {
+            text-decoration-color: transparent;
+        }
+    }
+}

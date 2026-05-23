@@ -1,0 +1,86 @@
+/*  ============================================================================
+    Red Wing - Order Status
+    ============================================================================ */
+
+$ns: c-order-status;
+
+.#{$ns} {
+    // Order Status and Returns
+    &__alert {
+        display: none;
+    }
+    &__mobile-back-button {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+    &__card {
+        &__body{
+            .card-row {
+                border-top: 1px solid $border-color;
+            }
+        }
+
+        &__subheading {
+            color: $grey5;
+            font-family: $font-family-sans-serif-secondary;
+            font-size: .75rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        &__details {
+            font-size: 1.125rem;
+            line-height: 1.2;
+        }
+    }
+
+    &__order-summary {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+        line-height: 1.2;
+
+        &__heading {
+            color: $grey5;
+        }
+    }
+
+    &__product-summary {
+        &__heading {
+            color: $grey4;
+            font-size: .875rem;
+            font-family: $font-family-sans-serif-secondary;
+        }
+        &__price .strike-through,
+        &__price .pricing {
+            font-size: .875rem;
+        }
+
+        &__product {
+            font-family: $font-family-sans-serif-secondary;
+            font-size: .875rem;
+            margin-top: 20px;
+            padding: 0 0 20px 0;
+
+            &:not(:nth-last-child(-n+1)) {
+                border-bottom: 1px solid $border-color;
+            }
+        }
+        & + & {
+            border-top: 1px solid $border-color;
+        }
+    }
+
+    &__item-status {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+
+    &__price-strike-through + &__total-price {
+        color: $primary;
+    }
+
+    &__total-price {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+}

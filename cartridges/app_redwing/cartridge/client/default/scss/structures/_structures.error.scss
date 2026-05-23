@@ -1,0 +1,17 @@
+/* ============================================================================
+Red Wing Error Page
+============================================================================ */
+
+$ns: st-error;
+
+.#{$ns} {
+    &__heading {
+        @include pxl-heading(h2);
+        text-transform: uppercase;
+    }
+
+    &__message {
+        font-family: $font-family-sans-serif;
+        font-size: 1rem;
+    }
+}

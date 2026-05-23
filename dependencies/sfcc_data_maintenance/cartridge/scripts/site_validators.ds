@@ -1,0 +1,131 @@
+'use strict';
+
+/**
+ * Validation function: check that promotions are disabled
+ * @param {dw.campaign.Promotion} promotion - sfcc promotion
+ * @returns {boolean} - Check if promotion is disabled
+ */
+function checkPromoDisabled(promotion) {
+    return !promotion.isEnabled();
+}
+
+/**
+ * Validation function: check that promotions are expired
+ * @param {dw.campaign.Promotion} promotion - sfcc promotion
+ * @returns {boolean} - Check if promotion is expired
+ */
+function checkPromoExpired(promotion) {
+    var validTo = promotion.getEndDate();
+    if (null == validTo) {
+        return false;
+    }
+    var now = Date.now();
+
+    return now > validTo; // expired
+}
+
+/**
+ * Validation function: check that promotions are assigned to campaigns
+ * @param {dw.campaign.Promotion} promotion - sfcc promotion
+ * @returns {boolean} - Check if promotion is assigned to a campaign
+ */
+function checkPromoCampaignAssignment(promotion) {
+    if (null == promotion.getCampaign()) {
+        return true;
+    }
+
+    return false;
+}
+
+/**
+ * Validation function: check that campaigns are expired
+ * @param {dw.campaign.Campaign} campaign - sfcc campaign
+ * @returns {boolean} - Check if campaign is expired
+ */
+function checkCampaignExpired(campaign) {
+    var validTo = campaign.getEndDate();
+    if (null == validTo) {
+        return false;
+    }
+    var now = Date.now();
+
+    return now > validTo; // expired
+}
+
+/**
+ * Validation function: check that campaigns are disabled
+ * @param {dw.campaign.Campaign} campaign - sfcc campaign
+ * @returns {boolean} - Check if campaign is disabled
+ */
+function checkCampaignDisabled(campaign) {
+    return !campaign.isEnabled();
+}
+
+/**
+ * Validation function: check that coupons are disabled
+ * @param {dw.campaign.Coupon} coupon - sfcc coupon
+ * @returns {boolean} - Check if coupon is disabled
+ */
+function checkCouponDisabled(coupon) {
+    return !coupon.isEnabled();
+}
+
+/**
+ * Validation function: check that coupons are not attached to active promotions/campaigns
+ * @param {dw.campaign.Coupon} coupon - sfcc coupon
+ * @returns {boolean} - Check if coupon is unused
+ */
+function checkCouponNoActivePromotions(coupon) {
+    var promotions = coupon.getPromotions();
+
+    for each(var promo in promotions) {
+        if(promo.isEnabled() && !checkPromoExpired(promo)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/**
+ * Validation function: check if pricebooks are expired
+ * @param {dw.catalog.PriceBook} pricebook - sfcc pricebook
+ * @returns {boolean} - Check if pricebook is expired
+ */
+function checkPricebookExpired(pricebook) {
+    // check if price book is expired
+    var now = Date.now();
+    var onlineTo = pricebook.getOnlineTo();
+
+    if(onlineTo != null && now > onlineTo) {
+        return true;
+    }
+
+    return false;
+}
+
+/**
+ * Validation function: check if pricebooks are disabled
+ * @param {dw.catalog.PriceBook} pricebook - sfcc pricebook
+ * @returns {boolean} - Check if pricebook is disabled
+ */
+function checkPricebookDisabled(pricebook) {
+    // check if price book is offline
+    if(!pricebook.getOnlineFlag()) {
+        return true;
+    }
+
+    return false;
+}
+
+module.exports = {
+    checkPromoDisabled: checkPromoDisabled,
+    checkPromoExpired: checkPromoExpired,
+    checkPromoCampaignAssignment: checkPromoCampaignAssignment,
+    checkCampaignExpired: checkCampaignExpired,
+    checkCampaignDisabled: checkCampaignDisabled,
+    checkCouponDisabled: checkCouponDisabled,
+    checkCouponNoActivePromotions: checkCouponNoActivePromotions,
+    checkPricebookExpired: checkPricebookExpired,
+    checkPricebookDisabled: checkPricebookDisabled
+};

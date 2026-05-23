@@ -1,0 +1,75 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<nav class="c-navigation-global__navbar navbar navbar-expand-lg col-12" aria-label="Main">
+    <div class="close-menu clearfix d-lg-none">
+        <button class="btn btn-link close-button c-navigation-global__mobile-button-traverse c-navigation-global__mobile-button-traverse--close" aria-label="${Resource.msg('label.header.menu.close', 'common', null)}">
+            ${Resource.msg('link.header.menu.close', 'common', null)}
+        </button>
+    </div>
+    <div class="menu-group">
+        <ul class="c-navigation-global__navbar__nav nav navbar-nav">
+            <isif condition="${pdict.categories}">
+                <isloop items="${pdict.categories}" var="category">
+                    <isset name="topCategory" value="${category}" scope="page" />
+                    <isif condition="${category.subCategories}">
+                        <li class="js-nav-item c-navigation-global__item nav-item has-subnav">
+                            <div class="c-navigation-global__triggers">
+                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}-label" class="d-none d-lg-block c-navigation-global__link nav-link top-category" data-toggle="dropdown">
+                                    ${category.name}
+                                </a>
+                                <button class="c-navigation-global__megamenu-toggle toggle-button js-nav-item has-subnav nav-link top-category">
+                                    <svg class="d-lg-block d-none" width="12" height="10" viewBox="0 0 32 32" fill="#000000" role="img" aria-labelledby="${category.id}-dropdown">
+                                        <title id="${category.id}-dropdown">
+                                            ${Resource.msgf('label.expand.menu', 'navigation', null, category.name)}
+                                        </title>
+                                        <path
+                                            d="M16.046 21.647a.974.974 0 01-.588-.197L3.12 12.153a.98.98 0 011.177-1.562l11.75 8.854 11.748-8.854a.978.978 0 011.178 1.562L16.635 21.45a.974.974 0 01-.589.197"
+                                        >
+                                        </path>
+                                    </svg>
+                                    <span class="c-navigation-global__link d-lg-none">
+                                        ${category.name}
+                                        <span class="sr-only">
+                                            ${Resource.msg('label.menu', 'navigation', null)}
+                                        </span>
+                                    </span>
+                                </button>
+                            </div>
+                            <iscomment>Megamenu</iscomment>
+                            <div class="c-megamenu dropdown-menu" role="region" aria-labelledby="${category.id}-label" id="${category.id}-megamenu">
+                                <div class="c-megamenu__container">
+                                    <div class="d-lg-flex justify-content-center">
+                                        <isset name="menuItem" value="${category}" scope="page" />
+                                        <button class="c-megamenu__sublevel-close-button d-none d-lg-block">
+                                            ${Resource.msgf('link.close.button', 'navigation', null)}
+                                            <span class="sr-only">
+                                                ${Resource.msgf('link.close.menu', 'navigation', null, menuItem.name)}
+                                            </span>
+                                        </button>
+                                        <isinclude template="components/header/menuItem" />
+                                        <iscomment>Megamenu Marketing Tile</iscomment>
+                                        <isif condition="${!empty(topCategory.marketingTilePageDesignerID)}">
+                                            <div class="c-megamenu__marketing-tile">
+                                                <isinclude url="${URLUtils.url('Page-IncludePD', 'cid', topCategory.marketingTilePageDesignerID)}" />
+                                            </div>
+                                        </isif>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    <iselse/>
+                        <li class="js-nav-item c-navigation-global__item nav-item">
+                            <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="c-navigation-global__link nav-link">
+                                ${category.name}
+                            </a>
+                        </li>
+                    </isif>
+                </isloop>
+            </isif>
+        </ul>
+        <div class="c-navigation-global__mobile-nav-bottom d-lg-none">
+            <isinclude url="${URLUtils.url('Account-Header', 'mobile', true)}" />
+            <iscontentasset aid="mobile-navigation-bottom" />
+        </div>
+    </div>
+</nav>

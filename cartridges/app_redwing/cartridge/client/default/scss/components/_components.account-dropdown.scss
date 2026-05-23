@@ -1,0 +1,36 @@
+/* ============================================================================
+   Red Wing Account Dropdown
+    ============================================================================ */
+
+    $ns: c-account-dropdown;
+
+    .#{$ns} {
+        &__header-link {
+            @include hover-underline-light;
+            color: $white;
+            font-family: $font-family-sans-serif-secondary;
+            font-size: .875rem;
+            line-height: 1.5;
+            margin-right: 20px;
+
+            transition: all .25s ease-in-out;
+
+            @include media-breakpoint-up(lg) {
+                margin-right: 0;
+                padding-right: 0;
+                padding-left: 10px;
+            }
+        }
+        &__menu-item {
+            & + & {
+                margin-top: 5px;
+            }
+            &__link {
+                @include hover-underline-light;
+                color: $white;
+                font-family: $font-family-sans-serif-secondary;
+                font-size: .875rem;
+            }
+        }
+    }
+

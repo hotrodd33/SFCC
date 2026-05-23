@@ -1,0 +1,33 @@
+﻿////////////////////////////////////
+// Because you chose
+////////////////////////////////////
+
+
+.selected-options {
+    border-top: 1px solid $border-color;
+    padding-top: 10px;
+}
+
+.options_list {
+    font-family: $font-family-sans-serif-secondary;
+    font-size: 1.125rem;
+    line-height: 1.1;
+    list-style-type: none;
+}
+
+.finder-change-link,
+.finder-restart-link {
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .875rem;
+    line-height: normal;
+}
+
+.recommend-title,
+.suggested-products-title {
+    line-height: 1;
+    margin-bottom: 0;
+}
+
+.suggested-products-title {
+    color: $grey4;
+}

@@ -1,0 +1,51 @@
+<isinclude template="components/modules"/>
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addCss('/css/content.css');
+        assets.addCss('/css/service.css');
+        assets.addJs('/js/formatphone.js');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isinclude template="components/recaptcha" sf-toolkit="off" />
+
+    <isif condition="${isRedWing}">
+        <div class="c-heading-banner">
+            <div class="container">
+                <div class="c-heading-banner__container">
+                    <div class="c-heading-banner__container-inner">
+                        <div class="c-heading-banner__row row">
+                            <div class="col-12 col-md-8">
+                                <div class="c-heading-banner__content">
+                                    <h1 class="js-header-banner-heading c-heading-banner__heading">
+                                        ${Resource.msg('header.privacyrequest', 'service', null)}
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <iselse/>
+        <div class="c-category-banner content-page-image">
+            <div class="c-category-banner__content">
+                <div class="c-category-banner__header">
+                    <h1 class="c-category-banner__heading">${Resource.msg('header.privacyrequest', 'service', null)}</h1>
+                </div>
+            </div>
+        </div>
+    </isif>
+    <isinclude url="${URLUtils.url('Flash-Show')}" />
+    <div class="st-customer-service container customer-service">
+        <div class="row justify-content-center">
+            <!--- Customer Service Content --->
+            <div class="st-customer-service__content col-sm-12 col-md-8">
+                <h2 class="st-customer-service__heading mb-5">${Resource.msg('header.privacyrequest.secondary', 'service', null)}</h2>
+                <iscontentasset aid="privacy-request-form-heading-content" />
+                <div class="small my-4">${Resource.msg('label.required.field.indicator', 'service', null)}</div>
+                <isinclude template="service/components/privacyRequestForm" />
+            </div>
+        </div>
+    </div>
+</isdecorate>

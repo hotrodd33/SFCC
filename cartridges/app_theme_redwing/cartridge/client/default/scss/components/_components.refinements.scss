@@ -1,0 +1,177 @@
+/* ============================================================================
+    Red Wing Theme Refinements
+    ============================================================================ */
+
+    $ns: c-refinements;
+
+    .#{$ns} {
+
+        &__reset-button {
+            font-size: 14px;
+
+            @include media-breakpoint-up(xl) {
+                font-size: 16px;
+            }
+        }
+
+        &__link {
+            &.category {
+                color: $secondary-brand-color;
+                letter-spacing: 1px;
+
+                + .#{$ns}__attribute--category {
+                    margin-top: 0;
+                }
+            }
+        }
+
+        &__filter-header {
+            color: $secondary-brand-color;
+            line-height: 24px;
+
+            &__close {
+                align-items: center;
+                color: $secondary-brand-color;
+                font-family: $font-family-primary;
+                height: auto;
+                width: auto;
+
+                span {
+                    letter-spacing: normal;
+                    margin-right: 5px;
+                }
+            }
+        }
+
+
+        &__attributes-header {
+            font-family: $font-family-secondary;
+            font-size: 22px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        &__attribute {
+
+            &__value__link {
+                font-family: $font-family-primary;
+                letter-spacing: normal;
+            }
+
+            &__header.card-header {
+                border-bottom-color: transparent;
+                border-top: 2px solid $alto;
+                color: $secondary-brand-color;
+                display: block;
+                font-family: $font-family-primary-bold;
+                font-size: 16px;
+                letter-spacing: normal;
+                padding-top: 11px;
+                padding-bottom: 11px;
+                text-align: left;
+                text-transform: uppercase;
+
+                &::after {
+                    @include background-svg($svg-plus);
+                    background-repeat: no-repeat;
+                    height: 12px;
+                    position: absolute;
+                        right: 7px;
+                    text-align: right;
+                    top: 17px;
+                    width: 12px;
+                }
+            }
+
+            &.active .#{$ns}__attribute__header.card-header::after {
+                @include background-svg($svg-minus);
+                transform: none;
+            }
+
+            &--category,
+            &--subcategory {
+                color: $secondary-brand-color;
+                font-family: $font-family-secondary;
+                font-size: 26px;
+                letter-spacing: 1px;
+                margin-bottom: 10px;
+                text-transform: uppercase;
+
+                .#{$ns} {
+
+                    &__attribute__values {
+                        margin-top: 5px;
+
+                        @include media-breakpoint-up(lg) {
+                            margin-top: 0;
+                        }
+                    }
+
+                    &__attribute__value {
+                        margin-top: 10px;
+                    }
+                }
+
+                & & {
+                    font-family: $font-family-primary;
+                    font-size: 16px;
+                    letter-spacing: 1.5px;
+                }
+            }
+
+            &--category {
+                margin-top: 20px;
+            }
+
+            &--subcategory .#{$ns}__link.category .selected {
+                font-family: $font-family-primary-bold;
+            }
+
+            &__options.card-body {
+                font-size: 14px;
+                padding-left: 0;
+                padding-top: 0;
+            }
+
+            &--size {
+                .#{$ns} {
+
+                    &__link {
+                        color: $secondary-brand-color;
+                    }
+
+                    &__attribute__value {
+                        border: 1px solid $boulder;
+
+                        &--selected {
+                            border-color: $primary-brand-color;
+                            box-shadow: inset 0 0 0 2px $primary-brand-color;
+                            background-color: $alabaster;
+                        }
+
+                        &--disabled {
+                            background-color: $alabaster;
+
+                            .#{$ns}__link {
+                                color: $boulder;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &--color .#{$ns}__attribute__value--selected {
+                .#{$ns}__color-swatch {
+                    outline: 2px solid $primary-brand-color;
+                    outline-offset: 2px;
+                }
+            }
+        }
+    }
+
+    // This was added to override the font size on the Accessories and Socks PLP's to prevent size refinement grid overlap.  Isaac Corey will forever be shamed for not adding a comment explaining why he did this.
+    [data-querystring="cgid=socks"] .c-refinements__link__text, [data-querystring="cgid=accessories&grid=true"] .c-refinements__link__text {
+        font-size: 11px;
+    }
+
+

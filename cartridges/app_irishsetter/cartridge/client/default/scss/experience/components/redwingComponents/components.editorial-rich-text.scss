@@ -1,0 +1,55 @@
+/* ============================================================================
+Irish Setter Rich Text Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/buttons';
+@import '~rws/experience/components/redwingComponents/components.editorial-rich-text';
+
+$ns: c-rich-text;
+
+.#{$ns} {
+
+    &__heading {
+        text-transform: none;
+    }
+
+    &__body {
+        margin-top: 30px;
+    }
+
+    &__links {
+        margin-top: 20px;
+    }
+
+    &__content-inner-bottom {
+        margin-top: 24px;
+    }
+
+}
+
+/* Modifiers
+  ============================================================================ */
+.#{$ns} {
+    // Link Style
+    &--link .#{$ns}__cta {
+        border-bottom: 3px solid $primary-brand-color;
+        font-family: $font-family-primary-bold;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            border-bottom: 3px solid $black;
+        }
+    }
+    // Heading Size
+    &--heading-small .#{$ns}__heading,
+    &--heading-small .#{$ns}__subheading {
+        font-size: 24px;
+    }
+    // Button Style
+    &--button .#{$ns}__cta {
+      @include btn-primary;
+    }
+}

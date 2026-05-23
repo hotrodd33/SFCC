@@ -1,0 +1,69 @@
+<isset name="hasVideo" value="${false}" scope="page"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="c-product-images">
+    <div id="pdpCarousel-${product.id.toLowerCase().replace(/ /g,'')}" class="c-product-images__carousel" data-interval="0">
+        <div class="c-product-images__carousel-wrapper">
+            <isset name="slickData" value="${pdict.slickData}" scope="page"/>
+            <div class="js-pdp-carousel js-carousel s-slick s-slick--pdp-carousel" data-slick="${JSON.stringify(slickData).replace(/\[product\.id\]/g, product.id)}">
+                <isloop items="${product.carouselAssets['large']}" var="item" status="loopStatus">
+                    <isif condition="${item.type === 'video' && !isQuickView}" />
+                        <div class="c-image-carousel__slider-item carousel-item carousel-item--video js-carousel-video">
+                            <div class="carousel-item__wrapper">
+                                <video data-id="video-${item.id}" id="video-${item.id}" class="js-video-file w-100" controls muted loop>
+                                    <source src="https://embed.widencdn.net/stream/sd/redwing/${item.id}/${product.style}.mp4?u=no8lga" type="video/mp4">
+                                </video>
+                                <isset name="hasVideo" value="${true}" scope="page"/>
+                            </div>
+                        </div>
+                    <iselseif condition="${item.type === 'image'}" />
+                        <div class="c-image-carousel__slider-item js-carousel-item ${!loopStatus.first ? 'd-none' : ''}" data-carousel-index="${loopStatus.index}">
+                            <img ${loopStatus.first ? 'src' : 'data-lazy'}="${item.url}" alt="${Resource.msgf('label.imageCarousel.image.alt','product', null, product.productName)} ${loopStatus.count}" itemprop="image">
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+            <isif condition="${hasVideo}">
+                <isinclude template="product/components/videoTranscriptButton" />
+            </isif>
+            <isif condition="${!empty(product.countryOfOrigin) && !isB2B && !isDTI}">
+                <div class="c-image-carousel__badge-lower">
+                    <issvg classname="c-icon-flag" name="svg-flag-us" />
+                    ${product.countryOfOrigin}
+                </div>
+            </isif>
+            <button class="c-image-carousel__zoom-open c-button--link js-zoom-button" data-toggle="modal" data-target="${'#pdpCarousel-img-modal-' + product.id.replace(/ /g, '-')}" type="button">
+                <issvg classname="c-icon-zoom" name="svg-zoom" />
+                <span class="sr-only">${Resource.msg('modal.zoom.product', 'product', null)}</span>
+            </button>
+        </div>
+
+        <isif condition="${(!empty(product.carouselAssets['small_white']) && product.carouselAssets['small_white'].length > 1)}">
+            <isset name="slickDataNav" value="${pdict.slickDataNav}" scope="page"/>
+            <isset name="thumbCount" value="${product.carouselAssets['small_white'].length}" scope="page"/>
+            <div class="slider-nav js-pdp-carousel-thumb c-image-carousel__thumbnails s-slick s-slick--pdp-carousel-thumb d-none<isif condition="${thumbCount > 6}"> js-pdp-carousel-thumb--more-than-six</isif>" data-slick="${JSON.stringify(slickDataNav).replace(/\[product\.id\]/g, product.id)}">
+                <isloop items="${product.carouselAssets['small_white']}" var="item" status="loopStatus">
+                    <isif condition="${(item.type === 'stream' || item.type === 'video') && !isQuickView}">
+                        <div class="c-image-carousel__thumbnails__item c-image-carousel__thumbnails__item--video">
+                            <button type="button" class="js-slide-indicator c-image-carousel__thumbnails__item__button" data-target="${"#"}pdpCarousel-${product.id.toLowerCase().replace(/ /g,'')}" data-slide-to="${loopStatus.index}" aria-label="${Resource.msg('product.carousel.indicator.image', 'product', null)} ${loopStatus.count} of ${thumbCount}">
+                                <img src="${URLUtils.staticURL('/images/video_placeholder.svg')}" class="c-image-carousel__thumbnails__item__img" alt="${Resource.msg('product.carousel.video.alt', 'product', null)}" itemprop="image">
+                                <span class="sr-only">${Resource.msg('label.imageCarousel.thumbnail', 'product', null)}</span>
+                            </button>
+                        </div>
+
+                    <iselseif condition="${item.type === 'image'}" />
+                        <div class="c-image-carousel__thumbnails__item">
+                            <button type="button" class="js-slide-indicator c-image-carousel__thumbnails__item__button<isif condition="${loopStatus.index == 0}"> active</isif>" aria-current="${loopStatus.index == 0 ? 'true' : 'false'}" data-slide-to="${loopStatus.index}" aria-label="${Resource.msg('product.carousel.indicator.image', 'product', null)} ${loopStatus.count} of <isprint value="${thumbCount}" style="INTEGER" />">
+                                <img src="${item.url}" class="c-image-carousel__thumbnails__item__img" alt="${Resource.msgf('label.imageCarousel.thumbnail.alt','product', null, item.alt)}" itemprop="image">
+                            </button>
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+        </isif>
+    </div>
+    <iscomment>Don't load the zoom images and transcript modal on product quickview - we use neither</iscomment>
+    <isif condition="${!isQuickView}">
+        <isinclude template="product/components/imageCarouselZoom" />
+        <isinclude template="product/components/videoTranscriptModal" />
+    </isif>
+</div>

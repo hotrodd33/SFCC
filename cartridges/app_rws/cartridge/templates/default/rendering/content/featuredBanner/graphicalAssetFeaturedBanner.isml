@@ -1,0 +1,78 @@
+<isscript>
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+<isinclude template="rendering/content/featuredBanner/graphicalAssetFeaturedBanner_UI" />
+    <isif condition="${!empty(assetID) && (!empty(graphicalAsset.heading) || !empty(graphicalAsset.body)
+                    || !empty(graphicalAsset.links))}">
+        <!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+        <isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            <div class="container">
+        </isif>
+
+        <div class="c-featured-banner js-featured-banner ${!empty(graphicalAsset.contentXPosition) ? 'c-featured-banner--' + graphicalAsset.contentXPosition : ''} ${!empty(graphicalAsset.contentYPosition) ? 'c-featured-banner--vertical-' + graphicalAsset.contentYPosition : ''} ${assetID} s-graphical-asset row">
+
+        <isif condition="${!empty(graphicalAsset.imageLink)}">
+            <isprint value="${graphicalAsset.imageLink}" encoding="off" />
+        </isif>
+
+        <isif condition="${!empty(graphicalAsset.mobileImage)}">
+             <isset name="responsiveImage" value="${ImageUtils.transformImage(graphicalAsset.mobileImage, ImageUtils.SMALL)}" scope="page" />
+                <img class="d-block d-md-none"
+                    src="${responsiveImage}"
+                    srcset="${responsiveImage}"
+                    alt="${graphicalAsset.imageAlt ? graphicalAsset.imageAlt : ''}"
+                    title="${graphicalAsset.heading ? graphicalAsset.heading : ''}" />
+        </isif>
+
+        <isif condition="${!empty(graphicalAsset.videoID)}">
+            <div class="c-featured-banner__video-background js-featured-banner-background d-none d-md-block" data-featured-banner-video-id="${graphicalAsset.videoID}">
+                <!-- The <iframe> (and video player) will replace this <div> tag. -->
+                <div class="c-featured-banner__embedded-video" id="featured-banner-player"></div>
+            </div>
+        </isif>
+
+        <div class="c-featured-banner__cover-wrapper">
+            <div class="c-featured-banner__cover">
+                <div class="c-featured-banner__content-wrapper col-sm-12 col-md-7 col-lg-6">
+                    <div class="c-featured-banner__content">
+                        <div class="c-featured-banner__content__header-wrapper">
+                            <div class="c-featured-banner__content__header">
+                                <isif condition="${!empty(graphicalAsset.heading)}">
+                                    <h1 class="c-featured-banner__content__heading">
+                                        <isprint value="${graphicalAsset.heading}" encoding="off" />
+                                    </h1>
+                                </isif>
+
+                                <isif condition="${!empty(graphicalAsset.subheading)}">
+                                    <h2 class="c-featured-banner__content__subheading">
+                                        <isprint value="${graphicalAsset.subheading}" encoding="off" />
+                                    </h2>
+                                </isif>
+                            </div>
+                        </div>
+                        <isif condition="${!empty(graphicalAsset.links)}">
+                            <div class="c-featured-banner__content__links s-graphical-asset__links">
+                                <isprint value="${graphicalAsset.links}" encoding="off" />
+                            </div>
+                        </isif>
+                        <isif condition="${!empty(graphicalAsset.videoID)}">
+                            <div class="c-featured-banner__content__video-link">
+                                <a class="video-link js-full-video-link" href="${'#'}" data-featured-banner-video-id="${graphicalAsset.videoID}">${Resource.msg('link.playvideo', 'common', null)}</a>
+                                <a class="video-pause-link js-pause-video-link" href="${'#'}" data-featured-banner-video-id="${graphicalAsset.videoID}">${Resource.msg('link.pausevideo', 'common', null)}</a>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <isif condition="${!empty(graphicalAsset.imageLink)}">
+            </a>
+        </isif>
+
+        <isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            </div>
+        </isif>
+    </isif>
+</div>
+<!-- END_dwmarker -->

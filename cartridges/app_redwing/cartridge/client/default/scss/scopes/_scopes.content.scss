@@ -1,0 +1,24 @@
+/* ============================================================================
+Content Scope
+============================================================================ */
+
+/**
+ * Establishes a scope and styles HTML elements created in Business Manager
+ */
+
+$ns: s-content;
+
+.#{$ns} {
+    h2 {
+        @include pxl-heading(h5);
+    }
+
+    h3 {
+        @include pxl-heading(h6);
+    }
+
+}
+
+/* Modifier classes
+ * ============================================================================ */
+

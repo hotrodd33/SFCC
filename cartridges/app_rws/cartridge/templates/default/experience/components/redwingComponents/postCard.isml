@@ -1,0 +1,153 @@
+<isset name="hx1" value="${pdict.postCardData.headingType}" scope="page" />
+
+<div class="c-postcard${pdict.postCardData.containerClasses}">
+    <isif condition="${!empty(pdict.postCardData.text) || !empty(pdict.postCardData.heading)}">
+        <div class="c-postcard__content">
+             <div class="c-postcard__content-inner">
+                <isif condition="${!empty(pdict.postCardData.eyebrow) || !empty(pdict.postCardData.heading)}">
+                    <div class="c-postcard__content-inner-top">
+                        <isif condition="${!empty(pdict.postCardData.eyebrow)}">
+                            <div class="c-postcard__eyebrow">${pdict.postCardData.eyebrow}</div>
+                        </isif>
+                        <isif condition="${!empty(pdict.postCardData.heading)}">
+                              <${hx1} class="c-postcard__heading">${pdict.postCardData.heading}</${hx1}>
+                        </isif>
+                    </div>
+                </isif>
+                <isif condition="${!empty(pdict.postCardData.text) || (!empty(pdict.postCardData.ctaTextOne) && !empty(pdict.postCardData.ctaTextOne))}">
+                    <div class="c-postcard__content-inner-bottom">
+                        <isif condition="${!empty(pdict.postCardData.text)}">
+                            <div class="c-postcard__body s-postcard">
+                                <isprint value="${pdict.postCardData.text}" encoding="off"/>
+                            </div>
+                        </isif>
+                        <isif condition="${(!empty(pdict.postCardData.ctaTextOne) && !empty(pdict.postCardData.ctaLinkOne)) || (!empty(pdict.postCardData.ctaTextTwo) && !empty(pdict.postCardData.ctaLinkTwo))}">
+                            <div class="c-postcard__links">
+                        </isif>
+                        <isif condition="${!empty(pdict.postCardData.ctaTextOne && !empty(pdict.postCardData.ctaLinkOne))}">
+                            <a class="c-postcard__link ${pdict.postCardData.ctaClasses}" href="<isprint value="${pdict.postCardData.ctaLinkOne}" encoding="off" />">
+                                ${pdict.postCardData.ctaTextOne}
+                            </a>
+                        </isif>
+                        <isif condition="${!empty(pdict.postCardData.ctaTextTwo && !empty(pdict.postCardData.ctaLinkTwo))}">
+                            <a class="c-postcard__link ${pdict.postCardData.ctaClasses}" href="<isprint value="${pdict.postCardData.ctaLinkTwo}" encoding="off" />">
+                                ${pdict.postCardData.ctaTextTwo}
+                            </a>
+                        </isif>
+                        <isif condition="${(!empty(pdict.postCardData.ctaTextOne) && !empty(pdict.postCardData.ctaLinkOne)) || (!empty(pdict.postCardData.ctaTextTwo) && !empty(pdict.postCardData.ctaLinkTwo))}">
+                            </div>
+                        </isif>
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </isif>
+    <isif condition="${!empty(pdict.postCardData.mobileImageOne) && !empty(pdict.postCardData.imageOne)}">
+        <div class="c-postcard__image">
+            <picture>
+                <source srcset="<isprint value="${pdict.postCardData.imageOne}" encoding="off"/> 1x,
+                    <isprint value="${pdict.postCardData.retinaDesktopImageOne}" encoding="off"/> 2x"
+                    media="(min-width: 768px)"
+                />
+
+                <source srcset="<isprint value="${pdict.postCardData.mobileImageOne}" encoding="off"/> 1x,
+                    <isprint value="${pdict.postCardData.retinaMobileImageOne}" encoding="off"/> 2x"
+                />
+
+                <img src="<isprint value="${pdict.postCardData.imageOne}">"
+                    loading="lazy"
+                    alt="${pdict.postCardData.imageOneAlt ? pdict.postCardData.imageOneAlt : ''}"
+                    class="js-image-transition c-image-transition"
+                />
+            </picture>
+            <isif condition="${!empty(pdict.postCardData.imageOneCaption)}">
+                <div class="position-relative">
+                   <div class="c-postcard__caption">
+                        ${pdict.postCardData.imageOneCaption}
+                    </div>
+                </div>
+            </isif>
+        </div>
+    <iselseif condition="${empty(pdict.postCardData.mobileImageOne) && !empty(pdict.postCardData.imageOne)}"/>
+        <div class="c-postcard__image">
+            <img srcset="<isprint value="${pdict.postCardData.retinaDesktopImageOne}" encoding="off"/> 2x"
+            src="<isprint value="${pdict.postCardData.imageOne}" encoding="off"/>"
+            loading="lazy"
+            alt="${pdict.postCardData.imageOneAlt ? pdict.postCardData.imageOneAlt : ''}"
+            class="js-image-transition c-image-transition"
+        />
+            <isif condition="${!empty(pdict.postCardData.imageOneCaption)}">
+                <div class="position-relative">
+                  <div class="c-postcard__caption">
+                        ${pdict.postCardData.imageOneCaption}
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </isif>
+    <isif condition="${!empty(pdict.postCardData.video)}">
+        <div class="c-postcard__video">
+            <div class="c-postcard__video__inner">
+                <video class="js-video" style="position:relative;width:100%;" autoplay muted loop playsinline<isif condition="${!empty(pdict.postCardData.videoTitle)}"> title="${pdict.postCardData.videoTitle}"</isif>>
+                    <source src="${pdict.postCardData.video}" type="video/mp4">
+                        ${Resource.msg('video.unsupported', 'experience', null)}
+                </video>
+
+                <div class="js-pause c-video-custom-control c-video-custom-control--pause">
+                    <isinclude template="experience/components/redwingComponents/components/videoCustomControls" />
+                </div>
+            </div>
+
+            <isif condition="${!empty(pdict.postCardData.videoCaption)}">
+                <div class="position-relative">
+                    <div class="c-postcard__caption">
+                        ${pdict.postCardData.videoCaption}
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </isif>
+    <isif condition="${!empty(pdict.postCardData.mobileImageTwo) && !empty(pdict.postCardData.imageTwo)}">
+        <div class="c-postcard__image">
+            <picture>
+                <source srcset="<isprint value="${pdict.postCardData.imageTwo}" encoding="off"/> 1x,
+                    <isprint value="${pdict.postCardData.retinaDesktopImageTwo}" encoding="off"/> 2x"
+                    media="(min-width: 768px)"
+                />
+
+                <source srcset="<isprint value="${pdict.postCardData.mobileImageTwo}" encoding="off"/> 1x,
+                    <isprint value="${pdict.postCardData.retinaMobileImageTwo}" encoding="off"/> 2x"
+                />
+
+                <img src="<isprint value="${pdict.postCardData.imageTwo}">"
+                    alt="${pdict.postCardData.imageTwoAlt ? pdict.postCardData.imageTwoAlt : ''}"
+                    loading="lazy"
+                    class="js-image-transition c-image-transition"
+                />
+            </picture>
+            <isif condition="${!empty(pdict.postCardData.imageTwoCaption)}">
+                <div class="position-relative">
+                    <div class="c-postcard__caption">
+                        ${pdict.postCardData.imageTwoCaption}
+                   </div>
+                </div>
+            </isif>
+        </div>
+    <iselseif condition="${empty(pdict.postCardData.mobileImageTwo) && !empty(pdict.postCardData.imageTwo)}"/>
+        <div class="c-postcard__image">
+            <img srcset="<isprint value="${pdict.postCardData.retinaDesktopImageTwo}" encoding="off"/> 2x"
+            src="<isprint value="${pdict.postCardData.imageTwo}" encoding="off"/>"
+            alt="${pdict.postCardData.imageTwoAlt ? pdict.postCardData.imageTwoAlt : ''}"
+            loading="lazy"
+            class="js-image-transition c-image-transition"
+        />
+            <isif condition="${!empty(pdict.postCardData.imageTwoCaption)}">
+                <div class="position-relative">
+                    <div class="c-postcard__caption">
+                        ${pdict.postCardData.imageTwoCaption}
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </isif>
+</div>

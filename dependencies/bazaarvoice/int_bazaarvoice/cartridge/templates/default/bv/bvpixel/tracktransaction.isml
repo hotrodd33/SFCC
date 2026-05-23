@@ -1,0 +1,60 @@
+<!--- TEMPLATENAME: tracktransaction.isml --->
+<isset name="orderNo" value="${pdict.order.orderNumber}" scope="page" />
+<isif condition="${orderNo != null}">
+    <isscript>
+    var BV_Constants = require('int_bazaarvoice/cartridge/scripts/lib/libConstants').getConstants();
+    var BVHelper = require('int_bazaarvoice/cartridge/scripts/lib/libBazaarvoice').getBazaarVoiceHelper();
+    var OrderMgr = require('dw/order/OrderMgr');
+    var order = OrderMgr.getOrder(orderNo);
+    var pixelEnabled = dw.system.Site.getCurrent().getCustomPreferenceValue("bvEnableBVPixel_C2013");
+    var bvdata = BVHelper.getDisplayData();
+    </isscript>
+
+    <isif condition="${pixelEnabled}">
+
+        <script type="text/javascript">
+        window.bvCallback = function (BV) {
+            BV.pixel.trackTransaction({
+                "orderId"    :    "${order.orderNo}",
+                "tax"        :    "${order.totalTax.value}",
+                "shipping"    :    "${order.adjustedShippingTotalNetPrice.value}",
+                "total"        :    "${order.adjustedMerchandizeTotalNetPrice.value}",
+                "city"        :    "${order.billingAddress.city}",
+                "state"        :    "${order.billingAddress.stateCode}",
+                "country"    :    "${order.billingAddress.countryCode}",
+                "currency"    :    "${order.currencyCode}",
+                "items"        :    [
+                <isscript>var plicounter = 0;</isscript>
+                <isloop items="${order.allProductLineItems}" var="item" status="itemstat">
+                    <isif condition="${item.product != null}">
+                        <isif condition="${plicounter > 0}">,</isif>
+                        {
+                            "sku"        :    "${BVHelper.replaceIllegalCharacters((item.product.variant && !BV_Constants.UseVariantID) ? item.product.variationModel.master.ID : item.product.ID)}",
+                            "name"        :    "${item.product.name}",
+                            "price"        :    "${item.basePrice.value}",
+                            <isif condition="${!empty(BVHelper.getImageURL(item.product, BV_Constants.PURCHASE))}">
+                            "imageURL"    :    "${BVHelper.getImageURL(item.product, BV_Constants.PURCHASE)}",
+                            </isif>
+                            "quantity"    :    "${item.quantity.value.toFixed()}"
+                        }
+                        <isscript>plicounter++;</isscript>
+                    </isif>
+                </isloop>
+                ],
+                <isif condition="${!empty(order.customerNo)}">
+                    "userId"    :    "${order.customerNo}",
+                </isif>
+                "email"            :    "${order.customerEmail}",
+                "nickname"        :    "${order.customerName}",
+                "partnerSource"    :    "${BV_Constants.XML_GENERATOR}",
+                "locale"        :    "${bvdata.locale}",
+                "deploymentZone" :    "${bvdata.zone.toLowerCase().replace(' ', '_', 'g')}"
+            });
+        };
+        </script>
+    <iselse/>
+        <!-- BV Pixel not enabled -->
+    </isif>
+<iselse/>
+    <!-- Order not found, skipping BV PIxel -->
+</isif>

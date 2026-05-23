@@ -1,0 +1,55 @@
+@mixin faux-checkbox {
+    padding-left: 20px;
+    position: relative;
+
+    &:before {
+        border: 1px solid $black;
+        content: '';
+        height: 13px;
+        position: absolute;
+            top: 4px;
+            left: 4px;
+        width: 13px;
+    }
+}
+
+@mixin faux-checkbox-checked {
+    &:after {
+        background-color: $black;
+        content: '';
+        height: 7px;
+        position: absolute;
+            top: 7px;
+            left: 7px;
+        width: 7px;
+    }
+}
+
+@mixin faux-radio {
+    padding-left: 20px;
+    position: relative;
+
+    &:before {
+        border: 1px solid $black;
+        border-radius: 50%;
+        content: '';
+        height: 13px;
+        position: absolute;
+            top: 4px;
+            left: 4px;
+        width: 13px;
+    }
+}
+
+@mixin faux-radio-checked {
+    &:after {
+        background-color: $black;
+        border-radius: 50%;
+        content: '';
+        height: 7px;
+        position: absolute;
+            top: 7px;
+            left: 7px;
+        width: 7px;
+    }
+}

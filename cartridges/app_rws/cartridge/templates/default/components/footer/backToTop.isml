@@ -1,0 +1,8 @@
+<button class="c-back-to-top js-back-to-top back-to-top d-none" title="${Resource.msg('button.back_to_top','common',null)}" aria-label="${Resource.msg('button.back_to_top','common',null)}">
+    <isif condition="${isRedWing}">
+        <issvg classname="c-icon-backtotop" name="svg-arrow-dark-up" />
+    <iselse/>
+        <issvg classname="c-icon-backtotop" name="svg-arrow-down" />
+    </isif>
+    <span class="sr-only">${Resource.msg('button.back_to_top','common',null)}</span>
+</button>

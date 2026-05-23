@@ -1,0 +1,33 @@
+<isset name="miniCart" value="${false}" scope="page" />
+<div class="c-order-status__product-summary order-product-summary">
+    <div class="card-body">
+        <div class="product-summary-block">
+            <div class="shipment-block">
+                <form class="order-return-form" action="${URLUtils.url('Order-Return')}" method="post">
+                    <input type="hidden" name="orderNumber" value="${pdict.order.orderNumber}" />
+                    <isloop items="${pdict.order.items.items}" var="lineItem">
+                        <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                            <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                                <div class="card-body">
+                                    <isinclude template="checkout/productCard/bonusProductCard" />
+                                </div>
+                            </div>
+                        <iselse/>
+                            <isinclude template="order/orderProductCard" />
+                        </isif>
+                    </isloop>
+                    <isloop items="${pdict.order.items.items}" var="lineItem">
+                        <isif condition="${!empty(lineItem.quantities)}">
+                            <isif condition="${lineItem.quantities.allowReturn}">
+                                <div class="start-submit-return col-xl-5">
+                                    <button class="c-button btn btn-primary btn-block start-return order-return-submit" type="submit" name="submit" value="start-return" data-submit-text="${Resource.msg('form.label.submit', 'returns', null)}" data-start-text="${Resource.msg('form.label.start', 'returns', null)}">${Resource.msg('form.label.start', 'returns', null)}</button>
+                                </div>
+                                <isbreak/>
+                            </isif>
+                        </isif>
+                    </isloop>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

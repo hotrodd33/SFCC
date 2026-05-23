@@ -1,0 +1,174 @@
+ /* ============================================================================
+    Red Wing Theme Global Navigation
+    ============================================================================ */
+
+    $ns: c-navigation-global;
+
+    .#{$ns} {
+        &__item {
+            @include media-breakpoint-down(md) {
+                border-top: 2px solid $quaternary-brand-color;
+
+                &:last-child {
+                    border-bottom: 2px solid $quaternary-brand-color;
+                }
+            }
+
+            &:focus {
+                outline: 2px solid $primary-brand-color;
+
+                @include media-breakpoint-up(lg) {
+                    outline: unset;
+                }
+            }
+
+            @include media-breakpoint-up(lg) {
+
+                &:hover {
+                    .#{$ns}__link {
+                        color: $primary-brand-color;
+
+                        &::after {
+                            border-color: $primary-brand-color;
+                        }
+                    }
+                }
+                & + & {
+                    margin-left: 37px;
+                }
+            }
+        }
+
+        &__tab-link {
+            color: $tertiary-brand-color;
+            font-size: 18px;
+            line-height: 1.3;
+
+            &:hover {
+                color: $tertiary-brand-color;
+            }
+        }
+
+        &__level-3 {
+            @include media-breakpoint-up(lg) {
+                display: flex;
+                    justify-content: space-between;
+                margin-top: 10px;
+
+                &.collapse {
+                    display: block;
+                }
+            }
+        }
+
+        &__link {
+            color: $secondary-brand-color;
+            font-family: $font-family-primary-bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                position: relative;
+                    top: 7px;
+
+                &::after {
+                    border-bottom: 2px solid transparent;
+                }
+            }
+
+            &::after {
+                border-width: 2px;
+            }
+
+            &--level-2 {
+                color: $secondary-brand-color;
+                display: flex;
+                    justify-content: space-between;
+                font-family: $font-family-primary-bold;
+                letter-spacing: 1.5px;
+                padding-right: 0;
+                padding-left: 0;
+                position: relative;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    display: block;
+                    font-size: 16px;
+                    letter-spacing: 2px;
+                }
+
+                &-single {
+                    border-top: 2px solid $quaternary-brand-color;
+                    color: $secondary-brand-color;
+                    display: block;
+                    font-family: $font-family-primary-bold;
+                    letter-spacing: 1.5px;
+                    padding: 25px 15px;
+                    text-transform: uppercase;
+
+                    @include media-breakpoint-up(lg) {
+                        border-top: none;
+                        padding: 5px 0;
+                    }
+
+                }
+
+                &--no-border {
+                    margin-bottom: 28px;
+                    padding-bottom: 0;
+
+                    &::after {
+                        border-bottom: none;
+                    }
+                }
+            }
+
+            &--level-3 {
+                color: $secondary-brand-color;
+                display: block;
+                font-family: $font-family-primary;
+                letter-spacing: 1.5px;
+                padding-top: 5px;
+                padding-bottom: 5px;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: 14px;
+                    text-transform: none;
+                }
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+
+            &--shop-all {
+                color: $secondary-brand-color;
+                display: block;
+                font-family: $font-family-primary-bold;
+                font-size: 14px;
+                letter-spacing: 1.5px;
+                margin-top: 0;
+                padding-top: 5px;
+                padding-bottom: 5px;
+                text-transform: uppercase;
+
+                &:hover {
+                    color: $secondary-brand-color;
+                    text-decoration: underline;
+                }
+
+                @include media-breakpoint-up(lg) {
+                    background-color: $primary-brand-color;
+                    color: $white;
+                    padding: 10px 10px 8px;
+                    text-align: center;
+
+                    &:hover {
+                        color: $white;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }

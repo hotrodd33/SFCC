@@ -1,0 +1,27 @@
+/* ============================================================================
+    Red Wing PDP Leather Types
+============================================================================ */
+
+$ns: c-pdp-leather-type;
+
+.#{$ns} {
+    border-top: 1px solid $border-color;
+    display: flex;
+    padding-top: 20px;
+
+    &__image-wrapper {
+        flex-shrink: 0;
+        margin-right: 20px;
+    }
+
+    &__heading {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1rem;
+        margin-bottom: 5px;
+    }
+
+    &__description {
+        color: $grey5;
+        line-height: 1.2;
+    }
+}

@@ -1,0 +1,14 @@
+<isif condition="${empty(request.httpCookies['hideHeaderBanner']) || request.httpCookies['hideHeaderBanner'].value === 'false'}">
+    <div class="c-header-banner header-banner slide-up js-top-bar" role="region" aria-label="${Resource.msg('header.promo.aria.label','common',null)}">
+        <div class="container">
+            <div class="d-flex justify-content-center position-relative">
+                <div class="content">
+                    <isslot id="header-banner-m" description="Slot above the site header" context="global" />
+                </div>
+                <button type="button" class="c-header-banner__close close" aria-label="${Resource.msg('label.header.banner.close', 'common', null)}">
+                    <isinclude template="components/header/headerBannerClose"/>
+                </button>
+            </div>
+        </div>
+    </div>
+</isif>

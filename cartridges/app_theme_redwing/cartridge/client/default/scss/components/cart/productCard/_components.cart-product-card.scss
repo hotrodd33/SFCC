@@ -1,0 +1,132 @@
+/* ============================================================================
+    Red Wing Theme Cart Product Card
+    ============================================================================ */
+
+    $ns: c-card-product-info;
+
+    .#{$ns} {
+
+        &__fulfillment-method {
+            font-family: $font-family-secondary;
+            font-size: 24px;
+        }
+
+        &__store-name{
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        &__line-item-attributes,
+        &__line-item-availability {
+            font-size: 16px;
+            line-height: 1.63;
+        }
+
+        &__product-edit__edit,
+        &__price-info,
+        &__quantity-label {
+            &:hover {
+                text-decoration: none;
+            }
+        }
+
+        &__price-info,
+        &__total-price-amount {
+            line-height: 1;
+
+            @include media-breakpoint-up(md) {
+                line-height: normal;
+            }
+        }
+
+        &__remove-btn {
+            background-color: transparent;
+            border: none;
+            color: $primary-brand-color;
+            font-family: $font-family-primary;
+            font-size: 16px;
+            text-decoration: underline;
+            text-transform: none;
+
+            &:hover {
+                background-color: transparent;
+                border: none;
+                color: $secondary-brand-color;
+                text-decoration: none;
+            }
+        }
+
+        &__price,
+        &__total-price-amount,
+        &__strike-through {
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            letter-spacing: 1.5px;
+
+            @include media-breakpoint-up(md) {
+                font-size: 20px;
+            }
+        }
+
+        &__strike-through {
+            color: $boulder !important;
+        }
+
+        & &__price {
+            &__strike-through {
+                color: $boulder;
+                display: block;
+                letter-spacing: 0.8px;
+                line-height: 1.5;
+                text-decoration: line-through;
+            }
+
+            &__strike-through + &__sales {
+                color: $secondary-brand-color;
+                display: block;
+                letter-spacing: 0.8px;
+                line-height: 1.5;
+            }
+        }
+
+        &__strike-through.non-adjusted-price + &__total-price-amount {
+            color: $grey7;
+        }
+
+        &__strike-through + &__total-price-amount {
+            color: $primary-brand-color-alt;
+        }
+
+        &__quantity {
+            @include background-svg($svg-arrow-down);
+            background-position: 85% 40%;
+            background-size: auto 60%;
+            border: 1px solid $boulder;
+            border-radius: 0;
+        }
+
+        &__line-item-promo {
+            font-size: 16px;
+        }
+    }
+
+/* Modifiers
+  ============================================================================ */
+
+// Alternate Layout for B2B
+.#{$ns}--grid {
+    .#{$ns} {
+        &__item-image {
+            width: 100px;
+        }
+        &__item-pricing {
+            display: flex;
+                flex-basis: 100%;
+                flex-grow: 2;
+
+            @include media-breakpoint-up(md) {
+                flex-basis: auto;
+            }
+        }
+    }
+}

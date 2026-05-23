@@ -1,0 +1,56 @@
+{
+    "name": "Image Block",
+    "description": "Renders an image with optional mobile image and caption ",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "imageBlockSettings",
+            "name": "Settings",
+            "description": "Settings for the image block container and universal settings",
+            "attribute_definitions": [
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "content",
+            "name": "Content",
+            "attribute_definitions": [
+                {
+                    "id": "desktopImageURL",
+                    "name": "Desktop Image URL",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "mobileImageURL",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

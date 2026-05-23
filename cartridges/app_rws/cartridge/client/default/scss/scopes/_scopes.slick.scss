@@ -1,0 +1,329 @@
+/* ============================================================================
+Slick Scope
+============================================================================ */
+
+/**
+ * Establishes a scope and styles HTML elements created by the Slick Carousel
+ */
+
+$ns: s-slick;
+
+.#{$ns} {
+    position: relative;
+
+    .content-image-carousel:not(.slick-initialized) > div:not(:first-child) {
+        display: none;
+    }
+
+    .c-content--alternate & {
+        text-align: center;
+    }
+
+    .slick-track,
+    .slick-list {
+        transform: translate3d(0, 0, 0);
+    }
+
+    .slick-track {
+        display: flex;
+            align-items: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .slick-slide {
+        float: left;
+        height: 100%;
+        min-height: 1px;
+    }
+
+    .slick-list {
+        display: block;
+        margin: 0;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .slick-prev, .slick-next {
+        background: transparent;
+        border: none;
+        color: transparent;
+        display: block;
+        font-size: 0;
+        line-height: 0;
+        padding: 0;
+        position: absolute;
+            top: 50%;
+        transform: translate(0, -50%);
+        z-index: 1;
+
+        &::before {
+            display: block;
+            height: 40px;
+            width: 40px;
+        }
+
+        .c-content--alternate & {
+            visibility: hidden;
+
+            @include media-breakpoint-up(lg) {
+                visibility: visible;
+            }
+        }
+    }
+
+    .slick-prev {
+        left: 0;
+
+        @include media-breakpoint-up(md) {
+            left: -10px;
+        }
+
+        &::before {
+            background-image: url('../images/left-black.svg');
+            background-repeat: no-repeat;
+            content: '';
+        }
+
+    }
+
+    .slick-next {
+        right: 0;
+
+        @include media-breakpoint-up(md) {
+            right: -10px;
+        }
+
+        &::before{
+            background-image: url('../images/right-black.svg');
+            background-repeat: no-repeat;
+            content: '';
+        }
+    }
+
+    .slick-dots {
+        display: flex;
+        list-style: none;
+        padding-left: 0;
+        position: absolute;
+            bottom: 34px;
+            left: 50%;
+        transform: translate(-50%,0);
+
+        li {
+            margin-right: 10px;
+
+            + li {
+                margin-top: 0;
+            }
+
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+
+        .slick-active {
+            button {
+                background-color: $white;
+            }
+        }
+
+        button {
+            color: transparent;
+            background-color: $boulder;
+            border: none;
+            font-size: 0;
+            padding: 0;
+            height: 9px;
+            width: 41px;
+        }
+    }
+        /**
+    Improved .sr-only class by ffoodd: https://gist.github.com/ffoodd/000b59f431e3e64e4ce1a24d5bb36034
+    */
+    .slick-sr-only {
+        border: 0 !important;
+        clip: rect(1px, 1px, 1px, 1px) !important;
+        -webkit-clip-path: inset(50%) !important;
+        clip-path: inset(50%) !important;
+        height: 1px !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+        position: absolute !important;
+        width: 1px !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* ============================================================================
+Modifiers
+============================================================================ */
+
+.#{$ns} {
+    &--pdp-carousel,
+    &--zoom {
+        .slick-slide {
+            img {
+                color: transparent;
+                visibility: hidden;
+            }
+
+            &.slick-active img {
+                visibility: visible;
+            }
+        }
+        .slick-prev,
+        .slick-next {
+            background-color: $alto;
+            border-radius: 50%;
+            height: unset;
+            opacity: .8;
+            z-index: 99;
+
+            &::before {
+                background-position: center;
+                background-size: 20px;
+            }
+
+            &:hover,
+            &:focus {
+                border: none;
+                opacity: 1;
+
+                .icon-prev,
+                .icon-next {
+                    opacity: 1;
+                }
+            }
+        }
+        .slick-prev {
+            left: 10px;
+
+            @include media-breakpoint-up(xl) {
+                left: 15px;
+            }
+
+            &::before {
+                background-image: url('../images/carousel-arrow-lg-left.svg');
+                content: '';
+            }
+
+        }
+        .slick-next {
+            right: 10px;
+
+            @include media-breakpoint-up(xl) {
+                right: 15px;
+            }
+
+            &::before{
+                background-image: url('../images/carousel-arrow-lg-right.svg');
+                content: '';
+            }
+        }
+    }
+    &--zoom {
+      .slick-slide {
+          text-align: center;
+      }
+    }
+    &--pdp-carousel-thumb {
+
+        .slick-slide {
+            min-width: 50px;
+            margin-right: 5px;
+            margin-left: 5px;
+            width: 50px;
+
+
+            @include media-breakpoint-up(xxl) {
+                min-width: 80px;
+                width: 80px;
+            }
+        }
+
+        .slick-current img {
+            opacity: 1;
+        }
+        .slick-arrow.slick-disabled {
+            display: none !important;
+        }
+        .slick-next,
+        .slick-prev {
+            flex-direction: column;
+            height: 30px;
+            width: 30px;
+
+            &::before {
+                @include background-svg($svg-arrow-down);
+                background-position: 50%;
+                background-size: 120%;
+                height: 30px;
+                width: 30px;
+            }
+        }
+        .slick-next {
+            right: 0;
+
+            &::before {
+                transform: rotate(-90deg);
+            }
+        }
+        .slick-prev {
+            left: 0;
+
+            &::before {
+                transform: rotate(90deg);
+            }
+        }
+    }
+    &--pdp-tabs {
+        .slick-track {
+            align-items: flex-start;
+        }
+        .slick-prev,
+        .slick-next {
+            border: 2px solid transparent;
+
+            &:hover,
+            &:focus {
+                outline: 2px solid $black;
+            }
+        }
+    }
+    // Carousel with 2.5 images showing on large desktop and runs offscreen to the right
+    &--offscreen {
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+
+        @include media-breakpoint-up(xxl) {
+            padding-left: calc((100% - 1580px) / 2 + 40px);
+        }
+
+        img {
+            width: calc(100% / 2);
+
+            @include media-breakpoint-up(sm) {
+                width: auto;
+            }
+        }
+
+        .s-slick .slick-track {
+            display: block;
+        }
+
+        .slick-slide {
+            height: 100%;
+
+            @include media-breakpoint-up(sm) {
+                margin-right: 15px;
+            }
+        }
+
+        .slick-arrow.slick-disabled {
+            display: none !important; // To override inline display flex
+        }
+    }
+}

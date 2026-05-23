@@ -1,0 +1,91 @@
+/* ============================================================================
+Red Wing Theme Global Footer
+============================================================================ */
+
+$ns: st-global-footer;
+
+.#{$ns} {
+    background-color: $secondary-brand-color;
+
+    &__section {
+
+        &::before{
+            background-color: $mine-shaft;
+        }
+    }
+
+    &__helper-links {
+        color: $tertiary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        padding-bottom: 44px;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    &__nav {
+        position: relative;
+
+        &>div:last-of-type::after {
+            background-color: $mine-shaft;
+        }
+    }
+
+    &__logo {
+        margin-top: 60px;
+        text-align: center;
+
+        &__copyright {
+            color: $tertiary-brand-color;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+    }
+
+    &__bottom-right {
+        margin-top: 50px;
+        text-align: center;
+
+        @include media-breakpoint-up(xl) {
+            align-self: flex-end;
+            text-align: right;
+        }
+
+        &__country-selector {
+            margin-bottom: 15px;
+
+            label {
+                color: $white;
+                display: block;
+                font-family: $font-family-primary-bold;
+                font-size: 12px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            select {
+                background-color: $secondary-brand-color;
+                @include background-svg($svg-caret-white);
+                background-size: 14px 8px;;
+                border: 1px solid $ironside-gray;
+                color: $white;
+                font-size: 14px;
+                padding-top: 9px;
+                width: auto;
+
+                &:focus-visible,
+                &:focus {
+                    background-color: $secondary-brand-color;
+                    border-color: $white;
+                    color: $white;
+                }
+
+                option {
+                    text-transform: capitalize;
+                }
+            }
+        }
+    }
+}
+

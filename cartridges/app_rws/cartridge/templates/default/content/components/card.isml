@@ -1,0 +1,20 @@
+<isscript>
+    var imageUrl = card.image.getAbsImageURL({
+        width: 565, height: 300, crop: true});
+    if (empty(imageUrl)) {
+        imageUrl = URLUtils.imageURL('/images/noimagelarge.png', {scaleWidth: 500, scaleHeight: 300});
+    }
+</isscript>
+<div class="c-card bg-transparent" role="group" aria-label="${Resource.msg('label.item', 'common', null)}">
+    <a class="c-card__link" href="<isprint value="${card.url}" encoding="on">">
+        <img alt="${card.heading}" src="${imageUrl}" title="${card.heading}">
+    </a>
+
+    <div class="c-card__body">
+        <a class="c-card__link" href="<isprint value="${card.url}" encoding="on">">
+            <h3 class="c-card__heading"><isprint value="${card.heading}" encoding="on"></h3>
+        </a>
+        <p><isprint value="${card.description}" encoding="off"></p>
+        <a class="c-card__link" href="<isprint value="${card.url}" encoding="on">"><isprint value="${card.linkText}" encoding="off"></a>
+    </div>
+</div>

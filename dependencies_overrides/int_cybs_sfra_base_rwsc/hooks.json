@@ -1,0 +1,20 @@
+{
+    "hooks": [
+        {
+			"name": "app.payment.processor.payments_credit",
+			"script": "./cartridge/scripts/hooks/payment/processor/payments_credit"
+		},
+        {
+            "name": "app.fraud.detection",
+            "script": "./cartridge/scripts/hooks/fraudDetection"
+        },
+        {
+			"name": "app.payment.processor.klarna_credit",
+			"script": "./cartridge/scripts/hooks/payment/processor/klarna_credit"
+		},
+        {
+            "name": "app.payment.form.processor.klarna_credit",
+            "script": "./cartridge/scripts/hooks/payment/processor/klarna_credit_form_processor"
+        }
+    ]
+}

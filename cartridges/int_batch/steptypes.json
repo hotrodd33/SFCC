@@ -1,0 +1,1101 @@
+{
+    "step-types": {
+        "pipeline-step": [
+            {
+                "@type-id": "custom.batch.ExportOrders",
+                "pipeline": "BatchJobs-ExportOrders",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to export file"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filename to prepend to generated export"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ExportCustomers",
+                "pipeline": "BatchJobs-ExportCustomers",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to export file"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filename to prepend to generated export"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ExportPromotions",
+                "pipeline": "BatchJobs-ExportPromotions",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to export file"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filename to prepend to generated export"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ExportSourceCodes",
+                "pipeline": "BatchJobs-ExportSourceCodes",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to export file"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filename to prepend to generated export"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            }
+        ],
+        "script-module-step": [
+            {
+                "@type-id": "custom.batch.SendMail",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Email",
+                "function": "sendEmail",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "to",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "To Email"
+                        },
+                        {
+                            "@name": "from",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "From email"
+                        },
+                        {
+                            "@name": "subject",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Subject"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportCatalogs",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importCatalog",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        },
+                        {
+                            "@name": "replaceCustomAttributes",
+                            "@type": "boolean",
+                            "@required": true,
+                            "description": "Replace Custom Attributes"
+                        },
+                        {
+                            "@name": "sortByFileName",
+                            "@type": "boolean",
+                            "@required": true,
+                            "description": "Import by sorted by file name (if false imports by file create date)"
+                        },
+                        {
+                            "@name": "archiveFailedImports",
+                            "@type": "boolean",
+                            "@required": true,
+                            "description": "When a file fails validation archive it"
+                        },
+                        {
+                            "@name": "replaceCustomAttributesExclusions",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "replaceCustomAttributesExclusions"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "VALIDATION_ERROR",
+                            "description": "Used on file validation error when file is skipped"
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for import"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportInventoryLists",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importInventoryLists",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "VALIDATION_ERROR",
+                            "description": "Used on file validation error when file is skipped"
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for import"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportPriceBooks",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importPriceBooks",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "VALIDATION_ERROR",
+                            "description": "Used on file validation error when file is skipped"
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for import"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportCustomObjects",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importCustomObjects",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "VALIDATION_ERROR",
+                            "description": "Used on file validation error when file is skipped"
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for import"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportGiftCertificates",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importGiftCertificates",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "VALIDATION_ERROR",
+                            "description": "Used on file validation error when file is skipped"
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for import"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportContent",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importContent",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "VALIDATION_ERROR",
+                            "description": "Used on file validation error when file is skipped"
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for import"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportKeyValueMappings",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importKeyValueMappings",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "mappingName",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Key value mapping name to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "VALIDATION_ERROR",
+                            "description": "Used on file validation error when file is skipped"
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for import"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.UploadFilesToS3",
+                "module": "int_batch/cartridge/scripts/batch/jobs/UploadFilesToS3",
+                "function": "uploadFiles",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to upload files from"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to upload (i.e. Catalog-)"
+                        },
+                        {
+                            "@name": "remotepath",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Remote path on s3 consider files (default: default path on server for user or baseDir in service config)"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for download"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.DownloadFilesFromS3",
+                "module": "int_batch/cartridge/scripts/batch/jobs/DownloadFilesFromS3",
+                "function": "downloadFiles",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to download files to"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to download (i.e. Catalog-)"
+                        },
+                        {
+                            "@name": "remotepath",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Remote path on s3 consider files (default: default path on server for user or baseDir in service config)"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for download"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.DownloadFilesFromFTP",
+                "module": "int_batch/cartridge/scripts/batch/jobs/DownloadFilesFromFTP",
+                "function": "downloadFiles",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "servicename",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Service name in BM Services to use for (s)FTP transfer"
+                        },
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to download files to"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to download (i.e. Catalog-)"
+                        },
+                        {
+                            "@name": "remotePathProd",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Remote folder on s(FTP) server for Production"
+                        },
+                        {
+                            "@name": "remotePathStg",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Remote folder on s(FTP) server for Staging"
+                        },
+                        {
+                            "@name": "remotePathDev",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Remote folder on s(FTP) server for Development"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for upload"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.UploadFilesToFTP",
+                "module": "int_batch/cartridge/scripts/batch/jobs/UploadFilesToFTP",
+                "function": "uploadFiles",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "servicename",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Service name in BM Services to use for (s)FTP transfer"
+                        },
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to upload files from"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to upload (i.e. Orders-)"
+                        },
+                        {
+                            "@name": "remotepath",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Remote path on s(FTP) server to place files (default: default path on server for user or baseDir in service config). This is appended to credential baseDir"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files can be found for upload"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportTax",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importTax",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportShipping",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importShipping",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportCoupons",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importCoupons",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportSourceCodes",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importSourceCodes",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportPromotions",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importPromotions",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportCustomers",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importCustomers",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.ImportSlots",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Import",
+                "function": "importSlots",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory (within IMPEX/src) to find files"
+                        },
+                        {
+                            "@name": "prefix",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Prefix of filenames to import"
+                        },
+                        {
+                            "@name": "importMode",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Import Mode",
+                            "default-value": "MERGE",
+                            "@trim": true,
+                            "enum-values": {
+                                "value": [
+                                    "MERGE",
+                                    "REPLACE",
+                                    "UPDATE",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batch.CleanupFiles",
+                "module": "int_batch/cartridge/scripts/batch/jobs/Cleanup",
+                "function": "cleanupFiles",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "directory",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Directory to cleanup"
+                        },
+                        {
+                            "@name": "regexp",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Regular express to match files for deletion"
+                        },
+                        {
+                            "@name": "maxAgeDays",
+                            "@type": "long",
+                            "description": "Files younger than this will not be considered for deletion"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILES_FOUND",
+                            "description": "Used when no files are found for deletion"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

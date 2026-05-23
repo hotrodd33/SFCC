@@ -1,0 +1,64 @@
+/*  ============================================================================
+    Red Wing Theme - Search Header
+    ============================================================================ */
+
+    $ns: c-search-header;
+
+    .#{$ns} {
+        &__results-count {
+            font-family: $font-family-secondary;
+            font-size: 36px;
+            margin-bottom: 0;
+
+            &__number {
+                font-family: $font-family-primary-bold;
+            }
+
+            &__category {
+                font-family: $font-family-secondary;
+            }
+        }
+
+        &__results-count-number {
+            color: $secondary-brand-color;
+            font-size: 36px;
+            letter-spacing: 0.7px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 50px;
+            }
+        }
+
+        &__filter__button {
+                color: $secondary-brand-color;
+                border: solid 1px $alto;
+                font-family: $font-family-primary;
+                font-size: 16px;
+                letter-spacing: normal;
+                line-height: 26px;
+                text-transform: initial;
+        }
+
+        &__results-mean {
+            font-family: $font-family-primary;
+            font-size: 16px;
+        }
+    }
+
+    /* Modifiers
+    ============================================================================ */
+
+    // Segmented Search Results Styles
+    .#{$ns} {
+        &--segmented {
+            .#{$ns} {
+                &__results-count-number {
+                    font-size: 30px;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: 50px;
+                    }
+                }
+            }
+        }
+    }

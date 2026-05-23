@@ -1,0 +1,71 @@
+/* ============================================================================
+    Core Compare Bucket
+    ============================================================================ */
+
+$ns: c-compare-bucket;
+
+.#{$ns} {
+    &__wrapper {
+        bottom: 0;
+        display: none;
+        position: fixed;
+        width: 100%;
+        z-index: 150;
+    }
+
+    &__product-slots {
+        height: 206px;
+    }
+}
+
+.compare-bar-wrapper .#{$ns} {
+    .slot {
+        border-radius: 0;
+        display: flex;
+        height: 134px;
+        margin: 0 auto;
+        max-width: 134px;
+        min-width: 104px;
+        position: relative;
+        text-align: center;
+        width: 134px;
+
+        img {
+            float: none;
+            height: 100%;
+            position: static;
+        }
+
+        .close {
+            border-radius: 0;
+            height: 100%;
+            min-width: 34px;
+            opacity: 1;
+            width: 34px;
+
+            .fa-close {
+                display: inline-block;
+                height: 24px;
+                position: relative;
+                    top: 50%;
+                transform: translate(0, -50%);
+                width: 24px;
+
+                &::before {
+                    @include background-svg($svg-close-light);
+                    background-size: contain;
+                    content: '';
+                    display: inline-block;
+                    height: 100%;
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    .min-products-msg {
+        display: flex;
+            align-items: center;
+            justify-content: center;
+    }
+}

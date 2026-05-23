@@ -1,0 +1,100 @@
+/* ============================================================================
+    Irish Setter Cart Product Card
+    ============================================================================ */
+
+$ns: c-card-product-info;
+
+.#{$ns} {
+
+    &__fulfillment-method {
+        font-size: 18px;
+    }
+
+    &__store-name{
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    &__line-item-attributes,
+    &__line-item-availability {
+        color: $black;
+        font-size: 16px;
+        line-height: 1.63;
+    }
+
+    &__product-edit__edit,
+    &__price-info,
+    &__quantity-label {
+        color: $black;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+
+    &__remove-btn {
+        background-color: transparent;
+        border: none;
+        color: $black;
+        font-family: $font-family-primary;
+        font-size: 16px;
+        text-decoration: underline;
+        text-transform: none;
+
+        &:hover {
+            background-color: transparent;
+            border: none;
+            text-decoration: none;
+        }
+    }
+
+    &__price,
+    &__total-price-amount,
+    &__strike-through {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 20px;
+        }
+    }
+
+    &__strike-through {
+        color: $abbey !important;
+    }
+
+    & &__price {
+        &__strike-through {
+            color: $abbey;
+            display: block;
+            line-height: 1.5;
+            text-decoration: line-through;
+        }
+
+        &__strike-through + &__sales {
+            color: $primary-brand-color;
+            display: block;
+            line-height: 1.5;
+        }
+    }
+
+    &__strike-through.non-adjusted-price + &__total-price-amount {
+        color: $grey7;
+    }
+
+    &__strike-through + &__total-price-amount {
+        color: $primary-brand-color;
+    }
+
+    &__quantity {
+        @include background-svg($svg-arrow-down);
+        background-position: 85% 40%;
+        background-size: auto 60%;
+        border: 1px solid $abbey;
+        border-radius: 0;
+    }
+
+    &__line-item-promo {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,72 @@
+<isset name="hx1" value="${pdict.richTextData.headingType}" scope="page" />
+<isset name="hx2" value="${pdict.richTextData.subheadingType}" scope="page" />
+<isif condition="${!empty(pdict.richTextData.content || !empty(pdict.richTextData.heading))}">
+    <div class="editorialRichText-component-container">
+        <div class="c-rich-text
+            c-rich-text--${pdict.richTextData.textAlignment}
+            c-rich-text--font-${pdict.richTextData.fontSizing}
+            c-rich-text--${pdict.richTextData.fontTheme}
+            c-rich-text--${pdict.richTextData.colorTheme}
+            c-rich-text--heading-${pdict.richTextData.headingSize}
+            ${pdict.richTextData.classes}">
+            <div class="c-rich-text__container">
+                <div class="c-rich-text__container-inner">
+                    <div class="row justify-content-center">
+                        <div class="${pdict.richTextData.colclasses ? 'col-12' + pdict.richTextData.colclasses : 'col-12'} c-rich-text__content">
+                            <isif condition="${!empty(pdict.richTextData.eyebrow) || !empty(pdict.richTextData.heading) || !empty(pdict.richTextData.subheading)}">
+                                <div class="c-rich-text__content-inner-top">
+                                    <isif condition="${!empty(pdict.richTextData.eyebrow)}">
+                                        <div class="c-rich-text__eyebrow">
+                                            ${pdict.richTextData.eyebrow}
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(pdict.richTextData.heading)}">
+                                        <${hx1} class="c-rich-text__heading">
+                                        ${pdict.richTextData.heading}
+                                        </${hx1}>
+                                    </isif>
+                                    <isif condition="${!empty(pdict.richTextData.subheading)}">
+                                        <${hx2} class="c-rich-text__subheading">
+                                            ${pdict.richTextData.subheading}
+                                        </${hx2}>
+                                    </isif>
+                                </div>
+                            </isif>
+                            <isif condition="${!empty(pdict.richTextData.content) || !empty(pdict.richTextData.ctaTextOne) || !empty(pdict.richTextData.ctaLinkOne)}">
+                                <div class="c-rich-text__content-inner-bottom">
+                                    <isif condition="${!empty(pdict.richTextData.text) && !empty(pdict.richTextData.linkText) && !empty(pdict.richTextData.linkUrl)}">
+                                        <a class="${pdict.richTextData.ctaClasses}" href="${pdict.richTextData.linkUrl}">
+                                            ${pdict.richTextData.linkText}
+                                        </a>
+                                    </isif>
+                                    <isif condition="${!empty(pdict.richTextData.content)}">
+                                        <div class="c-rich-text__body">
+                                            <isprint value="${pdict.richTextData.content}" encoding="off"/>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(pdict.richTextData.ctaTextOne) && pdict.richTextData.ctaLinkModalOptionOne}">
+                                        <button class="c-rich-text__cta btn" data-toggle="modal" data-target="#contentModal">
+                                            ${pdict.richTextData.ctaTextOne}
+                                        </button>
+                                    <iselseif condition="${!empty(pdict.richTextData.ctaTextOne) && !empty(pdict.richTextData.ctaLinkOne) && !pdict.richTextData.ctaLinkModalOptionOne}"/>
+                                        <div class="c-rich-text__links">
+                                                <a class="c-rich-text__cta" href="${pdict.richTextData.ctaLinkOne}"<isif condition="${(pdict.richTextData.ctaLinkExternalOptionOne)}"> target="_blank"</isif>>
+                                                    ${pdict.richTextData.ctaTextOne}
+                                                </a>
+                                            <isif condition="${!empty(pdict.richTextData.ctaTextTwo) && !empty(pdict.richTextData.ctaLinkTwo)}">
+                                                <a class="c-rich-text__cta" href="${pdict.richTextData.ctaLinkTwo}"<isif condition="${(pdict.richTextData.ctaLinkExternalOptionTwo)}"> target="_blank"</isif>>
+                                                    ${pdict.richTextData.ctaTextTwo}
+                                                </a>
+                                            </isif>
+                                        </div>
+                                    </isif>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>
+

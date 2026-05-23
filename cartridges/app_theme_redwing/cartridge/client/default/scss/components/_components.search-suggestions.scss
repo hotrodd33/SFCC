@@ -1,0 +1,111 @@
+/* ============================================================================
+    Red Wing Theme - Search Suggestions
+    ============================================================================ */
+
+    $ns: c-search-suggestions;
+
+    .#{$ns} {
+        background-color: $tertiary-brand-color;
+        border-top: 2px solid $mercury;
+        box-shadow: none;
+        font-family: $font-family-secondary;
+        padding: 20px 0;
+
+        @include media-breakpoint-up(md) {
+            border-top: none;
+            border-right: 2px solid $mercury;
+            border-bottom: 2px solid $mercury;
+            border-left: 2px solid $mercury;
+        }
+
+        @include media-breakpoint-up(lg) {
+            background-color: $white;
+            min-width: 390px;
+            width: 390px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            border: 2px solid $mercury;
+            padding: 25px 0 10px 0;
+            width: 350px;
+        }
+
+        @include media-breakpoint-up(xxl) {
+            min-width: 420px;
+            width: 420px;
+        }
+
+         &__section {
+            border-top: 1px solid $alto;
+            list-style-type: none;
+            padding: 15px 20px;
+            position: relative;
+
+            @include media-breakpoint-up(xl) {
+                padding: 15px 33px;
+            }
+
+            &:first-of-type {
+                border: none;
+                padding-top: 0;
+            }
+        }
+
+        &__image-container {
+            display: block;
+            margin-right: 20px;
+            width: 60px;
+        }
+
+        &__image {
+            display: block;
+            height: 60px;
+            margin-right: 20px;
+            width: 60px;
+        }
+
+        &__heading {
+            color: $primary-brand-color;
+            font-family: $font-family-primary;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        &__name {
+            color: $secondary-brand-color;
+            font-family: $font-family-primary-bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+            line-height: 1.63;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        &__description {
+            color: $secondary-brand-color;
+            font-family: $font-family-primary;
+            font-size: 14px;
+            letter-spacing: 1px;
+            line-height: 1.28;
+            margin-top: 4px;
+        }
+
+        &__button-container {
+            padding-top: 22px;
+            padding-right: 15px;
+            padding-left: 15px;
+
+            @include media-breakpoint-up(xl) {
+                padding-right: 33px;
+                padding-left: 33px;
+            }
+        }
+
+        &__button {
+            width: 100%;
+        }
+    }
+

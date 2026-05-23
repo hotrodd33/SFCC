@@ -1,0 +1,48 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+<isset name="isPayroll" value="${false}" scope="page" />
+
+<isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="paymentType">
+    <isif condition="${paymentType.paymentMethod === 'PAYROLL'}">
+        <isset name="isPayroll" value="${true}" scope="page" />
+        <isbreak/>
+    </isif>
+</isloop>
+
+<!--- Modal --->
+<div class="modal fade" id="termsAndConditionsModal" role="dialog" aria-labelledby="termsAndConditionsModalHeading">
+    <div class="modal-dialog c-modal--terms-conditions">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="termsAndConditionsModalHeading">
+                    ${Resource.msg('heading.accepttermsandconditions', 'checkout', null)}
+                </h2>
+                <button type="button" class="close pull-right" data-dismiss="modal" aria-label="Close">
+                    &times;
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="c-modal--terms-conditions__intro">
+                    <iscontentasset aid="terms-and-conditions-intro"/>
+                </div>
+                <div class="c-modal--terms-conditions__body">
+                    <div class="js-terms-default${isPayroll ? ' d-none' : ''}">
+                        <iscontentasset aid="terms-and-conditions"/>
+                    </div>
+                    <div class="js-terms-payroll${!isPayroll ? ' d-none' : ''}">
+                        <iscontentasset aid="terms-and-conditions-payroll-deduct"/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn modal-cancel-btn" data-dismiss="modal">
+                    ${Resource.msg('button.cancel', 'checkout', null)}
+                </button>
+                <button type="button" class="btn js-modal-place-order js-recaptcha-place-order" data-dismiss="modal" data-recaptcha-key="${recaptchaSiteKey}" data-recaptcha-action="placeOrder">
+                    ${Resource.msg('button.accept.placeorder', 'checkout', null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

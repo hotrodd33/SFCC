@@ -1,0 +1,9 @@
+<div class="js-return-form mt-4 u-visually-hidden form-group required">
+    <label class="adjustment-reason-label form-control-label" for="${lineItem.id}-adjustmentReason">${Resource.msg('adjustment.reason.label', 'returns', null)}<span class="required-indicator">*</span></label>
+    <select class="form-control js-return-adjustment-reason custom-select" id="${lineItem.id}-adjustmentReason" name="${lineItem.id}-adjustmentReason" required>
+        <option disabled selected>${Resource.msg('adjustment.reason.default.label', 'returns', null)}</option>
+        <isloop items="${pdict.adjustmentReasons}" var="adjustmentReason" status="loopState">
+            <option value="${adjustmentReason.value}">${adjustmentReason.displayValue}</option>
+        </isloop>
+    </select>
+</div>

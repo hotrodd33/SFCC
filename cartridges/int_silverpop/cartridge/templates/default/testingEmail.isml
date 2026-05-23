@@ -1,0 +1,48 @@
+<body style="margin: 0 !important; padding: 0 !important;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13px; font-family: Arial, sans-serif;">
+        <tr>
+            <td bgcolor="#000000" style="border-bottom: 2px solid #d9c89e; border-top: 4px solid #d9c89e; text-align: center; padding-bottom: 8px; padding-top: 11px;">
+                <a href="${URLUtils.home()}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg('global.home', 'common', null)) }">
+                    <img src="${URLUtils.httpStatic('/images/IS_Logo_byRWS_Tan.png')}" width="60" alt="${Resource.msg('global.storename', 'common', null)}" />
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 27px 30px 0px 30px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="border-bottom: 1px solid #d8d8d8; font-size: 13px; font-family: Arial, sans-serif;">
+                    <tr>
+                        <td style="font-size: 24px; padding-bottom: 7px;">
+                            Silverpop Testing Email
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 14px; padding-bottom: 2px"></td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 14px; padding-bottom: 20px;"></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="font-size: 14px; padding: 28px 30px 0px 30px;">
+                <div>
+                    <strong style="display: inline-block; width: 120px;">Passed Object Variable:</strong>
+                    <span><isprint value="${pdict.test.abc}" /></span>
+                </div>
+                <div style="border-bottom: 1px solid #d8d8d8; padding-bottom: 20px;">
+                    <strong style="display: inline-block; width: 120px;">Passed Object Variable2:</strong>
+                    <span>${pdict.test.def}</span>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td bgcolor="#000000" style="border-top: 2px solid #d9c89e; color: #d9c89e; text-align: center; padding-bottom: 8px; padding-top: 49px;">
+                <div style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 8px;">${Resource.msg('footer.confirmation.company.name','confirmation',null)}</div>
+                <div style="font-size: 13px; letter-spacing: 0.4px; line-height:1.21; margin: 0 auto; width: 15%;">${Resource.msg('footer.confirmation.company.address','confirmation',null)}</div>
+                <div style="font-size: 13px; letter-spacing: 0.4px; line-height:1.21;"><a href="http://${Resource.msg('footer.confirmation.company.web.site','confirmation',null)}" style="color: #d9c89e;">${Resource.msg('footer.confirmation.company.web.site','confirmation',null)}</a></div>
+                <div style="font-size: 12px; padding: 54px 0 22px;">${Resource.msg('footer.confirmation.copyright','confirmation',null)}</div>
+            </td>
+        </tr>
+    </table>
+</body>

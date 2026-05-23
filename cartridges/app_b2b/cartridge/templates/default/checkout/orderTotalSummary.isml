@@ -1,0 +1,44 @@
+<!--- Order Quantity --->
+<div class="row leading-lines mb-3">
+    <div class="col-6">
+        <span class="order-receipt-label grand-total-label">  <isif condition="${pdict.order.items.totalQuantity.toFixed(0) > 1}">
+                ${Resource.msgf('label.number.items.in.cart','cart', null, pdict.order.items.totalQuantity)}
+            <iselse/>
+                ${Resource.msgf('label.number.item.in.cart','cart', null, pdict.order.items.totalQuantity)}
+            </isif>
+        </span>
+    </div>
+</div>
+
+<!-- Show any applied coupons -->
+<isloop items="${pdict.order.totals.discounts}" var="discount">
+    <isif condition="${discount.type === 'coupon'}">
+        <div class="row leading-lines coupon-uuid-${discount.UUID} mb-3"
+            data-uuid="${discount.UUID}">
+            <div class="col-6">
+                <isif condition="${discount.applied}">
+                    ${Resource.msg('label.promo.applied','cart', null)}
+                <iselse/>
+                    <span class="coupon-not-applied">
+                        ${Resource.msg('label.promo.not.applied','cart',null)}
+                    </span>
+                </isif>
+            </div>
+            <div class="col-6 st-global-cart__totals__shipping__total coupon-code text-right">
+                ${discount.couponCode}
+            </div>
+        </div>
+    </isif>
+</isloop>
+
+<!--- Grand Total --->
+<div class="c-checkout-order-summary__total-price-row row grand-total leading-lines pt-3">
+    <div class="col-6">
+        <p class="c-checkout-order-summary__total-price-label order-receipt-label"><span>${Resource.msg('label.estimatedtotal','cart',null)}</span></p>
+    </div>
+    <div class="col-6">
+        <!--- Displaying subTotal to hide $0.01 promotion amount when applied to order --->
+        <p class="text-right"><span class="c-checkout-order-summary__total-price">${pdict.order.totals.subTotal}</span></p>
+    </div>
+</div>
+

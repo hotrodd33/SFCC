@@ -1,0 +1,428 @@
+{
+    "name": "Video Banner",
+    "description": "A banner that displays an inline video with optional text overlay and transcription.",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "videoBannerSettings",
+            "name": "Settings",
+            "description": "Settings for the Video Banner",
+            "attribute_definitions": [
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "hideSquareAccents",
+                    "name": "Hide Square Accents",
+                    "type": "boolean",
+                    "default_value": false,
+                    "description": "Red Wing site only.  Does not apply to other sites.",
+                    "required": false
+                },
+                {
+                    "id": "colorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-text",
+                        "dark-text"
+                    ],
+                    "default_value": "light-text",
+                    "required": false
+                },
+                {
+                    "id": "fontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "sans-serif",
+                        "sans-serif-alt"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                },
+                {
+                    "id": "linkStyle",
+                    "name": "Link Style",
+                    "type": "enum",
+                    "values": [
+                        "link",
+                        "button"
+                    ],
+                    "default_value": "link",
+                    "required": false
+                },
+               {
+                    "id": "showPlayButton",
+                    "name": "Show Play Button",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "showVideoInModal",
+                    "name": "Show Video in Modal",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentPositionMobile",
+                    "name": "Content Postion Mobile",
+                    "type": "enum",
+                    "values": [
+                        "overlay",
+                        "below"
+                    ],
+                    "default_value": "overlay",
+                    "required": false
+                },
+                {
+                    "id": "contentPositionDesktop",
+                    "name": "Content Postion Desktop",
+                    "type": "enum",
+                    "values": [
+                        "overlay",
+                        "below"
+                    ],
+                    "default_value": "overlay",
+                    "required": false
+                },
+                {
+                    "id": "contentPositionHorizontal",
+                    "name": "Content Postion Horizontal",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "center",
+                    "required": false
+                },
+                {
+                    "id": "contentPositionVertical",
+                    "name": "Content Postion Vertical",
+                    "type": "enum",
+                    "values": [
+                        "top",
+                        "middle",
+                        "bottom"
+                    ],
+                    "default_value": "middle",
+                    "required": false
+                },
+                {
+                    "id": "contentPositionVerticalMobile",
+                    "name": "Mobile Content Postion Vertical",
+                    "description": "Sets the vertical position on mobile when content is set to overlay",
+                    "type": "enum",
+                    "values": [
+                        "top",
+                        "middle",
+                        "bottom"
+                    ],
+                    "default_value": "top",
+                    "required": false
+                },
+                {
+                    "id": "contentWidthTablet",
+                    "name": "Content Width Tablet",
+                    "type": "enum",
+                    "values": [
+                        "col-tablet-1",
+                        "col-tablet-2",
+                        "col-tablet-3",
+                        "col-tablet-4",
+                        "col-tablet-5",
+                        "col-tablet-6",
+                        "col-tablet-7",
+                        "col-tablet-8",
+                        "col-tablet-9",
+                        "col-tablet-10",
+                        "col-tablet-11",
+                        "col-tablet-12"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentWidthDesktop",
+                    "name": "Content Width Desktop",
+                    "type": "enum",
+                    "values": [
+                        "col-lg-1",
+                        "col-lg-2",
+                        "col-lg-3",
+                        "col-lg-4",
+                        "col-lg-5",
+                        "col-lg-6",
+                        "col-lg-7",
+                        "col-lg-8",
+                        "col-lg-9",
+                        "col-lg-10",
+                        "col-lg-11",
+                        "col-lg-12"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "videoInfo",
+            "name": "Video Info",
+            "description": "The video information",
+            "attribute_definitions": [
+                {
+                    "id": "desktopVideoUrl",
+                    "name": "Desktop Video URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "desktopIFrameUrl",
+                    "name": "Desktop iFrame URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "mobileIFrameUrl",
+                    "name": "Mobile iFrame URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "fullLengthVideoUrl",
+                    "name": "Full Length Video URL",
+                    "description": "If provided with a CTA and link, the desktop video will link to the longer version",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "mobileVideoUrl",
+                    "name": "Mobile Video URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "fullLengthMobileVideoUrl",
+                    "name": "Full Length Mobile Video URL",
+                    "description": "If provided with a CTA and link, the mobile video will link to the longer version",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "desktopImageUrl",
+                    "name": "Desktop Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "mobileImageUrl",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "videoTitle",
+                    "name": "Video Title",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "posterImageUrl",
+                    "name": "Poster Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "mobilePosterImageUrl",
+                    "name": "Mobile Poster Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "controls",
+                    "name": "Controls",
+                    "type": "boolean",
+                    "default_value": true,
+                    "required": false
+                },
+                {
+                    "id": "showCustomControls",
+                    "name": "Show Custom Controls",
+                    "description": "If true, the custom play/pause button will be shown over the video.  The controls option above must be set to false.",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "autoplay",
+                    "name": "Autoplay",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "loop",
+                    "name": "Loop",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "muted",
+                    "name": "Muted",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "videoContent",
+            "name": "Video Content",
+            "description": "The content that appears over the video banner",
+            "attribute_definitions": [
+                {
+                    "id": "textAlignment",
+                    "name": "Text Alignment",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center"
+                    ],
+                    "default_value": "center",
+                    "required": false
+                },
+                {
+                    "id": "imageOverlay",
+                    "name": "Image Overlay URL",
+                    "description": "Image that appears above the text content",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "eyebrow",
+                    "name": "Eyebrow",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "headingType",
+                    "name": "Heading Type",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h1",
+                    "required": false
+                },
+                {
+                    "id": "headingSrOnly",
+                    "name": "Heading is screen-reader only?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "subheading",
+                    "name": "Subheading",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "subheadingType",
+                    "name": "Subheading Type",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h2",
+                    "required": false
+                },
+                {
+                    "id": "ctaTextOne",
+                    "name": "CTA Text One",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkOne",
+                    "name": "CTA Link One",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkOneExternalOption",
+                    "name": "Link One External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "ctaTextTwo",
+                    "name": "CTA Text Two",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkTwo",
+                    "name": "CTA Link Two",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkTwoExternalOption",
+                    "name": "Link Two External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "videoTranscript",
+            "name": "Video Transcript Text",
+            "description": "The transcript that appears below the video banner",
+            "attribute_definitions": [
+                {
+                    "id": "videoTranscriptText",
+                    "name": "Transcript Text",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

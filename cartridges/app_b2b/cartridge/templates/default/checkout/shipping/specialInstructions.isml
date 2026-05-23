@@ -1,0 +1,14 @@
+<isif condition="${shippingModel.shippingAddress}">
+    <isset name="shippingAddress" value="${shippingModel.shippingAddress}" scope="page" />
+<iselse/>
+    <isset name="shippingAddress" value="${{}}" scope="page" />
+</isif>
+
+<h3 class="st-global-checkout__legend">${Resource.msg('heading.special.instructions', 'checkout', null)}</h3>
+
+<div class="form-group">
+    <label class="sr-only" for="specialInstructions">${Resource.msg('label.input.specialInstructions', 'forms', null)}</label>
+    <textarea class="form-control" id="specialInstructions" rows="3" <isprint value="${pdict.forms.shippingForm.shippingAddress.specialInstructions.attributes}" encoding="off" />>${shippingModel.specialInstructions ? shippingModel.specialInstructions: '' }</textarea>
+    <div class="field-error invalid-feedback"></div>
+    <span class="c-form-row__caption">${Resource.msg('input.specialInstructions.caption.charlimit','forms',null)}</span>
+</div>

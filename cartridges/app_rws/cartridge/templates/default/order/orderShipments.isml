@@ -1,0 +1,24 @@
+<isif condition="${!empty(pdict.order.shipping)}">
+    <div class="mt-4">
+        <isloop items="${pdict.order.shipping}" var="shipment" status="loopstatus">
+            <isif condition="${!empty(shipment.trackingNumbers)}">
+                <p class="summary-section-label">${Resource.msg('label.tracking.code.header', 'ups', null)}</p>
+                <isbreak/>
+            </isif>
+        </isloop>
+
+        <isloop items="${pdict.order.shipping}" var="shipment" status="loopstatus">
+            <isif condition="${!empty(shipment.trackingNumbers)}">
+                <isloop items="${shipment.trackingNumbers}" var="trackingNumber" status="loopstatus">
+                    <p>
+                        <a class="pe-allowed" href="<isprint value="${trackingNumber.trackingUrl}" encoding="off" />"
+                        target="_blank">
+                        <isprint value="${trackingNumber.trackingNumber}" encoding="on" />
+                        </a>
+                    </p>
+                </isloop>
+            </isif>
+        </isloop>
+    </div>
+</isif>
+

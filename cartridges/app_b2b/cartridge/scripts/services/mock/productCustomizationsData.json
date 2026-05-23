@@ -1,0 +1,405 @@
+{
+    "locationOptions":
+    [
+        {
+            "name": "MD Totco",
+            "description": "MD Totco",
+            "locations":
+            [
+                {
+                    "id": "Left Chest",
+                    "name": "Left Chest",
+                    "required": true,
+                    "options":
+                    [
+                        {
+                            "sku": "67435",
+                            "name": "HEAT TRANSFER, MD TOTCO, SML"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Chest",
+                    "name": "Right Chest",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "S024061BLN",
+                            "name": "PATCH, BLANK-WHT W/WHT BORDER"
+                        }
+                    ]
+                },
+                {
+                    "id": "Back",
+                    "name": "Back",
+                    "required": true,
+                    "options":
+                    [
+                        {
+                            "sku": "67062",
+                            "name": "PATCH, NOV, LARGE"
+                        }
+                    ]
+                },
+                {
+                    "id": "Left Arm Shoulder",
+                    "name": "Left Arm Shoulder",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67012",
+                            "name": "PATCH, AMERICAN FLAG,4.5 X 4.5"
+                        },
+                        {
+                            "sku": "67063",
+                            "name": "PATCH, NOV RIG SLTN HSE, SML"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Arm Shoulder",
+                    "name": "Right Arm Shoulder",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67020",
+                            "name": "PATCH, TEXAS FLAG, 2.375x3.375"
+                        },
+                        {
+                            "sku": "67025",
+                            "name": "PATCH, OKLAHOMA FLAG"
+                        },
+                        {
+                            "sku": "67028",
+                            "name": "PATCH, COLORADO FLAG"
+                        },
+                        {
+                            "sku": "67029",
+                            "name": "PATCH, NEW MEXICO FLAG"
+                        },
+                        {
+                            "sku": "67032",
+                            "name": "PATCH, WYOMING FLAG"
+                        },
+                        {
+                            "sku": "67064",
+                            "name": "PATCH, NOV SAFETY 24/7, SML"
+                        },
+                        {
+                            "sku": "P114061NOD",
+                            "name": "PATCH, NORTH DAKOTA FLAG, SML"
+                        }
+                    ]
+                },
+                {
+                    "id": "Left Arm Cuff",
+                    "name": "Left Arm Cuff",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67521",
+                            "name": "PATCH, WATCH YOUR HANDS, SMALL"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Arm Cuff",
+                    "name": "Right Arm Cuff",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67521",
+                            "name": "PATCH, WATCH YOUR HANDS, SMALL"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "No Company/Blank",
+            "description": "No Company/Blank",
+            "locations":
+            [
+                {
+                    "id": null,
+                    "name": null,
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": null,
+                            "name": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "NOV",
+            "description": "NOV",
+            "locations":
+            [
+                {
+                    "id": "Left Chest",
+                    "name": "Left Chest",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67061",
+                            "name": "PATCH, NOV, SMALL"
+                        },
+                        {
+                            "sku": "67435",
+                            "name": "HEAT TRANSFER, MD TOTCO, SML"
+                        },
+                        {
+                            "sku": "67510",
+                            "name": "PATCH, NOV MD TOTCO, SML"
+                        },
+                        {
+                            "sku": "P114061MPD",
+                            "name": "PATCH, MPOWERD, SMALL"
+                        },
+                        {
+                            "sku": "P114061REE",
+                            "name": "PATCH, NOV REED HYCALOG, SML"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Chest",
+                    "name": "Right Chest",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "S024061BLN",
+                            "name": "PATCH, BLANK-WHT W/WHT BORDER"
+                        }
+                    ]
+                },
+                {
+                    "id": "Back",
+                    "name": "Back",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67062",
+                            "name": "PATCH, NOV, LARGE"
+                        },
+                        {
+                            "sku": "67436",
+                            "name": "HEAT TRANSFER, MD TOTCO, LRG"
+                        }
+                    ]
+                },
+                {
+                    "id": "Left Arm Shoulder",
+                    "name": "Left Arm Shoulder",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67012",
+                            "name": "PATCH, AMERICAN FLAG,4.5 X 4.5"
+                        },
+                        {
+                            "sku": "67063",
+                            "name": "PATCH, NOV RIG SLTN HSE, SML"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Arm Shoulder",
+                    "name": "Right Arm Shoulder",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67020",
+                            "name": "PATCH, TEXAS FLAG, 2.375x3.375"
+                        },
+                        {
+                            "sku": "67024",
+                            "name": "PATCH, LOUISIANA FLAG"
+                        },
+                        {
+                            "sku": "67025",
+                            "name": "PATCH, OKLAHOMA FLAG"
+                        },
+                        {
+                            "sku": "67028",
+                            "name": "PATCH, COLORADO FLAG"
+                        },
+                        {
+                            "sku": "67029",
+                            "name": "PATCH, NEW MEXICO FLAG"
+                        },
+                        {
+                            "sku": "67032",
+                            "name": "PATCH, WYOMING FLAG"
+                        },
+                        {
+                            "sku": "67064",
+                            "name": "PATCH, NOV SAFETY 24/7, SML"
+                        },
+                        {
+                            "sku": "P114061NOD",
+                            "name": "PATCH, NORTH DAKOTA FLAG, SML"
+                        }
+                    ]
+                },
+                {
+                    "id": "Left Arm Cuff",
+                    "name": "Left Arm Cuff",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67521",
+                            "name": "PATCH, WATCH YOUR HANDS, SMALL"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Arm Cuff",
+                    "name": "Right Arm Cuff",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67521",
+                            "name": "PATCH, WATCH YOUR HANDS, SMALL"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "NOV MpowerD",
+            "description": "NOV MpowerD",
+            "locations":
+            [
+                {
+                    "id": "Left Chest",
+                    "name": "Left Chest",
+                    "required": true,
+                    "options":
+                    [
+                        {
+                            "sku": "P114061MPD",
+                            "name": "PATCH, MPOWERD, SMALL"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Chest",
+                    "name": "Right Chest",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "S024061BLN",
+                            "name": "PATCH, BLANK-WHT W/WHT BORDER"
+                        }
+                    ]
+                },
+                {
+                    "id": "Back",
+                    "name": "Back",
+                    "required": true,
+                    "options":
+                    [
+                        {
+                            "sku": "67062",
+                            "name": "PATCH, NOV, LARGE"
+                        }
+                    ]
+                },
+                {
+                    "id": "Left Arm Shoulder",
+                    "name": "Left Arm Shoulder",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67012",
+                            "name": "PATCH, AMERICAN FLAG,4.5 X 4.5"
+                        },
+                        {
+                            "sku": "67063",
+                            "name": "PATCH, NOV RIG SLTN HSE, SML"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Arm Shoulder",
+                    "name": "Right Arm Shoulder",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67020",
+                            "name": "PATCH, TEXAS FLAG, 2.375x3.375"
+                        },
+                        {
+                            "sku": "67025",
+                            "name": "PATCH, OKLAHOMA FLAG"
+                        },
+                        {
+                            "sku": "67028",
+                            "name": "PATCH, COLORADO FLAG"
+                        },
+                        {
+                            "sku": "67029",
+                            "name": "PATCH, NEW MEXICO FLAG"
+                        },
+                        {
+                            "sku": "67032",
+                            "name": "PATCH, WYOMING FLAG"
+                        },
+                        {
+                            "sku": "67064",
+                            "name": "PATCH, NOV SAFETY 24/7, SML"
+                        },
+                        {
+                            "sku": "P114061NOD",
+                            "name": "PATCH, NORTH DAKOTA FLAG, SML"
+                        }
+                    ]
+                },
+                {
+                    "id": "Left Arm Cuff",
+                    "name": "Left Arm Cuff",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67521",
+                            "name": "PATCH, WATCH YOUR HANDS, SMALL"
+                        }
+                    ]
+                },
+                {
+                    "id": "Right Arm Cuff",
+                    "name": "Right Arm Cuff",
+                    "required": false,
+                    "options":
+                    [
+                        {
+                            "sku": "67521",
+                            "name": "PATCH, WATCH YOUR HANDS, SMALL"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

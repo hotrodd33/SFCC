@@ -1,0 +1,104 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/addressBook.js');
+        assets.addCss('/css/account/addressBook.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isinclude template="account/deleteAddressModal"/>
+    <div class="container">
+        <div class="row py-3">
+            <!---Breadcrumbs--->
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+        <isif condition="${isRedWing && !empty(pdict.firstName)}">
+            <div class="row">
+                <div class="col-12 pt-3">
+                    <h1 class="st-account__heading">${Resource.msg('heading.dashboard.hello','account',null)} ${pdict.firstName}</h1>
+                    <h2 class="st-account__heading--grey">${Resource.msg('label.address.book','account',null)}</h2>
+                </div>
+            </div>
+        </isif>
+        <div class="row justify-content-center pt-4">
+            <isif condition="${!isRedWing}">
+                <div class="col-12 ${isRedWing ? 'col-lg-8' : 'col-md-8'}">
+                    <h1 class="st-account__heading h2">${Resource.msg('label.address.book','account',null)}</h1>
+                </div>
+            </isif>
+        </div>
+        <isif condition="${pdict.addressBook.length === 0}">
+             <div class="row justify-content-center pb-4 mt-4">
+                <isif condition="${isRedWing}">
+                    <isinclude template="account/accountNavigation"/>
+                </isif>
+                 <div class="col-12 ${isRedWing ? 'col-lg-8' : 'col-md-8'}">
+                    <div class="${isRedWing ? 'bg-light p-4' : 'c-card--background p-5 text-center'}">
+                        <p><b>${Resource.msg('msg.no.saved.addresses','address',null)}</b></p>
+                        <p>${Resource.msg('msg.no.saved.addresses.add.address','address',null)}</p>
+                    </div>
+                 </div>
+            </div>
+        </isif>
+        <div class="row justify-content-center">
+            <isif condition="${isRedWing && pdict.addressBook.length > 0}">
+                <isinclude template="account/accountNavigation"/>
+            </isif>
+            <!-- Rows for addresses in the Address Book -->
+            <div class="col-12 ${isRedWing ? 'col-lg-8' : 'col-md-8'}">
+                <isloop items="${pdict.addressBook}" var="address">
+                    <div id="uuid-${address.address.UUID}">
+                        <div class="c-card--account card" data-qa="my-account-address-book-card">
+                            <div class="c-card__header card-header">
+                                <h2 class="c-card__heading address-heading pull-left" data-qa="my-account-address-book-card-id">${address.address.ID == pdict.addressBook[0].address.ID ? pdict.addressBook[0].address.ID+' ('+Resource.msg('label.addressbook.defaultaddress','account',null)+')' : address.address.ID}</h2>
+                                <a class="c-card__header__right pull-right" href="${URLUtils.url('Address-EditAddress', 'addressId', address.address.ID)}" aria-label="${Resource.msg('label.addressbook.editaddress','account',null)} : ${address.address.ID == pdict.addressBook[0].address.ID ? pdict.addressBook[0].address.ID+' ('+Resource.msg('label.addressbook.defaultaddress','account',null)+')' : address.address.ID}" data-qa="my-account-address-book-card-edit-link">
+                                    ${Resource.msg('link.edit','account',null)}
+                                </a>
+                            </div>
+                            <div class="card-body card-body-positioning">
+                                <div><span data-qa="my-account-address-book-card-first-name">${address.address.firstName}</span> <span data-qa="my-account-address-book-card-last-name">${address.address.lastName}</span></div>
+                                <div data-qa="my-account-address-book-card-address1">${address.address.address1}</div>
+                                <isif condition="${address.address.address2 !== null}">
+                                    <div data-qa="my-account-address-book-card-address2">${address.address.address2}</div>
+                                </isif>
+                                <div><span data-qa="my-account-address-book-card-city">${address.address.city}</span>, <span data-qa="my-account-address-book-card-state">${address.address.stateCode}</span> <span data-qa="my-account-address-book-card-zip">${address.address.postalCode}</span></div>
+                                <div data-qa="my-account-address-book-card-phone">${address.address.phone}</div>
+                                <div class="d-flex mt-3">
+                                    <isif condition="${address.address.ID !== pdict.addressBook[0].address.ID}">
+                                        <div class="card-make-default-link mr-3">
+                                            <a class="c-card__footer__link" href="${URLUtils.url('Address-SetDefault', 'addressId', address.address.ID)}" aria-label="${Resource.msg('label.addressbook.makedefaultaddress','account',null)}" data-qa="my-account-address-book-card-set-default-link">${Resource.msg('link.addressbook.makedefault','account',null)}</a>
+                                        </div>
+                                    </isif>
+                                    <button
+                                        type="button"
+                                        class="${isRedWing ? 'c-card__footer__link btn btn-link bg-transparent p-0 border-0 remove-address' : 'c-button--link c-button--link-normal remove-address'}"
+                                        data-toggle="modal"
+                                        data-target="#deleteAddressModal"
+                                        data-id="${address.address.ID}"
+                                        data-url="${pdict.actionUrls.deleteActionUrl}"
+                                        aria-label="${Resource.msg('label.addressbook.deleteaddress','account',null)}"
+                                        <isprint value="${ address.address.ID == pdict.addressBook[0].address.ID ? 'data-default="true"' : '' }" encoding="off" />
+                                        data-qa="my-account-address-book-card-delete-button">
+                                            ${Resource.msg('button.delete','account',null)}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </isloop>
+            </div>
+        </div>
+        <div class="row justify-content-center pt-4 pb-5">
+            <div class="col-12 ${isRedWing ? 'col-lg-8 offset-lg-4' : 'col-md-8'}">
+                <div class="d-md-flex justify-content-between">
+                    <a href="${URLUtils.url('Address-AddAddress')}" class="c-button--main-cta mb-3 order-md-2 btn btn-save ${isRedWing ? 'btn-outline-dark-with-plus mt-3' : 'btn-primary'}" aria-label="${Resource.msg('label.addressbook.addnewaddress','account',null)}">${Resource.msg('label.addressbook.addnewaddress','account',null)}</a>
+
+                    <isif condition="${!isRedWing}">
+                        <div class="text-center">
+                            <a href="${URLUtils.url('Account-Show')}" class="order-md-1 profile-back-to-account-link">${Resource.msg('link.profile.backtoaccountdashboard','account',null)}</a>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

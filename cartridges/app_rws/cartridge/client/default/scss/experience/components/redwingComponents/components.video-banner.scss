@@ -1,0 +1,274 @@
+/* ============================================================================
+    Core Video Banner
+    ============================================================================ */
+
+@import "../../variables";
+@import '../../../helpers/helpers.variables-global';
+@import "bootstrap/scss/mixins/breakpoints";
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-video-banner;
+
+.#{$ns} {
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 1920px;
+
+    // Targeting components used in the headerbanner section
+    .experience-headerbanner & {
+        @include media-breakpoint-up(xl) {
+            max-height: 685px;
+        }
+    }
+
+    &__wrapper {
+        position: relative;
+    }
+
+    &__content {
+        height: 100%;
+    }
+
+    &__foreground-image {
+        margin-bottom: 16px;
+        max-width: 300px;
+
+        @include media-breakpoint-up(sm) {
+           max-height: 150px;
+           max-width: 400px;
+        }
+
+        @include media-breakpoint-up(md) {
+            max-height: unset;
+        }
+
+        @include media-breakpoint-up(xl) {
+            max-width: 900px;
+        }
+    }
+
+    &__eyebrow {
+        margin-bottom: 5px;
+    }
+
+    &__links {
+        display: inline-flex;
+    }
+
+    &__cta {
+        & + & {
+            margin-left: 25px;
+        }
+    }
+
+    &__link {
+        padding-bottom: 4px;
+    }
+
+    &__mobile-image {
+        @include media-breakpoint-up(sm) {
+            display: none;
+        }
+        ~ .#{$ns}__video,
+        ~ .#{$ns}__transcript {
+            display: none;
+
+            @include media-breakpoint-up(sm) {
+                display: block;
+            }
+        }
+    }
+
+    &__video {
+        background-color: $black;
+        object-fit: cover;
+        width: 100%;
+
+        &-full {
+            display: none;
+            visibility: hidden;
+            height: 0;
+        }
+
+        // Targeting components used in the headerbanner section
+        .experience-headerbanner & {
+            @include media-breakpoint-up(xl) {
+                max-height: 685px;
+            }
+        }
+    }
+
+    &__mobile-iframe {
+        height: 0;
+        padding-bottom: 125%;
+        position: relative;
+        width: 100%;
+
+        @include media-breakpoint-up(sm) {
+            padding-bottom: 56.25%;
+        }
+    }
+
+    &__transcript {
+        display: none;
+        align-self: flex-end;
+
+        @include media-breakpoint-up(md) {
+            display: block;
+        }
+
+        &__button {
+            margin-top: 5px;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+
+    // Content Alignment X
+    &--position-x-center .#{$ns}__content-inner {
+        justify-content: center;
+    }
+    &--position-x-right .#{$ns}__content-inner {
+        justify-content: flex-end;
+    }
+
+
+    // Desktop Text Position
+    &--desktop-position-overlay {
+        .#{$ns}__foreground-container {
+            @include media-breakpoint-up(md) {
+                overflow: hidden;
+                position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 1;
+                width: 100%;
+            }
+        }
+        &.#{$ns}--position-y-middle .#{$ns}__foreground-container {
+            @include media-breakpoint-up(md) {
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+        &.#{$ns}--position-y-bottom  .#{$ns}__foreground-container {
+            @include media-breakpoint-up(md) {
+                top: auto;
+                bottom: 70px;
+            }
+        }
+    }
+
+    &--desktop-position-below {
+        .#{$ns}__foreground-container {
+            order: 2;
+        }
+    }
+
+    // Mobile Text Position
+    &--mobile-position-overlay {
+        .#{$ns}__foreground-container {
+            @include media-breakpoint-down(tablet) {
+                overflow: hidden;
+                position: absolute;
+                    top: 3em;
+                    left: 50%;
+                    z-index: 1;
+                transform: translateX(-50%);
+                width: 100%;
+            }
+        }
+        // Always center the content on mobile
+        .#{$ns}__content {
+              @include media-breakpoint-down(tablet) {
+                text-align: center;
+              }
+        }
+        &.#{$ns}--position-y-mobile-bottom  .#{$ns}__foreground-container {
+            @include media-breakpoint-down(tablet) {
+                top: auto;
+                bottom: 40px;
+            }
+        }
+        &.#{$ns}--position-y-mobile-middle  .#{$ns}__foreground-container {
+            @include media-breakpoint-down(tablet) {
+                top: 50%;
+                transform: translate(-50%,-50%);
+            }
+        }
+
+        // If the text sits below on desktop, undo the positioning
+        &.#{$ns}--desktop-position-below {
+            @include media-breakpoint-up(tablet) {
+                .#{$ns}__wrapper
+                .#{$ns}__foreground-container {
+                    position: static;
+                        top: auto;
+                        left: auto;
+                        z-index: 0;
+                    transform: none;
+                    width: auto;
+                }
+            }
+        }
+    }
+    &--mobile-position-below {
+
+        &.#{$ns}--text-center.#{$ns}--desktop-position-overlay .#{$ns}__content {
+            text-align: left;
+
+            @include media-breakpoint-up(md) {
+               text-align: center;
+            }
+        }
+
+        .#{$ns}__content {
+            padding-top: 20px;
+
+            @include media-breakpoint-up(md) {
+                padding-top: 0;
+            }
+        }
+
+        .#{$ns}__wrapper {
+            display: flex;
+                flex-direction: column;
+        }
+
+        .#{$ns}__foreground-container {
+            order: 2;
+        }
+
+        .#{$ns}__eyebrow,
+        .#{$ns}__heading,
+        .#{$ns}__subheading {
+            color: initial;
+        }
+
+        .#{$ns}__background-container {
+            order: 1;
+        }
+    }
+    // Text Alignment
+    &--text-left {
+        .#{$ns}__content {
+            text-align: left;
+        }
+    }
+    &--text-center {
+        .#{$ns}__content {
+            text-align: center;
+        }
+        // If the text is centered on desktop content below, change it to left-aligned
+        &.#{$ns}--desktop-position-below .#{$ns}__content {
+            text-align: center;
+            @include media-breakpoint-up(md) {
+                text-align: left;
+            }
+        }
+    }
+}

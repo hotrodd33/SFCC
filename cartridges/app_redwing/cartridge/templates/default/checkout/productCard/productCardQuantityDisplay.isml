@@ -1,0 +1,8 @@
+<div class="line-item-pricing-info">
+    <div>
+        ${Resource.msg('field.selectquantity','cart',null)}
+    </div>
+    <div class="qty-card-quantity-count" data-qa="product-quantity">
+        <isprint value="${lineItem.quantity}" formatter="##" />
+    </div>
+</div>

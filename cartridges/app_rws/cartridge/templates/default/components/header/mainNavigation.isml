@@ -1,0 +1,34 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="d-flex">
+    <iscomment>Open Button for Mobile Navigation</iscomment>
+    <button class="navbar-toggler d-lg-none" type="button" aria-label="Open mobile navigation">
+        <span class="sr-only">Menu Open</span>
+        <div class="c-mobile-nav-toggle">
+            <span class="c-mobile-nav-toggle__bar"></span>
+        </div>
+    </button>
+
+    <div class="js-main-menu st-global-header__navigation-primary s-navigation-primary d-none d-lg-flex main-menu navbar-toggleable-md menu-toggleable-left multilevel-dropdown" id="sg-navbar-collapse">
+        <h2 class="sr-only" id="main-menu-label">${Resource.msg('label.site.navigation', 'navigation', null)}</h2>
+        <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu')}" />
+    </div>
+
+    <button class="st-global-header__search-icon c-button--transparent js-a-toggle js-site-search d-lg-none align-self-center h-auto bg-transparent border-0 pl-0"
+        title="${Resource.msg('label.header.searchwatermark', 'common', null)}" data-href="#site-search"
+        data-js-a-toggle-focus="site-search input" aria-controls="site-search"
+        aria-expanded="false"
+        aria-label="${Resource.msg('button.search.arialabel', 'navigation', null)}"
+        >
+        <isif condition="${isRedWing}">
+            <issvg classname="c-icon-search" name="svg-search-rw" />
+        <iselse/>
+            <issvg classname="c-icon-search" name="svg-search" />
+        </isif>
+    </button>
+
+    <isif condition="${isRedWing}">
+        <div class="st-global-header__search-close d-lg-none">
+            <span class="st-global-header__search-close__bar"></span>
+        </div>
+    </isif>
+</div>

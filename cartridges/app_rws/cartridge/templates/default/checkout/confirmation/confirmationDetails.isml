@@ -1,0 +1,104 @@
+<isinclude template="components/modules"/>
+<isinclude url="${URLUtils.url('Volumental-Script')}" />
+
+<isif condition="${!isRedWing}">
+    <div class="col-lg-8">
+        <div class="order-thank-you d-flex flex-column flex-md-row align-items-center">
+            <issvg classname="c-icon-checkmark-green" name="svg-checkmark-unfilled" />
+            <div class="ml-md-3 mt-2 mt-md-0 text-center text-md-left">
+                <h2 class="order-thank-you-msg h3">${Resource.msg('msg.placed.order.thank.you','confirmation',null)}</h2>
+                <p class="order-thank-you-email-msg mb-0"><isprint value="${Resource.msgf('info.receive.email.confirmation', 'confirmation', null, pdict.order.orderEmail)}" encoding="htmlcontent" /></p>
+            </div>
+        </div>
+    </div>
+ </isif>
+
+<div class="${isRedWing ? 'st-global-checkout__summary px-0' : 'col-lg-8'}${pdict.returningCustomer === false && pdict.order.orderEmail ? ' order-2 order-lg-1' : ''}">
+    <div class="card confirm-details">
+        <div class="card-header${isRedWing ? ' px-0' : ''}">
+            <h3 class="${isRedWing ? 'h5' : ''}">${Resource.msg('title.receipt', 'confirmation', null)}</h3>
+        </div>
+        <div class="card-body${isRedWing ? ' px-0' : ''}">
+            <div class="row">
+                <div class="col-12${isRedWing ? ' col-lg-6' : ' col-md-6'}">
+                    <h3 class="summary-section-label order-number-label">${Resource.msg('label.order.number', 'confirmation', null)}</h3>
+                    <div class="summary-details order-number">
+                        <isloop items="${pdict.order.shipping}" var="shippingModel">
+                            <div data-qa="order-confirmation-details-order-number">${shippingModel.orderNumber}</div>
+                        </isloop>
+                    </div>
+                </div>
+                <div class="col-12${isRedWing ? ' col-lg-6' : ' col-md-6'}">
+                    <h3 class="summary-section-label order-date-label">${Resource.msg('label.order.date', 'confirmation', null)}</h3>
+                    <div class="summary-details order-date" data-qa="order-confirmation-details-order-date"><isprint value="${pdict.order.creationDate}" style="DATE_SHORT"/></div>
+                </div>
+            </div>
+
+            <isif condition="${!pdict.order.isBopisOnlyOrder || pdict.order.isMixedCart}">
+                <div class="row">
+                    <div class="col-12${isRedWing ? ' col-lg-6' : ' col-sm-6'}">
+                        <isinclude template="checkout/shipping/shippingSummary" />
+                    </div>
+                     <div class="col-12${isRedWing ? ' col-lg-6' : ' col-sm-6'}">
+                        <isinclude template="checkout/billing/billingSummary" />
+                        <isinclude template="checkout/billing/paymentSummary" />
+                    </div>
+                </div>
+            </isif>
+
+            <isif condition="${pdict.order.isBopisOnlyOrder}">
+                <div class="row">
+                    <div class="col-12${isRedWing ? ' col-lg-6' : ' col-sm-6'}">
+                        <isinclude template="checkout/billing/billingSummary" />
+                    </div>
+                     <div class="col-12${isRedWing ? ' col-lg-6' : ' col-sm-6'}">
+                        <isinclude template="checkout/billing/paymentSummary" />
+                    </div>
+                </div>
+            </isif>
+
+            <isif condition="${pdict.order.isBopisOnlyOrder || pdict.order.isMixedCart}">
+                <div class="row">
+                    <div class="col-12${isRedWing ? ' mt-lg-5' : ''}">
+                        <h5 class="st-global-checkout__subheading h2">${Resource.msg('heading.checkout.order.pickup', 'checkout', null)}</h5>
+                        <isinclude template="checkout/shipping/pickupSummary" />
+                    </div>
+                </div>
+            </isif>
+
+            <iscomment>Guest card container the order summary info and continue shopping link in the main column</iscomment>
+            <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <isinclude template="checkout/confirmation/confirmationOrderSummary" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-center mt-3">
+                        <a href="${URLUtils.url('Home-Show')}" class="${isRedWing ? 'btn btn-outline-dark-with-arrow' : 'c-link--underline-secondary'}">
+                            ${Resource.msg('button.continue.shopping','confirmation',null)}
+                        </a>
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </div>
+</div>
+<isif condition="${!isRedWing}">
+    <div class="col-lg-4${pdict.returningCustomer === false && pdict.order.orderEmail ? ' order-1 order-lg-2 mt-4 mt-lg-0' : ''}">
+        <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
+            <isinclude template="checkout/confirmation/confirmationCreateAccount" />
+        <iselse/>
+            <div class="st-global-checkout__order-summary">
+                <isinclude template="checkout/confirmation/confirmationOrderSummary" />
+            </div>
+            <div class="row">
+                <div class="col-12 text-center mt-3">
+                    <a href="${URLUtils.url('Home-Show')}" class="c-link--underline-secondary">
+                        ${Resource.msg('button.continue.shopping','confirmation',null)}
+                    </a>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isif>

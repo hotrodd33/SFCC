@@ -1,0 +1,80 @@
+<isif condition="${!empty(pdict.splitBannerData.ctaOneText) && !empty(pdict.splitBannerData.ctaOneLink) && empty(pdict.splitBannerData.ctaTwoText) && empty(pdict.splitBannerData.ctaTwoLink)}">
+    <a class="c-split-banner__component-link" href="<isprint value="${pdict.splitBannerData.ctaOneLink}" encoding="off"/>">
+</isif>
+
+<div class="c-split-banner${pdict.splitBannerData.containerClasses}">
+    <div class="c-split-banner__inner">
+        <isif condition="${!empty(pdict.splitBannerData.eyebrow) || !empty(pdict.splitBannerData.heading) || !empty(pdict.splitBannerData.subheading) || !empty(pdict.splitBannerData.body) || !empty(pdict.splitBannerData.ctaOneText) || !empty(pdict.splitBannerData.ctaTwoText)}">
+            <div class="c-split-banner__content">
+                <isif condition="${!empty(pdict.splitBannerData.eyebrow)}">
+                    <div class="c-split-banner__eyebrow">
+                        <isprint value="${pdict.splitBannerData.eyebrow}" encoding="off"/>
+                    </div>
+                </isif>
+
+                <isif condition="${!empty(pdict.splitBannerData.heading)}">
+                    <h2 class="c-split-banner__heading">
+                        <isprint value="${pdict.splitBannerData.heading}" encoding="off"/>
+                    </h2>
+                </isif>
+                <isif condition="${!empty(pdict.splitBannerData.subheading)}">
+                    <h3 class="c-split-banner__subheading">
+                        <isprint value="${pdict.splitBannerData.subheading}" encoding="off"/>
+                    </h3>
+                </isif>
+                <isif condition="${!empty(pdict.splitBannerData.body)}">
+                    <p class="c-split-banner__body">
+                        <isprint value="${pdict.splitBannerData.body}" encoding="off"/>
+                    </p>
+                </isif>
+                <iscomment>Two Links</iscomment>
+                <isif condition="${!empty(pdict.splitBannerData.ctaOneText) && !empty(pdict.splitBannerData.ctaOneLink) && !empty(pdict.splitBannerData.ctaTwoText) && !empty(pdict.splitBannerData.ctaTwoLink)}">
+                    <div class="c-split-banner__ctas">
+                        <a class="c-split-banner__cta${(pdict.splitBannerData.buttonClasses)}" href="<isprint value="${pdict.splitBannerData.ctaOneLink}" encoding="off"/>">
+                            <isprint value="${pdict.splitBannerData.ctaOneText}" encoding="off"/>
+                        </a>
+                        <a class="c-split-banner__cta${(pdict.splitBannerData.buttonClasses)}" href="<isprint value="${pdict.splitBannerData.ctaTwoLink}" encoding="off"/>">
+                            <isprint value="${pdict.splitBannerData.ctaTwoText}" encoding="off"/>
+                        </a>
+                    </div>
+                <iscomment>One Link</iscomment>
+                <iselseif condition="${!empty(pdict.splitBannerData.ctaOneText) && !empty(pdict.splitBannerData.ctaOneLink) && (empty(pdict.splitBannerData.ctaTwoText) && empty(pdict.splitBannerData.ctaTwoLink))}">
+                    <div class="c-split-banner__ctas">
+                        <span class="c-split-banner__cta${(pdict.splitBannerData.buttonClasses)}">
+                            <isprint value="${pdict.splitBannerData.ctaOneText}" encoding="off"/>
+                        </span>
+                    </div>
+                </isif>
+            </div>
+        </isif>
+        <isif condition="${!empty(pdict.splitBannerData.desktopImage) || !empty(pdict.splitBannerData.videoCode)}">
+            <div class="c-split-banner__media${pdict.splitBannerData.videoCode ? ' c-split-banner__media--video' : ''}">
+                <isif condition="${!empty(pdict.splitBannerData.mobileImage)}">
+                    <picture>
+                        <source srcset="<isprint value="${pdict.splitBannerData.desktopImage}" encoding="off"/>" media="(min-width: 768px)"/>
+                        <img src="<isprint value="${pdict.splitBannerData.mobileImage}" encoding="off"/>"
+                            alt="${pdict.splitBannerData.imageAlt ? pdict.splitBannerData.imageAlt : ''}"
+                            class="c-split-banner__media__image" />
+                    </picture>
+                <iselseif condition="${!empty(pdict.splitBannerData.desktopImage)}" />
+                    <img src="<isprint value="${pdict.splitBannerData.desktopImage}" encoding="off"/>"
+                        alt="${pdict.splitBannerData.imageAlt ? pdict.splitBannerData.imageAlt : ''}"
+                        class="c-split-banner__media__image" />
+                </isif>
+                <isif condition="${!empty(pdict.splitBannerData.mobileVideoCode) && !empty(pdict.splitBannerData.videoCode)}">
+                    <div style="position:relative;width:100%;height:0;padding-bottom:56.25%;">
+                        <iframe class="js-video-query" data-xs="<isprint value="${pdict.splitBannerData.mobileVideoCode}" encoding="off"/>" data-sm="<isprint value="${pdict.splitBannerData.videoCode}" encoding="off"/>" src="" webkitallowfullscreen mozallowfullscreen allowfullscreen frameborder="0" allowtransparency="true" scrolling="no" style="position:absolute;top:0;left:0;width:100%;height:100%;" ></iframe>
+                    </div>
+                <iselseif condition="${empty(pdict.splitBannerData.mobileVideoCode) && !empty(pdict.splitBannerData.videoCode)}" />
+                    <div style="position:relative;width:100%;height:0;padding-bottom:56.25%;">
+                        <iframe src="<isprint value="${pdict.splitBannerData.videoCode}" encoding="off"/>" webkitallowfullscreen mozallowfullscreen allowfullscreen frameborder="0" allowtransparency="true" scrolling="no" style="position:absolute;top:0;left:0;width:100%;height:100%;" ></iframe>
+                    </div>
+                </isif>
+            </div>
+        </isif>
+    </div>
+</div>
+
+<isif condition="${!empty(pdict.splitBannerData.ctaOneText) && !empty(pdict.splitBannerData.ctaOneLink) && empty(pdict.splitBannerData.ctaTwoText) && empty(pdict.splitBannerData.ctaTwoLink)}">
+    </a>
+</isif>

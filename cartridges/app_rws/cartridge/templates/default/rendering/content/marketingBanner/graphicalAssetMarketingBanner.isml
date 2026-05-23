@@ -1,0 +1,83 @@
+<isscript>
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+    var BuildGraphicalAssetClassString = require('~/cartridge/scripts/util/graphicalAssetUtils').BuildGraphicalAssetClassString;
+</isscript>
+<!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+<isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+</isif>
+<div class="c-marketing-banner ${BuildGraphicalAssetClassString(graphicalAsset, 'graphical-asset__content-wrapper', 'c-marketing-banner')} ${assetID}">
+
+    <isif condition="${!empty(assetID) && (!empty(graphicalAsset.heading) || !empty(graphicalAsset.body) || !empty(graphicalAsset.links))}">
+        <div class="c-marketing-banner__container">
+            <div class="c-marketing-banner__image-wrapper">
+                <isif condition="${!empty(graphicalAsset.image)}">
+                    <isif condition="${!empty(graphicalAsset.imageLink)}">
+                        <isprint value="${graphicalAsset.imageLink}" encoding="off" />
+                    </isif>
+                    <div class="c-marketing-banner__image">
+                        <img class="c-marketing-banner__image-desktop"
+                             srcset="${ImageUtils.transformImage(graphicalAsset.mobileImage, 544)} 544w,
+                                     ${ImageUtils.transformImage(graphicalAsset.mobileImage, 660)} 660w,
+                                     ${ImageUtils.transformImage(graphicalAsset.mobileImage, ImageUtils.SMALL)} 768w,
+                                     ${ImageUtils.transformImage(graphicalAsset.mobileImage, 1024)} 1024w,
+                                     ${ImageUtils.transformImage(graphicalAsset.mobileImage, ImageUtils.MEDIUM)} 1199w,
+                                     ${ImageUtils.transformImage(graphicalAsset.image, ImageUtils.SMALL)} 1200w"
+                             sizes="(max-width: 1199px) 100vw,
+                                    (min-width: 1200px) 100vw"
+                             src="${ImageUtils.transformImage(graphicalAsset.mobileImage, ImageUtils.MEDIUM)}"
+                             alt="${graphicalAsset.imageAlt ? graphicalAsset.imageAlt : ''}"
+                             title="${graphicalAsset.heading ? graphicalAsset.heading : ''}" />
+                    </div>
+                    <isif condition="${!empty(graphicalAsset.imageLink)}">
+                        </a>
+                    </isif>
+                </isif>
+            </div>
+
+            <div class="c-marketing-banner__content-wrapper ${BuildGraphicalAssetClassString(graphicalAsset, 'graphical-asset__body', 'c-marketing-banner__content-wrapper')}">
+                <isif condition="${!empty(graphicalAsset.imageLink)}">
+                    <isprint value="${graphicalAsset.imageLink}" encoding="off" />
+                </isif>
+                <div class="c-marketing-banner__content">
+                    <isif condition="${!empty(graphicalAsset.eyebrow)}">
+                        <div class="c-marketing-banner__content__eyebrow" role="heading" aria-level="2">
+                            <isprint value="${graphicalAsset.eyebrow}" encoding="off" />
+                        </div>
+                    </isif>
+
+                    <isif condition="${!empty(graphicalAsset.heading)}">
+                        <div class="c-marketing-banner__content__header">
+                            <h2 class="c-marketing-banner__content__heading">
+                                <isprint value="${graphicalAsset.heading}" encoding="off" />
+                            </h2>
+                        </div>
+                    </isif>
+
+                    <isif condition="${!empty(graphicalAsset.subheading)}">
+                        <div class="c-marketing-banner__content__subheading">
+                            <isprint value="${graphicalAsset.subheading}" encoding="off" />
+                        </div>
+                    </isif>
+                </div>
+
+                <isif condition="${!empty(graphicalAsset.links)}">
+                    <div class="c-marketing-banner__links s-graphical-asset__links">
+                        <isprint value="${graphicalAsset.links}" encoding="off" />
+                    </div>
+                </isif>
+                <isif condition="${!empty(graphicalAsset.imageLink)}">
+                    </a>
+                </isif>
+            </div>
+        </div>
+    </isif>
+</div>
+<isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            </div>
+        </div>
+    </div>
+</isif>
+<!-- END_dwmarker -->

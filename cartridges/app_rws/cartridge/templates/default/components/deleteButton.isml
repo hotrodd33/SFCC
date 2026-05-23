@@ -1,0 +1,8 @@
+<button type="button" class="js-remove-product c-card-product-info__remove-btn text-left mt-3 justify-content-start${isRedWing ? ' btn btn-link' : ''}"
+        data-name="${lineItem.productName}"
+        data-pid="${lineItem.id}"
+        data-action="${pdict.actionUrls.removeProductLineItemUrl}"
+        data-uuid="${lineItem.UUID}"
+        aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}">
+    ${Resource.msg('button.remove', 'cart',null)}
+</button>

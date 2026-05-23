@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>
+            ${Resource.msg('siteoffline.header','error',null)}
+        </title>
+
+        <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-196x196.png')}" sizes="196x196" />
+        <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-96x96.png')}" sizes="96x96" />
+        <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-32x32.png')}" sizes="32x32" />
+        <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-16x16.png')}" sizes="16x16" />
+        <link rel="icon" type="image/png" href="${URLUtils.staticURL('/images/favicons/favicon-128.png')}" sizes="128x128" />
+
+        <link rel="stylesheet" href="${URLUtils.staticURL('/css/global.css')}" />
+    </head>
+    <body>
+        <header class="st-global-header border-bottom py-3">
+            <div class="header container">
+                <div class="row justify-content-center">
+                    <img class="brand st-global-header__logo" src="${URLUtils.staticURL('/images/redwing-logo.svg')}"
+                        alt="${Resource.msg('global.storename', 'common', null)}" />
+                </div>
+            </div>
+        </header>
+        <div class="container">
+            <div class="c-square-accents mt-5">
+                <div class="c-square-accents__inner">
+                    <div class="row justify-content-center my-5">
+                        <div class="col-xxl-5 text-center">
+                            <h1 class="text-uppercase">
+                                ${Resource.msg('siteoffline.header','error',null)}
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8 col-xxl-4 text-center">
+                            <p class="display-2 mb-4">
+                                ${Resource.msg('siteoffline.message','error',null)}
+                            </p>
+                            <img src="${URLUtils.staticURL('/images/NUTS.jpg')}"
+                                alt="three walnut halves, two faced-down, one turned upwards with no visible nut meat inside" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

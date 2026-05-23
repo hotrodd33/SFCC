@@ -1,0 +1,23 @@
+@charset "UTF-8";
+
+@import "~rws/helpers/helpers.variables-global";
+@import "./helpers/helpers.variables-global";
+@import "~rws/cart";
+@import "./components/quickView";
+
+.single-approaching-discount {
+    color: $black;
+    background-color: $black-haze;
+    font-family: $font-family-primary-bold;
+    font-size: 18px;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.number-of-items {
+    font-size: 18px;
+
+    @include media-breakpoint-up(md) {
+        font-size: 24px;
+    }
+}

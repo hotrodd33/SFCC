@@ -1,0 +1,160 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="set-items" itemtype="https://schema.org/SomeProducts" itemid="#product">
+    <isloop items="${productCopy.individualProducts}" var="productItem" status="loopState">
+        <isset name="product" value="${productItem}" scope="page" />
+
+            <div class="st-product-detail container product-detail product-wrapper"
+                data-pid="${product.id}"
+                itemscope itemtype="https://schema.org/Product">
+
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="d-md-none">
+                            <!-- Product Id -->
+                            <span class="st-product-detail__style" itemprop="productID">
+                                ${Resource.msg('info.style', 'product', null)} ${product.id}
+                            </span>
+                            <!-- Product Name -->
+                            <h1 class="st-product-detail__name product-name" itemprop="name">${product.productName}</h1>
+
+                            <!-- Product Short Description -->
+                            <isif condition="${product.shortDescription !== null}">
+                                <span class="st-product-detail__short-description" itemprop="description">
+                                    ${product.shortDescription}
+                                </span>
+                            </isif>
+
+                            <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+                                <div class="st-product-detail__rating">
+                                    <isinclude template="product/components/pidRating" />
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Product Images Carousel -->
+                    <div class="col-12 col-md-6">
+                        <div class="st-product-detail__image-carousel">
+                            <isif condition="${!empty(product.badge)}">
+                                <div class="st-product-detail__badge">
+                                    ${product.badge}
+                                </div>
+                            </isif>
+                            <isinclude template="product/components/imageCarousel" />
+                        </div>
+                        <isinclude template="product/components/technologySnapshot" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="row">
+
+                            <div class="col-lg-10 hidden-sm-down">
+                                <!-- Product Id -->
+                                <span class="st-product-detail__style" itemprop="productID">
+                                    ${Resource.msg('info.style', 'product', null)} ${product.id}
+                                    <div class="d-none">
+                                        <isinclude template="product/components/productNumber" />
+                                    </div>
+                                </span>
+
+                                <!-- Product Name -->
+                                <h1 class="st-product-detail__name product-name">${product.productName}</h1>
+
+                                <!-- Product Short Description -->
+                                <isif condition="${product.shortDescription !== null}">
+                                    <span class="st-product-detail__short-description" itemprop="description">
+                                        ${product.shortDescription}
+                                    </span>
+                                </isif>
+
+                                <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+                                    <div class="st-product-detail__rating">
+                                        <isinclude template="product/components/pidRating" />
+                                    </div>
+                                </isif>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <!-- Attributes and Quantity -->
+                            <div class="col-12">
+
+                                <!-- Applicable Promotions -->
+                                <div class="st-product-detail__promo promotions">
+                                    <isinclude template="product/components/promotions" />
+                                </div>
+
+                                <isif condition="${product.longDescription !== null}">
+                                    <div class="st-product-detail__long-description">
+                                        <isprint value="${product.longDescription}" encoding="off">
+                                    </div>
+                                </isif>
+
+                                <isif condition="${product.availableOnline}">
+
+                                    <isset name="isBundle" value="${false}" scope="page" />
+                                    <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                                        <div class="st-product-detail__attribute" data-attr="${attr.id}">
+                                            <isif condition="${attributeStatus.last && !isBundle && product.options.length === 0}">
+                                                <!-- Hidden Quantity -->
+                                                <isinclude template="product/components/quantityHidden" />
+                                            </isif>
+                                            <isinclude template="product/components/variationAttribute" />
+                                        </div>
+
+                                    </isloop>
+
+                                </isif>
+
+                                <isif condition="${!product.variationAttributes && product.options.length === 0}">
+                                    <div class="simple-quantity">
+                                        <isinclude template="product/components/quantity" />
+                                    </div>
+                                </isif>
+
+                            </div>
+
+                            <isif condition="${product.options && product.options.length > 0}">
+                                <isinclude template="product/components/options" />
+                            </isif>
+
+                            <!-- Product Availability -->
+                            <isinclude template="product/components/productAvailability" />
+
+                            <div class="st-product-detail__prices-add-to-cart-actions col-12 prices-add-to-cart-actions">
+                                <!-- Prices -->
+                                <div class="st-product-detail__prices prices">
+                                    <isset name="price" value="${product.price}" scope="page" />
+                                    <isinclude template="product/components/pricing/main" />
+                                    <div class="st-product-detail__prices__currency">
+                                        <span class="value" itemprop="currency" content="${price.currency}">
+                                            ${price.currency}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Cart and [Optionally] Apple Pay -->
+                                <div class="st-product-detail__cart-and-pay">
+                                    <isinclude template="product/components/addToCartProduct" />
+                                </div>
+                            </div>
+
+                            <!-- Content Slot Promotion -->
+                            <div class="st-product-detail__promo-secondary col-12">
+                                <isslot id="pdp-promotion" description="Product Detail Page Secondary Promotion" context="global" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <isif condition="${loopState.last === false}">
+                <hr>
+            </isif>
+        </isobject>
+    </isloop>
+</div>

@@ -1,0 +1,22 @@
+/* ============================================================================
+Red Wing Theme Back to Top
+============================================================================ */
+
+$ns: c-back-to-top;
+
+.#{$ns} {
+    background-color: $tertiary-brand-color;
+    border-radius: 50%;
+    box-shadow: 0 1px 11px 0 $black-5;
+    height: 45px;
+    width: 45px;;
+
+    @include media-breakpoint-up(xxl) {
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        outline-color: $primary-brand-color;
+    }
+
+}

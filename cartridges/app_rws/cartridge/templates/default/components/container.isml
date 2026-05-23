@@ -1,0 +1,4 @@
+<isif condition="${!empty(pdict.template) && !empty(pdict.slotcontent.content)}">
+<isset name="slotcontent" value="${pdict.slotcontent}" scope="page"/>
+<isinclude template="${pdict.template}">
+</isif>

@@ -1,0 +1,219 @@
+@charset "UTF-8";
+
+@import "~base/cart";
+
+.cart-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100px;
+
+    @include media-breakpoint-up(sm) {
+        min-height: 200px;
+    }
+
+    @include media-breakpoint-up(lg) {
+        min-height: 468px;
+    }
+}
+
+.coupon-error {
+    color: #D6001A;
+}
+
+.approaching-discounts {
+    margin-top: 30px;
+}
+
+.single-approaching-discount {
+    border: none;
+    margin-bottom: 0;
+    padding: 19px 50px 15px;
+}
+
+/* Overriding PayPal's css */
+
+.paypal-cart-buttons-container {
+    .paypal-cart-button {
+        // Only using !important because paypal.css started this fight
+        background: none !important;
+    }
+}
+
+.product-info {
+    border-top: 1px solid #d8d8d8;
+    border-radius: 0;
+    margin-bottom: 0;
+    margin-top: 0;
+    padding: 24px 0 0;
+
+    .strike-through,
+    .pricing,
+    .strike-through + .sales {
+        font-size: 18px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 20px;
+            line-height: 1.5;
+        }
+    }
+
+    .price {
+        display: block;
+    }
+
+    .remove-btn {
+        color: $black;
+        font-size: 16px;
+        position: static;
+    }
+
+    .remove-btn-lg {
+        bottom: auto;
+    }
+}
+
+.item-image {
+    min-height: 98px;
+    margin-right: 12px;
+    min-width: 98px;
+    width: auto;
+
+    @include media-breakpoint-up(sm) {
+        height: auto;
+        margin-right: 20px;
+        width: 195px;
+    }
+}
+
+.item-image img.product-image {
+    margin-right: 0;
+    margin-left: 0;
+    max-height: 100%;
+}
+
+.line-item-attributes,
+.line-item-price-info,
+.quantity-label,
+.product-edit a {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.line-item-price-info {
+    margin-bottom: 15px;
+}
+
+.quantity-form {
+    margin-top: 0;
+}
+
+.custom-select {
+    height: 44px;
+    min-width: 70px;
+}
+
+.quantity {
+    width: auto;
+}
+
+.grand-total {
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 20px;
+}
+
+.number-of-items {
+    margin-top: 2px;
+
+    @include media-breakpoint-up(md) {
+        margin-top: 0;
+    }
+}
+
+.edit {
+    margin-right: 20px;
+}
+
+.optional-promo {
+    color: $black;
+    margin-bottom: 0;
+}
+
+.promo-code-form,.promo-form {
+    display: block;
+}
+
+.coupons-and-promos {
+    margin-bottom: 0;
+    padding-bottom: 10px;
+}
+
+.coupon-price-adjustment {
+    background-color: #f4f4f4;
+    border-radius: 0;
+    border: none;
+    padding: 10px 15px;
+}
+
+.coupon-applied, .coupon-not-applied, .coupon-promotion-relationship {
+    font-size: 16px;
+    padding-left: 0;
+}
+
+.coupon-applied {
+    color: #417505;
+}
+
+.coupon-not-applied {
+    color: $black;
+}
+
+.order-discount {
+    color: #008126;
+}
+
+.line-item-name {
+    font-weight: normal;
+    text-overflow: unset;
+    white-space: normal;
+    overflow: visible;
+    width: 100%;
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.bonus-line-item-msg {
+    margin-top: 24px;
+}
+
+.cart-page .bundled-line-item + .bundled-line-item::before,
+.cart-page .bonus-line-item-row + .bonus-line-item-msg::before {
+    content: "";
+    display: block;
+    border-bottom: none;
+    margin: 0.625em 0;
+}
+
+.bonus-product-button {
+    margin-right: 0;
+}
+
+.bundled-line-item {
+    .strike-through,
+    .pricing,
+    .strike-through + .sales {
+        font-size: 18px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 20px;
+            line-height: 1.5;
+        }
+    }
+}
+
+.product-to-remove {
+    font-weight: normal;
+}

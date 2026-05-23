@@ -1,0 +1,31 @@
+/* ============================================================================
+Red Wing Theme Drawer Component
+============================================================================ */
+
+$ns: c-drawer;
+
+.#{$ns} {
+    left: auto;
+    right: 0;
+    transition: visibility .3s ease;
+
+    &__heading {
+        font-family: $font-family-secondary;
+        font-size: 30px;
+    }
+
+     &__content {
+        border-radius: 0;
+        max-width: 30rem;
+        width: calc(100vw - 60px);
+
+        @include media-breakpoint-up(md) {
+            width: 100%;
+        }
+    }
+
+    &__body {
+        padding: 50px 30px;
+    }
+
+}

@@ -1,0 +1,160 @@
+/*  ============================================================================
+    Red Wing - Modal
+    ============================================================================ */
+
+$ns: modal;
+
+.#{$ns} {
+    .modal-open & {
+        overflow: hidden;
+    }
+
+    .modal-dialog {
+        height: 100%;
+        margin: 0;
+
+        @include media-breakpoint-up(md) {
+            display: flex;
+            align-items: center;
+            margin: auto;
+            min-height: 100vh;
+            height: unset;
+        }
+
+        @include media-breakpoint-up(sm) {
+            max-width: 768px;
+        }
+    }
+
+    .modal-content {
+        border-radius: $modal-content-border-radius;
+        max-height: 50vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        position: absolute;
+            bottom: 0;
+            right: 0;
+
+        @include media-breakpoint-up(md) {
+            border-radius: 0;
+            max-height: 90vh;
+            position: static;
+                bottom: unset;
+                right: unset;
+        }
+    }
+
+   .modal-header {
+        align-items: center;
+        padding: 20px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+   .modal-title {
+        font-size: 1.125rem;
+        line-height: 1;
+   }
+
+   .close {
+        @include background-svg($svg-modal-close);
+        background-position: center;
+        background-repeat: no-repeat;
+
+        span {
+            display: none;
+        }
+   }
+
+}
+
+/* Modifiers
+============================================================================ */
+// A taller version of the modal on mobile for the store drawer
+.#{$ns}--tall-mobile {
+    .modal-content {
+        max-height: 75vh;
+
+        @include media-breakpoint-up(md) {
+            max-height: unset;
+        }
+    }
+}
+
+.#{$ns}--size-chart {
+    .modal-body {
+        max-height: 75vh;
+        overflow-y: auto;
+        position: sticky;
+    }
+}
+
+// A auto height version of the modal on mobile for the store drawer
+.#{$ns}--auto-height-mobile {
+    .modal-content {
+        height: auto;
+        max-height: unset;
+
+        @include media-breakpoint-up(md) {
+            height: 100%;
+            max-height: unset;
+        }
+    }
+}
+
+.#{$ns}--fullscreen {
+    .modal-dialog {
+        display: flex;
+        margin: 0 auto;
+        max-width: 1880px;
+        width: calc(100vw - 20px);
+
+        @include media-breakpoint-up(md) {
+            width: calc(100vw - 40px);
+        }
+
+    }
+    .modal-header {
+        border: none;
+        border-radius: 0;
+    }
+    .modal-body {
+        padding: 20px;
+
+         @include media-breakpoint-up(md) {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+         @include media-breakpoint-up(xxxl) {
+            max-height: 90vh;
+        }
+
+
+    }
+    .modal-content {
+        align-self: center;
+        background-color: transparent;
+        border: none;
+        max-height: unset;
+        position: static;
+
+
+    }
+    .close {
+        @include background-svg($svg-modal-close-white);
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 1;
+
+        span {
+            display: none;
+        }
+   }
+}
+
+.modal-backdrop--dark.show {
+    opacity: .8;
+}

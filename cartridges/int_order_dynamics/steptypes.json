@@ -1,0 +1,43 @@
+{
+    "step-types": {
+        "chunk-script-module-step": [
+            {
+                "@type-id": "custom.rws.OrderDynamics.OrderExport",
+                "module": "int_order_dynamics/cartridge/scripts/job/orderExport",
+                "@supports-organization-context": false,
+                "chunk-size": 10,
+                "description": "Exports Orders to OrderDynamics",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-step-function": "afterStep",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "excludeOrders",
+                            "@type": "string",
+                            "@required": false,
+                            "description": "Comma separated list of orders to exclude from order export"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            }
+        ],
+        "script-module-step": [],
+        "pipeline-step": []
+    }
+}

@@ -1,0 +1,366 @@
+<isinclude template="components/modules"/>
+
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/productDetail.js');
+        assets.addCss('/css/product/detail.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+    <isset name="product" value="${pdict.product}" scope="page" />
+    <isset name="loopState" value="{count: 1}" scope="page" />
+    <isset name="isQuickView" value="${false}" scope="page" />
+    <isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
+    <isset name="isCustomizable" value="${!empty(product.isCustomizable) && product.isCustomizable}" scope="page" />
+
+    <isobject object="${product.raw}" view="detail" />
+        <!-- dwMarker="product" dwContentID="${product.raw.UUID}" -->
+        <div class="js-product-details st-product-detail ${!isRedWing ? 'container' : ''}<isif condition="${!isCustomizable}"> product-detail product-wrapper</isif><isif condition="${!empty(pdict.productLineItem)}"> js-edit-product</isif>"
+            data-pid="${product.id}" <isif condition="${!empty(pdict.productLineItem)}">data-uuid="${pdict.productLineItem.UUID}"</isif>
+            itemscope itemtype="https://schema.org/Product">
+
+            <iscomment>Breadcrumbs</iscomment>
+            <isif condition="${!isRedWing}">
+                <div class="product-breadcrumb hidden-sm-down row">
+                    <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+                </div>
+            </isif>
+
+            <div class="st-product-detail__wrapper ${!isRedWing ? 'row' : 'container'}">
+                <div class="st-product-detail__left-rail ${!isRedWing ? 'col' : 'row'} js-product-detail-left-rail">
+                    <iscomment>Breadcrumbs</iscomment>
+                    <isif condition="${isRedWing}">
+                        <div class="st-product-detail__breadcrumbs container product-breadcrumb js-product-breadcrumb hidden-sm-down">
+                            <isinclude template="product/components/pdpBreadcrumbs" />
+                        </div>
+                    </isif>
+                    <iscomment>Product Images Carousel</iscomment>
+                    <div class="st-product-detail__image-carousel js-product-detail-image-carousel">
+                        <isif condition="${!empty(product.productCategoryLogo)}">
+                            <img class="st-product-detail__logo <isif condition="${!empty(product.productTagline)}">st-product-detail__logo--${product.productTagline.toLowerCase().replace(/ /g, '-')}</isif>" src="${product.productCategoryLogo.getURL()}" alt="<isif condition="${!empty(product.productTagline)}">${product.productTagline} ${Resource.msg('product.logo.alt', 'product', null)}</isif>" />
+                        <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLogo') && !empty(product.brandLogo)}" />
+                            <img class="st-product-detail__logo <isif condition="${!empty(product.brandCode)}">st-product-detail__logo--${product.brandCode.toLowerCase().replace(/ /g, '-')}</isif>" src="${product.brandLogo}" alt="<isif condition="${!empty(product.brandLabel)}">${product.brandLabel} ${Resource.msg('product.logo.alt', 'product', null)}</isif>">
+                        </isif>
+                        <isif condition="${!empty(product.badge) && !isRedWing}">
+                            <div class="st-product-detail__badge">
+                                ${product.badge}
+                            </div>
+                        </isif>
+                        <isinclude template="product/components/imageCarousel" />
+                    </div>
+                    <isif condition="${!isB2B && !isDTI && !isRedWing}">
+                        <isinclude template="product/components/technologySnapshot" />
+                    </isif>
+                </div>
+                <isif condition="${isRedWing}">
+                    <div class="st-product-detail__right-rail js-product-detail-right-rail">
+                        <isinclude template="product/productDetailsContainer" />
+                    </div>
+                <iselse/>
+                    <div class="st-product-detail__right-rail__top col">
+                        <iscomment>Product ID</iscomment>
+                        <span class="st-product-detail__style" itemprop="productID">
+                            <isif condition="${!empty(product.productTagline)}">
+                                    ${product.productTagline} -
+                            <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(product.brandLabel)}" />
+                                    ${product.brandLabel} -
+                            </isif>
+                                ${Resource.msg('info.style', 'product', null)} ${product.style}
+                        </span>
+
+                        <iscomment>Product Name</iscomment>
+                        <h1 class="st-product-detail__name product-name" itemprop="name">${product.productName}</h1>
+
+                        <iscomment>Short Description</iscomment>
+                        <isif condition="${product.shortDescription !== null}">
+                            <span class="st-product-detail__short-description" itemprop="description">
+                                ${product.shortDescription}
+                            </span>
+                        </isif>
+
+                        <iscomment>BazaarVoice</iscomment>
+                        <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+                            <div class="st-product-detail__rating">
+                                <isinclude template="product/components/pidRating" />
+                            </div>
+                        </isif>
+
+                        <iscomment>DTI Pricing</iscomment>
+                        <isif condition="${isDTI && isCustomizable}">
+                            <div class="st-product-detail__prices prices pb-2">
+                                <isset name="price" value="${product.price}" scope="page" />
+                                    <isinclude template="product/components/pricing/main" />
+                                <isif condition="${!empty(price) && !empty(price.currency)}">
+                                    <div class="st-product-detail__prices__currency">
+                                        <span class="value" itemprop="currency" content="${price.currency}">
+                                            ${price.currency}
+                                        </span>
+                                    </div>
+                                </isif>
+                            </div>
+                        </isif>
+
+                        <iscomment>Product Customizations Error Messaging</iscomment>
+                        <isif condition="${!empty(product.customizations) && !empty(product.customizations.error) && !empty(product.customizations.errorMessage)}">
+                            <div class="alert alert-danger mt-4" role="alert">
+                                <isprint value="${product.customizations.errorMessage}" encoding="off" />
+                            </div>
+                        </isif>
+
+                        <iscomment>Product Promotions</iscomment>
+                        <isif condition="${!empty(product.promotions)}">
+                            <div class="st-product-detail__promo promotions">
+                                <isinclude template="product/components/promotions" />
+                            </div>
+                        </isif>
+                    </div>
+
+                    <div class="st-product-detail__right-rail__mid js-product-detail-right-rail-mid col">
+                        <iscomment>DTI Tech Snapshot</iscomment>
+                        <isif condition="${isDTI}">
+                            <isinclude template="product/components/technologySnapshot" />
+                        </isif>
+
+                        <iscomment>Product Long Description</iscomment>
+                        <isif condition="${product.longDescription !== null}">
+                            <isif condition="${product.partialLongDescription !== null && !empty(product.technologySnapshot)}">
+                                <div class="st-product-detail__long-description">
+                                    <div class="st-product-detail__long-description__partial js-toggle-content">
+                                        <isprint value="${product.partialLongDescription}" encoding="off" />
+                                        <button class="js-read-more c-button--link st-product-detail__long-description__link" aria-controls="product-long-description" aria-expanded="false">${Resource.msg('text.button.readmore', 'product', null)}</button>
+                                    </div>
+                                    <div class="st-product-detail__long-description__full js-toggle-content" id="product-long-description" tabindex="-1">
+                                        <isprint value="${product.longDescription}" encoding="off" />
+                                        <button class="js-read-less c-button--link st-product-detail__long-description__link">${Resource.msg('text.button.readless', 'product', null)}</button>
+                                    </div>
+                                </div>
+                            <iselse/>
+                                <div class="st-product-detail__long-description">
+                                    <isprint value="${product.longDescription}" encoding="off" />
+                                </div>
+                            </isif>
+                        </isif>
+
+                        <iscomment>DTI Materials and Compliance</iscomment>
+                        <isif condition="${isDTI}">
+                            <div class="st-product-detail__materials-compliance">
+                                <isinclude template="product/components/materials" />
+                                <isinclude template="product/components/compliance" />
+                                <isif condition="${!empty(product.technicalSpecifications)}">
+                                    <a class="pb-3 d-block" href="#product-tech-details" title="${Resource.msg('link.product.seeallfeatures.title', 'product', null)}">${Resource.msg('link.product.seeallfeatures', 'product', null)}</a>
+                                </isif>
+                            </div>
+                        </isif>
+
+                        <iscomment>B2B Tech Snapshot</iscomment>
+                        <isif condition="${isB2B}">
+                            <isinclude template="product/components/technologySnapshot" />
+                        </isif>
+
+                        <iscomment>Color Swatches</iscomment>
+                        <isinclude template="product/components/colorSwatches" />
+
+                        <iscomment>Product Variations and Hidden Quantity</iscomment>
+                        <isif condition="${product.availableOnline && !isB2B && !isCustomizable}">
+                            <isset name="isBundle" value="${false}" scope="page" />
+
+                                <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                                    <div class="st-product-detail__attribute js-product-attribute-item" data-attr="${attr.id}">
+                                        <isif condition="${attributeStatus.last && !isBundle && product.options.length === 0}">
+                                            <isinclude template="product/components/quantityHidden" />
+                                        </isif>
+                                        <isinclude template="product/components/variationAttribute" />
+                                    </div>
+                                </isloop>
+
+                            <isif condition="${!product.variationAttributes && product.options.length === 0}">
+                                <isinclude template="product/components/quantityHidden" />
+                            </isif>
+                        </isif>
+
+                        <iscomment>Product Availability</iscomment>
+                        <isif condition="${!product.isWorkClassification && !isB2B && !isCustomizable}">
+                            <isinclude template="product/components/productAvailability" />
+                        </isif>
+
+                        <iscomment>Size Chart when no variations, if available</iscomment>
+                        <isif condition="${empty(product.variationAttributes) && product.sizeChartId}">
+                            <div class="c-product-attribute__size-chart size-chart">
+                                <isinclude template="product/components/sizeChart" />
+                            </div>
+                        </isif>
+
+                        <iscomment>BOPIS</iscomment>
+                        <isif condition="${!isQuickView && currentSite.getCustomPreferenceValue('enableStorePickUp')}">
+                            <div class="js-sourcing-locations">
+                                <fieldset>
+                                    <legend class="sr-only">${Resource.msg('legend.store.delivery.pickup.options', 'instorePickup', null)}</legend>
+                                    <isinclude url="${URLUtils.url('Product-SourcingLocations', 'pid', product.id)}" />
+                                </fieldset>
+                            </div>
+                        </isif>
+
+                        <iscomment>Pricing and Add to Cart</iscomment>
+                        <div class="st-product-detail__cta-container js-product-detail-cta-container">
+                            <isif condition="${product.availableOnline && !isB2B && !isCustomizable}">
+                                <div class="st-product-detail__prices-add-to-cart-actions prices-add-to-cart-actions">
+                                    <div class="row no-gutters <isif condition="${!product.isWorkAuthConClassification}">justify-content-between</isif>">
+                                        <div class="st-product-detail__prices prices col-6 col-sm-12">
+                                            <isset name="price" value="${product.price}" scope="page" />
+                                                <isinclude template="product/components/pricing/main" />
+                                            <isif condition="${!empty(price) && !empty(price.currency)}">
+                                            <div class="st-product-detail__prices__currency">
+                                                <span class="value" itemprop="currency" content="${price.currency}">
+                                                    ${price.currency}
+                                                </span>
+                                            </div>
+                                            </isif>
+                                        </div>
+                                        <div class="st-product-detail__cart-and-pay col-6 col-sm-12 pl-2 pl-sm-0 pr-sm-1">
+                                            <isinclude template="product/components/addToCartProduct" />
+                                        </div>
+
+                                        <iscomment>
+                                            <isif condition="${!product.isWorkClassification && !product.isWorkAuthConClassification}">
+                                                <div class="st-product-detail__cart-and-pay col-12 pl-2 pl-sm-1 pr-sm-0 pt-2 pt-sm-0">
+                                                    <isinclude template="paypal/pdp/paypalButton.isml" />
+                                                </div>
+                                            </isif>
+                                        </iscomment>
+                                    </div>
+                                </div>
+                            </isif>
+                            <iscomment>Product Warranty</iscomment>
+                            <isif condition="${!empty(product.warrantyID)}">
+                                <a href="${URLUtils.url('Product-Warranty', 'cid', product.warrantyID)}" class="js-warranty-content-link c-product-attribute__warranty-link warranty-content ${product.isWorkProduct ? 'c-product-attribute__warranty-link--work' : ''}">
+                                    <isif condition="${product.isWorkProduct}">
+                                        ${Resource.msg('product.link.work.warranty', 'product', null)}
+                                    <iselse/>
+                                        ${Resource.msg('product.link.warranty', 'product', null)}
+                                    </isif>
+                                </a>
+                            </isif>
+                        </div>
+
+                        <iscomment>Secondary Promotion Slot</iscomment>
+                        <isif condition="${!product.isWorkClassification}">
+                            <div class="st-product-detail__promo-secondary">
+                                <isslot id="pdp-promotion" description="Product Detail Page Secondary Promotion" context="global" />
+                            </div>
+                        </isif>
+
+                        <iscomment>Work Boot Disclaimer</iscomment>
+                        <isif condition="${product.isWorkClassification}">
+                            <div class="st-product-detail__disclaimer col-12">
+                                <iscontentasset aid="work-pdp-disclaimer" />
+                            </div>
+                        </isif>
+                        <isif condition="${currentSite.getCustomPreferenceValue('Klarna_OSMEnabled')}">
+                            <isinclude template="product/components/klarna" />
+                        </isif>
+                    </div>
+                </isif>
+            </div>
+        </div>
+        <iscomment>Product Customizations</iscomment>
+        <isif condition="${isDTI && isCustomizable && (empty(product.customizations) || !product.customizations.error)}">
+            <div class="st-product-detail st-product-detail__product-customizations container-fluid product-detail" data-pid="${product.id}">
+                <isinclude template="product/components/productCustomizations" />
+                <div class="st-product-detail__cart-and-pay col-xl-2 mx-auto">
+                    <isinclude template="product/components/addToCartProduct" />
+                </div>
+            </div>
+        </isif>
+        <isif condition="${isB2B}">
+            <div class="st-product-detail__order-entry container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <isinclude template="orderEntry/orderEntryPDP" />
+                    </div>
+                </div>
+            </div>
+        </isif>
+        <isif condition="${!empty(product.contentZone1)}">
+            <div class="st-product-detail__content-zone st-product-detail__content-zone--first">
+                <isprint value="${product.contentZone1}" encoding="off" />
+            </div>
+        </isif>
+
+        <div class="product-features">
+            <isinclude template="product/components/technologyFeatures" />
+        </div>
+        <isif condition="${product.family.isPartOfFamily && product.family.images.family_action.length > 0 && !empty(product.family.images.family_action[0].url) && (!empty(product.family.familyShowcaseVideo) || (product.family.images.family_action[1].url))}">
+            <div class="product-showcase">
+                <isinclude template="product/components/productShowcase" />
+            </div>
+        </isif>
+
+        <isif condition="${!empty(product.contentZone2)}">
+            <div class="st-product-detail__content-zone">
+                <isprint value="${product.contentZone2}" encoding="off">
+            </div>
+        </isif>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="product-details">
+                        <isinclude template="product/components/productDetailsTabs" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="recommendations">
+                <isif condition="${!empty(product.recommendations)}">
+
+                    <div class="c-recommendation">
+                        <div class="c-spliced-header">
+                            <div class="c-spliced-header__wrapper">
+                                <h3 class="c-spliced-header__heading${product.isHeritageFootwear ? ' c-spliced-header__heading--heritage' : ''}">
+                                    <isprint value="${Resource.msg('label.recommendations', 'product', null)}" encoding="off"/>
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="c-recommendation__content st-product-grid product-grid-1x4 row">
+                            <isset name="products" value="${product.recommendations}" scope="page">
+                            <isset name="end" value="${3}" scope="page"/>
+                            <isinclude template="components/products" />
+                        </div>
+                    </div>
+                <iselse/>
+                    <isslot id="pdp-einstein" description="Product Detail Page Einstein Recommender" context="global" context-object="${product.raw}" />
+                </isif>
+            </div>
+        </div>
+
+
+        <isif condition="${!empty(product.contentZone3)}">
+            <div class="st-product-detail__content-zone">
+                <isprint value="${product.contentZone3}" encoding="off">
+            </div>
+        </isif>
+
+
+        <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+            <div class="s-reviews">
+                <div class="container">
+                    <isinclude template="bv/display/rr/reviews" />
+                    <iscomment>
+                    <div class="row collapsible-xs">
+                        <isinclude template="bv/display/qa/questions" />
+                    </div>
+                    </iscomment>
+                </div>
+            </div>
+        </isif>
+
+        <!-- END_dwmarker -->
+    </isobject>
+    <isif condition="${currentSite.getCustomPreferenceValue('enableStorePickUp')}">
+        <isinclude template="/storeDrawer/storeDrawer" />
+    </isif>
+</isdecorate>

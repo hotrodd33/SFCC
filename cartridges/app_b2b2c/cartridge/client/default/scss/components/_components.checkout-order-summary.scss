@@ -1,0 +1,17 @@
+/* ============================================================================
+    Red Wing Authenticated Consumer - Checkout Order Summary
+    ============================================================================ */
+
+$ns: c-checkout-order-summary;
+
+.#{$ns} {
+    margin-top: 16px;
+
+    &__pricing {
+        font-family: $font-family-primary-bold;
+    }
+
+    &__total-price {
+        font-family: $font-family-primary-bold;
+    }
+}

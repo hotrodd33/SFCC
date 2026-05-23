@@ -1,0 +1,32 @@
+/* ============================================================================
+Core Theme Link
+============================================================================ */
+
+$ns: c-link;
+
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns} {
+    &--underline {
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+    &--underline-secondary--inactive {
+        color: $gray;
+        border-bottom: 3px solid $gray;
+        font-family: $font-family-primary-bold;
+        letter-spacing: 1.5px;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}

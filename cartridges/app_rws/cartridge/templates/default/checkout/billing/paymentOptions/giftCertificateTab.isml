@@ -1,0 +1,8 @@
+<li class="js-tab-item nav-item d-none active" data-method-id="${paymentOption.ID}" role="presentation">
+    <a class="js-tab-link js-tab-link-vertical nav-link"
+        data-toggle="tab" id="payment-tab3" href="#payroll-content" role="tab"
+        aria-selected="true">
+        <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option">
+        </label>
+    </a>
+</li>

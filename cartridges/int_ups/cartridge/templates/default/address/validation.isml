@@ -1,0 +1,60 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isif condition="${currentSite.getCustomPreferenceValue('UPS_AVS_Enabled')}">
+    <!-- Modal -->
+    <div class="modal fade c-address-validation-modal ${isRedWing ? 'modal--tall-mobile' : ''}" id="upsModalDialog" role="dialog" aria-labelledby="addressVerificationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="addressVerificationModal">${Resource.msg('validation.heading.verify', 'upsservices', null)}</h2>
+                    <button type="button" class="close pull-right" data-dismiss="modal" aria-label="Close">
+                        &times;
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <isif condition="${isRedWing}">
+                        <h3 class="h4 js-has-suggestions hidden">
+                            ${Resource.msg('validation.body', 'upsservices', null)}
+                        </h3>
+                    <iselse/>
+                        <p class="js-has-suggestions hidden">
+                            ${Resource.msg('validation.body', 'upsservices', null)}
+                        </p>
+                    </isif>
+                    <p class="js-no-suggestions hidden">${Resource.msg('validation.no.body', 'upsservices', null)}</p>
+                    <p class="js-re-enter-address hidden">${Resource.msg('validation.reenter.body', 'upsservices', null)}</p>
+                    <div class="js-no-suggestions hidden">
+                        <!-- The following <div> should always be identical to the first <div> in the block below-->
+                        <div class="c-address-validation-modal__column mb-3 mb-sm-0 p-4 px-lg-5 py-lg-4 mx-sm-2">
+                            <h3 class="c-address-validation-modal__heading">${Resource.msg('validation.heading.user', 'upsservices', null)}</h3>
+                            <p class="js-original-address"></p>
+                            <p class="edit-this-address">
+                                <button type="button" class="${isRedWing ? 'btn btn-link p-0' : 'c-address-validation-modal__link c-button--link edit-this-address'}" data-dismiss="modal">${Resource.msg('validation.link.edit', 'upsservices', null)}</button>
+                            </p>
+                            <button class="${isRedWing ? 'btn btn-outline-dark' : 'c-address-validation-modal__button c-address-validation-modal__button--single btn c-button--outline'} js-select-address">${Resource.msg('validation.button.user', 'upsservices', null)}</button>
+                        </div>
+                    </div>
+                    <div class="d-sm-flex justify-content-between js-has-suggestions hidden">
+                        <!--The following <div> should always be identical to the <div> above-->
+                        <div class="c-address-validation-modal__column mb-3 mb-sm-0 mx-sm-2 p-4">
+                            <h3 class="c-address-validation-modal__heading">${Resource.msg('validation.heading.user', 'upsservices', null)}</h3>
+                            <p class="js-original-address"></p>
+                            <p class="edit-this-address">
+                                <button type="button" class="${isRedWing ? 'btn btn-link p-0' : 'c-address-validation-modal__link c-button--link'} edit-this-address" data-dismiss="modal">${Resource.msg('validation.link.edit', 'upsservices', null)}</button>
+                            </p>
+                            <button class="${isRedWing ? 'btn btn-outline-dark' : 'c-address-validation-modal__button w-100 btn c-button--outline'} js-select-address">${Resource.msg('validation.button.user', 'upsservices', null)}</button>
+                        </div>
+                        <div class="c-address-validation-modal__column p-4 mx-sm-2">
+                            <h3 class="c-address-validation-modal__heading">${Resource.msg('validation.heading.suggested', 'upsservices', null)}</h3>
+                            <p class="js-ups-suggested-addresses"></p>
+                            <button class="${isRedWing ? 'btn-primary' : 'c-address-validation-modal__button w-100'} mt-auto btn js-select-address js-suggested-address-accept" data-url="${URLUtils.https('CheckoutShippingServices-AcceptChangeAddress')}">${Resource.msg('validation.button.suggested', 'upsservices', null)}</button>
+                        </div>
+                    </div>
+                    <div class="js-re-enter-address hidden">
+                        <button class="btn js-re-enter-address">${Resource.msg('validation.button.close', 'upsservices', null)}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>

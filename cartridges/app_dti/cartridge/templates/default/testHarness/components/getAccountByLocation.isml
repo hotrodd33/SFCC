@@ -1,0 +1,38 @@
+<isdecorate template="testHarness/layout">
+    <div class="get-account-by-location-container container">
+        <h1>Get Account By Location Web Service</h1>
+        <isif condition="${!empty(pdict.message)}">
+            <div class="alert alert-success">
+                <div class="service-response">
+                    ${pdict.message}
+                </div>
+            </div>
+        </isif>
+        <isif condition="${pdict.submitted}">
+            <h2>Account Details</h2>
+            <div class="alert alert-success">
+                <div class="service-response">
+                    <pre><isprint value="${JSON.stringify(pdict.account, null, 2)}" /></pre>
+                </div>
+            </div>
+        <iselse>
+            <form action="${URLUtils.https('TestHarness-GetAccountByLocationSubmit')}" method="get">
+                <div>
+                    <label for="locationId">Location ID</label>
+                    <input type="text" name="locationId" id="locationId" value="${pdict.locationId ? pdict.locationId : ''}" />
+                </div>
+                <div>
+                    <label for="customerGroup">Customer Group</label>
+                    <input type="text" name="customerGroup" id="customerGroup" value="${pdict.customerGroup ? pdict.customerGroup : ''}" />
+                </div>
+                <div>
+                    <label for="parentAccount">Parent Account</label>
+                    <input type="text" name="parentAccount" id="parentAccount" value="${pdict.parentAccount ? pdict.parentAccount : ''}" />
+                </div>
+                <div>
+                    <button>Submit</button>
+                </div>
+            </form>
+        </isif>
+    </div>
+</isdecorate>

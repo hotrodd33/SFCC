@@ -1,0 +1,49 @@
+<isset name="lazyloadStoreCount" value="${5}" scope="page" />
+
+<div class="store-locator__card-header card-header pb-1">
+    <h2 class="store-locator__filters__header__heading h6">
+        ${Resource.msg('label.closest.redwing.store','storeLocator',null)}
+    </h2>
+</div>
+<div class="store-locator__card-body card-body results-card d-block px-0">
+    <isloop items="${pdict.stores.stores}" var="store" status="loopState">
+        <isif condition="${store.isRedWingStore}">
+            <ul class="list-unstyled js-red-wing-store-card">
+                <isset name="storeIndex" value="${loopState.count}" scope="page" />
+                <isinclude template="storeLocator/storeDetails" />
+            </ul>
+            <isbreak/>
+        </isif>
+    </isloop>
+</div>
+
+<hr />
+
+<div class="store-locator__card-header card-header py-lg-1">
+    <h2 class="store-locator__filters__header__heading h6">
+        ${Resource.msg('label.all.results','storeLocator',null)}
+    </h2>
+</div>
+<div class="store-locator__card-body card-body results-card px-0">
+    <div class="js-store-locator-results-container container-store-locator-results">
+        <ul class="list-unstyled results js-store-locator-results pr-lg-2" data-store-details="${URLUtils.url('Stores-StoreDetails')}" data-lazy-load-store-count="${lazyloadStoreCount}">
+            <isloop items="${pdict.stores.stores}" var="store" status="loopState">
+                <isset name="storeIndex" value="${loopState.count}" scope="page" />
+                <isif condition="${storeIndex <= lazyloadStoreCount}">
+                    <isinclude template="storeLocator/storeDetails" />
+                <iselse/>
+                    <li
+                        data-store-id="${store.ID}"
+                        data-store-index="${loopState.count}"
+                        class="js-lazy-store ${store.jsFilters} js-store-id-${store.ID}"
+                        role="group"
+                        aria-label="${Resource.msg('label.store.details','storeLocator',null)}">
+                    </li>
+                </isif>
+            </isloop>
+        </ul>
+        <button class="js-show-more-stores-btn btn btn-primary w-100 mt-3">
+            ${Resource.msg('button.more.results','storeLocator',null)}
+        </button>
+    </div>
+</div>

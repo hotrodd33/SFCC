@@ -1,0 +1,174 @@
+trigger:
+    branches:
+        include:
+            - release/*
+            - integration/*
+            - devops/*
+
+pool:
+    vmImage: 'ubuntu-latest'
+
+steps:
+    - task: UseNode@1
+      inputs:
+          version: $(NODE_VERSION)
+
+    - script: |
+          #!/bin/bash
+          # Debug: Log raw branch variables
+          echo "Build.SourceBranch: $Build_SourceBranch"
+          echo "Build.SourceBranchName: $Build_SourceBranchName"
+
+          # Get full branch name and strip refs/heads/ using sed
+          FULL_BRANCH_NAME=$(echo "$Build_SourceBranch" | sed 's|^refs/heads/||')
+          # Fallback for 819-redesign
+          if [[ "$Build_SourceBranchName" == "819-redesign" ]]; then
+            FULL_BRANCH_NAME="integration/819-redesign"
+          elif [[ -z "$FULL_BRANCH_NAME" || "$FULL_BRANCH_NAME" == "$Build_SourceBranch" ]]; then
+            echo "Warning: FULL_BRANCH_NAME is empty or invalid, falling back to Build.SourceBranchName"
+            FULL_BRANCH_NAME=$Build_SourceBranchName
+          fi
+          echo "Determining environment for branch: $FULL_BRANCH_NAME (short name: $Build_SourceBranchName)"
+
+          # Loop through up to 10 sets of BRANCH, TARGET, VERSION
+          for i in {1..10}; do
+            BRANCH_VAR="BRANCH$i"
+            TARGET_VAR="TARGET$i"
+            VERSION_VAR="VERSION$i"
+
+            BRANCH_VAL=${!BRANCH_VAR}
+            TARGET_VAL=${!TARGET_VAR}
+            VERSION_VAL=${!VERSION_VAR}
+
+            # Debug: Log variable values
+            echo "Checking set $i: BRANCH_VAR=$BRANCH_VAR, BRANCH_VAL=$BRANCH_VAL, TARGET_VAL=$TARGET_VAL, VERSION_VAL=$VERSION_VAL"
+
+            # Skip if BRANCH_VAL is empty
+            if [[ -z "$BRANCH_VAL" ]]; then
+              echo "Skipping set $i: BRANCH_VAL is empty"
+              continue
+            fi
+
+            # Check if the short branch name matches BRANCH_VAL
+            if [[ "$Build_SourceBranchName" == *"$BRANCH_VAL" ]]; then
+              echo "Branch match found: $BRANCH_VAL"
+
+              # Validate TARGET_VAL and VERSION_VAL
+              if [[ -z "$TARGET_VAL" || -z "$VERSION_VAL" ]]; then
+                echo "Error: TARGET_VAL or VERSION_VAL is empty for BRANCH_VAL=$BRANCH_VAL"
+                exit 1
+              fi
+
+              echo "Setting SFCC_INSTANCE to $TARGET_VAL"
+              SFCC_INSTANCE=$TARGET_VAL
+
+              # Check if full branch name is integration/*
+              if [[ "$FULL_BRANCH_NAME" == integration/* ]]; then
+                # Generate timestamp in YYYYMMDD_HHMMSS format (CDT timezone)
+                TIMESTAMP=$(TZ=America/Chicago date +%Y%m%d_%H%M%S)
+                # Append timestamp to VERSION_VAL
+                CODE_VERSION="${VERSION_VAL}_${TIMESTAMP}"
+                echo "Integration branch detected, setting CODE_VERSION to $CODE_VERSION"
+              else
+                # Use original VERSION_VAL without timestamp
+                CODE_VERSION=$VERSION_VAL
+                echo "Non-integration branch, setting CODE_VERSION to $CODE_VERSION"
+              fi
+
+              # Set pipeline variables
+              echo "##vso[task.setvariable variable=SFCC_INSTANCE;]$SFCC_INSTANCE"
+              echo "##vso[task.setvariable variable=CODE_VERSION;]$CODE_VERSION"
+
+              # Debug: Log values after setting
+              echo "After setting: SFCC_INSTANCE=$SFCC_INSTANCE, CODE_VERSION=$CODE_VERSION"
+
+              # Validate pipeline variables
+              if [[ -z "$CODE_VERSION" || -z "$SFCC_INSTANCE" ]]; then
+                echo "Error: CODE_VERSION or SFCC_INSTANCE is unset after setting"
+                exit 1
+              fi
+
+              break
+            fi
+          done
+
+          # Final check (should not trigger if loop validation passes)
+          if [[ -z "$CODE_VERSION" || -z "$SFCC_INSTANCE" ]]; then
+            echo "Error: No valid branch match found or variables are unset"
+            exit 1
+          fi
+      displayName: 'Dynamically set SFCC_INSTANCE and CODE_VERSION'
+      env:
+          Build_SourceBranch: $(Build.SourceBranch)
+          Build_SourceBranchName: $(Build.SourceBranchName)
+
+    - script: |
+          echo "CODE_VERSION is $(CODE_VERSION)"
+          echo "SFCC_INSTANCE is $(SFCC_INSTANCE)"
+      displayName: 'Debug CODE_VERSION and SFCC_INSTANCE'
+
+    - task: Cache@2
+      inputs:
+          key: 'npm | "$(Agent.OS)" | package-lock.json'
+          path: '$(Build.SourcesDirectory)/node_modules'
+          restoreKeys: |
+              npm | "$(Agent.OS)"
+      displayName: 'Cache npm dependencies'
+
+    - script: |
+          npm install
+      displayName: 'Installing Node packages'
+
+    - script: |
+          set -e
+          npm run build:clean
+          npm run build:sprite
+          npm run build:prod
+      displayName: 'Compile code'
+
+    - script: |
+          node cli.js package --code-version "$(CODE_VERSION)"
+      displayName: 'Zip code'
+
+    - script: |
+          CODE_VERSION=$(CODE_VERSION) npm run deploy:devops
+      displayName: 'Deploy code'
+      env:
+          SFCC_INSTANCE: $(SFCC_INSTANCE)
+          CODE_VERSION: $(CODE_VERSION)
+          SFCC_SERVER: $(SFCC_INSTANCE)
+          SFCC_OAUTH_CLIENT_ID: $(SFCC_CLIENT_ID)
+          SFCC_OAUTH_CLIENT_SECRET: $(SFCC_CLIENT_SECRET)
+
+    - script: |
+          echo "Running migrations for environment $(Build.SourceBranchName)"
+          npm run migrate
+      displayName: 'Run migrations'
+      condition: and(succeeded(), eq(variables['MIGRATION'], 'TRUE'))
+      env:
+          SFCC_SERVER: $(SFCC_INSTANCE)
+          SFCC_OAUTH_CLIENT_ID: $(SFCC_CLIENT_ID)
+          SFCC_OAUTH_CLIENT_SECRET: $(SFCC_CLIENT_SECRET)
+
+    - script: |
+          echo "Running DATA migrations for environment $(Build.SourceBranchName)"
+          npm run migrate:data
+      displayName: 'Run data migrations'
+      condition: and(succeeded(), eq(variables['MIGRATION-DATA'], 'TRUE'))
+      env:
+          SFCC_SERVER: $(SFCC_INSTANCE)
+          SFCC_OAUTH_CLIENT_ID: $(SFCC_CLIENT_ID)
+          SFCC_OAUTH_CLIENT_SECRET: $(SFCC_CLIENT_SECRET)
+
+    - task: CopyFiles@2
+      inputs:
+          contents: 'sfcc_build.zip'
+          targetFolder: '$(Build.ArtifactStaging NashDirectory)'
+      displayName: 'Copy ZIP file to staging directory'
+
+    - task: PublishBuildArtifacts@1
+      inputs:
+          pathToPublish: '$(Build.ArtifactStagingDirectory)'
+          artifactName: 'sfcc_build'
+          publishLocation: 'Container'
+      displayName: 'Publish Artifact'

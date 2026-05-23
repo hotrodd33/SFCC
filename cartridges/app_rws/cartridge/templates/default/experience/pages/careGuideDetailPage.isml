@@ -1,0 +1,26 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+
+<isdecorate template="common/layout/page">
+    <div class="st-care-guide" id="${pdict.page.ID}">
+        <isprint value="${pdict.regions.headerbanner.render()}" encoding="off" />
+
+        <div class="container">
+            <div class="row">
+                <isif condition="${!empty(pdict.relatedProduct)}">
+                    <div class="c-related-product c-related-product--care-guide-product col-lg-6">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', pdict.relatedProduct.ID)}" />
+                    </div>
+                </isif>
+                <div class="${!empty(pdict.relatedProduct) ? 'col-lg-3 mb-4' : 'col-lg-6 mb-4'}">
+                    <isprint value="${pdict.regions.careGuideDescription.render()}" encoding="off" />
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <isprint value="${pdict.regions.main.setClassName("col-12 experience-region experience-main").render()}" encoding="off" />
+            </div>
+        </div>
+    </div>
+</isdecorate>

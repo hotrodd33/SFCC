@@ -1,0 +1,8 @@
+<isset name="recaptchaEnabled" value="${currentSite.getCustomPreferenceValue('GoogleRecaptchaEnabled')}" scope="page" />
+<isset name="recaptchaSiteKey" value="${
+        recaptchaEnabled
+        ? currentSite.getCustomPreferenceValue('GoogleRecaptchaSiteKey')
+        : currentSite.getCustomPreferenceValue('GoogleRecaptchaSiteKeyTest')}"
+    scope="page"/>
+
+<script src="https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}" ></script>

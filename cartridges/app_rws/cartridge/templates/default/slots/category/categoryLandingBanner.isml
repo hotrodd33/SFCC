@@ -1,0 +1,28 @@
+<iscomment>
+    This template is identical to "app_storefront_base" with the following exceptions:
+        1.) removed slant-down class from the isloop.
+        2.) Added the following classes to achieve RWS styling: c-category-banner, __header, __heading.
+</iscomment>
+
+<iscache type="relative" hour="24" varyby="price_promotion"/>
+<isif condition="${slotcontent}">
+    <iscomment> Render a tile of the category Name and the Category Landing Slot Image field </iscomment>
+
+    <isloop items="${slotcontent.content}" var="category">
+        <div class="c-category-banner"
+            <isif condition="${category.custom.slotBannerImage && category.custom.slotBannerImage.getURL()}">
+                style="background-image: url(${category.custom.slotBannerImage.getURL()})"
+            </isif>
+        >
+            <div class="container">
+                <div class="page-title c-category-banner">
+                    <div class="c-category-banner__header">
+                        <h1 class="c-category-banner__heading">
+                            <isprint value="${category.displayName}" encoding="htmlcontent"/>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </isloop>
+</isif>

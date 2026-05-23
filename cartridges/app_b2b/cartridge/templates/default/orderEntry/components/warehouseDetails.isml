@@ -1,0 +1,22 @@
+<div class="row">
+    <div class="col-6">
+        <div class="c-order-entry__warehouse-name">
+            ${pdict.accountDetails.selectedWarehouseDetails.description}
+        </div>
+        ${Resource.msg('label.warehouse.country', 'quickorder', null)}
+        ${pdict.accountDetails.selectedWarehouseDetails.countryDescription}<br />
+        ${Resource.msg('label.warehouse.id', 'quickorder', null)}
+        ${pdict.accountDetails.selectedWarehouseDetails.warehouse}<br />
+        <isif condition="${product && product.technicalSpecifications && product.technicalSpecifications.attributes}">
+            <isloop items="${product.technicalSpecifications.attributes}" var="attribute">
+                <isif condition="${attribute.name.toLowerCase() === 'country of origin'}">
+                    ${Resource.msg('label.warehouse.coo', 'quickorder', null)} 
+                    <isprint value="${attribute.value}" encoding="off" />
+                </isif>
+            </isloop>
+        </isif>
+    </div>
+    <div class="col-6 text-right">
+        <span class="c-order-entry__table-info">${Resource.msg('table.warehouseList.header.info.inventory', 'warehouse', null)}</span>
+    </div>
+</div>

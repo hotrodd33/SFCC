@@ -1,0 +1,10 @@
+[
+    {
+        "id": "Content-Security-Policy",
+        "value": "frame-src https://punchoutcommerce.com https://*.google.com https://*.salesforce.com https://*.online-metrix.net https://*.mathtag.com https://*.doubleclick.net https://*.lytics.io https://*.facebook.com https://a.clarity.ms https://a.clarity.ms/collect https://*.google-analytics.com https://embed.widencdn.net"
+    },
+    {
+        "id": "X-Content-Type-Options",
+        "value": "nosniff"
+    }
+]

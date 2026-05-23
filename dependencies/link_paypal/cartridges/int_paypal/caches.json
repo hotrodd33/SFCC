@@ -1,0 +1,46 @@
+{
+    "caches": [
+        {
+            "id": "paypalRestOauthToken",
+            "expireAfterSeconds": 32000
+        },
+        {
+            "id": "paypalRestOauthToken.RedWing",
+            "expireAfterSeconds": 32000
+        },
+        {
+            "id": "paypalRestOauthToken.IrishSetter",
+            "expireAfterSeconds": 32000
+        },
+        {
+            "id": "paypalRestOauthToken.AuthenticatedConsumer",
+            "expireAfterSeconds": 32000
+        },
+        {
+            "id": "paypalRestOauthToken.B2B",
+            "expireAfterSeconds": 32000
+        },
+        {
+            "id": "paypalRestOauthToken.DTI",
+            "expireAfterSeconds": 32000
+        },
+        {
+            "id": "paypalPreferences"
+        },
+        {
+            "id": "paypalPreferences.RedWing"
+        },
+        {
+            "id": "paypalPreferences.IrishSetter"
+        },
+        {
+            "id": "paypalPreferences.AuthenticatedConsumer"
+        },
+        {
+            "id": "paypalPreferences.B2B"
+        },
+        {
+            "id": "paypalPreferences.DTI"
+        }
+    ]
+}

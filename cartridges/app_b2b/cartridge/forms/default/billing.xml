@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" validation="${require('app_b2b/cartridge/scripts/forms/validators/billing').validateBilling(formgroup);}">
+
+    <field formid="shippingAddressUseAsBillingAddress" label="profile.billingSameAsShipping" type="boolean"
+           binding="shippingAddressUseAsBillingAddress" checked="true" />
+
+    <include formid="addressFields" name="billingAddress"/>
+
+    <include formid="contactInfoFields" name="contactInfo"/>
+
+    <field formid="paymentMethod" type="string" mandatory="true" />
+
+    <include formid="creditCardFields" name="creditCard"/>
+
+    <field formid="subscribe" type="boolean" checked="false" default-value="false" mandatory="false" />
+
+    <!-- fields for PayPal selection -->
+    <include formid="paypal" name="paypal"/>
+
+    <field formid="purchaseOrderNumber" label="label.input.purchase.order" type="string" min-length="0" max-length="20" />
+
+</form>

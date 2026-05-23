@@ -1,0 +1,25 @@
+/* ============================================================================
+Red Wing Fulfillment Method Component
+============================================================================ */
+
+$ns: c-fulfillment-method;
+
+.#{$ns} {
+    &__btn-open-drawer {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+    &__sourcing-location-label {
+        font-family: $font-family-sans-serif-secondary;
+        margin-right: 7px;
+    }
+    &__fulfillment-location {
+        display: flex;
+            align-items: center;
+        line-height: 1;
+        padding-left: 25px;
+    }
+    &__description:not(:empty) {
+        margin-right: 5px;
+    }
+}

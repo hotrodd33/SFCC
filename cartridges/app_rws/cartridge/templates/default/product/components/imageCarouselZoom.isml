@@ -1,0 +1,64 @@
+<isinclude template="components/modules"/>
+
+<isset name="carouselContentZoom" value="" scope="page" />
+<isset name="carouselContentZoomThumbs" value="" scope="page" />
+
+<isset name="zoomProduct" value="" scope="page" />
+<isif condition="${!empty(product)}">
+    <isset name="zoomProduct" value="${product}" scope="page" />
+<iselseif condition="${!empty(pdict.product)}" />
+    <isset name="zoomProduct" value="${pdict.product}" scope="page" />
+</isif>
+
+
+<div class="modal fade js-pdp-carousel-modal c-carousel-zoom" id="pdpCarousel-img-modal-${zoomProduct.id.replace(/ /g, '-')}" aria-labelledby="pdpCarousel-img-modal-${zoomProduct.id}-heading" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog--full-width c-carousel-zoom__dialog" role="document">
+        <div class="modal-content c-carousel-zoom__content">
+            <div class="sr-only modal-header">
+                <h2 id="pdpCarousel-img-modal-${zoomProduct.id}-heading">${Resource.msg('modal.zoom.product', 'product', null)}</h2>
+            </div>
+            <div class="modal-body js-pdp-img-zoom__body c-carousel-zoom__body">
+                <button type="button" class="c-button--link c-carousel-zoom__close" data-dismiss="modal" aria-label="${Resource.msg('modal.zoom.closemodal', 'product', null)}">
+                    <issvg classname="c-icon-close-zoom" name="svg-close-dark-large" />
+                    <span class="sr-only">${Resource.msg('modal.zoom.closemodal', 'product', null)}</span>
+                </button>
+                <iscomment>Main Image</iscomment>
+                <isloop items="${zoomProduct.carouselAssets['zoom_full']}" var="image" status="loopStatus">
+                    <iscomment>
+                        Rather than looping twice, save the content for the carousel in a variable
+                        To prevent issues with Slick, don't lazy load first image
+                    </iscomment>
+                    <isif condition="${image.type === 'image'}">
+                        <isset name="carouselContentZoom" value="${carouselContentZoom +
+                            '<div class="c-carousel-zoom__item js-pdp-img-zoom__item" data-carousel-index="' + loopStatus.index + '">' +
+                            '<img data-zoom-url="' + image.url + '"' + (loopStatus.first ? 'src' : 'data-lazy') + '="' + image.url + '" class="js-pdp-carousel__slider__item__img--zoom" alt="' + (image.alt || zoomProduct.productName) + ' image number ' + loopStatus.count + ' ' + zoomProduct.color + ' ' + zoomProduct.shortDescription + '" data-href' + '="' + image.url + '" itemprop="image"/>' +
+                            '</div>'}" scope="page" />
+                    </isif>
+                </isloop>
+
+                <iscomment>Thumbnails</iscomment>
+                <isset name="thumbCount" value="${product.carouselAssets['small_white'].length}" scope="page"/>
+                <isloop items="${zoomProduct.carouselAssets['small_white']}" var="image" status="loopStatus">
+                    <isif condition="${image.type === 'image'}">
+                        <isset name="carouselContentZoomThumbs" value="${carouselContentZoomThumbs +
+                            '<div class="c-carousel-zoom__thumbnails__item"><button type="button" class="js-slide-indicator c-image-carousel__thumbnails__item__button" data-slide-to="' + loopStatus.index + '" aria-label="' + Resource.msg('product.carousel.indicator.image', 'product', null) + ' ' + loopStatus.count + ' of ' + thumbCount + '" aria-current="false"><img src="' + image.url + '" class="c-image-carousel__thumbnails__item__img" alt="' + (image.alt || zoomProduct.productName) + ' image number ' + loopStatus.index + '" itemprop="image"/></button></div>'}" scope="page" />
+                    </isif>
+                </isloop>
+
+                <div class="c-carousel-zoom">
+                    <a target="_blank" class="js-zoom-image-link c-carousel-zoom__item__link" href="#">${Resource.msg('product.carousel.zoom.image.link', 'product', null)}</a>
+                    <div class="s-slick s-slick--zoom js-zoom-carousel" data-slick="${JSON.stringify(pdict.slickDataZoom)}">
+                        <isprint value="${carouselContentZoom}" encoding="off" />
+                    </div>
+                </div>
+
+
+                <div class="c-carousel-zoom__thumbnails__wrap" role="region" aria-label="${Resource.msg('product.carousel.aria.label', 'product', null)}">
+                    <div class="js-zoom-thumbnails c-carousel-zoom__thumbnails">
+                        <isprint value="${carouselContentZoomThumbs}" encoding="off" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

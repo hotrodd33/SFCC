@@ -1,0 +1,35 @@
+@each $size in map-keys($grid-breakpoints) {
+
+    @include media-breakpoint-down($size) {
+        .collapsible-#{$size} {
+            .title,
+            .card-header {
+
+                &::after {
+                    .c-voucher-banner & {
+                        @include background-svg($svg-caret);
+                        background-position: 100% 0;
+                        background-repeat: no-repeat;
+                        height: 16px;
+                        position: absolute;
+                            top: 30%;
+                            right: 0;
+                        width: 16px;
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+
+            &.active {
+                .title::after,
+                .card-header::after {
+                    .c-voucher-banner & {
+                        @include background-svg($svg-caret);
+                        height: 16px;
+                        width: 16px;
+                    }
+                }
+            }
+        }
+    }
+}

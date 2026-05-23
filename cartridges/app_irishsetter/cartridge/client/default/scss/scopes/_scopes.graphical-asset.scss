@@ -1,0 +1,29 @@
+/* ============================================================================
+Irish Setter - Scope Graphical Assets
+============================================================================ */
+
+/**
+ * Handles the styling of graphical asset HTML
+ */
+
+$ns: s-graphical-asset;
+
+.#{$ns} {
+    h2 a {
+        text-decoration: none;
+    }
+
+    &__links {
+        a {
+            line-height: 1.3;
+            position: relative;
+            text-decoration: none;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 18px;
+            }
+        }
+    }
+}
+

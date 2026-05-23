@@ -1,0 +1,35 @@
+/* ============================================================================
+    Irish Setter Checkout Product Summary
+    ============================================================================ */
+
+$ns: c-checkout-product-summary;
+
+.#{$ns} {
+    &__card-body {
+        .receipt & {
+            padding-top: 10px;
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+
+    &__item-price {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+    }
+
+    &__price {
+        font-family: $font-family-primary-bold;
+    }
+
+    &__item-count {
+        border-top: 2px solid #000;
+        border-bottom: 2px solid #000;
+
+        // Hide the item count on Order Confirmation
+          .receipt & {
+            display: none;
+        }
+    }
+
+}

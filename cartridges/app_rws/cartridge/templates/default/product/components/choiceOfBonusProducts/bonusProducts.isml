@@ -1,0 +1,127 @@
+<isset name="renderedQuantity" value="${false}" scope="page" />
+<isloop items="${pdict.products}" var="product" status="productLoopStatus">
+    <div class="bonus-product-item ready-to-order choice-of-bonus-product mb-4" data-pid="${product.id}" data-ready-to-order="${product.readyToOrder}" data-optionID="">
+        <div class="st-product-quickview st-product-quickview--bonus-product pb-4 product-quickview product-${product.productType} product-wrapper product-detail" data-pid="${product.id}">
+            <div class="row">
+                <iscomment>
+                    <div class="col-12 col-sm-6">
+                        <div class="st-product-quickview__image-carousel">
+                            <!-- Product Images Carousel -->
+                            <isinclude template="product/components/imageCarousel" />
+                        </div>
+                    </div>
+                </iscomment>
+                <div class="col-12">
+                    <!-- Product Number, Name and Description -->
+                    <section>
+                        <p class="st-product-quickview__style">
+                            ${Resource.msg('info.style', 'product', null)} ${product.style}
+                        </p>
+                        <h1 class="st-product-quickview__name product-name">${product.productName}</h1>
+                        <p>${product.shortDescription}</p>
+                    </section>
+
+                    <div class="st-product-quickview__detail-panel">
+                        <!-- Hidden Quantity -->
+                        <isinclude template="product/components/quantityHidden" />
+                        <!-- Attributes -->
+                        <section class="st-product-quickview__attributes product-options row">
+                            <div class="col-12">
+                                <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                                    <div data-attr="${attr.id}" class="st-product-quickview__attribute swatch">
+                                        <isinclude template="product/components/choiceOfBonusProducts/variationAttributeBonusProducts" />
+                                    </div>
+                                </isloop>
+                            </div>
+                        </section>
+                        <isif condition="${product.productType !== 'bundle'}">
+                            <!-- Options -->
+                            <isif condition="${product.options && product.options.length > 0}">
+                                <isset name="isQuickView" value="${false}" scope="page"/>
+                                <div class="col-md-10 col-12 product-options">
+                                    <isloop items="${product.options}" var="option" status="loopStatus">
+                                        <div class="row product-option" data-option-id="${option.id}">
+                                            <div class="bonus-option
+                                                <isif condition="${loopStatus.last && !isQuickView || isProductSet}">
+                                                    col-8
+                                                <iselse/>
+                                                    col-12
+                                                </isif>">
+                                                <isinclude template="product/components/option" />
+                                            </div>
+
+                                            <!-- Quantity Drop Down Menu -->
+                                            <isif condition="${loopStatus.last && (!isQuickView || isProductSet)}">
+                                                <div class="col-4 quantity">
+                                                    <isinclude template="product/components/choiceOfBonusProducts/bonusProductsQuantity" />
+                                                        <isset name="renderedQuantity" value="${true}" scope="page" />
+                                                </div>
+                                            </isif>
+                                        </div>
+                                    </isloop>
+                                </div>
+                                <isset name="isQuickView" value="${true}" scope="page"/>
+                            </isif>
+                        </isif>
+                        <isif condition="${!renderedQuantity}">
+                            <div class="d-none col-12 quantity">
+                                <isinclude template="product/components/choiceOfBonusProducts/bonusProductsQuantity" />
+                            </div>
+                        </isif>
+                        <div class="bonus-product-price">
+                            ${product.bonusUnitPrice}
+                        </div>
+                        <div>
+                            <button class="btn btn-secondary btn-outline-primary select-bonus-product"
+                                data-pid="${product.id}"
+                                ${!product.readyToOrder || !product.available ? "disabled" : ""}>
+                                    ${Resource.msg('button.choiceofbonus.select', 'product', null)}
+                            </button>
+                        </div>
+                        <isif condition="${pdict.moreUrl && productLoopStatus.last && pdict.showMoreButton}">
+                            <div class="col-sm-12 text-center">
+                                <button class="btn btn-outline-primary col-12 col-sm-4 show-more-bonus-products" data-url="${pdict.moreUrl}">
+                                    ${Resource.msg('button.more', 'search', null)}
+                                </button>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isloop>
+
+<div class="modal-footer">
+    <div class="px-3 w-100">
+        <div class="row align-items-end">
+            <!--<div class="col-sm-3 hidden-xs-down"></div>-->
+            <div class="col-6 selected-bonus-products">
+                <div class="bonus-summary row">
+                    <div class="col-12">
+                        <span class="pre-cart-products">${pdict.selectedBonusProducts.length}</span>
+                        ${Resource.msgf('label.choiceofbonus.selectproducts', 'product', null, pdict.maxPids)}
+                    </div>
+                </div>
+                <isloop items="${pdict.selectedBonusProducts}" var="selectedProduct" status="productLoopStatus">
+                    <div class="selected-pid row"
+                        data-pid="${selectedProduct.pid}"
+                        data-qty='<isprint value="${selectedProduct.submittedQty}" encoding="htmlsinglequote" formatter="#"/>'
+                        data-optionid="${selectedProduct.option.optionid}"
+                        data-option-selected-value="${selectedProduct.option.selectedvalue}" >
+                        <div class="col-11 bonus-product-name">${selectedProduct.name}</div>
+                        <div class="col-1 st-product-quickview__remove-bonus-product"><i class="fa fa-times" aria-hidden="true"></i></div>
+                    </div>
+                </isloop>
+            </div>
+            <div class="col-6">
+                <button class="c-button c-button--full-width btn btn-primary add-bonus-products"
+                    ${product}
+                    data-pid="${product.id}"
+                    ${!product.readyToOrder || !product.available ? "disabled" : ""}>
+                        ${Resource.msg('button.addtocart', 'common', null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

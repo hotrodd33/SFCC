@@ -1,0 +1,13 @@
+.form-control {
+    &:focus {
+        border: 2px solid $body-color;
+    }
+}
+
+.form-control-label {
+    color: $grey4;
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .75rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+}

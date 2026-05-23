@@ -1,0 +1,63 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        var WidenImage = require('*/cartridge/scripts/widen/WidenImage');
+        assets.addJs('/js/search.js');
+        assets.addCss('/css/search.css');
+    </isscript>
+
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isinclude url="${URLUtils.url('Flash-Show')}" />
+
+    <isslot
+        id="collection-top-banner"
+        context="folder"
+        description="Banner at top of Folder Collection Pages"
+        context-object="${pdict.folder}" />
+    <div class="c-search-results container search-results">
+        <div class="c-search-results__breadcrumbs row">
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+        <isif condition="${!empty(pdict.folder.description)}">
+            <div class="c-search-results__category-description row mt-3">
+                <div class="col-12 col-md-8 text-center">
+                    <p>
+                        ${pdict.folder.description}
+                    </p>
+                </div>
+            </div>
+        </isif>
+        <isif condition="${!empty(pdict.folder.custom.body1)}">
+            <div class="c-search-results__category-description row justify-content-center">
+                <div class="col-12 col-md-8 text-center">
+                    <isprint value="${pdict.folder.custom.body1}" encoding="off" />
+                </div>
+            </div>
+        </isif>
+        <div class="c-search-results__results">
+            <div class="st-product-grid row product-grid">
+                <isloop items="${pdict.contentSearch.content}" var="contentAsset">
+                    <div class="st-product-grid__item col-12 col-md-4">
+                        <isscript>
+                            var card = {};
+                            card.url = URLUtils.url('Page-Show', 'cid', contentAsset.ID);
+                            card.heading = contentAsset.custom.cardHeading;
+                            card.description = contentAsset.custom.cardDescription;
+                            card.linkText = contentAsset.custom.cardLinkText;
+                            var widenImage = new WidenImage(contentAsset.custom.cardImage);
+                            card.image = widenImage;
+                        </isscript>
+                        <isinclude template="content/components/card" />
+                    </div>
+                </isloop>
+            </div>
+        </div>
+        <isif condition="${!empty(pdict.folder.custom.body2)}">
+            <div class="c-search-results__category-description row">
+                <div class="col-12 col-md-8">
+                    <isprint value="${pdict.folder.custom.body2}" encoding="off" />
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

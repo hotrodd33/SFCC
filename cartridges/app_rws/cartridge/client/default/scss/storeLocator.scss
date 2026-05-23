@@ -1,0 +1,247 @@
+@charset "UTF-8";
+
+@import "~base/storeLocator";
+@import "~rws/helpers/helpers.variables-global";
+@import "~rws/helpers/helpers.svg-url";
+@import "~rws/helpers/helpers.svg-inline";
+
+.store-locator-container {
+
+    .store-map {
+        font-size: 1rem;
+        line-height: 1.25;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .search-form {
+        margin-bottom: 0;
+    }
+
+    .container-store-locator-results {
+        @include media-breakpoint-up(md) {
+           overflow: hidden auto;
+            max-height: 21.875em;
+        }
+    }
+
+    .results {
+        margin-right: 0;
+        overflow: auto;
+        max-height: unset;
+
+    }
+
+    .store-locator-no-results {
+        margin-top: 20px;
+    }
+
+    .store-details {
+        flex-grow: 1;
+        line-height: 1.25;
+        margin-left: 0;
+    }
+
+    .filters-header {
+        border: none;
+        display: block;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        text-align: left;
+
+        &.collapsed::after {
+            transform: rotate(180deg);
+        }
+
+        &::after {
+            @include background-svg($svg-caret-dark-up);
+            background-repeat: no-repeat;
+            content: '';
+            display: block;
+            height: 9px;
+            position: absolute;
+                right: 0;
+            text-align: right;
+            top: 17px;
+            width: 9px;
+        }
+    }
+}
+
+.map-canvas {
+    height: auto;
+    min-height: 77.3em;
+}
+
+$ns: store-locator;
+
+.#{$ns} {
+    &__wrapper {
+          margin-top: 40px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 20px;
+        }
+    }
+
+    &__pin-key {
+        display: flex;
+            align-items: center;
+            justify-content: center;
+        margin-right: 20px;
+
+        &__container {
+            display: flex;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            padding-left: 0;
+        }
+
+        [class^="pin-key"] {
+            height: 34px;
+            vertical-align: middle;
+            width: 30px;
+        }
+
+        &__icon {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        &__name {
+            margin-left: 12px;
+            font-size: .875rem;
+        }
+    }
+
+    &__icon-reseller {
+        background-image: url(../images/reseller-store-pin.svg);
+        background-repeat: no-repeat;
+        height: 18px;
+        position: absolute;
+            right: 20px;
+        width: 15px;
+    }
+
+    &__icon {
+        background-color: $white;
+        background-image: url(../images/redwing-logo.svg);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 75%;
+        border: 1px solid $grey3;
+        height: 24px;
+        position: absolute;
+            right: 20px;
+        width: 24px;
+
+        &--legend {
+            border: 1px solid $grey3;
+            display: flex;
+            height: 24px;
+            padding: 3px;
+            width: 24px;
+        }
+    }
+
+    &__form {
+        flex: 1 1 0;
+        margin-bottom: 0;
+    }
+
+    .store-locator {
+        &__detect-location-button {
+            @include background-svg($svg-locate-stores);
+            background-position: 0 50%;
+            background-repeat: no-repeat;
+            color: initial;
+            font-size: 14px;
+            padding-left: 25px;
+
+            &--green {
+                @include background-svg($svg-location-green);
+                color: $success;
+            }
+
+            &--red {
+                @include background-svg($svg-location-red);
+                padding-left: 35px;
+            }
+        }
+    }
+
+    &__card {
+        border: none;
+        border-radius: 0;
+    }
+
+    &__card-header {
+        border-bottom: none;
+        padding-top: 0;
+        padding-right: 0;
+        padding-left: 0;
+
+        @include media-breakpoint-up(md) {
+            display: flex;
+                align-items: center;
+                justify-content: space-between;
+        }
+
+        &__heading {
+            margin-bottom: 0;
+        }
+    }
+
+    &__card-body--results {
+        padding: 0;
+    }
+
+    &__result {
+        background-color: $concrete;
+        margin-bottom: 10px;
+        padding: 20px;
+        position: relative;
+    }
+
+    &__filters__body {
+        padding: 0;
+    }
+
+    &__filters.active .card-header::after {
+        transform: rotate(180deg);
+    }
+
+    &__filter-input:checked {
+        &+ .c-form-element__label::after {
+            top: 4px;
+            left: 4px;
+        }
+    }
+
+    &__filter-label {
+        position: relative;
+
+        &::before {
+            margin-right: 8px;
+        }
+    }
+
+    &__links {
+        margin-top: 20px;
+    }
+
+    &__product {
+        font-size: .875rem;
+        line-height: 1.25;
+        list-style-type: none;
+        margin: 0;
+        padding-left: 0;
+    }
+}
+
+.cs-filter-store, .cs-filter-brand, .cs-filter-gender {
+    display: none !important;
+}

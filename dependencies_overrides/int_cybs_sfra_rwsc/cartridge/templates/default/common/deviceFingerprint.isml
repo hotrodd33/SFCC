@@ -1,0 +1,9 @@
+<iscomment> Include Device Fingerprint </iscomment>
+<isscript>
+    var isCartridgeEnabled = dw.system.Site.current.getCustomPreferenceValue('Cybersource_CartridgeEnabled');
+    var isDeviceFingerPrintEnabled = dw.system.Site.current.getCustomPreferenceValue('Cybersource_DeviceFingerprintEnabled');
+    var deviceFingerprintUrl = isCartridgeEnabled && isDeviceFingerPrintEnabled && require('*/cartridge/scripts/deviceFingerprint').getDeviceFingerprintUrl();
+</isscript>
+<isif condition="${deviceFingerprintUrl}">
+    <script defer type="text/javascript" src="${deviceFingerprintUrl}"></script>
+</isif>

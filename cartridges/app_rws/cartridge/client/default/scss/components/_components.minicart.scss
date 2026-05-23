@@ -1,0 +1,80 @@
+/* ============================================================================
+    Core Mini-Cart Component
+    ============================================================================ */
+
+$ns: c-minicart;
+
+.#{$ns} {
+
+    &__quantity {
+        position: absolute;
+            top: -10px;
+            right: -8px;
+    }
+
+    &__cart {
+        padding-left: 0;
+        padding-right: 0;
+
+        &__header {
+            padding-bottom: 12px;
+        }
+
+        &__product-summary {
+            &__card {
+                margin-bottom: 0;
+                padding-bottom: 12px;
+
+                & + & {
+                    padding-top: 8px;
+                }
+            }
+            &__fulfillment-method {
+                padding-top: 24px;
+            }
+        }
+
+        &__product-line-item {
+            margin-bottom: 0;
+
+            &__line-item-header {
+                margin-left: 0;
+                margin-right: 0;
+                text-transform: uppercase;
+
+                .c-minicart__cart & {
+                    text-transform: none;
+                }
+            }
+
+            &-price {
+                flex-wrap: nowrap;
+            }
+        }
+
+        &__item-image {
+            flex-shrink: 0;
+        }
+
+        &__line-item-pricing-info {
+            margin-bottom: 5px;
+        }
+
+        &__product-line-item-price {
+            padding-top: 20px;
+        }
+
+        &__footer {
+            padding: 16px 0;
+        }
+
+        &__bonus-products-heading {
+            font-weight: 700;
+            margin-top: 16px;
+        }
+
+        &__bonus-product {
+            margin-top: 18px;
+        }
+    }
+}

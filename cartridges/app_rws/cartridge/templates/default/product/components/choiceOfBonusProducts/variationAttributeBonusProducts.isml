@@ -1,0 +1,93 @@
+<iscomment>
+
+Template Notes:
+
+- This template is intended to be referenced from an <isinclude> tag within an <isloop> in another
+  source template.  This template is only used with choice of bonus products promotions
+</iscomment>
+
+<div class="c-product-attribute attribute">
+    <!-- Select <Attribute> Label -->
+    <div class="c-product-attribute__header js-product-attribute-header">
+        <h3 class="c-product-attribute__name ${attr.id}">
+            ${attr.displayName} <span class="c-product-attribute__error  js-add-to-cart-validation text-danger d-none">${Resource.msgf('product.select.error', 'product', null, attr.displayName.toLowerCase())}</span>
+        </h3>
+    </div>
+
+    <div class="c-product-attribute__values">
+        <isif condition="${attr.swatchable}">
+            <!-- Circular Swatch Image Attribute Values -->
+            <isloop items="${attr.values}" var="attrValue">
+                <isif condition="${product.productType === 'variant' && attrValue.selected}">
+                        <span data-attr-value="${attrValue.value}"
+                            class="
+                                ${attr.id}-value
+                                swatch-circle
+                                swatch-value
+                                ${attrValue.selected ? 'selected' : ''}
+                                ${attrValue.selectable ? 'selectable' : 'unselectable'}
+                            "
+                            style="background-image: url(${attrValue.images['swatch'][0].url})"
+                        >
+                        </span>
+                </isif>
+                <isif condition="${product.productType === 'master' && !attrValue.selected}">
+                    <button aria-label="${Resource.msg('label.select', 'common', null)} ${attr.displayName} ${attrValue.displayValue}" data-url="${attrValue.url}" ${ product.productType === "master"}>
+                        <span data-attr-value="${attrValue.value}"
+                            class="
+                                ${attr.id}-value
+                                swatch-circle
+                                swatch-value
+                                ${attrValue.selected ? 'selected' : ''}
+                                ${attrValue.selectable ? 'selectable' : 'unselectable'}
+                            "
+                            style="background-image: url(${attrValue.images['swatch'][0].url})"
+                        >
+                        </span>
+			  <span id="${attrValue.id}" class="sr-only selected-assistive-text">
+                        ${attrValue.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+                    	</span>
+                    </button>
+                </isif>
+            </isloop>
+
+        <iselse>
+
+            <!-- Attribute Values Rectangular Swatches -->
+            <isloop items="${attr.values}" var="attrValue">
+                <isif condition="${product.productType === 'variant' && attrValue.selected}">
+                    <a data-attr-value="${attrValue.value}" href="${'#'}" data-href="${attrValue.url}" ${ product.productType === "master"}
+                        class="
+                            c-product-attribute__value
+                            ${attr.id}-value
+                            swatch-value
+                            ${attrValue.selected ? 'selected' : ''}
+                            unselectable
+                        "
+                    >
+                        <span>
+                            ${attrValue.displayValue}
+                        </span>
+                    </a>
+                </isif>
+                <isif condition="${product.productType === 'master' && !attrValue.selected}">
+                    <a data-attr-value="${attrValue.value}" href="${'#'}" data-href="${attrValue.url}" ${ product.productType === "master"}
+                        class="
+                            c-product-attribute__value
+                            ${attr.id}-value
+                            swatch-value
+                            ${attrValue.selected ? 'selected' : ''}
+                            ${attrValue.selectable ? 'selectable' : 'unselectable'}
+                        "
+                    >
+                        <span>
+                            ${attrValue.displayValue}
+                        </span>
+                    </a>
+                </isif>
+            </isloop>
+
+        </isif>
+
+    </div>
+</div>

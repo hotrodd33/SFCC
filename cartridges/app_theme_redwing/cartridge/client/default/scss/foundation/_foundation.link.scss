@@ -1,0 +1,20 @@
+/* ============================================================================
+Red Wing Theme Link
+============================================================================ */
+
+/**
+ * Establish base link style. No hover effect is handled in order to keep the base
+ * styes as minimal as possible
+ */
+
+a {
+    color: $primary-brand-color;
+
+    &:hover {
+        color: $primary-brand-color;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $secondary-brand-color;
+    }
+}

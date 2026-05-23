@@ -1,0 +1,32 @@
+<isset name="purchaseOrderNumber" value="" scope="page">
+<isif condition="${pdict.order.billing.payment.defaultPaymentMethod === 'PURCHASE_ORDER' && pdict.order.billing.payment.selectedPaymentInstruments.length !== 0}">
+    <isset name="purchaseOrderNumber" value="${pdict.order.billing.payment.selectedPaymentInstruments[0].poNumber}" scope="page">
+</isif>
+
+<div class="purchase-order-content tab-pane<isif condition="${(pdict.order.billing.payment.selectedPaymentInstruments && pdict.order.billing.payment.selectedPaymentInstruments[0] && pdict.order.billing.payment.selectedPaymentInstruments[0].paymentMethod === 'PURCHASE_ORDER') || pdict.order.billing.payment.applicablePaymentMethods.length === 1}"> d-block active</isif>" id="purchase-order-content" role="tabpanel" aria-labelledby="payment-tab2">
+    <!--- Purchase Order Field --->
+    <iscomment>
+        Customization: Hide the payment form for punch out users
+    </iscomment>
+    <fieldset class="payment-form-fields" <isif condition="${isPunchOut}">style="display: none;"</isif>>
+        <!--- payment method is purchase order --->
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="PURCHASE_ORDER">
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <div class="form-group ${pdict.forms.billingForm.purchaseOrderNumber.htmlName}<isif condition="${pdict.order.poRequired}"> required</isif>">
+                    <label class="form-control-label address-selector-label pb-2" for="purchaseOrderNumber">
+                        ${Resource.msg('label.purchase.order.number','checkout',null)}
+                        <isif condition="${pdict.order.poRequired}">
+                            <span class="required-indicator">*</span>
+                        </isif>
+                    </label>
+                    <input type="text" class="form-control purchase-order-number" id="purchaseOrderNumber" value="${purchaseOrderNumber}"
+                        <isprint value=${pdict.forms.billingForm.purchaseOrderNumber.attributes} encoding="off"/>
+                        <isif condition="${pdict.order.poRequired}">aria-required="true" aria-describedby="poNumber"</isif>
+                    />
+                    <div class="invalid-feedback" role="alert" id="poNumber"><isprint value="${pdict.forms.billingForm.purchaseOrderNumber.error}"></div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</div>

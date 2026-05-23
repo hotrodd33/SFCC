@@ -1,0 +1,18 @@
+<h3 class="summary-section-label shipping-method-label">
+    ${Resource.msg('label.pickup.location', 'checkout', null)}
+</h3>
+<isloop var="shippingModel" items="${pdict.order.shipping}" status="shippingLoop">
+    <isif condition="${shippingModel.selectedShippingMethod.storePickupEnabled}">
+        <div class="single-shipping" data-shipment-summary="${shippingModel.UUID}">
+            <isif condition="${shippingModel.shippingAddress !== null}">
+                <isset name="address" value="${shippingModel.shippingAddress}" scope="page" />
+            <iselse/>
+                <isset name="address" value="${{}}" scope="page" />
+            </isif>
+
+            <div class="summary-details">
+                <isinclude template="checkout/pickupStoreAddressSummary" />
+            </div>
+        </div>
+    </isif>
+</isloop>

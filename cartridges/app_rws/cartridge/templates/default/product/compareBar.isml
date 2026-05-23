@@ -1,0 +1,23 @@
+<div class="c-compare-bucket__wrapper container-fluid compare-bar-wrapper hidden-lg-down">
+    <div class="row">
+        <div class="c-compare-bucket container compare-bar"
+            data-max-slots="${pdict.maxSlots}"
+            data-min-products-msg="${Resource.msg('text.productcompare.select2', 'product', null)}">
+            <form method="GET" class="compare-products-form" name="compare-products" action="${URLUtils.url('Compare-Show')}">
+                <div class="row align-items-center">
+                    <div class="col-8">
+                        <div class="c-compare-bucket__product-slots row align-items-center product-slots"></div>
+                    </div>
+                    <div class="col-2 action">
+                        <button type="submit" class="c-button c-button--main-cta compare">Compare</button>
+                    </div>
+                    <div class="col-2 action">
+                        <a href="${'#'}" class="c-compare-bucket__clear-all c-button c-button--secondary-outline c-button--transparent c-button--full-width clear-all">Clear All</a>
+                    </div>
+                </div>
+                <input type="hidden" name="cgid" />
+                <input type="hidden" name="backUrl" />
+            </form>
+        </div>
+    </div>
+</div>

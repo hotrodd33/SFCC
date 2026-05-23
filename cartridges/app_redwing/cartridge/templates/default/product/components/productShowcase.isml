@@ -1,0 +1,44 @@
+<div class="c-product-showcase mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="c-product-showcase__image-container">
+                    <isif condition="${!empty(product.family) && !empty(product.family.familyShowcaseVideo)}">
+                        <div class="c-product-showcase__video">
+                            <div class="c-product-showcase__background-container">
+                                <div class="c-product-showcase__background-container-inner">
+                                    <video class="c-product-showcase__video js-video-file"
+                                        data-id="video-${product.id}" id="video-${product.id}"
+                                        controls
+                                        muted
+                                        playsinline
+                                        poster="https://embed.widencdn.net/poster/640/redwing/${product.family.familyShowcaseVideo}/${product.id}_showcase.mp4?u=njuyb8"
+                                    >
+                                        <source src="https://embed.widencdn.net/stream/sd/redwing/${product.family.familyShowcaseVideo}/${product.id}.mp4?u=no8lga" type="video/mp4">
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                    <iselseif condition="${!empty(product.family.images) && !empty(product.family.images.family_action[1])}"/>
+                        <div class="c-product-showcase__image">
+                            <picture>
+                                <img srcset="${product.family.images.family_action[1].url.nonRetinaUrl} 1x, ${product.family.images.family_action[1].url.retinaUrl} 2x"
+                                    alt=""
+                                    src="${product.family.images.family_action[1].url.nonRetinaUrl}"/>
+                            </picture>
+                        </div>
+                    </isif>
+                    <isif condition="${!empty(product.family.images) && !empty(product.family.images.family_action[0])}">
+                        <div class="c-product-showcase__image-action">
+                            <picture>
+                                <img srcset="${product.family.images.family_action[0].url.nonRetinaUrl} 1x, ${product.family.images.family_action[0].url.retinaUrl} 2x"
+                                    alt=""
+                                    src="${product.family.images.family_action[0].url.nonRetinaUrl}"/>
+                            </picture>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

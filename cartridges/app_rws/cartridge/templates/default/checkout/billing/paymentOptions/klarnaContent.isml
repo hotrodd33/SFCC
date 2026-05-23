@@ -1,0 +1,22 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('https://x.klarnacdn.net/kp/lib/v1/api.js');
+    assets.addJs('/js/klarnaPayment.js');
+</isscript>
+<div class="tab-pane klarna-content" id="klarna-content" role="tabpanel" aria-labelledby="klarna-tab-checkout"
+    data-save-auth-details-url="${dw.web.URLUtils.https('Klarna-SaveAuthDetails').toString()}"
+>
+    <fieldset class="payment-form-fields">
+        <button class="btn-klarna btn btn-block klarna-submit-payment" id="klarna-submit-paymentButton"
+            type="submit" name="submit" value="submit-payment" data-qa="klarna-submit-payment-button">
+            <img
+                src="${URLUtils.staticURL('/images/klarna_wordmark.svg')}"
+                height="15"
+                width="64"
+                alt=""
+        >
+        </button>
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+            value="KLARNA" id='klarnaMethodId' />
+    </fieldset>
+</div>

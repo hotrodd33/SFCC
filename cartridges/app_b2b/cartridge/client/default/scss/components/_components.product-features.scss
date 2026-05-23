@@ -1,0 +1,18 @@
+/* ============================================================================
+    Red Wing B2B - Product Features
+    ============================================================================ */
+
+$ns: c-product-features;
+
+.#{$ns} {
+
+    &__heading {
+        font-family: $font-family-secondary;
+        font-size: 30px;
+        letter-spacing: 1px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 50px;
+        }
+    }
+}

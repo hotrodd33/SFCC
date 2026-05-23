@@ -1,0 +1,22 @@
+<div style="width:400px;padding:20px 0;background-color:#FFFFFF;margin:0 auto;font-size:14px;">
+    <div style="width:100%;text-align:center;margin-bottom:20px;">
+        <img src="${pdict.logoUrl}" style="width:90px;"
+             alt="${Resource.msg('global.storename', 'common', null)}" />
+    </div>
+    <br/>
+
+    <h1 style="font-weight:normal;font-size:14px;">${Resource.msg('msg.hi', 'email', null)}&nbsp;${pdict.firstName},</h1>
+
+    <p>${Resource.msg('msg.verify.body1','email',null)}</p>
+    <br/><br/>
+    <p><a style="background-color: #333; color: #fff; padding: 10px 30px;" href="${pdict.url}">${Resource.msg('button.verify.email','email',null)}</a></p>
+    <br/><br/>
+    <hr/>
+    <br/><br/>
+    <p>${Resource.msg('msg.donotreply','email',null)}</p>
+    <br/><br/>
+    <div style="width:100%;text-align:center;font-size:10px;margin-top:50px;">
+        <span>${Resource.msg('msg.footer.rights.reserved','email',null)}</span>
+    </div>
+</div>
+

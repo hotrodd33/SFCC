@@ -1,0 +1,56 @@
+/* ============================================================================
+    Core Product Price
+    ============================================================================ */
+
+$ns: c-product-price;
+
+.#{$ns} {
+    display: inline-flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+    line-height: 1;
+
+    &__strike-through {
+        color: $dove-gray;
+        margin-right: 3px;
+        text-decoration: line-through;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+// Program Pricing
+
+.#{$ns}--program {
+    display: flex;
+
+    &__column {
+        display: flex;
+            flex-direction: column;
+
+        & + & {
+            margin-left: 18px;
+
+            @include media-breakpoint-up(xl) {
+                margin-left: 10px;
+            }
+
+            @include media-breakpoint-up(xxl) {
+                margin-left: 29px;
+            }
+
+            .st-product-detail__prices &,
+            .c-checkout-product-summary__price & {
+                @include media-breakpoint-up(xl) {
+                    margin-left: 29px;
+                }
+            }
+        }
+    }
+
+    &__label {
+        margin-bottom: 5px;
+        white-space: nowrap;
+    }
+}

@@ -1,0 +1,16 @@
+<isinclude template="components/modules"/>
+
+<form action="" class="login-oauth" method="post" name="login-oauth-form">
+    <div class="form-group mb-4">
+        <a href="${URLUtils.https('Login-OAuthLogin', 'oauthProvider', 'Google', 'oauthLoginTargetEndPoint', pdict.oAuthReentryEndpoint)}" class="btn btn-block d-flex align-items-center justify-content-center${!isRedWing ? ' btn-outline-primary' : ' btn-outline-dark'} oauth-google">
+            <issvg classname="c-icon-google mr-3 d-inline" name="svg-google" />
+            ${Resource.msg('button.text.oauth.google', 'login', null)}
+        </a>
+    </div>
+    <div class="form-group">
+        <a href="${URLUtils.https('Login-OAuthLogin', 'oauthProvider', 'Facebook', 'oauthLoginTargetEndPoint', pdict.oAuthReentryEndpoint)}" class="btn btn-block d-flex align-items-center justify-content-center${!isRedWing ? ' btn-outline-primary' : ' btn-outline-dark'} oauth-facebook">
+            <issvg classname="c-icon-facebook mr-3 d-inline" name="svg-facebook" />
+            ${Resource.msg('button.text.oauth.facebook', 'login', null)}
+        </a>
+    </div>
+</form>

@@ -1,0 +1,40 @@
+/* ============================================================================
+Custom Video Controls
+============================================================================ */
+
+$ns: c-video-custom-control;
+
+.#{$ns} {
+    position: absolute;
+        left: 20px;
+        bottom: 20px;
+
+    &__button {
+        background-color: $white;
+        background-repeat: no-repeat;
+        border: none;
+        border-radius: 50%;
+        height: 37px;
+        transition: background-color 0.3s ease;
+        width: 37px;
+
+        &:hover {
+            background-color: darken($white, 30%);
+        }
+
+        &:focus {
+            outline: 2px solid $primary;
+            outline-offset: 2px;
+        }
+    }
+
+    &--play .#{$ns}__button {
+        @include background-svg($svg-video-control-play);
+        background-position: 14px center;
+    }
+
+    &--pause .#{$ns}__button {
+        @include background-svg($svg-video-control-pause);
+        background-position: 12px center;
+    }
+}

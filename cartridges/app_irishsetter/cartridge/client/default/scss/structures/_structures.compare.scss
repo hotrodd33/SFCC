@@ -1,0 +1,79 @@
+/* ============================================================================
+Irish Setter Compare Page
+============================================================================ */
+
+$ns: st-compare;
+
+.#{$ns} {
+    &__table {
+        border-top: 1px solid $silver-sand;
+
+        &__row {
+            &:nth-child(odd) {
+                background-color: $grey2;
+            }
+        }
+
+        &__column-name,
+        &__column-value {
+            color: $black;
+            font-size: 20px;
+        }
+
+        &__column-name {
+            font-family: $font-family-primary-bold;
+        }
+
+        &__column-value {
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns} {
+    // For use on content pages like family landing
+    &--standalone {
+        .#{$ns}__heading {
+
+            &::after {
+                border-bottom: 4px solid $silver-sand;
+                content: '';
+                display: block;
+                margin-right: auto;
+                margin-left: auto;
+                padding-top: 20px;
+                width: 350px;
+
+                @include media-breakpoint-up(lg) {
+                    padding-top: 50px;
+                }
+            }
+        }
+
+        .#{$ns}__product-name {
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            margin-bottom: 0;
+            white-space: nowrap;
+
+            @include media-breakpoint-up(xl) {
+                font-size: 36px;
+            }
+        }
+
+        .#{$ns}__product-style {
+            font-family: $font-family-primary-bold;
+            font-size: 14px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 18px;
+            }
+        }
+    }
+}
+

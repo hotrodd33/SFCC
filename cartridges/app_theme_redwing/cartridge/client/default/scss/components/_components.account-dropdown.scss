@@ -1,0 +1,15 @@
+/* ============================================================================
+   Red Wing Theme Account Dropdown
+    ============================================================================ */
+
+    $ns: c-account-dropdown;
+
+    .#{$ns} {
+        &__header-link {
+            color: $secondary-brand-color;
+            letter-spacing: normal;
+        }
+        &__menu-item__link {
+            font-family: $font-family-primary;
+        }
+    }

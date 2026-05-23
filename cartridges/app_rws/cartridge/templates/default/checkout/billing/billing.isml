@@ -1,0 +1,69 @@
+<div class="card ghost payment">
+    <div class="d-flex align-items-center">
+        <isif condition="${!isRedWing}">
+          <issvg classname="c-icon-credit" name="svg-credit-card" />
+        </isif>
+        <h2 class="checkout-card-header">${Resource.msg('heading.payment', 'checkout', null)}</h2>
+    </div>
+</div>
+
+<div class="card payment-form">
+    <div class="card-header">
+        <isif condition="${!isRedWing}">
+           <issvg classname="pull-left c-icon-credit" name="svg-credit-card" />
+        </isif>
+        <h2 class="st-global-checkout__subheading mb-3">${Resource.msg('heading.payment', 'checkout', null)}</h2>
+        <div class="small">${Resource.msg('label.required.field.indicator', 'checkout', null)}</div>
+    </div>
+    <div class="card-body">
+         <form autocomplete="on" method="POST" action="${URLUtils.url('CheckoutServices-SubmitPayment')}"
+            data-address-mode="${!pdict.order.billing.billingAddress.address ? 'new' : 'edit'}"
+            <isprint value=${pdict.forms.billingForm.attributes} encoding="off" /> novalidate>
+
+            <fieldset class="billing-address-block">
+                <!-------------------------------------------------------------------------->
+                <!-- Billing Address Selector                                             -->
+                <!-------------------------------------------------------------------------->
+                <fieldset class="address-selector-block">
+                    <div class="form-group">
+                        <label class="form-control-label address-selector-label" role="heading" aria-level="3" for="billingAddressSelector">
+                            ${Resource.msg('heading.billing.address', 'checkout', null)}
+                        </label>
+
+                    <isinclude template="checkout/billing/addressSelector" />
+                    <div class="invalid-feedback"></div>
+                    <div class="d-flex js-address-buttons">
+                        <isif condition="${pdict.CurrentCustomer.authenticated && pdict.CurrentCustomer.profile.addressBook.addresses.size() > 0}">
+                            <button type="button" class="text-center btn-show-details mr-5" data-qa="billing-update-address-button">${Resource.msg('action.update.address', 'checkout', null)}</button>
+                            <button type="button" class="text-center btn-add-new" data-qa="billing-add-new-address-button">${Resource.msg('action.add.new', 'checkout', null)}</button>
+                        <iselse/>
+                            <button type="button" class="text-center btn-show-details" data-qa="billing-update-address-button">${Resource.msg('action.update.address', 'checkout', null)}</button>
+                        </isif>
+                    </div>
+                </fieldset>
+
+                <!-------------------------------------------------------------------------->
+                <!-- Billing Address                                                      -->
+                <!-------------------------------------------------------------------------->
+                <fieldset class="billing-address">
+                    <isinclude template="checkout/billing/billingAddress" />
+                </fieldset>
+
+                <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+                <input type="hidden" name="localizedNewAddressTitle" value="${Resource.msg('msg.new.address', 'checkout', null)}"/>
+            </fieldset>
+
+            <!-------------------------------------------------------------------------->
+            <!-- Payment Options                                                      -->
+            <!-------------------------------------------------------------------------->
+            <fieldset class="js-tabs">
+                <isinclude template="checkout/billing/paymentOptions" />
+            </fieldset>
+        </form>
+        <div class="col-12 next-step-button">
+            <button class="c-button btn btn-primary btn-block submit-payment" type="submit" name="submit" value="submit-payment" data-qa="submit-payment-button">
+                ${Resource.msg('button.next.place.order', 'checkout', null)}
+            </button>
+        </div>
+    </div>
+</div>

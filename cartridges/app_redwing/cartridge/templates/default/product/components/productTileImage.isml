@@ -1,0 +1,30 @@
+<div class="c-product-tile__image-container" data-qa="plp-product-tile-image">
+    <isif condition="${product.images.medium[0]}">
+        <picture ${currentSite.getCustomPreferenceValue('enablePlpTileAltImage') && !empty(product.enablePlpTileHoverEffect) && !empty(product.altTileImage) ? 'class=js-alt-image' : ''}>
+            <isif condition="${!empty(product.altTileImage)}">
+                <source
+                    srcset="${product.images.medium[0].url}"
+                    class="c-product-tile__product-image-alt js-alt-image-srcset"
+                    data-main-image="${product.images.medium[0].url}"
+                    data-alt-image="${product.altTileImage}"
+                    media="(min-width: 1025px)" />
+            <iselse/>
+                <source
+                    srcset="${product.images.medium[0].url}"
+                    media="(min-width: 1025px)" />
+            </isif>
+            <img src="${product.images.small[0].url}"
+                class="c-product-tile__product-image tile-image"
+                alt="${Resource.msgf('img.alt.producttile', 'search', null, product.imgAltAttribute)}"
+                title="${product.images.medium[0].title}"
+                itemprop="image"
+                loading="${!empty(product.altTileImage) ? 'eager' : 'lazy'}" />
+        </picture>
+
+    <iselse/>
+        <img class="c-product-tile__product-image tile-image"
+            src="${URLUtils.staticURL('images/missing_image.png')}"
+            alt="${Resource.msgf('img.alt.producttile', 'search', null, product.imgAltAttribute)}"
+            itemprop="image" />
+    </isif>
+</div>

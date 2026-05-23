@@ -1,0 +1,110 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="js-order-details-card c-card--account card mb-4">
+        <isif condition="${pdict.accountlanding}">
+            <div class="c-card__header card-header mb-0">
+                <h2 class="c-card__heading">${Resource.msg('label.most.recent.order', 'account', null)}</h2>
+                <div class="c-card__header__right" data-qa="order-history-order-date">${Resource.msg('label.orderhistory.dateordered', 'account', null)} ${order.orderDate}</div>
+            </div>
+        <iselse/>
+            <div class="${isRedWing ? 'c-card--account__header' : 'c-card__header '} card-header mb-0">
+                <h2 class="c-card__heading" data-qa="order-history-order-number">${Resource.msg('label.orderhistory.ordernumber', 'account', null)}
+                    ${order.orderNumber}
+                </h2>
+                <div class="${isRedWing ? 'c-card--account__header__right' : 'c-card__header__right'}" data-qa="order-history-order-date">${Resource.msg('label.orderhistory.dateordered', 'account', null)} ${order.orderDate}</div>
+            </div>
+        </isif>
+
+    <div class="card-body">
+        <div class="${isRedWing ? 'd-flex d-lg-block d-xl-flex' : 'd-sm-flex'} justify-content-between">
+            <div class="mb-lg-2">
+                <isloop items="${order.lineItems}" var="lineItem" status="loopState">
+                    <div class="d-flex mt-3">
+                        <isif condition="${!empty(lineItem.imageUrl)}">
+                            <div class="mr-3" data-qa="order-history-order-product-image">
+                                <img width="98" height="98" src="${lineItem.imageUrl}" alt="${lineItem.productName}"
+                                    itemprop="image">
+                            </div>
+                        <iselse/>
+                            <div class="mr-3" data-qa="order-history-order-product-image">
+                                <img width="98" height="98" src="${URLUtils.staticURL('images/missing_image.png')}" alt="${lineItem.productName}"
+                                    itemprop="image">
+                            </div>
+                        </isif>
+                        <div class="d-flex flex-column">
+                            <isif condition="${isRedWing}">
+                                <div class="mb-2">
+                                    <isif condition="${!empty(lineItem.productName)}">
+                                        <span class="line-item-name" data-qa="order-history-order-product-name">${lineItem.productName}</span>
+                                    </isif>
+                                    <isif condition="${!empty(lineItem.productStyle)}">
+                                        <div class="line-item-style" data-qa="order-history-order-product-style">
+                                            ${Resource.msg('product.label.style', 'product', null)}
+                                            ${Resource.msgf('product.label.hash', 'product', null, lineItem.productStyle)}
+                                        </div>
+                                    </isif>
+                                </div>
+                                <div>
+                                    <isif condition="${!empty(lineItem.productColor)}">
+                                        <div class="line-item-attribute" data-qa="order-history-order-product-color">
+                                            ${Resource.msg('label.order.product.color', 'order', null)}
+                                            ${lineItem.productColor}
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(lineItem.productSize)}">
+                                        <div class="line-item-attribute" data-qa="order-history-order-product-size">
+                                            ${Resource.msg('label.order.product.size', 'order', null)}
+                                            ${lineItem.productSize}
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(lineItem.productWidth)}">
+                                        <div class="line-item-attribute" data-qa="order-history-order-product-width">
+                                            ${Resource.msg('label.order.product.width', 'order', null)}
+                                            ${lineItem.productWidth}
+                                        </div>
+                                    </isif>
+                                </div>
+                            <iselse/>
+                                <isif condition="${!empty(lineItem.productName)}">
+                                    <span class="line-item-name">${lineItem.productName}</span>
+                                </isif>
+
+                                <dl class="c-card-product-info__line-item-attributes line-item-attributes">
+                                    <isif condition="${!empty(lineItem.productStyle)}">
+                                        <dt>${Resource.msg('label.order.product.style', 'order', null)}</dt>
+                                        <dd>${lineItem.productStyle}</dd>
+                                    </isif>
+                                    <isif condition="${!empty(lineItem.productColor)}">
+                                        <dt>${Resource.msg('label.order.product.color', 'order', null)}</dt>
+                                        <dd>${lineItem.productColor}</dd>
+                                    </isif>
+                                    <isif condition="${!empty(lineItem.productSize)}">
+                                        <dt>${Resource.msg('label.order.product.size', 'order', null)}</dt>
+                                        <dd>${lineItem.productSize}</dd>
+                                    </isif>
+                                    <isif condition="${!empty(lineItem.productWidth)}">
+                                        <dt>${Resource.msg('label.order.product.width', 'order', null)}</dt>
+                                        <dd>${lineItem.productWidth}</dd>
+                                    </isif>
+                                </dl>
+                            </isif>
+                        </div>
+                    </div>
+                </isloop>
+            </div>
+            <div class="mt-3${isRedWing ? ' d-none d-lg-block' : ''}">
+                <a class="c-button btn c-button--outline btn-outline-dark-with-arrow${isRedWing ? ' w-100' : ' w-100 w-sm-auto'}"
+                    href="${order.salesType ? URLUtils.url('Order-Details', 'orderID', order.orderNumber, 'salesType', order.salesType) : URLUtils.url('Order-Details', 'orderID', order.orderNumber)}" data-qa="order-history-view-order-button">
+                    ${Resource.msg('order.form.submit', 'order', null)}
+                </a>
+            </div>
+        </div>
+        <isif condition="${isRedWing}">
+            <div class="d-block d-lg-none py-3 w-100">
+                <a class="c-button btn c-button--outline btn-outline-dark-with-arrow w-100"
+                    href="${order.salesType ? URLUtils.url('Order-Details', 'orderID', order.orderNumber, 'salesType', order.salesType) : URLUtils.url('Order-Details', 'orderID', order.orderNumber)}" data-qa="my-account-view-order-button">
+                    ${Resource.msg('order.form.submit', 'order', null)}
+                </a>
+            </div>
+        </isif>
+    </div>
+</div>

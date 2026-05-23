@@ -1,0 +1,29 @@
+<isif condition="${product.technologyFeatures}">
+    <div class="c-product-features c-product-features--family">
+        <isif condition="${!empty(product.technologyFeatures.technologies)}">
+            <div class="c-product-features__technologies row">
+                <isloop items="${product.technologyFeatures.technologies}" var="attribute" status="level2LoopState">
+                    <isif condition="${attribute.name}">
+                        <div class="c-product-features__technologies__item col-12 col-md-6">
+                            <isif condition="${attribute.image}">
+                                <div class="c-product-features__technologies__item__image-wrapper">
+                                    <img class="c-product-features__technologies__item__image"
+                                         src="${attribute.image}"
+                                         alt="" />
+                                </div>
+                            </isif>
+                            <div>
+                                <div class="c-product-features__technologies__item__name">
+                                    ${attribute.name}
+                                </div>
+                                <div class="c-product-features__technologies__item__description">
+                                    <isprint value="${attribute.description}" encoding="off">
+                                </div>
+                            </div>
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+        </isif>
+    </div>
+</isif>

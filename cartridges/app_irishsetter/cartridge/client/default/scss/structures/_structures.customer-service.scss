@@ -1,0 +1,38 @@
+/* ============================================================================
+Irish Setter Customer Service Page
+============================================================================ */
+
+$ns: st-customer-service;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 24px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 36px;
+        }
+    }
+
+    &__info-block {
+        &__title {
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        &__body {
+            font-size: 14px;
+            line-height: 1.57;
+        }
+
+        &__organization {
+            font-family: $font-family-primary-bold;
+        }
+
+        &__link {
+            color: $primary-brand-color;
+            font-size: 12px;
+        }
+    }
+}

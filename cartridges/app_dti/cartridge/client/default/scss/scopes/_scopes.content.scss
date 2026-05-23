@@ -1,0 +1,44 @@
+/* ============================================================================
+DTI Content Scope
+============================================================================ */
+
+/**
+ * Establishes a scope and styles HTML elements created in Business Manager
+ */
+
+$ns: s-content;
+
+/* Modifiers
+============================================================================ */
+
+// To display the Welcome page category buttons based on account access
+.#{$ns}--dashboard-categories {
+    > a {
+        display: none;
+        min-width: 180px;
+    }
+
+    .category-footwear & {
+        .#{$ns}--dashboard-category--footwear {
+            display: block;
+        }
+    }
+
+    .category-workwear & {
+        .#{$ns}--dashboard-category--workwear {
+            display: block;
+        }
+    }
+
+    .category-other-ppe & {
+        .#{$ns}--dashboard-category--other-ppe {
+            display: block;
+        }
+    }
+
+    .category-accessories & {
+        .#{$ns}--dashboard-category--accessories {
+            display: block;
+        }
+    }
+}

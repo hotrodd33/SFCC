@@ -1,0 +1,240 @@
+/* ============================================================================
+    Core Marketing Banner
+   ============================================================================ */
+
+$ns: c-marketing-banner;
+
+.#{$ns} {
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto;
+        max-width: 1440px;
+
+        @include media-breakpoint-up(xl) {
+            background-repeat: no-repeat;
+            background-size: cover;
+            flex-direction: row;
+            justify-content: center;
+            padding-left: 60px;
+            padding-right: 60px;
+        }
+    }
+
+    &__image-wrapper {
+        flex-grow: 1;
+        height: 100%;
+        max-height: 50%;
+
+        @include media-breakpoint-up(xl) {
+            height: auto;
+        }
+
+        // Suppress heading hover style when full component link is implemented
+        > a,
+        > a:hover,
+        > a:active,
+        > a:focus {
+            text-decoration: none;
+        }
+    }
+
+    &__image {
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        max-height: 500px;
+        object-fit: cover;
+        overflow: hidden;
+
+        @include media-breakpoint-up(md) {
+            min-height: 365px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            height: 100%;
+            max-height: 100%;
+            min-height: 0;
+        }
+    }
+
+    &__image-desktop {
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+
+        @include media-breakpoint-up(xl) {
+            display: block;
+        }
+    }
+
+    &__content-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        padding: 30px 15px;
+
+        @include media-breakpoint-up(xl) {
+            padding: 30px 40px;
+        }
+
+        // Suppress heading hover style when full component link is implemented
+        > a,
+        > a:hover,
+        > a:active,
+        > a:focus {
+            text-decoration: none;
+        }
+    }
+
+    &__content {
+        width: 100%;
+
+        &__heading {
+            line-height: 1;
+        }
+    }
+
+    &__links {
+        margin-top: 30px;
+        width: 100%;
+
+        @include media-breakpoint-up(sm) {
+            display: flex;
+                justify-content: center;
+
+            a {
+                width: 50%;
+            }
+        }
+
+        a + a {
+            margin-top: 14px;
+
+            @include media-breakpoint-up(sm) {
+                margin-top: 0;
+                margin-left: 24px;
+            }
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--has-background {
+    @include media-breakpoint-up(xl) {
+        background-repeat: no-repeat;
+        background-size: cover;
+        padding: 30px 15px;
+    }
+}
+
+.#{$ns}--half-width {
+    .#{$ns} {
+
+        @include media-breakpoint-up(xl) {
+            &__image-wrapper,
+            &__content-wrapper {
+                flex-basis: 50%;
+            }
+        }
+
+        @include media-breakpoint-up(xxl) {
+            &__image-wrapper,
+            &__content-wrapper {
+                flex-basis: 660px;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+}
+
+.#{$ns}--one-third-width {
+    .#{$ns} {
+        @include media-breakpoint-up(xl) {
+            &__image-wrapper {
+                flex: 0 0 66.66667%;
+            }
+            &__content-wrapper {
+                flex: 0 0 33.33333%;
+            }
+        }
+        @include media-breakpoint-up(xxl) {
+            &__image-wrapper {
+                flex-basis: 817px;
+            }
+            &__content-wrapper {
+                flex-basis: 503px;
+            }
+        }
+    }
+}
+
+.#{$ns}--position-left .#{$ns}__container {
+    @include media-breakpoint-up(xl) {
+        flex-flow: row-reverse;
+    }
+}
+
+.#{$ns}--position-center {
+
+    .#{$ns}__container {
+        @include media-breakpoint-up(xl) {
+            justify-content: center;
+
+            .#{$ns} {
+                &__content {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                }
+
+                &__image-desktop {
+                    @include media-breakpoint-up(xl) {
+                        max-height: 390px;
+                    }
+                }
+
+                &__content-wrapper {
+                    position: relative;
+                }
+            }
+        }
+    }
+}
+
+.#{$ns}--position-right {
+    @include media-breakpoint-up(xl) {
+        flex-flow: row;
+    }
+}
+
+.#{$ns}__content-wrapper--text-align-left {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.#{$ns}__content-wrapper--text-align-center {
+    align-items: center;
+    text-align: center;
+
+    .#{$ns} {
+        &__links {
+            justify-content: center;
+        }
+    }
+}
+
+.#{$ns}__content-wrapper--text-align-right {
+    align-items: flex-end;
+    text-align: right;
+
+    .#{$ns} {
+        &__links {
+            justify-content: flex-end;
+        }
+    }
+}

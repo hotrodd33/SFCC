@@ -1,0 +1,10 @@
+
+<isif condition="${product.unitOfMeasure !== null}">
+    <div class="c-product-price price">
+        <div class="mr-2">
+            ${Resource.msgf('label.wholesale.price', 'pricing', null, product.unitOfMeasure)}
+        </div>
+        <isset name="isLowPrice" value="${}" scope="page" />
+        <isinclude template="/product/components/pricing/default" />
+    </div>
+</isif>

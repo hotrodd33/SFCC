@@ -1,0 +1,27 @@
+/* ============================================================================
+    Red Wing Product Promo
+    ============================================================================ */
+
+$ns: c-product-promo;
+
+.#{$ns} {
+    font-size: .875rem;
+    margin-top: 10px;
+
+    &__details-link {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    &__details-link--cart {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    &__details-link--cart,
+    &__details-message {
+        font-size: .875rem;
+    }
+
+    &__details-message {
+        color: $body-color;
+    }
+}

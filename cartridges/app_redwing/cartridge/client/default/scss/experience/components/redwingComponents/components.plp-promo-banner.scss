@@ -1,0 +1,74 @@
+/* ============================================================================
+Red Wing Theme PLP Promo Banner Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.plp-promo-banner';
+
+$ns: c-plp-promo-banner;
+
+.#{$ns} {
+    &__content {
+        padding: 20px;
+
+        @include media-breakpoint-up(lg) {
+            max-width: 390px;
+        }
+    }
+    &__eyebrow {
+        font-size: .75rem;
+        margin-bottom: 10px;
+        padding-left: 18px;
+        position: relative;
+
+        &::before {
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                top: 4px;
+                left: 0;
+            width: 8px;
+        }
+    }
+    &__heading {
+        @include pxl-heading('h4');
+        margin-bottom: 0;
+    }
+    &__body {
+        font-size: .875rem;
+        margin-top: 10px;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Theme
+    &--light-text {
+        .#{$ns}__heading,
+        .#{$ns}__body,
+        .#{$ns}__eyebrow {
+            color: $white;
+        }
+
+        .#{$ns}__eyebrow::before {
+            background-color: $white;
+        }
+    }
+    &--dark-text .#{$ns}__eyebrow::before {
+        background-color: $body-color;
+    }
+
+    // Text Alignment
+    &--text-left {
+        .#{$ns}__foreground-container {
+            top: 0;
+            transform: none;
+        }
+        .#{$ns}__content {
+            justify-content: flex-start;
+        }
+    }
+}

@@ -1,0 +1,81 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<div class="st-global-checkout__section shipping-section">
+    <div class="single-shipping">
+        <isset name="shippingModel" value="${{}}" scope="page" />
+
+        <isif condition="${!pdict.order.isBopisOnlyOrder}">
+            <isloop items="${pdict.order.shipping}" var="shippingLoop">
+                <isif condition="${shippingLoop.selectedShippingMethod && !shippingLoop.selectedShippingMethod.storePickupEnabled}">
+                    <isset name="shippingModel" value="${shippingLoop}" scope="page" />
+                </isif>
+            </isloop>
+        <iselse>
+            <isset name="shippingModel" value="${pdict.order.shipping[0]}" scope="page" />
+        </isif>
+
+        <isset name="shipmentLoopState" value="${null}" scope="page" />
+        <isset name="lineItem" value="${null}" scope="page" />
+        <div data-shipment-uuid="${shippingModel ? shippingModel.UUID : ''}">
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex mb-2">
+                        <isif condition="${!pdict.order.isBopisOnlyOrder}">
+                            <isif condition="${!isRedWing}">
+                                <issvg classname="c-icon-truck" name="svg-truck-cargo-container" />
+                            </isif>
+                            <h2 class="st-global-checkout__subheading ${!pdict.customer.registeredUser && !isB2B && !isDTI && !isAuthCon ? 'mb-1' : ''}">
+                                ${Resource.msg('heading.checkout.shipping', 'checkout', null)}
+                            </h2>
+                        <iselse/>
+                            <isif condition="${!isRedWing}">
+                                <issvg classname="c-icon-store-product-card" name="svg-store" />
+                            </isif>
+                            <h2 class="st-global-checkout__subheading ${!pdict.customer.registeredUser && !isB2B && !isDTI && !isAuthCon ? 'mb-1' : ''}">
+                                ${Resource.msg('heading.checkout.order.pickup', 'checkout', null)}
+                            </h2>
+                        </isif>
+                    </div>
+                    <isif condition="${!pdict.customer.registeredUser && !isB2B && !isDTI && !isAuthCon}">
+                        <div class="s-checkout-intro">
+                            <iscontentasset aid="checkout-guest-shipping-intro" />
+                        </div>
+                    </isif>
+                    <div class="small mb-3">${Resource.msg('label.required.field.indicator', 'checkout', null)}</div>
+                </div>
+            </div>
+
+            <div class="shipping-error">
+                <isif condition="${!empty(pdict.shippingErrors)}">
+                    <isloop items="${pdict.shippingErrors}" var="shippingError">
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+
+                            <isprint value="${shippingError}" encoding="off" />
+                        </div>
+                    </isloop>
+                </isif>
+            </div>
+            <isinclude template="checkout/shipping/shipmentCard" />
+        </div>
+    </div>
+    <div class="col-12 next-step-button">
+        <button class="c-button btn btn-primary btn-block submit-shipping js-toggle-modal" type="submit" name="submit" value="submit-shipping" data-qa="shipping-submit-button">
+            ${Resource.msg('button.next.payment', 'checkout', null)}
+        </button>
+    </div>
+
+    <isif condition="${!isB2B && !isDTI && !isAuthCon}">
+        <isinclude template="checkout/customer/customerDrawer" />
+    </isif>
+</div>
+
+<isif condition="${!pdict.order.isBopisOnlyOrder}">
+    <!-- UpsAvs Modal -->
+    <isinclude template="address/validation"/>
+</isif>
+<iscontentasset aid="shipping-method-modal-content" />

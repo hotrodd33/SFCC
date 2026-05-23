@@ -1,0 +1,99 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="miniCart" value="${true}" scope="page" />
+<div class="c-drawer__dialog modal-dialog${isRedWing ? ' modal--tall-mobile' : ''}">
+    <div class="c-drawer__content c-minicart__cart modal-content cart" id="minicart">
+        <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+            <isinclude template="reporting/reportingUrls" />
+        </isif>
+        <div class="c-minicart__cart__body modal-body">
+            <div class="c-minicart__cart__header">
+                <div class="d-flex justify-content-between align-items-center${!isRedWing ? ' mb-3' : ''}">
+                    <h2 class="c-drawer__heading mb-0" id="minicartHeading">${Resource.msg('title.your.shopping.cart','cart',null)}</h2>
+                    <button type="button" class="js-minicart-close close" data-dismiss="modal" aria-label="Close" data-qa="minicart-close-button">
+                        <isif condition="${isRedWing}">
+                            <issvg classname="c-icon-close-dark" name="svg-modal-close" />
+                        <iselse/>
+                            <issvg classname="c-icon-close-medium" name="svg-close-dark-large" />
+                        </isif>
+                    </button>
+                </div>
+            </div>
+            <div class="minicart-error cart-error">
+                <isif condition="${pdict.valid && pdict.valid.error && pdict.items.length !== 0}">
+                    <div class="alert alert-danger alert-dismissible valid-cart-error fade show d-flex justify-content-between pr-2" role="alert">
+                        ${pdict.valid.message}
+                        <button type="button" class="close position-static" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                </isif>
+            </div>
+            <div class="c-minicart__cart__product-summary my-0">
+                <isloop items="${pdict.shipping}" var="shipment">
+                    <isif condition="${shipment.productLineItems.items.length > 0.0}">
+                        <div class="c-minicart__cart__product-summary__fulfillment-method js-product-card-container" data-qa="minicart-product-summary">
+                            <isinclude template="cart/components/cartShipmentHeader" />
+                            <isloop items="${shipment.productLineItems.items}" var="lineItem">
+                                <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                    <div class="js-card-product-info c-minicart__cart__product-summary__card card shipment-${shipment.UUID} ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}" data-shipment="${shipment.UUID}">
+                                        <div class="card-body">
+                                            <isinclude template="checkout/productCard/bonusProductCard" />
+                                        </div>
+                                    </div>
+                                <iselse/>
+                                    <div class="js-card-product-info c-minicart__cart__product-summary__card card shipment-${shipment.UUID} uuid-${lineItem.UUID}" data-shipment="${shipment.UUID}">
+                                        <div class="card-body">
+                                            <isif condition="${lineItem.noProduct === true}">
+                                                <isinclude template="checkout/productCard/uncategorizedProductCard" />
+                                            <iselse/>
+                                                <isif condition="${isRedWing}">
+                                                    <iscomment>Forking the productCard for RedWing to decouple from the checkout productCard</iscomment>
+                                                    <isinclude template="cart/productCard/miniCartProductCard" />
+                                                <iselse/>
+                                                    <isinclude template="checkout/productCard/productCard" />
+                                                </isif>
+                                            </isif>
+                                        </div>
+                                    </div>
+                                </isif>
+                            </isloop>
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+            <div class="c-minicart__cart__footer minicart-footer">
+                <isif condition="${isAuthCon && !empty(pdict.totals.availableVoucherBalance.value)}">
+                    <div class="row consumer-voucher-amount d-none d-lg-flex">
+                        <div class="col-8">
+                            <p class="c-minicart__cart__footer__voucher-label">${Resource.msg('label.minicart.voucheramount','cart',null)}</p>
+                        </div>
+                        <div class="col-4">
+                            <p class="text-right sub-total">${'-'+pdict.totals.availableVoucherBalance.formatted}</p>
+                        </div>
+                    </div>
+                </isif>
+                <div class="row estimated-total">
+                    <div class="col-8">
+                        <h3 class="sub-total-label">${Resource.msg('label.estimatedtotal', 'cart', null)}</h3>
+                    </div>
+                    <isif condition="${isAuthCon && !empty(pdict.totals.availableVoucherBalance.value)}">
+                        <div class="col-4">
+                            <p class="text-right sub-total" data-qa="minicart-sub-total-price">${!empty(pdict.totals.adjustedSubTotal) ? pdict.totals.adjustedSubTotal : pdict.totals.subTotal}</p>
+                        </div>
+                    <iselse/>
+                        <div class="col-4">
+                            <p class="text-right sub-total" data-qa="minicart-sub-total-price">${pdict.totals.subTotal}</p>
+                        </div>
+                    </isif>
+                </div>
+                <div class="row">
+                    <div class="col-12 checkout-continue" data-qa="minicart-checkout-button">
+                        <isinclude template="cart/checkoutButtons" />
+                        <isslot id="minicart" description="Minicart promo" context="global" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

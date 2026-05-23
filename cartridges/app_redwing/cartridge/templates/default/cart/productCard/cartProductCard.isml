@@ -1,0 +1,118 @@
+<isinclude template="components/dwSystemSiteSettings" />
+
+<isset name="hasEmbeddedBonusProducts" value="${lineItem.bonusProductLineItemUUID === 'bonus'}"  scope="page"/>
+<isset name="bonusproductlineitem" value="${hasEmbeddedBonusProducts ? 'bonus-product-line-item' : ''}" scope="page"/>
+<isset name="bonuslineitemrow" value="${hasEmbeddedBonusProducts ? 'bonus-line-item-row' : ''}" scope="page"/>
+<isset name="miniCart" value="${false}" scope="page" />
+
+<li class="c-card-product-info card product-info js-card-product-info ${bonusproductlineitem} uuid-${lineItem.UUID} shipment-${shipment.UUID}" data-shipment="${shipment.UUID}" role="group" aria-label="${Resource.msg('label.cart.item', 'cart', null)}">
+    <!--- name and remove buttons --->
+    <isinclude template="cart/productCard/cartProductCardHeader" />
+
+    <div class="row ${bonuslineitemrow}">
+        <div class="col-xxl-7 pr-xxl-0">
+            <div class="row">
+                <div class="col-lg-12 d-flex flex-row">
+                    <div class="c-card-product-info__item-image item-image flex-column">
+                        <isif condition="${!empty(lineItem.images.small)}">
+                            <a href="${URLUtils.https('Product-Show','pid',lineItem.id)}">
+                                <img class="product-image" src="${lineItem.images.small[0].url}" alt="${Resource.msgf('product.image.alt', 'cart', null, lineItem.productName)}" title="${lineItem.images.small[0].title}">
+                            </a>
+                        </isif>
+                    </div>
+
+                    <div class="d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="c-card-product-info__item-attributes item-attributes d-flex flex-column justify-content-center">
+                                <h2 class="line-item-name">
+                                    <a href="${URLUtils.https('Product-Show','pid',lineItem.id)}">
+                                        ${lineItem.productName}
+                                    </a>
+                                </h2>
+                                <isif condition="${!empty(lineItem.style)}">
+                                    <h3 class="c-card-product-info__cart__brand-style h5">
+                                        <isif condition="${!empty(lineItem.productTagline)}">
+                                            ${lineItem.productTagline}
+                                        <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(lineItem.brandLabel)}" />
+                                            ${lineItem.brandLabel}
+                                        <iselse/>
+                                            ${Resource.msg('product.label.style', 'product', null)}
+                                        </isif>
+                                        ${Resource.msgf('product.label.hash', 'product', null, lineItem.style)}
+                                    </h3>
+                                </isif>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="c-card-product-info__item-attributes item-attributes d-flex flex-column justify-content-center">
+                                <isif condition="${!empty(lineItem.color) && !empty(lineItem.colorways)}">
+                                    <dl class="c-card-product-info__line-item-attributes line-item-attributes d-flex">
+                                        <dt>
+                                            ${Resource.msg('product.colorways.colorlabel', 'product', null)}
+                                        </dt>
+                                        <dd class="mb-0 pl-1">
+                                            ${lineItem.color}
+                                        </dd>
+                                    </dl>
+                                </isif>
+                                <isif condition="${lineItem.variationAttributes}">
+                                    <dl>
+                                        <isloop items="${lineItem.variationAttributes}" var="attribute" status="loopstatus">
+                                            <div class="c-card-product-info__line-item-attributes line-item-attributes d-flex ${attribute.displayName.toLowerCase().replace(/ /g, '-')} ${attribute.displayName}-${lineItem.UUID}">
+                                                <dt>
+                                                    ${attribute.displayName + ':'}
+                                                </dt>
+                                                <dd class="mb-0 pl-1">
+                                                    ${attribute.displayValue}
+                                                </dd>
+                                            </div>
+                                        </isloop>
+                                    </dl>
+                                </isif>
+                                <isif condition="${lineItem.shippingRestrictions}">
+                                    <div class="line-item-attributes">
+                                        ${Resource.msg('shipping.restriction','product',null)}
+                                        <button class="js-modal-dialog c-button--link d-inline" data-href="${URLUtils.url('Page-Show', 'cid', 'shipping-restrictions-pdp')}">
+                                            ${Resource.msg('shipping.restriction.link','product',null)}
+                                        </button>
+                                    </div>
+                                </isif>
+                                <isinclude template="cart/productCard/cartProductCardEdit" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-5">
+            <div class="row h-100">
+                <div class="col-lg-12 h-100 d-flex flex-column justify-content-between">
+                    <div class="mt-3 mt-xxl-0">
+                        <isif condition="${currentSite.getCustomPreferenceValue('enableStorePickUp') && !lineItem.isBonusProductLineItem}">
+                            <div class="js-sourcing-locations" data-action="${URLUtils.https('Cart-UpdateSourcingLocation')}">
+                                <fieldset>
+                                    <legend class="sr-only">
+                                        ${Resource.msg('legend.store.delivery.pickup.options', 'instorePickup', null)}
+                                    </legend>
+                                    <isinclude template="cart/components/cartFulfillmentMethod" />
+                                </fieldset>
+                            </div>
+                        </isif>
+                        <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                            <isinclude template="cart/productCard/cartEmbeddedBonusProducts" />
+                        </isif>
+                    </div>
+                    <div class="mt-3 mt-xl-0">
+                        <isinclude template="cart/productCard/cartProductCardProductPrice" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-5 offset-xl-7">
+            <!--- promotions --->
+            <div class="c-card-product-info__line-item-promo line-item-promo item-${lineItem.UUID}">
+                <isinclude template="checkout/productCard/productCardProductPromotions" />
+            </div>
+        </div>
+    </div>
+</li>

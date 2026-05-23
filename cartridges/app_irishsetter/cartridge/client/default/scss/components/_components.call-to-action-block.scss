@@ -1,0 +1,43 @@
+/* ============================================================================
+    Irish Setter Call to Action Block Component
+    ============================================================================ */
+
+$ns: c-call-to-action-block;
+
+.#{$ns} {
+
+    &__eyebrow {
+        background-color: $senary-brand-color;
+        color: #FFF;
+        font-family: $font-family-primary-bold;
+        font-size: 13px;
+        padding: 6px 8px 3px 8px;
+        text-transform: uppercase;
+    }
+
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 24px;
+        margin-top: 20px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 36px;
+            margin-top: 14px;
+        }
+    }
+
+    &__text {
+        @include media-breakpoint-up(lg) {
+            font-size: 18px;
+        }
+    }
+
+    &__link a {
+        border-bottom: 3px solid $primary-brand-color;
+        font-family: $font-family-primary-bold;
+
+        &:hover {
+            border-bottom: 3px solid $black;
+        }
+    }
+}

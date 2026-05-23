@@ -1,0 +1,301 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/account/orderTrack.css');
+        assets.addCss('/css/account/profile.css');
+    </isscript>
+
+    <isset name="Order" value="${pdict.order}" scope="page" />
+    <!--- Replace image once UX has given images --->
+    <div class="hero slant-down account-image">
+        <h1 class="page-title">${Resource.msg('heading.order.details','order',null)}</h1>
+    </div>
+    <div class="container receipt <isif condition="${pdict.order.shipping.length > 1}">multi-ship</isif>">
+        <!---Breadcrumbs--->
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        <div class="row justify-content-center">
+            <div class="col-sm-8 col-md-6">
+                <div class="card confirm-details">
+                    <div class="card-header">
+                        <h2 class="card-header-custom">${Resource.msg('title.receipt', 'confirmation', null)}</h2>
+                    </div>
+
+                    <div class="card-body">
+                        <p>
+                            <span class="summary-section-label order-number-label">${Resource.msg('label.order.number', 'confirmation', null)}</span>
+                            <span class="summary-details order-number">${Order.externalOrderId}</span>
+                            <br/>
+                            <span class="summary-section-label order-date-label">${Resource.msg('label.order.date', 'confirmation', null)}</span>
+                            <span class="summary-details order-date"><isprint value="${Order.orderDateUtc.time}" style="DATE_SHORT"/></span>
+                        </p>
+
+                        <iscomment> Shipping details </iscomment>
+                        <div class="single-shipping">
+                            <p class="summary-section-label shipping-addr-label">${Resource.msg('label.order.shipping.address', 'confirmation', null)}</p>
+
+                            <div class="summary-details shipping">
+                                <div class="address-summary">
+                                    <div>
+                                        <span class="firstName">
+                                            ${Order.shippingAddress.firstName}
+                                        </span>
+                                        <span class="lastName">
+                                            <isif condition="${Order.shippingAddress && Order.shippingAddress.lastName}">${Order.shippingAddress.lastName}</isif>
+                                        </span>
+                                    </div>
+
+                                    <div class="address1">
+                                        <isif condition="${Order.shippingAddress && Order.shippingAddress.address1}">${Order.shippingAddress.address1}</isif>
+                                    </div>
+
+                                    <div class="address2">
+                                        <isif condition="${Order.shippingAddress && Order.shippingAddress.address2}">${Order.shippingAddress.address2}</isif>
+                                    </div>
+
+                                    <span class="city">
+                                        <isif condition="${Order.shippingAddress && Order.shippingAddress.city}">${Order.shippingAddress.city},</isif>
+                                    </span>
+                                    <span class="stateCode">
+                                    <isif condition="${Order.shippingAddress && Order.shippingAddress.stateCode}">${Order.shippingAddress.stateCode}</isif>
+                                    </span>
+                                    <span class="postalCode">
+                                    <isif condition="${Order.shippingAddress && Order.shippingAddress.postalCode}">${Order.shippingAddress.postalCode}</isif>
+                                    </span>
+                                </div>
+                                <div class="shipping-phone">
+                                    ${Order.customer.phone ? Order.customer.phone : ''}
+                                </div>
+                            </div>
+                            
+                            <!--- Shipping information --->
+                            <p class="summary-section-label shipping-method-label">${Resource.msg('label.order.shipping.method', 'confirmation', null)}</p>
+                            <div class="row summary-details leading-lines">
+                                <div class="col-8 start-lines">
+                                    <p class="shipping-method">
+                                        <span class="shipping-method-title">
+                                            <isif condition="${!empty(Order.shippingMethod)}">
+                                                <div class="value">
+                                                    <isprint value="${Order.shippingMethod}" />
+                                                </div>
+                                            <iselse>
+                                                <div class="value">-</div>
+                                            </isif>
+                                        </span>
+                                        <span class="shipping-method-arrival-time">
+                                            <isif condition="${shippingModel.selectedShippingMethod.estimatedArrivalTime}">
+                                                ( ${shippingModel.selectedShippingMethod.estimatedArrivalTime} )
+                                            </isif>
+                                        </span>
+                                    </p>
+                                </div>
+                                <div class="col-4 end-lines">
+                                    <p class="text-right pricing shipping-method-price">
+                                        <isprint value="${Order.shippingTotal}" />
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <iscomment> Billing information </iscomment>
+                        <span class="summary-section-label billing-addr-label">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span><br/>
+                        <div class="summary-details billing">
+                            <div class="address-summary">
+                                <div>
+                                    <span class="firstName">
+                                        ${Order.shippingAddress.firstName}
+                                    </span>
+                                    <span class="lastName">
+                                        <isif condition="${Order.billingAddress && Order.billingAddress.lastName}">${Order.billingAddress.lastName}</isif>
+                                    </span>
+                                </div>
+
+                                <div class="address1">
+                                    <isif condition="${Order.billingAddress && Order.billingAddress.address1}">${Order.billingAddress.address1}</isif>
+                                </div>
+
+                                <div class="address2">
+                                    <isif condition="${Order.billingAddress && Order.billingAddress.address2}">${Order.billingAddress.address2}</isif>
+                                </div>
+
+                                <span class="city">
+                                    <isif condition="${Order.billingAddress && Order.billingAddress.city}">${Order.billingAddress.city},</isif>
+                                </span>
+                                <span class="stateCode">
+                                <isif condition="${Order.billingAddress && Order.billingAddress.stateCode}">${Order.billingAddress.stateCode}</isif>
+                                </span>
+                                <span class="postalCode">
+                                <isif condition="${Order.billingAddress && Order.billingAddress.postalCode}">${Order.billingAddress.postalCode}</isif>
+                                </span>
+                            </div>
+                            <span class="order-summary-email">${ Order.customer.email}</span>
+                            <br/>
+                            <isif condition="${Order.customer.phone !== null}">
+                                <span class="order-summary-phone">${Order.customer.phone}</span>
+                                <iselse>
+                                <span class="order-summary-phone"></span>
+                            </isif>
+                        </div>
+
+                        <!--- Payment information --->
+                        <div class="summary-details">
+                            <span class="summary-section-label payment-info-label">${Resource.msg('label.order.payment.info', 'confirmation', null)}</span><br/>
+                            <div class="payment-details">
+                                <isloop items="${Order.payments}" var="paymentInstr">
+                                    <div class="credit-card-type">
+                                        <span>${Resource.msg('msg.payment.type.credit', 'confirmation', null)}
+                                        ${paymentInstr.customAttributes[4].value}</span>
+                                    </div>
+                                    <div class="credit-card-number">
+                                        ${paymentInstr.customAttributes[7].value}
+                                    </div>
+                                    <div class="credit-card-expiration-date">
+                                        <span>${Resource.msg('msg.card.type.ending', 'confirmation', null)} ${paymentInstr.customAttributes[2].value}/${paymentInstr.customAttributes[3].value}</span>
+                                    </div>
+                                </isloop>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <iscomment> Products information </iscomment>
+                <div class="card order-product-summary">
+                    <div class="card-body">
+                        <div class="row leading-lines">
+                            <div class="col-6 start-lines">
+                                <span class="order-receipt-label grand-total-label">${Resource.msgf('label.number.items.in.cart','cart', null, Order.quantityOrdered)}</span>
+                            </div>
+                            <div class="col-6 end-lines">
+                                <span class="grand-total-price"><isprint value="${Order.total- Order.shippingTotal  + Order.discounts - Order.totalTax}" /></span>
+                            </div>
+                        </div>
+                        <div class="product-summary-block">
+                           <isloop items="${Order.lineItems}" var="productLineItem" status="pliloopstate">
+                                <div class="product-line-item">
+                                    <div class="line-item-header">
+                                        <div class="line-item-name">
+                                            <span>${productLineItem.productName}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="product-line-item-details d-flex flex-row">
+                                        <div class="item-image">
+                                        </div>
+                                        <div class="item-attributes">
+                                            <isloop items="${productLineItem.customAttributes}" var="attribute">
+                                                <isif condition="${!empty(attribute.value)}">
+                                                    <p class="line-item-attributes">${attribute.name.toString()}: ${attribute.value}</p>
+                                                </isif>
+                                            </isloop>
+                                        </div>
+                                    </div>
+
+                                    <div><hr class="line-item-divider"></div>
+                                    <div class="row align-items-start">
+                                        <!--- item price --->
+                                        <div class="col-4 line-item-unit-price">
+                                        </div>
+                                        <!--- quantity --->
+                                        <div class="col-4 line-item-quantity justify-content-center flex">
+                                            <p class="line-item-pricing-info">
+                                                <span class="line-item-total-text qty-card-quantity-label">
+                                                ${Resource.msg('field.selectquantity','cart',null)}
+                                                </span><br/>
+                                                <span class="pricing qty-card-quantity-count"><isprint value="${productLineItem.quantityOrdered}" formatter="##" /></span>
+                                            </p>
+                                        </div>
+                                        <!--- line item total price --->
+                                        <div class="col-4 line-item-total-price justify-content-end">
+                                            <p class="line-item-pricing-info">
+                                                <span class="line-item-total-text line-item-total-price-label">
+                                                    ${Resource.msg('label.total.price','cart',null)}
+                                                </span>
+                                            </p>
+                                            <div class="item-total-${productLineItem.SKU} price">
+                                                <div class="pricing line-item-total-price-amount item-total-${productLineItem.SKU}"><isprint value="${productLineItem.unitPrice* productLineItem.quantityOrdered}" /></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </isloop>
+                        </div>
+                    </div>
+                </div>
+
+
+                <iscomment> Totals information </iscomment>
+                <div class="card checkout-order-total-summary">
+                    <div class="card-body order-total-summary">
+                        <!--- Subtotal --->
+                        <div class="row leading-lines subtotal-item">
+                            <div class="col-6 start-lines">
+                                <p class="order-receipt-label"><span>${Resource.msg('label.order.subtotal','confirmation', null)}</span></p>
+                            </div>
+                            <div class="col-6 end-lines">
+                                <isif condition="${dw.order.TaxMgr.getTaxationPolicy() == dw.order.TaxMgr.TAX_POLICY_NET}">
+                                    <p class="text-right"><span class="sub-total"><isprint value="${Order.total- Order.shippingTotal + Order.discounts - Order.totalTax}" /></span></p>
+                                <iselse>
+                                    <p class="text-right"><span class="sub-total"><isprint value="${Order.total- Order.shippingTotal + Order.discounts}" /></span></p>
+                                </isif>
+                            </div>
+                        </div>
+                        <!--- Order Discount --->
+                        <div class="row leading-lines order-discount <isif condition="${Order.discounts == '0.0000'}">hide-order-discount</isif>">
+                            <div class="col-6 start-lines">
+                                <p class="order-receipt-label"><span>${Resource.msg('label.order.discount', 'common', null)}</span></p>
+                            </div>
+                            <div class="col-6 end-lines">
+                                <p class="text-right"><span class="order-discount-total">- ${Order.discounts}</span></p>
+                            </div>
+                        </div>
+
+                        <!--- Shipping Cost --->
+                        <div class="row leading-lines shipping-item">
+                            <div class="col-6 start-lines">
+                                <p class="order-receipt-label"><span>${Resource.msg('label.order.shipping.cost','confirmation', null)}</span></p>
+                            </div>
+                            <div class="col-6 end-lines">
+                                <p class="text-right"><span class="shipping-total-cost">${Order.shippingTotal + Order.shippingTaxes[0].amount}</span></p>
+                            </div>
+                        </div>
+
+                        <!--- Shipping Discount --->
+                        <isif condition="${!empty(Order.shippingPromotion)}">
+                            <div class="row leading-lines shipping-discount">
+                                <div class="col-6 start-lines">
+                                    <p class="order-receipt-label"><span>${Resource.msg('label.shipping.discount', 'common', null)}</span></p>
+                                </div>
+                                <div class="col-6 end-lines">
+                                    <p class="text-right"><span class="shipping-discount-total">- ${Order.shippingDiscount}</span></p>
+                                </div>
+                            </div>
+                        </isif>
+                        <!--- Sales Tax --->
+                        <div class="row leading-lines sales-tax-item">
+                            <div class="col-6 start-lines">
+                                <p class="order-receipt-label"><span>${Resource.msg('label.order.sales.tax','confirmation', null)}</span></p>
+                            </div>
+                            <div class="col-6 end-lines">
+                                <p class="text-right"><span class="tax-total">${Order.totalTax}</span></p>
+                            </div>
+                        </div>
+
+                        <!--- Grand Total --->
+                        <div class="row grand-total leading-lines">
+                            <div class="col-6 start-lines">
+                                <p class="order-receipt-label"><span>${Resource.msg('label.order.grand.total','confirmation', null)}</span></p>
+                            </div>
+                            <div class="col-6 end-lines">
+                                <p class="text-right"><span class="grand-total-sum"><isprint value="${Order.total}" /></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="my-account">
+                    <a href="${pdict.exitLinkUrl}" title="${Resource.msg('link.orderdetails.myaccount','account',null)}" aria-label="${Resource.msg('link.orderdetails.myaccount','account',null)}">
+                        ${pdict.exitLinkText}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

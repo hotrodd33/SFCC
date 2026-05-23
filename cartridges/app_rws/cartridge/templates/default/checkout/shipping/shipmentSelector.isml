@@ -1,0 +1,24 @@
+<div class="form-group">
+    <label class="form-control-label" for="shipmentSelector-${lineItem ? lineItem.UUID : 'default'}">
+        ${Resource.msg('shipping.address', 'checkout', null)}
+    </label>
+
+    <select id="shipmentSelector-${lineItem ? lineItem.UUID : 'default'}"
+            name="shipmentSelector"
+            class="addressSelector form-control custom-select"
+            data-create-shipment-url="${URLUtils.https('CheckoutAddressServices-CreateNewAddress')}"
+            data-qa="shipment-selector"
+    >
+        <isinclude template="checkout/shipping/shipmentSelectorOptions" />
+    </select>
+
+    <div class="invalid-feedback" data-qa="field-error"></div>
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="d-flex">
+                <button class="c-button--link text-center btn-show-details ${isRedWing ? 'mr-3' : 'mr-5'}" type="button" data-qa="shipment-edit-address-button">${Resource.msg('action.update.shipping.address', 'checkout', null)}</button>
+                <button class="c-button--link text-center btn-add-new" type="button" data-qa="shipment-add-new-address-button">${Resource.msg('action.add.new', 'checkout', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="modal fade" id="removeCouponModal" tabindex="-1" role="dialog" aria-labelledby="removeCouponLineItemModal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header delete-coupon-confirmation-header">
+                <h3 class="modal-title" id="removeCouponLineItemModal">${Resource.msg('heading.remove.coupon.confirmation.modal','cart',null)}</h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body delete-coupon-confirmation-body">
+                <isif condition="${isRedWing}">
+                    <h4 class="mb-3">${Resource.msg('msg.remove.coupon.confirmation.modal','cart',null)}</h4>
+                <iselse/>
+                    ${Resource.msg('msg.remove.coupon.confirmation.modal','cart',null)}
+                </isif>
+                <p class="coupon-to-remove"></p>
+            </div>
+            <div class="modal-footer">
+                <isif condition="${isRedWing}">
+                    <div class="d-flex flex-column flex-md-row justify-content-between w-100">
+                        <button type="button" class="btn btn-outline-dark mr-md-1 w-100 order-2 order-md-1" data-dismiss="modal">${Resource.msg('button.cancel','cart',null)}</button>
+                        <button type="button" class="btn btn-primary js-delete-coupon-confirmation-btn mb-2 mb-md-0 ml-md-1 w-100 order-1 order-md-2"
+                                data-dismiss="modal"
+                                data-action="${pdict.actionUrls.removeCouponLineItem}">
+                            ${Resource.msg('button.confirm','cart',null)}
+                        </button>
+                    </div>
+                <iselse>
+                    <button type="button" class="btn btn-outline-primary" data-dismiss="modal">${Resource.msg('button.cancel','cart',null)}</button>
+                    <button type="button" class="btn btn-primary${isB2B ? ' delete-coupon-confirmation-btn' : ' js-delete-coupon-confirmation-btn'}"
+                            data-dismiss="modal"
+                            data-action="${pdict.actionUrls.removeCouponLineItem}">
+                        ${Resource.msg('button.confirm','cart',null)}
+                    </button>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

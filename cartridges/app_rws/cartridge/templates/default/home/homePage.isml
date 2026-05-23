@@ -1,0 +1,34 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/productTile.js');
+    </isscript>
+
+    <div class="homepage-container">
+        <isslot id="home-a" description="Homepage Content Slot A" context="global" />
+    </div>
+
+    <div class="homepage-container">
+        <isslot id="home-b" description="Homepage Content Slot B" context="global" />
+    </div>
+
+    <div class="homepage-container">
+        <isslot id="home-c" description="Homepage Content Slot C" context="global" />
+    </div>
+
+    <div class="homepage-container">
+        <isslot id="home-d" description="Homepage Content Slot D" context="global" />
+    </div>
+
+    <div class="homepage-container">
+        <isslot id="home-e" description="Homepage Content Slot E" context="global" />
+    </div>
+
+    <div class="homepage-container">
+        <isslot id="home-f" description="Homepage Content Slot F" context="global" />
+    </div>
+
+    <div class="homepage-container">
+        <isslot id="home-tint" description="Homepage Content Slot Tint (Social Media Aggregator)" context="global" />
+    </div>
+</isdecorate>

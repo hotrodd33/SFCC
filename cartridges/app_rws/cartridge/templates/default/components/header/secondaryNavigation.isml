@@ -1,0 +1,18 @@
+<div class="d-none d-lg-flex">
+    <div>
+        <ul class="c-navigation-secondary list-unstyled d-flex align-items-center mb-0">
+            <li class="c-navigation-secondary__nav-item">
+                <a class="c-navigation-secondary__nav-link hidden-md-down"
+                title="${Resource.msg('heading.findastore', 'storeLocator', null)}"
+                href="${URLUtils.url('Stores-Find')}"
+                data-qa="header-store-locator-link"
+                aria-label="${Resource.msg('heading.findastore', 'storeLocator', null)}">
+                    <span>${Resource.msg('heading.findastore', 'storeLocator', null)}</span>
+                </a>
+            </li>
+            <li class="c-navigation-secondary__nav-item navbar-header">
+                <isinclude url="${URLUtils.url('Account-Header')}" />
+            </li>
+        </ul>
+    </div>
+</div>

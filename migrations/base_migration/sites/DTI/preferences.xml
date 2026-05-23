@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences xmlns="http://www.demandware.com/xml/impex/preferences/2007-03-31">
+    <custom-preferences>
+        <all-instances>
+            <preference preference-id="dtiAribaRedWingID">AN01007789521-T</preference>
+            <preference preference-id="dtiPunchOutAccounts"><![CDATA[{"AN01013849370-T":{"name":"Schlumberger","sharedSecret":"GbF]gl03?;&clPmD7A72BV6=}(&qte","account":"2423901","customerGroup":"112","customOrderRetrieval":false},"AN01469494713-T":{"name":"Halliburton","sharedSecret":"GbF]gl03?;&clPmD7A72BV6=}(&qte","account":"5005001","customOrderRetrieval":false,"forceDropShip":true,"useBillToForLocationId":true},"CHX0002878000-T":{"name":"Champion X","sharedSecret":"GbF]gl03?;&clPmD7A72BV6=}(&qte","account":"2878001","customOrderRetrieval":false}}]]></preference>
+        </all-instances>
+        <production>
+            <preference preference-id="dtiAribaRedWingID">AN01007789521</preference>
+            <preference preference-id="dtiPunchOutAccounts"><![CDATA[{"AN01013849370":{"name":"Schlumberger","sharedSecret":"%gJtf@Lgu@$s5WO&NG10}]Sj5=UF[*","account":"2423901","customerGroup":"112","customOrderRetrieval":false},"AN01469494713":{"name":"Halliburton","sharedSecret":"%gJtf@Lgu@$s5WO&NG10}]Sj5=UF[*","account":"5005001","customOrderRetrieval":false,"forceDropShip":true,"useBillToForLocationId":true},"CHX0002878000":{"name":"Champion X","sharedSecret":"%gJtf@Lgu@$s5WO&NG10}]Sj5=UF[*","account":"2878001","customOrderRetrieval":false}}]]></preference>
+        </production>
+    </custom-preferences>
+</preferences>

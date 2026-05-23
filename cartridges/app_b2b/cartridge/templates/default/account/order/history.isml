@@ -1,0 +1,47 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/orderHistory.js');
+        assets.addCss('/css/account/profile.css');
+    </isscript>
+    <isslot id="account-order-history-landing" description="Account Order History Landing" context="global" />
+    <div class="container py-5">
+        <div class="row justify-content-between align-items-end mb-3">
+            <div class="col-12 col-sm-6">
+                <div class="pt-4 form-group">
+                    <label class="form-control-label" for="order-filter">
+                        <b>${Resource.msg('label.filter.orders', 'order', null)}</b>
+                    </label>
+                    <input id="order-filter" class="js-order-filter form-control" placeholder="${Resource.msg('orderlist.filter.placeholder', 'order', null)}" type="text" name="query" value="" />
+                </div>
+            </div>
+            <isif condition="${!empty(pdict.orders)}">
+                <div class="col-12 col-sm-6 col-md-3 form-group">
+                    <select class="form-control custom-select order-history-select" aria-label="${Resource.msg('label.filter.order.history','account',null)}">
+                        <isloop items="${pdict.filterValues}" var="filterValue">
+                            <option
+                                value="${filterValue.optionValue}"
+                                <isif condition="${pdict.orderFilter === filterValue.displayValue
+                                    || pdict.filterValues === Resource.msg('orderhistory.sixmonths.option','order',null)
+                                    || pdict.filterValues === Resource.msg('orderhistory.twelvemonths.option','order',null)}"> selected</isif>>
+                                    ${filterValue.displayValue}
+                            </option>
+                        </isloop>
+                    </select>
+                </div>
+            </isif>
+        </div>
+        <div class="row">
+            <div class="col-12 order-list-container">
+                <isinclude template="account/order/orderTable"/>
+            </div>
+        </div>
+        <div class="row justify-content-center mt-4">
+            <div class="col-sm-8 col-md-6 text-center">
+                <a href="${URLUtils.url('Account-Show')}">
+                    ${Resource.msg('link.profile.backtoaccountdashboard','account',null)}
+                </a>
+            </div>
+        </div>
+    </div>
+</isdecorate>

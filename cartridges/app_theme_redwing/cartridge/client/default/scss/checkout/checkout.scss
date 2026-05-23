@@ -1,0 +1,110 @@
+@import "~base/variables";
+@import "bootstrap/scss/variables";
+@import "~rws/checkout/checkout";
+@import '~rws/helpers/helpers.variables-global';
+@import '../helpers/helpers.variables-global';
+@import "checkoutComponents";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "~rws/components/formFields";
+
+
+$checkout-font-weight: normal;
+
+.card.ghost {
+    background-color: $senary-brand-color;
+    border: none;
+    color: $ironside-gray;
+    margin-top: 30px;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    padding: 24px 36px;
+}
+
+.arrival-time,
+.leading-lines .start-lines .shipping-method-arrival-time {
+    background-color: transparent;
+    font-family: $font-family-primary;
+}
+
+.leading-lines .start-lines .shipping-method-title {
+    background-color: transparent;
+}
+
+.checkout-checkbox {
+    font-family: $font-family-primary;
+    font-size: 14px;
+}
+
+.edit-button,
+.btn-show-details,
+.btn-add-new,
+.btn.add-payment,
+.btn-cancel-payment {
+    background-color: transparent;
+    border: none;
+    color: $secondary-brand-color;
+    font-family: $font-family-primary;
+    font-size: 16px;
+    height: auto;
+    letter-spacing: normal;
+    padding: 0;
+    text-decoration: underline;
+    text-transform: none;
+}
+
+.edit-button,
+a:not([href]):not([tabindex]).btn-show-details,
+a:not([href]):not([tabindex]).btn-add-new {
+    color: $secondary-brand-color;
+}
+
+.next-step-button,
+.btn-place-order-container {
+
+    @include media-breakpoint-down(md) {
+        background-color: rgba(255, 255, 255, 0.95);
+
+        > div {
+            background-color: $white;
+        }
+    }
+
+    @include media-breakpoint-up(md) {
+        margin-top: 13px;
+    }
+}
+
+.shipping-methods {
+    font-size: 1.125em;
+}
+
+.shipping-method-list-option input:focus-visible + label::before {
+    outline: 2px solid $primary-brand-color;
+}
+
+.shipping-method-option {
+    font-size: 14px;
+    letter-spacing: 0.3px;
+
+    .display-name {
+        font-family: $font-family-primary;
+    }
+}
+
+.shipping-method-option::before {
+    background-color: $white;
+    position: absolute;
+        top: 50%;
+        left: 0;
+    transform: translateY(-60%);
+}
+
+.shipping-method-pricing {
+    font-family: $font-family-secondary;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.is-gift::before {
+    background-color: $white;
+}

@@ -1,0 +1,159 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+
+<form
+    action="${URLUtils.https('EmailServices-SendConfirmation')}"
+    id="privacyRequest"
+    method="POST"
+    name="${pdict.privacyRequestForm.htmlName}">
+    <div class="js-form-error"></div>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group c-form-row
+                ${pdict.privacyRequestForm.states.stateCode.mandatory === true ? 'required' : ''}
+                ${pdict.privacyRequestForm.states.stateCode.htmlName}">
+                <label class="c-form-row__label form-control-label" for="state">
+                    ${Resource.msg('privacyrequest.state.label','forms',null)}
+                    <isif condition="${pdict.privacyRequestForm.states.stateCode.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <select class="form-control shippingState custom-select" id="state"
+                    <isprint value=${pdict.privacyRequestForm.states.stateCode.attributes} encoding="off"/>
+                aria-describedby="state-error">
+                    <isloop items=${pdict.privacyRequestForm.states.stateCode.options} var="state">
+                            <option id="${state.id}" value="${state.htmlValue}" ${state.id===pdict.privacyRequestForm.states.stateCode ? 'selected' : ''}>${state.label || ' '}</option>
+                    </isloop>
+                </select>
+                <div class="invalid-feedback" id="state-error"><isprint value="${pdict.privacyRequestForm.states.stateCode.error}" ></div>
+            </div>
+        </div>
+        <iscomment>Request Type</iscomment>
+        <div class="col-sm-6">
+            <div class="form-group c-form-row
+                ${pdict.privacyRequestForm.requestType.mandatory === true ? 'required' : ''}
+                ${pdict.privacyRequestForm.requestType.htmlName}">
+                <label class="c-form-row__label form-control-label" for="requestType">
+                    ${Resource.msg('privacyrequest.requesttype.label','forms',null)}
+                    <isif condition="${pdict.privacyRequestForm.requestType.mandatory}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <select class="form-control requestType custom-select" id="requestType"
+                    <isprint value=${pdict.privacyRequestForm.requestType.attributes} encoding="off"/>
+                    aria-describedby="requesttype-error">
+                    <isloop items=${pdict.privacyRequestForm.requestType.options} var="requestType">
+                        <option id="${requestType.id}" value="${requestType.htmlValue}" ${requestType.id===pdict.privacyRequestForm.requestType ? 'selected' : ''}>${requestType.label || ' '}</option>
+                    </isloop>
+                </select>
+                <div class="invalid-feedback" id="requestType-error"><isprint value="${pdict.privacyRequestForm.requestType.error}" ></div>
+            </div>
+        </div>
+    </div>
+    <iscomment>First and Last Names</iscomment>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group c-form-row
+                ${pdict.privacyRequestForm.firstname.mandatory === true ? 'required' : ''}">
+                <label class="c-form-row__label form-control-label" for="firstname"  >
+                    <isprint value="${pdict.privacyRequestForm.firstname.label}" encoding="htmlcontent" />
+                    <isif condition="${pdict.privacyRequestForm.firstname.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="firstname"
+                    aria-describedby="firstname-error"
+                    <isprint value="${pdict.privacyRequestForm.firstname.attributes}" encoding="off"/>>
+                <div class="invalid-feedback" id-"firstname-error"></div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group c-form-row
+                ${pdict.privacyRequestForm.lastname.mandatory === true ? 'required' : ''}">
+                <label class="c-form-row__label form-control-label" for="lastname"  >
+                    <isprint value="${pdict.privacyRequestForm.lastname.label}" encoding="htmlcontent" />
+                    <isif condition="${pdict.privacyRequestForm.lastname.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="lastname"
+                    aria-describedby="lastname-error"
+                    <isprint value="${pdict.privacyRequestForm.lastname.attributes}" encoding="off"/>>
+                <div class="invalid-feedback" id="lastname-error"></div>
+            </div>
+        </div>
+    </div>
+    <iscomment>Email and Phone</iscomment>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group c-form-row
+                ${pdict.privacyRequestForm.email.mandatory === true ? 'required' : ''}">
+                <label class="c-form-row__label form-control-label" for="email"  >
+                    <isprint value="${pdict.privacyRequestForm.email.label}" encoding="htmlcontent" />
+                    <isif condition="${pdict.privacyRequestForm.email.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    aria-describedby="email-error"
+                    data-pattern-mismatch="${Resource.msg('privacyrequest.email.parse-error', 'forms', null)}"
+                    <isprint value="${pdict.privacyRequestForm.email.attributes}" encoding="off"/>>
+                <div class="invalid-feedback" id="email-error"></div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group c-form-row
+                ${pdict.privacyRequestForm.phone.mandatory === true ? 'required' : ''}">
+                <label class="c-form-row__label form-control-label" for="phone" >
+                    <isprint value="${pdict.privacyRequestForm.phone.label}" encoding="htmlcontent" />
+                    <isif condition="${pdict.privacyRequestForm.phone.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="phone"
+                    aria-describedby="phonr-error"
+                    <isprint value="${pdict.privacyRequestForm.phone.attributes}" encoding="off"/>>
+                <div class="invalid-feedback" id="phone-error"></div>
+            </div>
+        </div>
+    </div>
+    <iscomment>Consent</iscomment>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="form-group c-form-row c-form-element ${pdict.privacyRequestForm.consent.mandatory === true ? 'required' : ''}">
+                <input type="checkbox" class="form-control c-form-element__input" id="consent" aria-describedby="consent-error" <isprint value="${pdict.privacyRequestForm.consent.attributes}" encoding="off" /> >
+                <label class="c-form-element__label c-form-row__label form-control-label" for="consent" >
+                    <isprint value="${pdict.privacyRequestForm.consent.label}" encoding="htmlcontent" />
+                    <isif condition="${pdict.privacyRequestForm.consent.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <div class="invalid-feedback" id="consent-error"></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <p>${Resource.msg('msg.privacyrequest.consent', 'service', null)}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <button type="submit" class="js-submit-form g-recaptcha btn btn-primary pull-right" data-sitekey="${recaptchaSiteKey}">
+                ${Resource.msg('button.text.submit.request', 'service', null)}
+            </button>
+        </div>
+    </div>
+</form>

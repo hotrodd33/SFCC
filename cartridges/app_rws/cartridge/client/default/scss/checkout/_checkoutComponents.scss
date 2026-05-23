@@ -1,0 +1,502 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../helpers/helpers.svg-url";
+@import "../helpers/helpers.svg-inline";
+
+
+
+$checkout-font-weight: normal;
+$receipt-spacing: 0.625em;
+$stored-payment-spacing: 1rem;
+
+.checkout-card-header {
+    margin-bottom: 0;
+}
+
+.order-receipt-label {
+    line-height: 1.63;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+}
+
+.order-total-summary {
+    border: none;
+    border-radius: 0;
+}
+
+.order-product-summary {
+
+    .line-item-total-text {
+        line-height: 1.63;
+        padding-bottom: 12px;
+    }
+
+    .line-item-adjustment {
+        color: $red;
+    }
+
+    .qty-card-quantity-label {
+        display: inline-block;
+        padding-bottom: 12px;
+    }
+
+    .item-attributes {
+        padding-top: 6px;
+
+        .line-item-attributes {
+            clear: left;
+            line-height: 1.63;
+            margin: 0;
+
+            // Do not display Country of Origin
+            &.country-of-origin {
+                display: none;
+            }
+        }
+
+        dd {
+            margin-bottom: 0;
+            margin-left: 3px;
+        }
+
+        dt, dd {
+            float: left;
+        }
+
+        dt {
+            clear: both;
+            color: unset;
+        }
+    }
+
+    .c-minicart__cart__product-line-item-price {
+        padding-top: 24px;
+    }
+}
+
+.product-divider {
+    margin-left: -$receipt-spacing;
+    margin-right: -$receipt-spacing;
+
+    hr {
+        border-top: dashed 0.063em;
+    }
+}
+
+.shipment-block + .shipment-block::before {
+    content: "";
+    display: block;
+    border-bottom: 0.063em dashed $horizontal-rule-grey;
+    margin: $receipt-spacing -0.625em;
+
+    @include media-breakpoint-up(lg) {
+        margin: $receipt-spacing -1.225em;
+    }
+}
+
+.shipping-method {
+    margin-bottom: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shipping-method-price {
+    letter-spacing: 0.7px;
+    line-height: 13px;
+    margin-bottom: 0;
+    text-align: right;
+
+    @include media-breakpoint-up(lg) {
+        text-align: left;
+    }
+}
+
+.leading-lines {
+    overflow: hidden;
+    margin: 0;
+
+    .start-lines {
+        padding: 1px;
+
+        span {
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    .end-lines {
+        padding: 1px;
+
+        span {
+            position: relative;
+            z-index: 2;
+        }
+    }
+}
+
+.grand-total-price {
+    float: right;
+    font-weight: $checkout-font-weight;
+}
+
+.grand-total {
+    font-weight: normal;
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 5px;
+
+    .col-6 {
+        padding: 0;
+    }
+}
+
+.summary-details {
+    line-height: 1.29;
+    padding-bottom: 25px;
+
+    a {
+        text-decoration: underline;
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}
+
+.shipping .address-summary {
+    @include media-breakpoint-up(md) {
+        margin-bottom: 20px;
+    }
+}
+
+.billing .address-summary {
+    @include media-breakpoint-up(md) {
+        margin-bottom: 37px;
+    }
+}
+
+.summary-section-label {
+    font-weight: $checkout-font-weight;
+
+    @include media-breakpoint-up(lg) {
+        font-weight: normal;
+    }
+}
+
+.add-payment {
+    margin-top: $stored-payment-spacing;
+}
+
+.saved-payment-instrument {
+    font-size: 14px;
+}
+
+.saved-payment-instrument-button {
+    border: 1px solid transparent;
+    height: auto;
+    justify-content: flex-start;
+    letter-spacing: normal;
+    min-height: 100px;
+    padding-bottom: 25px;
+    padding-left: 15px;
+    text-align: left;
+    text-transform: none;
+    transition: background-color .3s ease-out;
+    width: 100%;
+
+    @include media-breakpoint-up(sm) {
+        padding-left: 25px;
+    }
+
+    &::before {
+        @include background-svg($svg-checkmark-grey);
+        background-repeat: no-repeat;
+        background-size: 100%;
+        content: '';
+        display: block;
+        flex-shrink: 0;
+        height: 25px;
+        margin-top: $stored-payment-spacing;
+        margin-right: 20px;
+        width: 25px;
+    }
+
+    &:not(.selected-payment):hover {
+        background-color: rgba(255,255,255,.5);
+    }
+}
+
+.selected-payment {
+    background-color: $white;
+    border: 1px solid $alto;
+
+    &::before {
+        @include background-svg($svg-checkmark-green);
+    }
+}
+
+.saved-security-code {
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+
+    @include media-breakpoint-up(sm) {
+        margin-top: .8rem;
+    }
+
+    .saved-payment-security-code {
+        @include media-breakpoint-up(sm) {
+            margin-top: .8rem;
+            max-width: 100px;
+        }
+    }
+}
+
+.saved-credit-card-type {
+    font-weight: normal;
+}
+
+.saved-payment-information {
+    margin-top: .8rem;
+    margin-right: 12px;
+
+    @include media-breakpoint-up(sm) {
+        margin-right: 30px;
+    }
+}
+
+.payment-information {
+    margin-top: 14px;
+    margin-bottom: $stored-payment-spacing;
+}
+
+.checkout-hidden {
+    display: none;
+}
+
+.card-image {
+    align-self: flex-start;
+    margin-top: $stored-payment-spacing;
+    max-width: 40px;
+}
+
+.cancel-new-payment {
+    margin-top: $stored-payment-spacing;
+}
+
+.form-check.start-lines {
+    padding-left: 1.5rem;
+}
+
+.gift-message-block {
+    margin-top: 30px;
+    padding-bottom: 18px;
+    padding-top: 0;
+}
+
+.confirm-details .shipping-method,
+.confirm-details .shipping-method-price {
+    margin-bottom: 0;
+}
+
+select.form-control:not([size]):not([multiple]) {
+    height: 44px;
+}
+
+select.form-control.is-invalid {
+    background-position: right .625rem center, right 1.625rem center;
+}
+
+.shipping-summary,
+.payment-form,
+.confirm-details,
+.shipping-summary .card-header,
+.payment-form .card-header,
+.confirm-details .card-header,
+.payment-summary,
+.shipping-summary .card-header,
+.payment-form .card-header,
+.payment-summary .card-header {
+    border: none;
+    border-radius: 0;
+}
+
+.shipping-summary,
+.thanks-box {
+    margin-bottom: 30px;
+}
+
+.confirm-details {
+    margin-top: 30px;
+
+    @include media-breakpoint-up(sm) {
+        margin-bottom: 30px;
+    }
+}
+.payment-form .card-body {
+    padding-bottom: 0;
+
+    @include media-breakpoint-up(sm) {
+        padding-bottom: 30px;
+    }
+}
+
+.shipping-summary .card-header h4,
+.payment-form .card-header h4,
+.confirm-details .card-header h4,
+.payment-summary .card-header h4 {
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.summary-section-label {
+    margin: 0;
+    padding-top: 0px;
+}
+
+.addressSelector {
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.credit-card-form .form-control-label,
+.billing-address .form-control-label,
+.contact-info-block .form-control-label {
+    font-weight: normal;
+    margin-bottom: 2px;
+}
+
+.credit-card-form .form-group,
+.billing-address .form-group,
+.contact-info-block .form-group {
+    margin-bottom: 35px;
+}
+
+.credit-card-form {
+    .info-icon {
+
+        .icon {
+            height: 24px;
+            line-height: 26px;
+            width: 24px;
+        }
+    }
+}
+
+.form-nav .payment-options {
+    border-bottom: none;
+    display: list-item;
+
+    .nav-item {
+        text-align: left;
+    }
+
+    .nav-link.disabled .shipping-method-option::before {
+        @include background-svg($svg-input-disabled);
+        background-size: 100%;
+        border: none;
+        border-radius: 0;
+    }
+
+    .paypal-tab,
+    .credit-card-tab,
+    .klarna-tab,
+    .purchase-order-tab,
+    .payroll-tab {
+        display: inline-block;
+
+        .shipping-method-option::before {
+            border-radius: 50%;
+        }
+    }
+
+    .paypal-tab.active,
+    .credit-card-tab.active,
+    .klarna-tab.active,
+    .purchase-order-tab.active,
+    .payroll-tab.active,
+    .paypal-tab.active:focus,
+    .credit-card-tab.active:focus,
+    .klarna-tab.active:focus,
+    .purchase-order-tab.active:focus,
+    .payroll-tab.active:focus {
+        border-bottom: none;
+        text-decoration: none;
+    }
+}
+
+.card-number-wrapper::after {
+    transform: translateY(2px);
+}
+
+.gift-message {
+    padding-bottom: 4px;
+}
+
+.product-summary-block {
+    .strike-through,
+    .pricing {
+        font-size: 18px;
+    }
+
+    .c-product-price {
+        display: block;
+    }
+
+    .item-image {
+        flex-shrink: 0;
+        height: 98px;
+        margin-right: 12px;
+        width: 98px;
+    }
+}
+
+.shipping-addr-label {
+    padding-top: 0;
+}
+
+.order-thank-you {
+
+    @include media-breakpoint-up(lg) {
+        padding-left: 36px;
+    }
+
+    .order-thank-you-email-msg {
+        font-size: 14px;
+    }
+}
+
+.order-confirmation-continue-shopping {
+    display: block;
+    margin: 16px 19px;
+    width: calc(100% - 38px);
+
+    @include media-breakpoint-up(md) {
+        margin: 0;
+    }
+
+    @include media-breakpoint-up(lg) {
+        width: 360px;
+    }
+}
+
+.place-order-box {
+    margin: 0 auto;
+
+    @include media-breakpoint-up(md) {
+        margin: 30px 0 0 0;
+        padding: 0 0 0 60px;
+    }
+}
+
+/* Flex Form different styling for a specific container */
+.flex-microform {
+    font-size: 16px;
+    padding: 3px 10px 0;
+
+    &.flex-microform-focused {
+        border: 2px solid $black;
+    }
+}

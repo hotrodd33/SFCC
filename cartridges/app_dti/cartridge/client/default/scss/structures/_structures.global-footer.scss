@@ -1,0 +1,48 @@
+/*  ============================================================================
+    Red Wing DTI - Global Footer
+    ============================================================================ */
+
+$ns: st-global-footer;
+
+.#{$ns} {
+    padding-top: 23px;
+
+    @include media-breakpoint-up(xl) {
+        padding-top: 63px;
+    }
+
+    &__section::before{
+
+        @include media-breakpoint-up(md) {
+            display: none;
+        }
+    }
+
+    &__helper-links {
+        padding-bottom: 35px;
+
+        @include media-breakpoint-up(md) {
+            text-align: left;
+            padding-bottom: 0;
+        }
+    }
+
+    &__nav {
+        padding-top: 0;
+
+        &>div:last-of-type::after {
+
+            @include media-breakpoint-up(md) {
+                display: none;
+            }
+        }
+    }
+
+    &__logo {
+
+        @include media-breakpoint-up(md) {
+            text-align: left;
+        }
+    }
+}
+

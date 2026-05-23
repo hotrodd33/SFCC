@@ -1,0 +1,25 @@
+/* ============================================================================
+    Irish Setter Order Status
+    ============================================================================ */
+
+$ns: c-order-status;
+
+.#{$ns} {
+    // Order Status and Returns
+
+    &__top-links {
+        &__button {
+            color: $black;
+            font-family: $font-family-primary;
+            line-height: 1.2;
+        }
+
+        &__link {
+            line-height: 1.2;
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+}

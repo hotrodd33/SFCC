@@ -1,0 +1,52 @@
+/* ============================================================================
+    Red Wing Breadcrumbs
+    ============================================================================ */
+
+$ns: c-breadcrumbs;
+
+.#{$ns} {
+    &__item {
+        font-family: $font-family-sans-serif-secondary;
+        padding-left: 10px;
+    }
+
+    &__separator {
+        color: $grey3;
+        display: inline-block;
+        padding-left: 10px;
+    }
+
+    &__link {
+        @include hover-underline-dark;
+
+        &:hover {
+            text-decoration: underline $body-color;
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns} {
+    &--pdp {
+        background-color: $grey1;
+        padding: 5px 17px 5px 27px;
+        position: relative;
+
+        &::before {
+            background-color: $body-color;
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                top: 11px;
+                left: 10px;
+            width: 8px;
+        }
+
+        .#{$ns}__item--style {
+            color: $grey4;
+        }
+    }
+}

@@ -1,0 +1,32 @@
+/* ============================================================================
+Core Header Promo Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-header-promo;
+
+.#{$ns} {
+    font-size: 12px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+
+    @include media-breakpoint-up(md) {
+        font-size: 16px;
+    }
+
+    &__close {
+        position: absolute;
+            top: 50%;
+            right: 0;
+        transform: translateY(-50%);
+    }
+
+    // Targeting HTML elements inserted by WYSIWYG
+    p {
+        display: inline;
+        margin-bottom: 0;
+    }
+}

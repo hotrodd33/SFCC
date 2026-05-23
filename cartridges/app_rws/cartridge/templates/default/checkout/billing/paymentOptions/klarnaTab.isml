@@ -1,0 +1,15 @@
+<li class="js-tab-item nav-item d-flex" data-method-id="${paymentOption.ID}" role="presentation">
+    <a class="js-tab-link js-tab-link-vertical nav-link klarna-tab" id="klarna-tab-checkout" data-toggle="tab" href="#klarna-content" role="tab" aria-controls="klarna-content" data-qa="klarna-tab-link">
+        <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option">
+            ${Resource.msg('label.klarna', 'checkout', null)}
+             <img class="credit-card-option mx-2"
+                src="${URLUtils.staticURL('/images/klarna_logo.svg')}"
+                height="24"
+                alt="${paymentOption.name}"
+                title="${paymentOption.name}"
+        >
+        </label>
+    </a>
+    <div id="klarna-error-message" class="d-none">${Resource.msg('error.message.klarna.notavailable', 'checkout', null)}</div>
+    <span id="klarna_container" class="klarna-container-for-widget"></span>
+</li>

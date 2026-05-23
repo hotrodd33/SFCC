@@ -1,0 +1,52 @@
+/* ============================================================================
+Irish Setter Global Footer
+============================================================================ */
+
+$ns: st-global-footer;
+
+.#{$ns} {
+    background-color: $black-haze;
+    padding-top: 45px;
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 24px;
+    }
+
+    &__section {
+        position: relative;
+
+        @include media-breakpoint-up(lg) {
+            flex-basis: 18%;
+        }
+
+        &::before{
+            background-color: $silver-sand;
+            height: 1px;
+        }
+
+        &.active .menu-footer::before {
+            background-color: $silver-sand;
+            height: 1px;
+        }
+    }
+
+    &__helper-links {
+        font-family: $font-family-primary-bold;
+        font-size: 14px;
+        padding-bottom: 44px;
+        text-align: center;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            flex-basis: 28%;
+        }
+    }
+
+    &__nav {
+        &>div:last-of-type::after {
+            background-color: $silver-sand;
+            height: 1px;
+        }
+    }
+}
+

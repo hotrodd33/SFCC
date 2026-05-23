@@ -1,0 +1,6 @@
+<div class="summary-details js-special-instructions-summary ${shippingModel.specialInstructions ? '' : 'd-none'}">
+    <p class="summary-section-label">${Resource.msg('label.input.specialInstructions', 'forms', null)}</p>
+    <div>
+        ${shippingModel.specialInstructions ? shippingModel.specialInstructions : ''}
+    </div>
+</div>

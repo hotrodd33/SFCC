@@ -1,0 +1,77 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isif condition="${!empty(pdict.contentNavigation)}">
+    <nav aria-label="content-nav">
+        <div class="c-content-navigation">
+            <div class="c-content-navigation__header c-side-navigation__header">
+                <h2 class="c-content-navigation__heading">
+                    ${pdict.contentNavigation.name}
+                </h2>
+            </div>
+            <div class="d-lg-none form-group">
+                <label class="sr-only" for="contentNavigation">${Resource.msg('label.selectapage', 'content', null)}</label>
+                <select class="form-control custom-select customer-service-navigation" id="contentNavigation"
+                    name="content-navigation">
+                    <isif condition="${!empty(pdict.contentNavigation.content)}">
+                        <isloop items="${pdict.contentNavigation.content}" var="content">
+                            <option value="${content.url}" <isif condition="${content.isactive}">selected</isif>>
+                            ${content.name}
+                            </option>
+                        </isloop>
+                    </isif>
+                    <isloop items="${pdict.contentNavigation.values}" var="sub">
+                        <isloop items="${sub.content}" var="option">
+                            <option value="${option.url}" <isif condition="${option.isactive}">selected</isif>>
+                                ${option.name}
+                            </option>
+                        </isloop>
+                    </isloop>
+                </select>
+            </div>
+            <isif condition="${!empty(pdict.contentNavigation.content)}">
+                <div class="hidden-md-down">
+                    <isloop items="${pdict.contentNavigation.content}" var="content">
+                        <div class="c-content-navigation__folder card ${content.isactive ? 'active' : ''}">
+                            <a class="c-content-navigation__folder__content-link" href="${content.url}">
+                                ${content.name}
+                            </a>
+                        </div>
+                    </isloop>
+                </div>
+            </isif>
+            <div class="hidden-md-down">
+                <isloop items="${pdict.contentNavigation.values}" var="sub">
+                    <isif condition="${!empty(sub.content)}">
+                        <div class="c-content-navigation__folder c-side-navigation__folder card ${sub.hasActiveContent ? 'active' : ''} ${isRedWing ? '' : 'collapsible-xxl'}">
+                            <isif condition="${isRedWing}">
+                                 <h3 class="c-side-navigation__heading">
+                                    ${sub.name}
+                                </h3>
+                            <iselse/>
+                                <h3 class="c-content-navigation__folder__header">
+                                    <button aria-controls="${sub.name.toLowerCase().replace(/ /g, '-')}" aria-expanded="${sub.hasActiveContent ? 'true' : 'false'}" type="button"
+                                        class="card-header title c-content-navigation__folder__button c-content-navigation__folder__content-link">
+                                        ${sub.name}
+                                    </button>
+                                </h3>
+                            </isif>
+
+                            <isif condition="${!empty(sub.content)}">
+                                <div class="c-content-navigation__folder__content card-body list-unstyled"
+                                    id="${sub.name.toLowerCase().replace(/ /g, '-')}">
+                                    <isloop items="${sub.content}" var="content">
+                                        <div class="c-content-navigation__folder__content-item c-side-navigation__item ${content.isactive ? 'active' : ''}">
+                                            <a class="c-content-navigation__folder__content-link c-side-navigation__link" href="${content.url}"
+                                             ${content.isactive ? 'aria-current="page"' : ''}>
+                                                ${content.name}
+                                            </a>
+                                        </div>
+                                    </isloop>
+                                </div>
+                            </isif>
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+        </div>
+    </nav>
+</isif>

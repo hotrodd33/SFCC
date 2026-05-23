@@ -1,0 +1,65 @@
+/* ============================================================================
+Red Wing Recommender Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/scroll-buttons';
+@import '~rws/experience/components/redwingComponents/components.recommender';
+
+
+$ns: c-recommender;
+
+.#{$ns} {
+    &__row {
+        gap: 10px;
+
+        @include media-breakpoint-up(xl) {
+            gap: 20px;
+        }
+    }
+    &__container-heading {
+        @include pxl-heading('h4');
+    }
+    &__product-tile {
+        flex-basis: calc(50% - 5px);
+
+        @include media-breakpoint-up(md) {
+            flex-basis: 100%;
+        }
+        @include media-breakpoint-up(xl) {
+            min-width: 453px;
+            max-width: 453px;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    &--scrollable {
+        .#{$ns}__scroll-button {
+            @include scroll-button;
+
+            &--forward {
+                  @include scroll-button-forward;
+            }
+
+            &--back {
+                @include scroll-button-back;
+            }
+        }
+        .#{$ns}__product-tile {
+            min-width: 200px;
+
+            @include media-breakpoint-up(md) {
+                min-width: 350px;
+            }
+
+            @include media-breakpoint-up(xxl) {
+                min-width: 404px;
+            }
+        }
+    }
+}

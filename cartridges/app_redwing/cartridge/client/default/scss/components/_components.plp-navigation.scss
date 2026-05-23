@@ -1,0 +1,36 @@
+/* ============================================================================
+    Red Wing PLP Navigation
+============================================================================ */
+
+$ns: c-plp-navigation;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        margin-top: 10px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 1.125rem;
+        }
+    }
+    &__link {
+        @include hover-underline-dark;
+    }
+    &__scroll-button {
+        background-color: $white;
+        border: none;
+        box-shadow: 4px 3px 4px -2px $grey-transparent-2;
+        display: flex;
+            justify-content: center;
+            align-items: center;
+        height: 40px;
+        padding: 10px;
+        right: 0;
+        width: 40px;
+
+        &:hover svg {
+            opacity: 1;
+        }
+    }
+}

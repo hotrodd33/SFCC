@@ -1,0 +1,71 @@
+/* ============================================================================
+    Red Wing Theme - Radio Buttons and Checkboxes
+    ============================================================================ */
+
+$ns: c-form-element;
+
+.#{$ns} {
+
+    &__input--hidden {
+        display: none;
+    }
+
+     &__input:checked ~ .#{$ns}__input--hidden {
+        display: block;
+    }
+    &__radio:hover {
+        .#{$ns}__label {
+            color: $secondary-brand-color;
+        }
+    }
+
+    &__label {
+        color: $secondary-brand-color;
+        position: relative;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+// Selected
+.#{$ns} {
+    &--selected &__label,
+    &__input:checked + &__label {
+        &::after {
+            background-color: $primary-brand-color;
+        }
+    }
+}
+
+
+// Refinement Labels
+.#{$ns}--selected .c-refinements__attribute__value__link {
+    & .#{$ns}__label {
+        &::after {
+            top: 4px;
+            left: 4px;
+        }
+    }
+}
+
+.#{$ns}__input:checked + .#{$ns}__label {
+    &::after {
+        top: 4px;
+        left: 4px;
+    }
+}
+
+//small
+.#{$ns}--small {
+    .#{$ns} {
+        &__label {
+            font-size: 12px;
+            letter-spacing: 1px;
+
+            &::before {
+                vertical-align: middle;
+            }
+        }
+    }
+}

@@ -1,0 +1,2 @@
+<script async src="${currentSite.getCustomPreferenceValue('Klarna_SdkSrcUrl')}" data-client-id="${currentSite.getCustomPreferenceValue('Klarna_ClientID')}"></script>
+<klarna-placement class="s-klarna" data-key="credit-promotion-auto-size" data-locale="${request.locale.replace('_', '-')}" data-purchase-amount="${price.minorUnitsPrice}"></klarna-placement>

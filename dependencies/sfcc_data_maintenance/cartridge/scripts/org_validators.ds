@@ -1,0 +1,40 @@
+'use strict';
+
+var system = require( 'dw/system' );
+var system_site = require('dw/system/Site');
+
+/**
+ * Validation function: check that pricebooks are unused
+ * @param {dw.catalog.PriceBook} pricebook - sfcc pricebook
+ * @returns {boolean} - Check if pricebook is unused
+ */
+function checkPricebookUnused(pricebook) {
+    // check if currency of pricebook is used on any of the sites
+    var pricebookCurrency = pricebook.getCurrencyCode();
+    var sites = system_site.getAllSites();
+
+    for each(var site in sites){
+        if(site.getAllowedCurrencies().indexOf(pricebookCurrency) >= 0) {
+            return false;	
+        }
+    }
+
+    return true;
+}
+
+/**
+ * Validation function: check if compatability mode is outdated
+ * @returns {boolean} - Check if compatability mode is outdated
+ */
+function checkOutdatedCompatabilityMode() {
+    if (system.System.getCompatibilityMode() >= 2107) {
+        return false
+    }
+
+    return true;
+}
+
+module.exports = {
+    checkPricebookUnused: checkPricebookUnused,
+    checkOutdatedCompatabilityMode: checkOutdatedCompatabilityMode
+};

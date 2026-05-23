@@ -1,0 +1,32 @@
+<isinclude template="rendering/content/slimBanner/graphicalAssetSlimBanner_UI" />
+<!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+<isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+</isif>
+        <div class="c-slim-banner ${assetID}">
+             <isif condition="${!empty(assetID) && !empty(graphicalAsset.heading)}">
+                <div class="container">
+                    <div class="c-slim-banner__content-section ${!empty(graphicalAsset.contentXPosition) ? 'c-slim-banner__content-section--horizontal__' + graphicalAsset.contentXPosition : ''}">
+                    <div class="c-slim-banner__header">
+                        <isif condition="${!empty(graphicalAsset.eyebrow)}">
+                            <div class="c-slim-banner__eyebrow">
+                                <isprint value="${graphicalAsset.eyebrow}" encoding="off" />
+                            </div>
+                        </isif>
+                        <isif condition="${!empty(graphicalAsset.heading)}">
+                            <h1 class="c-slim-banner__heading">
+                                <isprint value="${graphicalAsset.heading}" encoding="off" />
+                            </h1>
+                        </isif>
+                    </div>
+                </div>
+            </isif>
+        </div>
+<isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            </div>
+        </div>
+    </div>
+</isif>
+<!-- END_dwmarker -->

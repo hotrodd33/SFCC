@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cXML SYSTEM "http://xml.cxml.org/schemas/cXML/1.2.041/cXML.dtd">
+<cXML payloadID="1700258517.19@punchoutcommerce.com" timestamp="2023-11-17T22:01:57+00:00">
+  <Header>
+    <From>
+      <Credential domain="NetworkId">
+        <Identity>${pdict.identity}</Identity>
+      </Credential>
+    </From>
+    <To>
+      <Credential domain="DUNS">
+        <Identity>${pdict.identity}</Identity>
+      </Credential>
+    </To>
+    <Sender>
+      <Credential domain="NetworkId">
+        <Identity>${pdict.identity}</Identity>
+        <SharedSecret>${pdict.sharedSecret}</SharedSecret>
+      </Credential>
+      <UserAgent>PunchOutCommerce PunchOut Tester</UserAgent>
+    </Sender>
+  </Header>
+  <Request deploymentMode="production">
+    <PunchOutSetupRequest operation="create">
+      <BuyerCookie>a5ff49b2a2f8d057c1300c8a43aaf2f3</BuyerCookie>
+      <Extrinsic name="User">jdoe12345</Extrinsic>
+      <Extrinsic name="UniqueUsername">jdoe12345</Extrinsic>
+      <Extrinsic name="UserId">12345</Extrinsic>
+      <Extrinsic name="UserEmail">jdoe@example.com</Extrinsic>
+      <Extrinsic name="UserFullName">John Doe</Extrinsic>
+      <Extrinsic name="UserPrintableName">John Doe</Extrinsic>
+      <Extrinsic name="FirstName">John</Extrinsic>
+      <Extrinsic name="LastName">Doe</Extrinsic>
+      <Extrinsic name="PhoneNumber">555-555-5555</Extrinsic>
+      <BrowserFormPost>
+        <URL>https://punchoutcommerce.com/tools/cxml-punchout-return</URL>
+      </BrowserFormPost>
+      <SupplierSetup>
+        <URL>${pdict.url}</URL>
+      </SupplierSetup>
+      <ShipTo>
+        <Address addressID="TEST">
+          <Name xml:lang="en">TEST</Name>
+          <PostalAddress>
+            <Street>123 Street Address</Street>
+            <City>Rockville</City>
+            <State>MD</State>
+            <PostalCode>20850</PostalCode>
+            <Country isoCountryCode="US">US</Country>
+          </PostalAddress>
+        </Address>
+      </ShipTo>
+    </PunchOutSetupRequest>
+  </Request>
+</cXML>

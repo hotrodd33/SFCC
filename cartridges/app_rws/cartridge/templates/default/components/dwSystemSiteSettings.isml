@@ -1,0 +1,13 @@
+<iscomment> This ISML file is responsible for setting up site-specific variables based on the current site context.             </iscomment>
+<iscomment> It checks if the `currentSite` object is undefined and, if so, initializes it using the `dw/system/Site` API.       </iscomment>
+<iscomment> The file then retrieves the site ID and defines several boolean variables                                           </iscomment>
+<iscomment> (`isAuthCon`, `isB2B`, `isDTI`, `isRedWing`, `isIrishSetter`) to indicate the type of site based on the site ID.    </iscomment>
+<iscomment> These variables can be used throughout the page for conditional rendering or logic.</iscomment>
+
+<isset name="currentSite" value="${require('dw/system/Site').getCurrent()}" scope="page" />
+<isset name="siteId" value="${currentSite && currentSite.getID()}" scope="page" />
+<isset name="isAuthCon" value="${currentSite && currentSite.getID() === 'AuthenticatedConsumer'}" scope="page" />
+<isset name="isB2B" value="${currentSite && currentSite.getID() === 'B2B'}" scope="page" />
+<isset name="isDTI" value="${currentSite && currentSite.getID() === 'DTI'}" scope="page" />
+<isset name="isRedWing" value="${currentSite && currentSite.getID() === 'RedWing'}" scope="page" />
+<isset name="isIrishSetter" value="${currentSite && currentSite.getID() === 'IrishSetter'}" scope="page" />

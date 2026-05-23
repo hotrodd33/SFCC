@@ -1,0 +1,48 @@
+<isscript>
+    var GetResponsiveImage = require('*/cartridge/scripts/util/responsiveImageUtils.js').transformImage;
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+
+<isif condition="${pdict.marketingTileData.link}">
+    <a class="c-marketing-tile__link" href="${pdict.marketingTileData.link}">
+</isif>
+        <div class="c-marketing-tile c-marketing-tile--${pdict.marketingTileData.fontTheme} c-marketing-tile--${pdict.marketingTileData.colorTheme} c-marketing-tile--${pdict.marketingTileData.alignment} ${pdict.marketingTileData.image ? 'c-marketing-tile--has-image' : ''}">
+            <isif condition="${pdict.marketingTileData.eyebrow || pdict.marketingTileData.heading || pdict.marketingTileData.subheading}">
+                <div class="c-marketing-tile__text">
+                    <isif condition="${pdict.marketingTileData.eyebrow}">
+                        <div class="c-marketing-tile__eyebrow">
+                            <isprint value="${pdict.marketingTileData.eyebrow}" encoding="off"/>
+                        </div>
+                    </isif>
+                    <isif condition="${pdict.marketingTileData.heading}">
+                        <h2 class="c-marketing-tile__heading">
+                            <isprint value="${pdict.marketingTileData.heading}" encoding="off"/>
+                        </h2>
+                    </isif>
+                    <isif condition="${pdict.marketingTileData.subheading}">
+                        <h3 class="c-marketing-tile__subheading">
+                            <isprint value="${pdict.marketingTileData.subheading}" encoding="off"/>
+                        </h3>
+                    </isif>
+                </div>
+            </isif>
+            <isif condition="${pdict.marketingTileData.ctaText}">
+                <div class="c-marketing-tile__cta btn c-button-primary">
+                    <isprint value="${pdict.marketingTileData.ctaText}" encoding="off"/>
+                </div>
+            </isif>
+            <isif condition="${pdict.marketingTileData.image}">
+                <div class="c-marketing-tile__background-container">
+                    <picture>
+                        <img src="${ImageUtils.transformImage(pdict.marketingTileData.image, ImageUtils.SMALL)}"
+                            alt=""
+                            class="c-marketing-tile__image"
+                        />
+                    </picture>
+                </div>
+            </isif>
+        </div>
+<isif condition="${pdict.marketingTileData.link}">
+    </a>
+</isif>
+

@@ -1,0 +1,3 @@
+<div class="payroll-summary">
+    ${Resource.msg('msg.payment.type.payroll.deduct', 'confirmation', null)}
+</div>

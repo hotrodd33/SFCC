@@ -1,0 +1,51 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="row">
+    <div class="col-12 d-sm-none">
+       <label class="st-global-cart__totals__promo-label" for="couponCode">${Resource.msg('label.promo.code','cart',null)}</label>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <form action="${pdict.actionUrls.submitCouponCodeUrl}" class="${isB2B ? 'promo-code-form' : 'js-promo-code-form promo-form'}" method="GET" name="promo-code-form">
+            <div class="st-global-cart__totals__form-group form-group">
+                <label class="st-global-cart__totals__promo-label d-none d-md-block" for="couponCode">${Resource.msg('label.promo.code','cart',null)}</label>
+                <isif condition="${isRedWing}">
+                    <div class="w-100 d-flex">
+                        <div class="flex-grow-1">
+                            <input type="text" class="st-global-cart__totals__coupon-code-field form-control coupon-code-field w-100" id="couponCode" name="couponCode" placeholder="${Resource.msg('placholder.text.promo.code.input','cart',null)}">
+                            <div class="coupon-error" role="alert">
+                                <div id="missingCouponCode" class="st-global-cart__totals__coupon-missing-error coupon-missing-error mt-2">${Resource.msg('error.missing.coupon.code', 'cart', null)}</div>
+                                <div id="invalidCouponCode" class="coupon-error-message mt-2"></div>
+                            </div>
+                        </div>
+                        <div class="promo-code-submit ml-2">
+                            <button type="submit" class="c-button btn c-button--outline btn-outline-dark-with-arrow">
+                                ${Resource.msg('button.submit.promo.code','cart',null)}
+                            </button>
+                        </div>
+                        <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+                    </div>
+                <iselse/>
+                    <div class="row">
+                        <div class="col-9">
+                            <input type="text" class="st-global-cart__totals__coupon-code-field form-control coupon-code-field" id="couponCode" name="couponCode" placeholder="${Resource.msg('placholder.text.promo.code.input','cart',null)}">
+                            <div class="coupon-error" role="alert">
+                                <span id="missingCouponCode" class="st-global-cart__totals__coupon-missing-error coupon-missing-error">${Resource.msg('error.missing.coupon.code', 'cart', null)}</span>
+                                <span id="invalidCouponCode" class="coupon-error-message"></span>
+                            </div>
+                        </div>
+                        <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+                        <div class="col-3 promo-code-submit">
+                            <button type="submit" class="btn btn-primary btn-block promo-code-btn">
+                                ${Resource.msg('button.submit.promo.code','cart',null)}
+                            </button>
+                        </div>
+                    </div>
+                </isif>
+            </div>
+            <div class="st-global-cart__totals__coupons-and-promos coupons-and-promos">
+                <isinclude template="cart/cartCouponDisplay" />
+            </div>
+        </form>
+    </div>
+</div>

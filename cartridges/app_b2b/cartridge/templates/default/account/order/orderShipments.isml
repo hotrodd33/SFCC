@@ -1,0 +1,44 @@
+<isif condition="${!empty(pdict.order.shipping)}">
+    <isloop items="${pdict.order.shipping}" var="shipment" status="loopstatus">
+        <isif condition="${shipment.status === 'PROCESSED'}">
+            <h2 class="c-order-details__heading mb-4">${Resource.msg('heading.order.shipping.status','order',null)}</h2>
+            <isbreak/>
+        </isif>
+    </isloop>
+
+    <div class="row">
+        <div class="col-12 col-lg-6">
+            <table class="table table-striped table-bordered">
+                <tbody>
+                    <isloop items="${pdict.order.shipping}" var="shipment" status="loopstatus">
+                        <isif condition="${shipment.status === 'PROCESSED'}">
+                            <tr>
+                                <td class="col-4">
+                                    ${Resource.msg('order.shipment.id','order',null)} ${shipment.id} <br/>
+                                    ${Resource.msg('order.shipped.on','order',null)} ${shipment.dateShipped.formatted}
+                                </td>
+                                <td class="col-8">
+                                    <isif condition="${!empty(shipment.trackingNumbers)}">
+                                        <isloop items="${shipment.trackingNumbers}" var="trackingNumber" status="loopstatus">
+                                            ${Resource.msg('order.tracking.number','order',null)}
+                                            <isif condition="${!empty(trackingNumber.trackingUrl)}" >
+                                                <a href="<isprint value="${trackingNumber.trackingUrl}" encoding="off" />"
+                                                target="_blank">
+                                                    <isprint value="${trackingNumber.trackingNumber}" encoding="on" />
+                                                </a>
+                                            <iselse/>
+                                                <isprint value="${trackingNumber.trackingNumber}" encoding="on" />
+                                            </isif>
+                                            <isif condition="${!loopstatus.last}"> <br /> </isif>
+                                        </isloop>
+                                    </isif>
+                                </td>
+                            </tr>
+                        </isif>
+                    </isloop>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</isif>
+

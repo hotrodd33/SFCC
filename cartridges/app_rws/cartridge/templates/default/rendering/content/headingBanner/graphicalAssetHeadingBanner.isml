@@ -1,0 +1,31 @@
+<!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+<div class="c-heading-banner">
+    <div class="container">
+        <div class="c-heading-banner__container">
+            <div class="c-heading-banner__container-inner">
+                <div class="c-heading-banner__row row">
+                    <div class="col-12 col-md-8">
+                        <div class="c-heading-banner__content">
+                            <isif condition="${!empty(graphicalAsset.eyebrow)}">
+                                <div class="c-heading-banner__eyebrow">
+                                    <isprint value="${graphicalAsset.eyebrow}" encoding="off"/>
+                                </div>
+                            </isif>
+                            <isif condition="${!empty(graphicalAsset.heading)}">
+                                <h1 class="js-header-banner-heading c-heading-banner__heading">
+                                    <isprint value="${graphicalAsset.heading}" encoding="off"/>
+                                </h1>
+                            </isif>
+                            <isif condition="${!empty(graphicalAsset.subheading)}">
+                                <h2 class="c-heading-banner__subheading">
+                                    <isprint value="${graphicalAsset.subheading}" encoding="off"/>
+                                </h2>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END_dwmarker -->

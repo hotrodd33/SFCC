@@ -1,0 +1,210 @@
+/* ============================================================================
+Red Wing Content Card Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/scroll-buttons';
+@import '~rws/experience/components/redwingComponents/components.content-card';
+
+$ns: c-content-card;
+
+.#{$ns} {
+
+    & + & {
+        margin-top: 40px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 0;
+        }
+    }
+
+    &__container {
+        gap: 20px;
+    }
+
+    &__container-heading,
+    &__container-subheading {
+        @include pxl-heading('h2');
+    }
+
+    &__container-heading:has(+ .#{$ns}__container-subheading) {
+        margin-bottom: 0;
+    }
+
+    &__container-heading + .#{$ns}__container-subheading {
+        margin-bottom: 20px;
+    }
+
+    &__container-subheading {
+        color: $grey4;
+    }
+
+    &__eyebrow {
+        display: inline-block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 8px;
+        padding-left: 20px;
+        position: relative;
+
+        &::before {
+            background-color: $grey7;
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                top: 1px;
+                left: 0;
+            width: 8px;
+        }
+    }
+
+    &__heading {
+        @include pxl-heading(h5);
+        margin-bottom: 0;
+
+        + .#{$ns}__caption {
+            margin-left: 20px;
+
+            @include media-breakpoint-up(lg) {
+                margin-left: 40px;
+            }
+        }
+    }
+
+    &__caption {
+        font-size: .75rem;
+        padding-left: 17px;
+        position: relative;
+        vertical-align: top;
+
+        &::before {
+            background-color: $grey7;
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                top: 5px;
+                left: 0;
+            width: 8px;
+        }
+    }
+
+
+    &__subheading {
+        color: $grey4;
+        margin-bottom: 0;
+    }
+
+    &__text {
+        color: $grey4;
+        margin-top: 5px;
+        margin-bottom: 0;
+    }
+
+    &__body {
+        padding-top: 20px;
+    }
+
+    &__link {
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    &__view-all-link {
+        @include arrow-dark;
+    }
+
+    &__scroll-button {
+        @include scroll-button;
+        @include scroll-button-content-card;
+
+        &--forward {
+            @include scroll-button-forward;
+        }
+
+        &--back {
+            @include scroll-button-back;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Font Theme
+    &--sans-serif-alt {
+        .#{$ns}__heading,
+        .#{$ns}__subheading {
+            font-family: $font-family-sans-serif-tertiary;
+            letter-spacing: -1px;
+        }
+    }
+    // No Image so show border at top
+    &--no-image .#{$ns}__body {
+        border-top: 1px solid $border-color;
+        padding-top: 20px;
+    }
+    // Heading Size
+    &--heading-small .#{$ns}__heading {
+        @include pxl-heading(h6);
+    }
+    &--heading-large .#{$ns}__heading {
+        @include pxl-heading(h2);
+    }
+    // Subheading Size
+    &--subheading-large .#{$ns}__subheading {
+        @include pxl-heading(h6);
+    }
+    &--subheading-normal .#{$ns}__subheading {
+        @include pxl-heading(h5);
+    }
+    // Light Text
+    &--light-text {
+        .#{$ns}__heading,
+        .#{$ns}__eyebrow,
+        .#{$ns}__caption,
+        .#{$ns}__body {
+            color: $white;
+        }
+
+        .#{$ns}__eyebrow::before,
+        .#{$ns}__caption::before {
+            background-color: $white;
+        }
+
+        &.#{$ns}--link-underline .#{$ns}__link {
+            @include arrow-light;
+        }
+
+        &.#{$ns}--btn .#{$ns}__link {
+            @include btn;
+            @include btn-outline-light-with-arrow;
+        }
+    }
+    // Dark Text
+    &--dark-text {
+        &.#{$ns}--btn .#{$ns}__link {
+            @include btn;
+            @include btn-outline-dark-with-arrow;
+        }
+        &.#{$ns}--link-underline .#{$ns}__link {
+            @include arrow-dark;
+        }
+    }
+    // Layout Gallery - make a super specific exception for margin bottom on mobile when the component rows on desktop are using the small margin bottom
+    &--layout-gallery-space-between.component-bottom-margin--small,
+    &--layout-gallery-space-around.component-bottom-margin--small {
+        margin-bottom: 40px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 20px;
+        }
+    }
+
+    // Scrollable
+    &--scrollable .#{$ns} + .#{$ns} {
+        margin-top: 0;
+    }
+}

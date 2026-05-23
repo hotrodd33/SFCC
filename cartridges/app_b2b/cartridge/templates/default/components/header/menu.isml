@@ -1,0 +1,95 @@
+<iscache type="relative" minute="0" />
+
+
+<nav class="c-navigation-global__navbar navbar navbar-expand-lg col-12" aria-label="Main">
+    <div class="menu-group">
+        <ul class="c-navigation-global__navbar__nav nav navbar-nav">
+            <isif condition="${pdict.categories}">
+                <isloop items="${pdict.categories}" var="category">
+                    <isif condition="${category.subCategories}">
+                        <li class="c-navigation-global__item nav-item js-nav-item dropdown has-subnav" role="button"
+                            tabindex="0">
+                            <div class="d-lg-none">
+                                <span class="c-navigation-global__link nav-link">
+                                    <span class="c-navigation-global__link--level-1"
+                                        role="button">${category.name}</span>
+                                </span>
+                            </div>
+                            <div class="c-navigation-global__triggers d-none d-lg-block">
+                                <a id="${category.id}-label" class="c-navigation-global__link nav-link"
+                                    href="<isprint value=" ${category.url}" encoding="htmldoublequote" />">
+                                <span class="c-navigation-global__link--level-1" role="button">${category.name}</span>
+                                </a>
+                                <isset name="menuItem" value="${category}" scope="page" />
+                            </div>
+                            <isinclude template="components/header/menuItem" />
+                        </li>
+                    <iselse/>
+                        <li class="c-navigation-global__item nav-item js-nav-item">
+                            <a href="<isprint value=" ${category.url}" encoding="htmldoublequote" />"
+                            id="${category.id}" class="c-navigation-global__link nav-link" role="link" tabindex="0">
+                            <span class="c-navigation-global__link--level-1">${category.name}</span>
+                            </a>
+                        </li>
+                    </isif>
+                </isloop>
+            </isif>
+            <iscomment>Add mobile nav for account links (part content asset, part code so we can conditionalize the
+                Switch Account link and Select Warehouse button</iscomment>
+            <li class="d-lg-none c-navigation-global__item nav-item js-nav-item dropdown has-subnav" role="button"
+                tabindex="0">
+                <div>
+                    <span class="c-navigation-global__link nav-link">
+                        <span class="c-navigation-global__link--level-1">${Resource.msg('label.account', 'account', null)}</span>
+                    </span>
+                </div>
+                <div aria-hidden="true" aria-labelledby="account-label" class="c-megamenu dropdown-menu"
+                    id="account-megamenu" role="region">
+                    <div class="container d-block p-0">
+                        <div class="c-megamenu__inner row">
+                            <div class="c-megamenu__sublevel-navigation">
+                                <div class="c-megamenu__sublevel-navigation__tabs-wrapper col-lg px-0">
+                                    <div class="p-0 col-lg">
+                                        <ul class="pl-0">
+                                            <li class="js-nav-item">
+                                                <a class="c-navigation-global__link--level-2-single"
+                                                    href="${URLUtils.url('OrderEntry-Show')}">${Resource.msg('link.header.quick.order.entry', 'account', null)}</a>
+                                            </li>
+                                            <li class="js-nav-item"><a class="c-navigation-global__link--level-2-single"
+                                                    href="${URLUtils.url('Order-History', 'orderFilter', '6')}">${Resource.msg('link.header.order.history', 'account', null)}</a>
+                                            </li>
+                                        <isif
+                                            condition="${!empty(session.custom.multipleAccounts) && session.custom.multipleAccounts}">
+                                            <li class="js-nav-item">
+                                                <a class="c-navigation-global__link--level-2-single"
+                                                    href="${URLUtils.url('Login-Interstitial')}">${Resource.msg('link.header.switch.account', 'account', null)}</a>
+                                            </li>
+                                        </isif>
+                                        <isif condition="${session.custom.requireWarehouseSelect}">
+                                            <li class="js-nav-item">
+                                                <button
+                                                    class="c-navigation-global__link--level-2-single text-left c-button--link mb-0 text-decoration-none w-100 js-switch-warehouse-button"
+                                                    data-action="${URLUtils.https('Login-CheckWarehouse')}"
+                                                    role="menuitem"
+                                                    tabindex="0">${Resource.msg('link.header.select.warehouse', 'account', null)}</button>
+                                            </li>
+                                        </isif>
+                                            <li class="js-nav-item">
+                                                <a class="c-navigation-global__link--level-2-single"
+                                                    href="${URLUtils.url('Account-Show')}">${Resource.msg('link.header.account.dashboard', 'account', null)}</a>
+                                            </li>
+                                            <li class="js-nav-item">
+                                                <a class="c-navigation-global__link--level-2-single"
+                                                    href="${URLUtils.url('Login-Logout')}">${Resource.msg('link.text.signout', 'common', null)}</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</nav>

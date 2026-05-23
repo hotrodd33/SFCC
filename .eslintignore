@@ -1,0 +1,12 @@
+node_modules/
+dependencies/
+dependencies_overrides/
+
+cartridges/batch/
+
+**/docs/**
+**/static/**
+**/bin/**
+
+scripts/compileSvgSprite.js
+**/*.min.js

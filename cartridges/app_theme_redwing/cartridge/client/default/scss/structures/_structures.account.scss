@@ -1,0 +1,16 @@
+/* ============================================================================
+    Red Wing Theme Account
+   ============================================================================ */
+
+$ns: st-account;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-secondary;
+        font-size: 34px;
+    }
+    &__subheading {
+        font-family: $font-family-secondary;
+        font-size: 24px;
+    }
+}

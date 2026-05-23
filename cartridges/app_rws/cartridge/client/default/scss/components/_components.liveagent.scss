@@ -1,0 +1,25 @@
+/* ============================================================================
+    Core Live Agent
+   ============================================================================ */
+
+$ns: c-liveagent;
+
+.#{$ns} {
+    border: 0px none;
+    cursor: pointer;
+    display: none;
+    padding: 0;
+    position: fixed;
+        right: 20px;
+        bottom: 20px;
+    z-index: 100;
+
+    @include media-breakpoint-up(lg) {
+        display: block;
+    }
+
+    // Don't display chat on checkout pages
+    &.action-Checkout-Begin {
+        display: none;
+    }
+}

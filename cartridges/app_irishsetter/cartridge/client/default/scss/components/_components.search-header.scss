@@ -1,0 +1,52 @@
+/* ============================================================================
+    Irish Setter Search Header
+    ============================================================================ */
+
+$ns: c-search-header;
+
+.#{$ns} {
+    &__results-count {
+        color: $black;
+        font-family: $font-family-primary-bold;
+        font-size: 36px;
+        margin-bottom: 0;
+        text-transform: none;
+
+        &__category {
+            font-family: $font-family-secondary;
+            font-size: 48px;
+
+            @include media-breakpoint-up(md) {
+                font-size: 72px;
+                line-height: 1;
+                text-transform: uppercase;
+            }
+        }
+
+        &__number {
+            font-family: $font-family-primary-bold;
+        }
+    }
+
+    &__results-count-number {
+        color: $black;
+        font-family: $font-family-primary-bold;
+        font-size: 36px;
+    }
+
+    &__filter {
+
+        &__button {
+            color: $black;
+            border: solid 1px $black;
+            font-family: $font-family-primary;
+            font-size: 14px;
+            text-transform: initial;
+        }
+    }
+
+    &__results-mean {
+        font-family: $font-family-primary;
+        font-size: 16px;
+    }
+}

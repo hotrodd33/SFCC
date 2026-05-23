@@ -1,0 +1,63 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+
+<form action="${pdict.actionUrl}" id="${siteId}_signin" class="login login-form" method="POST" name="login-form">
+    <div class="alert alert-danger error-group js-form-error" role="alert">
+        <p class="error-message-text"></p>
+    </div>
+    <p class="text-right mb-0">
+        <a class="js-resend-verify-email d-none" href="${URLUtils.https('Account-ResubmitRegistration')}">${Resource.msg('link.text.resend.email', 'login', null)}</a>
+    </p>
+    <div class="c-form-row form-group required" title="required">
+        <label class="c-form-row__label form-control-label" for="login-form-email">
+            ${Resource.msg('label.input.login.email', 'login', null)}
+            <span class="required-indicator">*</span>
+        </label>
+        <input data-missing-error="${Resource.msg('error.message.required','forms',null)}" type="email" autocomplete="email" id="login-form-email" required aria-required="true" class="form-control required" aria-describedby="form-email-error" name="loginEmail" value="${pdict.userName}" data-qa="sign-in-email-input">
+        <div class="invalid-feedback" id="form-email-error" data-qa="field-required-error"></div>
+    </div>
+
+    <div class="c-form-row form-group required" title="required">
+        <div class="d-flex justify-content-between">
+            <label class="c-form-row__label form-control-label" for="login-form-password">
+                ${Resource.msg('label.input.login.password', 'login', null)}
+                <span class="required-indicator">*</span>
+            </label>
+            <div class="forgot-password d-flex">
+                <a class="${!isRedWing ? 'd-sm-none' : 'd-none'} password-reset" href="${URLUtils.url('Account-PasswordReset')}" title="${Resource.msg('link.login.forgotpassword', 'login', null)}">
+                    ${Resource.msg('link.login.forgotpassword', 'login', null)}
+                </a>
+                <a
+                    id="password-reset"
+                    class="${!isRedWing ? 'hidden-xs-down ' : ''}password-reset"
+                    title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
+                    data-toggle="modal"
+                    onclick="return false;"
+                    href="${URLUtils.url('Account-PasswordResetDialogForm')}"
+                    data-target="#requestPasswordResetModal"
+                    data-qa="sign-in-password-reset-link">
+                    ${Resource.msg('link.login.forgotpassword', 'login', null)}
+                </a>
+            </div>
+        </div>
+        <input type="password" data-missing-error="${Resource.msg('error.message.required','forms',null)}" id="login-form-password" required aria-required="true" class="form-control required" aria-describedby="form-password-error" name="loginPassword" data-qa="sign-in-password-input" autocomplete="current-password">
+        <div class="invalid-feedback" id="form-password-error" data-qa="field-required-error"></div>
+    </div>
+
+    <div class="c-form-row form-group">
+        <div class="c-form-element remember-me">
+            <input type="checkbox" class="c-form-element__input form-check-input" id="rememberMe" name="loginRememberMe" value="true"
+                <isif condition="${pdict.rememberMe}">checked</isif>
+            >
+            <label class="c-form-element__label form-check-label mb-0" for="rememberMe">
+                ${Resource.msg('label.checkbox.login.rememberme', 'login', null)}
+            </label>
+        </div>
+    </div>
+
+    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+    <button type="submit" class="btn btn-block btn-primary col-12 ml-auto" data-sitekey="${recaptchaSiteKey}" data-qa="sign-in-submit-button">
+        ${Resource.msg('button.text.loginform', 'login', null)}
+    </button>
+</form>

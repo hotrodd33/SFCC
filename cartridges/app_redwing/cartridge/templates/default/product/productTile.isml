@@ -1,0 +1,75 @@
+<isinclude template="/components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<div class="c-product-tile js-product-tile product-tile${product.isHeritageFootwear ? ' c-product-tile--heritage' : ''}" itemscope itemtype="https://schema.org/Product">
+    <!-- dwMarker="product" dwContentID="${product.uuid}" -->
+    <div class="c-product-tile__product-info">
+        <div class="c-product-tile__product-info-top">
+            <isif condition="${pdict.display && pdict.display.ratings}">
+                <div class="ratings" data-qa="plp-product-tile-rating">
+                    <isinclude template="product/components/ratings" />
+                </div>
+            </isif>
+            <a class="c-product-tile__pdp-link" href="${pdict.urls.product}" data-qa="plp-product-tile-link">
+                <isif condition="${!empty(product.badge)}">
+                    <div class="c-product-tile__badge" data-qa="plp-product-tile-badge">
+                        ${product.badge}
+                    </div>
+                </isif>
+
+                <isinclude template="product/components/productTileName" />
+
+                <div class="c-product-tile__style" data-qa="plp-product-tile-style">
+                    <isif condition="${!empty(product.productTagline)}">
+                        ${product.productTagline}
+                    <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(product.brandLabel)}" />
+                        ${product.brandLabel}
+                    <iselse/>
+                        ${Resource.msg('product.label.style', 'product', null)}
+                    </isif>
+                    ${Resource.msgf('product.label.hash', 'product', null, product.style)}
+                </div>
+
+                <div class="c-product-tile__description" data-qa="plp-product-tile-description">
+                    <isprint value="${product.shortDescription}" encoding="off" />
+                </div>
+            </a>
+        </div>
+
+        <isset name="price" value="${product.price}" scope="page" />
+        <a class="c-product-tile__pdp-link c-product-tile__pdp-link--two" href="${pdict.urls.product}">
+            <isif condition="${product.productType === 'set'}">
+                <div class="c-product-tile__price" data-qa="plp-product-tile-price">
+                    <isinclude template="product/components/pricing/setPrice" />
+                </div>
+            <iselse/>
+                <div class="c-product-tile__price" data-qa="plp-product-tile-price">
+                    <isinclude template="product/components/pricing/main" />
+                </div>
+            </isif>
+            <isif condition="${!empty(price) && !empty(price.currency)}">
+                <span class="c-product-tile__currency value" itemprop="currency" content="${price.currency}">
+                    ${price.currency}
+                </span>
+            </isif>
+            <isinclude template="product/components/productTilePromotion" />
+        </a>
+    </div>
+    <a class="c-product-tile__pdp-link" href="${pdict.urls.product}">
+        <div class="c-product-tile__image">
+            <isinclude template="product/components/productTileImage" />
+            <isif condition="${!empty(product.countryOfOrigin)}">
+                <issvg classname="c-icon-flag c-product-tile__flag d-xl-none" name="svg-flag-us" />
+            </isif>
+        </div>
+    </a>
+    <!-- END_dwmarker -->
+    <isif condition="${!empty(product.countryOfOrigin)}">
+        <button class="c-product-tile__flag info-icon d-none d-xl-block" aria-expanded="false" aria-controls="tooltip-${product.style}">
+            <issvg classname="c-icon-flag c-product-tile__flag" name="svg-flag-us" />
+            <div class="tooltip d-none c-product-tile__tooltip" role="tooltip" id="tooltip-${product.style}">
+                ${product.countryOfOrigin}
+            </div>
+        </button>
+    </isif>
+</div>

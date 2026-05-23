@@ -1,0 +1,23 @@
+/* ============================================================================
+    Core Search Suggestions
+    ============================================================================ */
+
+$ns: c-search-suggestions;
+
+.#{$ns} {
+    z-index: 150;
+
+    @include media-breakpoint-up(sm) {
+        width: 100vw;
+    }
+
+    &__heading {
+        margin-bottom: 0;
+    }
+
+    &__link {
+        display: block;
+        text-decoration: none;
+    }
+}
+

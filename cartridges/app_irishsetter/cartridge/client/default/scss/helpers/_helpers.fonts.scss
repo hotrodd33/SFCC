@@ -1,0 +1,55 @@
+/* ============================================================================
+Irish Setter - Content Scope
+============================================================================ */
+
+/**
+ * Establishes a scope and styles HTML elements created in Business Manager
+ */
+
+ $ns: s-content;
+
+
+ // Font Helper Classes for Content
+
+.trade-gothic-lt {
+    font-family: 'TradeGothicLT';
+}
+
+.trade-gothic-lt-bold {
+    font-family: 'TradeGothicLT-Bold';
+}
+
+.trade-gothic-lt-condensed {
+    font-family: 'TradeGothicLT-CondEighteen', sans-serif;
+}
+
+.trade-gothic-lt-condensed-bold {
+    font-family: 'TradeGothicLT-BoldCondTwenty', sans-serif;
+}
+
+.stratum2-web-bold {
+    font-family: 'Stratum2WebBold';
+}
+
+.stratum2-web-black {
+    font-family: 'Stratum2WebBlack';
+}
+
+.arges-normal-black {
+    font-family: $font-family-secondary;
+}
+
+.arges-normal-extra-bold {
+    font-family: $arges-normal-extra-bold;
+}
+
+.moderat-book {
+    font-family: $font-family-primary;
+}
+
+.moderat-bold {
+    font-family: $font-family-primary-bold;
+}
+
+
+

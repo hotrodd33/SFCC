@@ -1,0 +1,38 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<ul class="st-global-header__utility-navigation s-navigation-utility list-unstyled mb-0">
+    <li>
+        <a class="st-global-header__utility-navigation__item d-lg-none c-account-dropdown__header-link" href="${URLUtils.https('Account-Show')}" data-qa="header-signin-link" aria-label="${Resource.msg('label.header.signinbutton', 'account', null)}" title="${Resource.msg('label.header.signinbutton', 'account', null)}">
+            <isif condition="${isRedWing}">
+                <issvg classname="c-icon-account order-1 c-icon-hover-grow" name="svg-account-rw" />
+            <iselse/>
+                <issvg classname="c-icon-account order-1 c-icon-hover-grow" name="svg-account" />
+            </isif>
+        </a>
+    </li>
+    <li class="search">
+        <button class="st-global-header__utility-navigation__item c-button--transparent js-a-toggle js-site-search d-none d-lg-flex align-items-start border-0 bg-transparent"
+            title="${Resource.msg('label.header.searchwatermark', 'common', null)}"
+            data-href="#site-search"
+            data-js-a-toggle-focus="site-search input"
+            data-qa="header-search-link"
+            aria-controls="site-search"
+            aria-expanded="false" aria-label="${Resource.msg('button.search.arialabel', 'navigation', null)}"
+            >
+            <isif condition="${isRedWing}">
+                <issvg classname="c-icon-search c-icon-hover-grow" name="svg-search-rw" />
+                <div class="st-global-header__search-close">
+                    <span class="st-global-header__search-close__bar"></span>
+                </div>
+            <iselse/>
+                <issvg classname="c-icon-search c-icon-hover-grow" name="svg-search" />
+            </isif>
+            <span class="sr-only">${Resource.msg('label.header.searchwatermark', 'common', null)}</span>
+        </button>
+        <div class="st-global-header__search">
+            <isinclude template="components/header/search" />
+        </div>
+    </li>
+    <li class="c-minicart">
+        <isinclude url="${URLUtils.url('Cart-MiniCart')}" />
+    </li>
+</ul>

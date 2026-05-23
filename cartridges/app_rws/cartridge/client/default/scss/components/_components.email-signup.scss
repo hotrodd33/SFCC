@@ -1,0 +1,71 @@
+/* ============================================================================
+    Core Email Signup
+    ============================================================================ */
+
+$ns: c-email-signup;
+
+    .#{$ns} {
+        align-items: center;
+        justify-content: center;
+        margin-right: auto;
+        margin-left: auto;
+        padding-top: 15px;
+        padding-bottom: 45px;
+        position: relative;
+        text-align: center;
+
+        @include media-breakpoint-up(lg) {
+            max-width: 100%;
+            padding-top: 0;
+        }
+
+    &__form-wrapper {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+
+        @include media-breakpoint-up(xxl) {
+            justify-content: flex-start;
+        }
+    }
+
+    &__form {
+        margin-top: 28px;
+        text-align: left;
+        width: 100%;
+
+        @include media-breakpoint-up(sm) {
+            width: auto;
+        }
+
+        @include media-breakpoint-up(xxl) {
+            margin-top: 0;
+            margin-left: 37px;
+        }
+    }
+
+    &__form-row {
+        margin-bottom: 8px;
+
+        @include media-breakpoint-up(md) {
+            display: flex;
+            margin-bottom: 0;
+        }
+    }
+
+    &__input, input[type="email"] {
+        height: 44px;
+
+        &.is-invalid ~ .#{$ns}__validation-error-message {
+            height: auto;
+            visibility: visible;
+        }
+    }
+
+    &__validation-error-message {
+        display: block;
+        height: 0;
+        text-align: left;
+        visibility: hidden;
+    }
+}

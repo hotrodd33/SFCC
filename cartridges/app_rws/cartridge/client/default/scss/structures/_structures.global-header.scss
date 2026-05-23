@@ -1,0 +1,79 @@
+/* ============================================================================
+Core Global Header
+============================================================================ */
+
+$ns: st-global-header;
+
+.#{$ns} {
+    position: relative;
+
+    .is-site-search-active & {
+        padding-bottom: 60px;
+
+        @include media-breakpoint-up(lg) {
+            padding-bottom: 15px;
+        }
+    }
+
+    &__inner {
+        display: flex;
+            align-items: center;
+            justify-content: space-between;
+        position: static;
+
+        @include media-breakpoint-up(lg) {
+            align-items: flex-end;
+        }
+    }
+
+    &__navigation-primary {
+        background-color: transparent;
+        align-self: flex-end;
+        overflow: auto;
+
+        &:focus {
+            outline: none;
+        }
+
+        @include media-breakpoint-up(lg) {
+            overflow: visible;
+        }
+    }
+
+    &__close-button {
+        background-color: transparent;
+        height: 0;
+        opacity: 0;
+        width: 0;
+
+        &:focus-visible {
+            height: auto;
+            width: auto;
+            opacity: 1;
+        }
+    }
+
+    &__right {
+        display: flex;
+        flex-direction: column;
+        position: static;
+    }
+
+    &__utility-navigation {
+        display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+    }
+
+    &__search {
+        display: none;
+        position: absolute;
+        width: 100%;
+
+        .is-site-search-active & {
+            display: block;
+        }
+    }
+}
+
+

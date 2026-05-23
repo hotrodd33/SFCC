@@ -1,0 +1,16 @@
+/* ============================================================================
+    Irish Setter Merchandising Callout Component
+    ============================================================================ */
+
+$ns: c-merchandising-callout;
+
+.#{$ns} {
+    
+    &__text {
+        background-color: #000;
+        color: $white;
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: uppercase
+    }
+}

@@ -1,0 +1,129 @@
+/* ============================================================================
+    Irish Setter Global Navigation
+    ============================================================================ */
+
+$ns: c-navigation-global;
+
+.#{$ns} {
+    &__item {
+
+        @include media-breakpoint-down(md) {
+            border-top: 1px solid $silver-sand;
+
+            &:last-child {
+                border-bottom: 1px solid $silver-sand;
+            }
+        }
+
+        @include media-breakpoint-up(lg) {
+            &:hover {
+                .#{$ns}__link::after {
+                    border-color: $primary-brand-color;
+                }
+            }
+
+            & + & {
+                margin-left: 25px;
+            }
+        }
+
+        @include media-breakpoint-up(xl) {
+            & + & {
+                margin-left: 30px;
+            }
+        }
+    }
+
+    &__link {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            &::after {
+                border-bottom: 3px solid transparent;
+            }
+        }
+
+        .is-active & {
+            font-size: 18px;
+        }
+
+        &:focus-visible {
+            outline: 1px solid $black;
+        }
+
+        &--level-2 {
+            display: flex;
+                justify-content: space-between;
+            font-family: $font-family-primary-bold;
+            position: relative;
+            text-transform: uppercase;
+
+            &-single {
+                border-top: 1px solid $silver-sand;
+                display: block;
+                font-family: $font-family-primary-bold;
+                padding: 25px 15px;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    border-top: none;
+                    line-height: 1.2;
+                    padding: 0;
+                }
+            }
+        }
+
+        &--level-3 {
+            display: block;
+            font-family: $font-family-primary;
+            font-size: 18px;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            text-transform: none;
+
+            @include media-breakpoint-up(lg) {
+                display: flex;
+                    justify-content: space-between;
+                font-size: 16px;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        &--shop-all {
+            display: block;
+            font-family: $font-family-primary;
+            font-size: 18px;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            text-transform: none;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 16px;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+    &__mobile-button-traverse--back {
+        background-image: url(../images/icon-header-nav-arrow-left.svg);
+        background-position: 0 50%;
+        background-repeat: no-repeat;
+        padding: 17px 20px;
+        width: 100%;
+
+        &::after {
+            display: none;
+        }
+    }
+}

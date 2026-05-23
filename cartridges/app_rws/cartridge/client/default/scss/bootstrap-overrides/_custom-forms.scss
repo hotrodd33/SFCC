@@ -1,0 +1,64 @@
+// Bootstrap Overrides - Custom Forms
+
+.custom-select {
+    @include background-svg($svg-arrow-down);
+    background-size: auto 60%;
+    border-radius: 0;
+    cursor: pointer;
+    height: 44px;
+    padding-right: 40px;
+
+    &:focus {
+        border-color: $black;
+        border-width: 2px;
+    }
+}
+
+.custom-switch {
+    .custom-control-label {
+        &::before {
+            background-color: $boulder;
+            height: 1.875rem;
+            width: 3.625rem;
+        }
+        &::after {
+            background-color: $white;
+            height: 21px;
+            left: -30px;
+            top: 8px;
+            width: 21px;
+        }
+    }
+    .custom-control-input {
+        &:focus:checked ~ .custom-control-label,
+        &:active:checked ~ .custom-control-label {
+            &::before {
+                background-color: $green;
+                box-shadow: 0 0 0 .2rem rgba(0, 122, 43, .25);
+            }
+            &::after {
+                background-color: $white
+            }
+        }
+        &:focus:not(:checked) ~ .custom-control-label,
+        &:active:not(:checked) ~ .custom-control-label {
+            &::before {
+                background-color: $white;
+                border-color: $boulder;
+                box-shadow: 0 0 0 .1rem rgba(0,0,0,.25);
+            }
+            &::after {
+                background-color: $boulder;
+            }
+        }
+        &:checked ~ .custom-control-label {
+            &::before {
+                background-color: $green;
+                border-color: $green;
+            }
+            &::after {
+                transform: translateX(1.5rem);
+            }
+        }
+    }
+}

@@ -1,0 +1,54 @@
+<isscript>
+    var ImageUtils = require('~/cartridge/scripts/util/imageUtils');
+</isscript>
+<isset name="assetID" value="${contentAsset.ID}" scope="page" />
+ <isset name="homepageMasonryGrid" value="${typeof homepageMasonryGrid !== 'undefined' && homepageMasonryGrid === true}" scope="page">
+<isinclude template="rendering/content/callToActionGrid/graphicalAssetCallToActionGrid_UI" />
+    <!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+    <div class="<isif condition="${homepageMasonryGrid}">c-call-to-action-block--tile-grid<iselse>c-call-to-action-block</isif> ${assetID} s-graphical-asset">
+
+        <isif condition="${!empty(graphicalAsset.image)}">
+            <isif condition="${homepageMasonryGrid}">
+                <isset name="responsiveImage" value="${ImageUtils.transformImage(graphicalAsset.image)}" scope="page" />
+            <iselse>
+                <isset name="responsiveImage" value="${ImageUtils.transformImage(graphicalAsset.image)}" scope="page" />
+            </isif>
+            <div class="c-call-to-action-block__image-wrapper">
+                <isif condition="${!empty(graphicalAsset.imageLink)}">
+                    <isprint value="${graphicalAsset.imageLink}" encoding="off" />
+                </isif>
+                    <isif condition="${!empty(graphicalAsset.eyebrow)}">
+                        <div class="c-call-to-action-block__eyebrow ${!empty(graphicalAsset.eyebrowAlignment.value) ? 'c-call-to-action-block__eyebrow--' + graphicalAsset.eyebrowAlignment.value : ''}">
+                            <isprint value="${graphicalAsset.eyebrow}" encoding="off" />
+                        </div>
+                    </isif>
+                    <img src="${responsiveImage}"
+                        srcset="${responsiveImage}"
+                        alt="${graphicalAsset.imageAlt ? graphicalAsset.imageAlt : ''}" />
+                <isif condition="${!empty(graphicalAsset.imageLink)}">
+                    </a>
+                </isif>
+            </div>
+        </isif>
+        <isif condition="${!empty(assetID) && (!empty(graphicalAsset.heading) || !empty(graphicalAsset.body)
+                || !empty(graphicalAsset.links))}">
+            <div class="c-call-to-action-block__body ${!empty(graphicalAsset.textAlign) ? 'c-call-to-action-block__body--' + graphicalAsset.textAlign : ''}">
+                <isif condition="${!empty(graphicalAsset.heading)}">
+                    <h2 class="c-call-to-action-block__heading">
+                        <isprint value="${graphicalAsset.heading}" encoding="off" />
+                    </h2>
+                </isif>
+                <isif condition="${!empty(graphicalAsset.body)}">
+                    <div class="c-call-to-action-block__text">
+                        <isprint value="${graphicalAsset.body}" encoding="off" />
+                    </div>
+                </isif>
+                <isif condition="${!empty(graphicalAsset.links)}">
+                    <div class="c-call-to-action-block__link s-graphical-asset__links">
+                        <isprint value="${graphicalAsset.links}" encoding="off" />
+                    </div>
+                </isif>
+            </div>
+        </isif>
+    </div>
+<!-- END_dwmarker -->

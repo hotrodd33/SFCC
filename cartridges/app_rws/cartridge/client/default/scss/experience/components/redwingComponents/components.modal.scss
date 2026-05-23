@@ -1,0 +1,27 @@
+/* ============================================================================
+Core Modal Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-modal;
+
+.#{$ns} {
+    position: relative;
+
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    // Layout Gallery Between
+    &--no-padding {
+       .#{$ns}__body {
+         padding: 0;
+       }
+    }
+}
+

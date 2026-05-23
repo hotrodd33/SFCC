@@ -1,0 +1,18 @@
+ /* ============================================================================
+Red Wing - Scope Brand Navigation
+============================================================================ */
+
+$ns: s-brand-navigation;
+
+.#{$ns} {
+    .content-asset {
+        ul {
+            padding-top: 6px;
+            padding-bottom: 7px;
+        }
+        li + li {
+            margin-left: 20px;
+        }
+    }
+}
+

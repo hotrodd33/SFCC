@@ -1,0 +1,131 @@
+'use strict';
+
+var baseSummaryHelpers = require('base/checkout/summary');
+var baseUpdateTotals = baseSummaryHelpers.updateTotals;
+
+/**
+ * Updates the order product summary for an order model
+ * @param {Object} order - the order model
+ */
+function showTermsAndConditionsModal() {
+    var $dialog = $('#termsAndConditionsModal');
+    $dialog.modal('show');
+}
+
+function updateTotals(totals) {
+    baseUpdateTotals(totals);
+    if ('adjustedGrandTotal' in totals) {
+        $('.grand-total-sum').text(totals.adjustedGrandTotal);
+    }
+    if ('availableVoucherBalance' in totals) {
+        $('.voucher-total').text('- ' + totals.availableVoucherBalance.formatted);
+    }
+}
+
+/**
+ * updates the order product shipping summary for an order model
+ * @param {Object} order - the order model
+ */
+function updateOrderProductSummaryInformation(order) {
+    order.shipping.forEach(function (shipping) {
+        var address = shipping.shippingAddress || {};
+        var selectedMethod = shipping.selectedShippingMethod;
+
+        var nameLine = address.firstName ? address.firstName + ' ' : '';
+        if (address.lastName) nameLine += address.lastName;
+
+        var address1Line = address.address1;
+        var address2Line = address.address2;
+
+        var phoneLine = address.phone;
+
+        var shippingCost = selectedMethod ? selectedMethod.shippingCost : '';
+        var methodNameLine = selectedMethod ? selectedMethod.displayName : '';
+        var methodArrivalTime = selectedMethod && selectedMethod.estimatedArrivalTime
+            ? '( ' + selectedMethod.estimatedArrivalTime + ' )'
+            : '';
+
+        var tmpl = $('#pli-shipping-summary-template').clone();
+
+        if (shipping.productLineItems.items && shipping.productLineItems.items.length > 1) {
+            $('h5 > span').text(' - ' + shipping.productLineItems.items.length + ' '
+                + order.resources.items);
+        } else {
+            $('h5 > span').text('');
+        }
+
+        var stateRequiredAttr = $('#shippingState').attr('required');
+        var isRequired = stateRequiredAttr !== undefined && stateRequiredAttr !== false;
+        var stateExists = (shipping.shippingAddress && shipping.shippingAddress.stateCode)
+            ? shipping.shippingAddress.stateCode
+            : false;
+        var stateBoolean = false;
+        if ((isRequired && stateExists) || (!isRequired)) {
+            stateBoolean = true;
+        }
+
+        var shippingForm = $('.multi-shipping input[name="shipmentUUID"][value="' + shipping.UUID + '"]').parent();
+
+        if (shipping.shippingAddress
+            && shipping.shippingAddress.firstName
+            && shipping.shippingAddress.address1
+            && shipping.shippingAddress.city
+            && stateBoolean
+            && shipping.shippingAddress.countryCode
+            && (shipping.shippingAddress.phone || shipping.productLineItems.items[0].fromStoreId)) {
+            $('.ship-to-name', tmpl).text(nameLine);
+            $('.ship-to-address1', tmpl).text(address1Line);
+            $('.ship-to-address2', tmpl).text(address2Line);
+            $('.ship-to-city', tmpl).text(address.city);
+            if (address.stateCode) {
+                $('.ship-to-st', tmpl).text(address.stateCode);
+            }
+            $('.ship-to-zip', tmpl).text(address.postalCode);
+            $('.ship-to-phone', tmpl).text(phoneLine);
+
+            if (!address2Line) {
+                $('.ship-to-address2', tmpl).hide();
+            }
+
+            if (!phoneLine) {
+                $('.ship-to-phone', tmpl).hide();
+            }
+
+            shippingForm.find('.ship-to-message').text('');
+        } else {
+            shippingForm.find('.ship-to-message').text(order.resources.addressIncomplete);
+        }
+
+        if (shipping.isGift) {
+            $('.gift-message-summary', tmpl).text(shipping.giftMessage);
+        } else {
+            $('.gift-summary', tmpl).addClass('d-none');
+        }
+
+        // checking h5 title shipping to or pickup
+        var $shippingAddressLabel = $('.shipping-header-text', tmpl);
+        $('body').trigger('shipping:updateAddressLabelText',
+            { selectedShippingMethod: selectedMethod, resources: order.resources, shippingAddressLabel: $shippingAddressLabel });
+
+        if (shipping.selectedShippingMethod) {
+            $('.display-name', tmpl).text(methodNameLine);
+            $('.arrival-time', tmpl).text(methodArrivalTime);
+            $('.price', tmpl).text(shippingCost);
+        }
+    });
+
+    // Also update the line item prices, as they might have been altered
+    $('.grand-total-price').text(order.totals.subTotal);
+    order.items.items.forEach(function (item) {
+        if (item.priceTotal && item.priceTotal.renderedPrice) {
+            $('.item-total-' + item.UUID).empty().append(item.priceTotal.renderedPrice);
+        }
+    });
+}
+
+var summary = Object.assign({}, baseSummaryHelpers);
+summary.showTermsAndConditionsModal = showTermsAndConditionsModal;
+summary.updateTotals = updateTotals;
+summary.updateOrderProductSummaryInformation = updateOrderProductSummaryInformation;
+
+module.exports = summary;

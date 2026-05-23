@@ -1,0 +1,193 @@
+<isinclude template="components/modules"/>
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/order.js');
+        assets.addCss('/css/order/order.css');
+        assets.addCss('/css/content.css');
+        assets.addCss('/css/service.css');
+        assets.addCss('/css/checkout/checkout.css');
+    </isscript>
+
+    <isset name="isPunchOut" value="${Boolean(!empty(session.custom.isPunchOut) && session.custom.isPunchOut)}" scope="page" />
+    <isset name="isPickup" value="${pdict.order.shipping && pdict.order.shipping[0].selectedShippingMethod && pdict.order.shipping[0].selectedShippingMethod.ID === 'ISPU' || pdict.order.salesType === 'POS' ? true : false}" scope="page" />
+
+    <div class="container mb-5 customer-service c-order-status${pdict.isRegisteredUserView ? '' : ' st-customer-service'}">
+        <div class="row">
+            <iscomment> Navigation bar </iscomment>
+            <isif condition="${!pdict.isRegisteredUserView}">
+                <div class="st-customer-service__navigation-bar navigation-bar col-lg-3">
+                    <isinclude url="${URLUtils.url('CustomerService-Navigation', 'cid', pdict.content.ID)}"/>
+                </div>
+            </isif>
+
+            <div class="st-customer-service__content order-status col-sm-12${pdict.isRegisteredUserView ? '' : ' col-lg-9'}">
+                <isif condition="${pdict.isRegisteredUserView}">
+                    <div class="row py-3">
+                        <!---Breadcrumbs--->
+                        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+                    </div>
+                    <div class="pt-3">
+                        <h1 class="st-account__heading">${Resource.msg('heading.order.details', 'order', null)}</h1>
+                    </div>
+                    <iselse/>
+                    <h2 class="st-customer-service__heading">${Resource.msg('heading.order.page', 'order', null)}</h2>
+                </isif>
+
+                <div class="alert alert-danger error-message js-error-message" role="alert"></div>
+
+                <div class="c-order-status__top-links">
+                    <isloop items="${pdict.order.items.items}" var="lineItem">
+                        <isif condition="${!empty(lineItem.quantities) && lineItem.quantities.allowReturn}">
+                            <button type="button" class="c-order-status__top-links__button c-button--link js-start-return">${Resource.msg('start.return', 'returns', null)}</button>
+                            &nbsp;|&nbsp;
+                            <isbreak/>
+                        </isif>
+                    </isloop>
+                    <isif condition="${pdict.isRegisteredUserView}">
+                        <a class="c-order-status__top-links__button" href="${URLUtils.url('Order-HistoryList')}">${Resource.msg('link.profile.backtoorderhistory', 'order', null)}</a>
+                    <iselse/>
+                        <a class="c-order-status__top-links__button" href="${URLUtils.url('Order-Status')}">${Resource.msg('check.different.order', 'order', null)}</a>
+                    </isif>
+                    <isif condition="${pdict.isProgramControlled && pdict.order.invoices && !empty(pdict.order.invoices.salesInvoices)}">
+                        &nbsp;|&nbsp;
+                        <form method="post" action="${URLUtils.url('Order-Receipt')}">
+                            <input type="hidden" value="${pdict.order.orderNumber}" name="orderNumber"/>
+                            <button type="submit" class="c-order-status__top-links__button c-button--link"><issvg classname="c-icon-print" name="svg-print" />${Resource.msg('link.print.order.receipt', 'confirmation', null)}</button>
+                        </form>
+                        <isif condition="${!empty(pdict.order.invoices.returnInvoices)}">
+                            &nbsp;|&nbsp;
+                            <form method="post" action="${URLUtils.url('Order-ReturnReceipt')}">
+                                <input type="hidden" value="${pdict.order.orderNumber}" name="orderNumber"/>
+                                <button type="submit" class="c-order-status__top-links__button c-button--link"><issvg classname="c-icon-print" name="svg-print" />${Resource.msg('link.print.return.receipt', 'confirmation', null)}</button>
+                            </form>
+                        </isif>
+                    </isif>
+                </div>
+
+                <iscomment>
+                    <isif condition="${!empty(pdict.order.items.hasBonusItem)}">
+                        <div class="info-message">
+                            ${Resource.msg('order.contains.free.product', 'returns', null)}
+                        </div>
+                    </isif>
+                </iscomment>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="c-order-status__card card">
+                            <div class="card-body p-5">
+                                <div class="row">
+                                    <iscomment>Order Number and Order Date</iscomment>
+                                    <div class="col-6 col-md-4">
+                                        <p class="summary-section-label order-number-label">
+                                            ${Resource.msg('label.order.number', 'confirmation', null)}</p>
+                                        <div class="summary-details order-number">${pdict.order.orderNumber}</div>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <p class="summary-section-label order-date-label">${Resource.msg('label.order.date', 'confirmation', null)}</p>
+                                        <div class="summary-details order-date">
+                                            <isprint value="${pdict.order.creationDate}" style="DATE_SHORT"/>
+                                        </div>
+                                    </div>
+
+                                    <isif condition="${!empty(pdict.order.returns)}">
+                                        <isloop items="${pdict.order.returns}" var="returnrequest" status="loopstatus" begin="${pdict.order.returns.length - 1}">
+                                            <isif condition="${!empty(returnrequest.trackingNumbers)}">
+                                                <isloop items="${returnrequest.trackingNumbers}" var="trackingNumber" status="loopstatus">
+                                                    <div class="col-12 col-xl-4 mt-3 mt-xl-0">
+                                                        <button class="js-ups-label-recovery btn" type="button" data-url="${URLUtils.url('UPS-PrintLabel', 'trackingNumber', trackingNumber.trackingNumber)}">
+                                                            ${Resource.msg('form.label.ups.submit', 'returns', null)}
+                                                        </button>
+                                                        <div class="js-ups-label-recovery-error d-none">
+                                                        </div>
+                                                    </div>
+                                                </isloop>
+                                            </isif>
+                                        </isloop>
+                                    </isif>
+                                </div>
+
+                                <hr/>
+                                <isset name="order" value="${pdict.order}" scope="pdict"/>
+                                <div class="d-block d-sm-flex row py-3">
+                                    <iscomment>Shipping Info</iscomment>
+                                    <isif condition="${pdict.order.salesType !== 'POS'}">
+                                        <div class="col-sm-6 col-xl-4 flex-grow-1">
+                                            <isif condition="${isPickup}">
+                                                <iscomment>Billing Info</iscomment>
+                                                <isinclude template="checkout/billing/billingSummary"/>
+                                                <iscomment>Payment Info</iscomment>
+                                                <isinclude template="checkout/billing/paymentSummary"/>
+                                            <iselse/>
+                                                <isinclude template="checkout/shipping/shippingSummary"/>
+                                            </isif>
+
+                                            <isif condition="${pdict.order.voucherConfig && pdict.order.voucherConfig.voucherCode}">
+                                                <div class="summary-details voucher-code mt-3">
+                                                    <h3 class="summary-section-label payment-info-label">
+                                                        ${Resource.msg('label.voucher.code', 'checkout', null)}
+                                                    </h3>
+                                                    ${pdict.order.voucherConfig.voucherCode}
+                                                </div>
+                                            </isif>
+
+                                            <isif condition="${!empty(pdict.order.shipping)}">
+                                                <isinclude template="order/orderShipments"/>
+                                            </isif>
+                                            <isif condition="${!empty(pdict.order.returns)}">
+                                                <isinclude template="order/orderReturns"/>
+                                            </isif>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${isPickup}">
+                                        <div class="col-sm-6 col-xl-4 flex-grow-1 mt-4 mt-sm-0 ${pdict.order.shipping[0].shippingAddress && empty(pdict.order.shipping[0].shippingAddress.address1) ? 'd-none' : ''}">
+                                            <div class="summary-details shipping address-summary">
+                                                <h3 class="summary-section-label shipping-method-label">
+                                                    ${pdict.order.salesType === 'POS' ? Resource.msg('label.pos.location', 'account', null) : Resource.msg('label.pickup.location', 'checkout', null)}
+                                                </h3>
+                                                <isloop var="shippingModel" items="${pdict.order.shipping}" status="shippingLoop">
+                                                    <isset name="address" value="${shippingModel.shippingAddress}" scope="page" />
+                                                    <div class="address-summary">
+                                                        <isinclude template="checkout/pickupStoreAddressSummary" />
+                                                    </div>
+                                                </isloop>
+                                            </div>
+                                        </div>
+                                    <iselse/>
+                                        <div class="col-sm-6 col-xl-4 flex-grow-1 mt-4 mt-sm-0">
+                                            <iscomment>Billing Info</iscomment>
+                                            <isinclude template="checkout/billing/billingSummary"/>
+                                            <iscomment>Payment Info</iscomment>
+                                            <isinclude template="checkout/billing/paymentSummary"/>
+                                        </div>
+                                    </isif>
+                                    <div class="col-xl-4 flex-grow-1 mt-4 mt-xl-0">
+                                        <iscomment>Order Summary</iscomment>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <h2 class="st-global-checkout__subheading">
+                                                    ${Resource.msg('heading.order.summary', 'order', null)}
+                                                </h2>
+                                            </div>
+                                        </div>
+                                        <div class="c-order-status__order-summary">
+                                            <isif condition="${!pdict.order.totals.subTotal.formatted}">
+                                                <isinclude template="checkout/orderTotalSummary"/>
+                                                <iselse/>
+                                                <isinclude template="order/orderTotalSummary"/>
+                                            </isif>
+                                        </div>
+                                    </div>
+                                </div>
+                                <iscomment>Product Summary</iscomment>
+                                <div class="js-product-summary">
+                                    <isinclude template="order/orderProductSummary"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

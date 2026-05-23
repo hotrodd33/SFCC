@@ -1,0 +1,19 @@
+/* ============================================================================
+    Red Wing Theme Product Availability
+    ============================================================================ */
+
+$ns: c-product-availability;
+
+.#{$ns} {
+
+    &__label {
+        font-size: 14px;
+        letter-spacing: 1px;
+        font-weight: normal;
+    }
+
+    &__availability-msg {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+}

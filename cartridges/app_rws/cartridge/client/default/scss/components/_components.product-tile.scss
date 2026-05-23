@@ -1,0 +1,229 @@
+/* ============================================================================
+    Core Product Tile
+    ============================================================================ */
+
+$ns: c-product-tile;
+
+.#{$ns} {
+    background-color: $concrete;
+    display: flex;
+        flex-direction: column;
+    height: 100%;
+    position: relative;
+    line-height: 24px;
+
+    @include media-breakpoint-up(xxl) {
+        width: 308px;
+    }
+
+    &__pdp-link,
+    &__pdp-link:hover {
+        color: initial;
+        display: block;
+        text-decoration: none;
+    }
+
+    &__image-container {
+        display: block;
+        margin-bottom: 15px;
+        padding-top: 10px;
+        padding-right: 10px;
+        padding-left: 10px;
+        position: relative;
+        text-align: center;
+
+        @include media-breakpoint-up(lg) {
+            padding-top: 15px;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        @include media-breakpoint-up(xxl) {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        & .#{$ns}__quick-view {
+            display: inline-flex;
+            opacity: 0;
+            position: absolute;
+                left: 50%;
+                top: 50%;
+            transform: translate(-50%, -50%);
+
+            &:focus {
+                opacity: 1;
+            }
+        }
+
+        &:hover {
+
+            .#{$ns}__quick-view {
+                opacity: 1;
+            }
+
+        }
+    }
+
+    &__badge {
+        line-height: 2;
+        padding: 0 12px;
+        position: absolute;
+            top: 7px;
+            right: 7px;
+        z-index: 99;
+
+        @include media-breakpoint-up(lg) {
+            top: 14px;
+            right: 10px;
+        }
+    }
+
+     // Specificity to override app_base
+     &__tooltip {
+        .info-icon & {
+            min-width: 120px;
+            padding: 5px 10px;
+            text-align: center;
+            white-space: nowrap;
+        }
+    }
+
+    &__tech-icons {
+        margin-bottom: 6px;
+        min-height: 24px;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 12px;
+            min-height: 30px;
+        }
+
+        &__icon {
+            color: unset;
+            display: inline-block;
+            font-family: unset;
+            height: 20px;
+            text-transform: none;
+            width: 20px;
+
+            @include media-breakpoint-up(lg) {
+                height: 30px;
+                width: 30px;
+            }
+        }
+    }
+
+    &__body {
+        flex-grow: 1;
+        padding-right: 10px;
+        padding-left: 10px;
+
+        @include media-breakpoint-up(lg) {
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+    }
+
+    &__style {
+        font-size: 12px;
+        margin-top: 5px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 16px;
+            margin-top: 0;
+        }
+    }
+
+    &__name {
+        font-family: $font-family-primary;
+        margin-bottom: 0;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 10px;
+        }
+
+        &__link:focus {
+            outline-style: solid;
+            outline-width: 2px;
+        }
+    }
+
+    &__description {
+        margin-top: 8px;
+    }
+
+    &__price {
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 14px;
+        }
+    }
+
+    &__footer {
+        margin-top: 5px;
+        padding-right: 10px;
+        padding-bottom: 10px;
+        padding-left: 10px;
+
+        @include media-breakpoint-up(lg) {
+            padding-right: 15px;
+            padding-bottom: 15px;
+            padding-left: 15px;
+        }
+    }
+
+    &__promotion {
+        display: block;
+        font-size: 14px;
+        margin-top: 16px;
+        margin-bottom: 8px;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    &__quick-view-bottom {
+        margin-top: 15px;
+        max-width: 308px;
+    }
+
+    // Related Product Tile on the Care Pages
+    .c-related-product & {
+        background-color: transparent;
+        min-height: unset;
+        padding: 0;
+        width: unset;
+
+        @include media-breakpoint-up(sm) {
+            border: 1px solid $alto;
+            display: flex;
+                flex-direction: row;
+        }
+
+        .c-product-tile__body {
+            display: flex;
+                flex-direction: column;
+                justify-content: center;
+        }
+
+        .c-product-tile__footer,
+        .c-product-tile__tech-icons {
+            display: none;
+        }
+    }
+
+    // Recommender Product Tile (Page Designer Component)
+    .c-recommender__product-tile & {
+        width: auto;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    &--vanilla {
+        display: flex;
+            align-items: center;
+            flex-direction: column;
+    }
+}

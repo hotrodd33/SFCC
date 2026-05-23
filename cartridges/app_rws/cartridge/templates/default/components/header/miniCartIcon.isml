@@ -1,0 +1,4 @@
+<isinclude template="components/modules"/>
+
+<issvg classname="c-icon-cart c-icon-hover-grow" name="svg-cart" />
+

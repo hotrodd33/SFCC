@@ -1,0 +1,52 @@
+/* ============================================================================
+    Red Wing Cart Product Card
+    ============================================================================ */
+
+$ns: c-card-product-info;
+
+.#{$ns} {
+    &__container  {
+        border-bottom: 1px solid $border-color;
+    }
+
+    &__line-item-attributes {
+        line-height: 1.25;
+    }
+
+    &__cart__brand-style {
+        color: $grey4;
+        font-size: 1.125rem;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 1.75rem;
+        }
+    }
+
+    &__fulfillment-method {
+        font-size: 1.125rem;
+    }
+
+    &__remove-btn,
+    &__check-other-stores-link {
+        font-family: $font-family-sans-serif-secondary;
+        vertical-align: baseline;
+    }
+
+    &__price-info {
+        color: $grey4;
+    }
+
+    &__check-other-stores-link,
+    &__pickup-store,
+    &__remove-btn {
+        font-size: .875rem;
+    }
+
+    &__pickup-store {
+        margin-left: 1.5rem;
+    }
+
+    &__store-name {
+        font-size: 1.125rem;
+    }
+}

@@ -1,0 +1,56 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<iscomment>Alternate content for punchout user</iscomment>
+<isif condition="${isPunchOut}">
+    <isinclude template="checkout/shipping/punchoutShipping" />
+<iselse/>
+    <isloop var="shippingModel" items="${pdict.order.shipping}" status="shippingLoop">
+        <isif condition="${shippingLoop.first}">
+            <div class="single-shipping" data-shipment-summary="${shippingModel.UUID}">
+                <isinclude template="checkout/shipping/shippingTitle"/>
+                <isif condition="${shippingModel.shippingAddress !== null}">
+                    <isset name="address" value="${shippingModel.shippingAddress}" scope="page"/>
+                <iselse>
+                    <isset name="address" value="${{}}" scope="page"/>
+                </isif>
+                <div class="summary-details shipping js-summary-details-shipping" data-qa="shipping-address-summary">
+                    <isinclude template="checkout/addressSummary" />
+                </div>
+
+                <!--- Shipping information --->
+                <h3 class="summary-section-label shipping-method-label">${Resource.msg('label.order.shipping.method', 'confirmation', null)}</h3>
+                <div class="row summary-details leading-lines">
+                    <div class="col-12 start-lines">
+                        <isif condition="${shippingModel.selectedShippingMethod}">
+                            <div class="shipping-method" data-qa="shipping-summary-method">
+                                <span class="shipping-method-title">${shippingModel.selectedShippingMethod.displayName}</span>
+                                <div class="shipping-method-arrival-time">
+                                    <isif condition="${shippingModel.selectedShippingMethod.estimatedArrivalTime}">
+                                        ( ${shippingModel.selectedShippingMethod.estimatedArrivalTime} )
+                                    </isif>
+                                </div>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+
+                <isif condition="${currentSite.getCustomPreferenceValue('enableRequestedShipping') && pdict.accountDetails && pdict.accountDetails.customerGroup !== '105'}">
+                    <div class="summary-details js-ship-date-summary">
+                        <!-- Shipping Date -->
+                        <isif condition="${pdict.order.shipping[0].requestedShippingDate !== null}">
+                            <h3 class="summary-section-label shipping-method-label">${Resource.msg('label.requested.shipping.date', 'confirmation', null)}</h3>
+                            ${pdict.order.shipping[0].requestedShippingDate}
+                        <iselse/>
+                            <h3 class="summary-section-label shipping-method-label">${Resource.msg('label.shipping.date', 'confirmation', null)}</h3>
+                            ${Resource.msg('label.ship.at.once', 'checkout', null)}
+                        </isif>
+                    </div>
+                </isif>
+                <iscomment>Special Instructions</iscomment>
+                <isif condition="${currentSite.getCustomPreferenceValue('enableShippingSpecialInstructions')}">
+                    <isinclude template="checkout/shipping/specialInstructionsSummary" />
+                </isif>
+                <isinclude template="checkout/shipping/giftMessageSummary" />
+            </div>
+        </isif>
+    </isloop>
+</isif>

@@ -1,0 +1,54 @@
+<iscomment>Optional Full Length Desktop Video</iscomment>
+<isif condition="${!empty(pdict.videoBannerData.fullLengthVideoUrl) && isModal || pdict.videoBannerData.videoSwap && !isModal}" />
+    <video
+        <isif condition="${!empty(pdict.videoBannerData.videoTitle)}">title="${pdict.videoBannerData.videoTitle}"</isif>
+        class="js-video js-desktop-full-video c-video-banner__video w-100 mx-auto${pdict.videoBannerData.showVideoInModal ? ' ' : ' c-video-banner__video-full'}${!empty(pdict.videoBannerData.fullLengthMobileVideoUrl) ? ' js-video-query' : ''}"
+        <isif condition="${!empty(pdict.videoBannerData.posterImageUrl)}">
+            poster="${pdict.videoBannerData.posterImageUrl}"
+        </isif>
+        playsinline controls
+        <isif condition="${!empty(pdict.videoBannerData.fullLengthMobileVideoUrl)}">
+                data-xs="${pdict.videoBannerData.fullLengthMobileVideoUrl}"
+                data-sm="${pdict.videoBannerData.fullLengthVideoUrl}"
+            <iselse/>
+                src="${pdict.videoBannerData.fullLengthVideoUrl}" type="video/mp4"
+            </isif>>
+        ${Resource.msg('video.unsupported', 'experience', null)}
+    </video>
+</isif>
+<iscomment>Desktop Video</iscomment>
+<isif condition="${(pdict.videoBannerData.displayVideoInModal && isModal) || pdict.videoBannerData.displayVideoInline && !isModal || pdict.videoBannerData.videoSwap && !isModal}" />
+    <video
+        <isif condition="${!empty(pdict.videoBannerData.videoTitle)}">title="${pdict.videoBannerData.videoTitle}"</isif>
+        class="js-video c-video-banner__video mx-auto${!empty(pdict.videoBannerData.mobileVideoUrl) || !empty(pdict.videoBannerData.mobilePosterImageUrl) ? ' js-video-query' : ''}${!empty(pdict.videoBannerData.fullLengthVideoUrl) ? ' js-short-video' : ''}"
+        ${pdict.videoBannerData.autoplay ? 'autoplay muted' : ''}
+        ${pdict.videoBannerData.loop ? 'loop' : ''}
+        ${pdict.videoBannerData.muted ? 'muted' : ''}
+        <isif condition="${pdict.videoBannerData.controls && !pdict.videoBannerData.showCustomControls}">controls</isif>
+        <isif condition="${!empty(pdict.videoBannerData.mobilePosterImageUrl)}">
+            data-sm-poster="${pdict.videoBannerData.posterImageUrl}"
+            data-xs-poster="${pdict.videoBannerData.mobilePosterImageUrl}"
+        <iselseif condition="${!empty(pdict.videoBannerData.posterImageUrl)}">
+            poster="${pdict.videoBannerData.posterImageUrl}"
+        </isif>
+        playsinline
+            <isif condition="${!empty(pdict.videoBannerData.mobileVideoUrl)}">
+                data-xs="${pdict.videoBannerData.mobileVideoUrl}"
+                data-sm="${pdict.videoBannerData.desktopVideoUrl}"
+            <iselse/>
+                src="${pdict.videoBannerData.desktopVideoUrl}" type="video/mp4"
+            </isif>>
+        ${Resource.msg('video.unsupported', 'experience', null)}
+    </video>
+<iscomment>Iframe</iscomment>
+<iselseif condition="${(!empty(pdict.videoBannerData.desktopIFrameUrl) && pdict.videoBannerData.displayIframeInModal && isModal) || !empty(pdict.videoBannerData.desktopIFrameUrl) && pdict.videoBannerData.displayIframeInline && !isModal}" />
+   <isif condition="${!empty(pdict.videoBannerData.mobileIFrameUrl)}" />
+        <div class="c-video-banner__mobile-iframe${!empty(pdict.videoBannerData.fullLengthVideoUrl) ? ' js-short-video' : ''}">
+            <iframe tabindex="0" <isif condition="${!empty(pdict.videoBannerData.videoTitle)}">title="${pdict.videoBannerData.videoTitle}"</isif> class="js-video-iframe js-video-query" data-xs="${pdict.videoBannerData.mobileIFrameUrl}" data-sm="${pdict.videoBannerData.desktopIFrameUrl}" webkitallowfullscreen mozallowfullscreen allowfullscreen frameborder="0" allowtransparency="true" scrolling="no" style="position:absolute;top:0;left:0;width:100%;height:100%;" ></iframe>
+        </div>
+    <iselse/>
+        <div ${!empty(pdict.videoBannerData.fullLengthVideoUrl) ? 'class=\'js-short-video\'' : ''} style="position:relative;width:100%;height:0;padding-bottom:56.25%;">
+            <iframe <isif condition="${!empty(pdict.videoBannerData.videoTitle)}">title="${pdict.videoBannerData.videoTitle}"</isif> class="js-video-iframe" src="${pdict.videoBannerData.desktopIFrameUrl}" webkitallowfullscreen mozallowfullscreen allowfullscreen frameborder="0" allowtransparency="true" scrolling="no" style="position:absolute;top:0;left:0;width:100%;height:100%;" ></iframe>
+        </div>
+    </isif>
+</isif>

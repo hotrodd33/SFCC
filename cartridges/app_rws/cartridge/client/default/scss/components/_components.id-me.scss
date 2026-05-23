@@ -1,0 +1,25 @@
+/* ============================================================================
+    Core ID.me
+    ============================================================================ */
+
+$ns: c-idme;
+
+.#{$ns} {
+    @include clearfix();
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    #checkout-main & {
+        margin-top: 50px;
+
+        // Don't show the id.me text and link on checkout page
+        .idme-description {
+            display: none;
+        }
+    }
+
+    // Hide ID.me component on place order stage
+    .data-checkout-stage[data-checkout-stage=placeOrder] & {
+        display: none;
+    }
+}

@@ -1,0 +1,41 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/content.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isif condition="${isRedWing}">
+        <isinclude template="content/components/headingBanner"/>
+    <iselse/>
+        <div class="c-category-banner content-page-image">
+            <div class="c-category-banner__content">
+                <div class="c-category-banner__header">
+                    <h1 class="c-category-banner__heading">${pdict.content.name}</h1>
+                </div>
+            </div>
+        </div>
+    </isif>
+
+    <div class="st-content-page container">
+        <isif condition="${!isRedWing}">
+            <div class="st-content-page__breadcrumbs">
+                <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+            </div>
+        </isif>
+        <div class="st-content-page__main row">
+            <div class="st-content-page__navigation navigation-bar ${isRedWing ? 'col-lg-2' : 'col-lg-3'}">
+                <isinclude url="${URLUtils.url('Content-Navigation', 'cid', pdict.content.ID)}"/>
+            </div>
+            <div class="st-content-page__content s-content col-sm-12 ${isRedWing ? 'col-lg-10 col-xxl-6 offset-xxl-1' : 'col-lg-9'} content-asset-container">
+                <isif condition="${!empty(pdict.relatedProduct)}">
+                    <div class="c-related-product">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', pdict.relatedProduct.ID)}" />
+                    </div>
+                </isif>
+                <!-- dwMarker="content" dwContentID="${pdict.content.UUID}" -->
+                <isprint value="${pdict.content.body}" encoding="off" />
+                <!-- END_dwmarker -->
+            </div>
+        </div>
+    </div>
+</isdecorate>

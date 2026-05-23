@@ -1,0 +1,27 @@
+<table class="st-compare__table">
+    <colgroup>
+        <col style="width:${100/(pdict.pids.length + 1)}%" />
+        <isloop items="${pdict.pids}" var="productId">
+            <col style="width:${100/(pdict.pids.length + 1)}%" />
+        </isloop>
+    </colgroup>
+    <thead>
+        <tr>
+            <th scope="col"></th>
+            <isloop items="${pdict.pids}" var="productId">
+                <td class="st-compare__table__product-header"><isinclude url="${URLUtils.url('Tile-Show', 'pid', productId, 'swatches', true,
+                    'ratings', true, 'compare', false, 'showQuickView', true, 'quickViewBottom', true)}" /></td>
+            </isloop>
+        </tr>
+    </thead>
+    <tbody>
+        <isloop items="${pdict.attributes}" var="attribute" status="loopState">
+            <tr class="st-compare__table__row">
+                <th class="st-compare__table__column-name" scope="col">${attribute.displayName}</th>
+                <isloop items="${pdict.attributes[loopState.index].values}" var="attrs">
+                    <td class="st-compare__table__column-value" style="width:${100/(pdict.pids.length + 1)}%">${attrs.values}</td>
+                </isloop>
+            </tr>
+        </isloop>
+    </tbody>
+</table>

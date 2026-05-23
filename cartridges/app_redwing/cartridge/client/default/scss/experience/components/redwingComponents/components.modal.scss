@@ -1,0 +1,40 @@
+/* ============================================================================
+Red Wing Modal Component
+============================================================================ */
+
+@import '../../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+@import '~rws/experience/components/redwingComponents/components.modal';
+@import '~rws/helpers/helpers.svg-url';
+@import '~rws/helpers/helpers.svg-inline';
+
+$ns: c-modal;
+
+.#{$ns} {
+    &__close.close {
+        @include background-svg($svg-modal-close);
+        background-position: center right;
+        background-repeat: no-repeat;
+        margin-right: 0;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    // Dark Background
+    &--dark-bg {
+        .#{$ns}__header {
+            border-bottom: none;
+        }
+        .#{$ns}__content {
+            background-color: $darker-gray;
+        }
+        .#{$ns}__close {
+            @include background-svg($svg-modal-close-white);
+        }
+    }
+}
+

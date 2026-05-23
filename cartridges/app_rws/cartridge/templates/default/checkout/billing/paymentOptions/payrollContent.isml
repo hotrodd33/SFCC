@@ -1,0 +1,9 @@
+<isset name="isSelected" value="${pdict.order.billing.payment.applicablePaymentMethods.length === 1}" scope="page" />
+
+<div class="payroll-content tab-pane d-block ${isSelected && 'active'}" id="payroll-content" role="tabpanel" aria-labelledby="payment-tab2">
+    <!-- Payroll Field -->
+    <fieldset class="payment-form-fields">
+        <!--- payment method is payroll --->
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="PAYROLL" />
+    </fieldset>
+</div>

@@ -1,0 +1,14 @@
+ /* ============================================================================
+Irish Setter - Scope Brand Navigation
+============================================================================ */
+
+$ns: s-brand-navigation;
+
+.#{$ns} {
+    .content-asset {
+        ul li a::after {
+            border-right: 1px solid $black;
+        }
+    }
+}
+

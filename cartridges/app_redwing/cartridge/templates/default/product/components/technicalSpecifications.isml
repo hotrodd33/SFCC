@@ -1,0 +1,36 @@
+<isif condition="${!empty(product.technicalSpecifications.attributes)}">
+    <div class="c-product-details__content__tech-specs">
+        <dl class="c-product-details__content__tech-specs__list">
+            <isif condition="${!empty(product.protectionStandards) && !empty(product.protectionStandards.attributes)}">
+                <dt class="c-product-details__content__tech-specs__attr">
+                    <isprint value="${product.protectionStandards.title}" encoding="off" />
+                </dt>
+                <dd class="c-product-details__content__tech-specs__value">
+                    <isloop items="${product.protectionStandards.attributes}" var="attribute" status="level2LoopState">
+                        <isif condition="${!level2LoopState.first}">
+                            &nbsp;
+                        </isif>
+                        <isprint value="${attribute.name}" encoding="off" />
+                    </isloop>
+                </dd>
+            </isif>
+            <isloop items="${product.technicalSpecifications.attributes}" var="attribute" status="level2LoopState">
+                <isif condition="${attribute.value !== 'Non-Insulated'}" >
+                    <dt class="c-product-details__content__tech-specs__attr">
+                        <isprint value="${attribute.name}" encoding="off" />
+                    </dt>
+                    <dd class="c-product-details__content__tech-specs__value">
+                        <isif condition="${attribute.multiValueType}">
+                            <isloop items="${attribute.value}" var="value">
+                                ${value}
+                                &nbsp;
+                            </isloop>
+                        <iselse>
+                            <isprint value="${attribute.value}" encoding="off" />
+                        </isif>
+                    </dd>
+                </isif>
+            </isloop>
+        </dl>
+    </div>
+</isif>

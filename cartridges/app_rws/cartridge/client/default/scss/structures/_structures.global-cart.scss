@@ -1,0 +1,199 @@
+/* ============================================================================
+    Core Global Cart Structure
+    ============================================================================ */
+
+$ns: st-global-cart;
+
+.#{$ns} {
+
+    &__page-title {
+        display: block;
+        margin-top: 30px;
+        text-align: center;
+
+        @include media-breakpoint-up(lg) {
+            text-align: left;
+        }
+    }
+
+    &__cart-header {
+        margin-left: 0;
+        margin-right: 0;
+        padding-bottom: 23px;
+
+        @include media-breakpoint-up(md) {
+            padding-bottom: 13px;
+        }
+    }
+
+    &__cart-empty {
+        &__title {
+            margin-bottom: 24px;
+        }
+
+        &__continue-shopping-link {
+            min-width: 235px;
+        }
+    }
+
+    &__totals {
+
+        &__title-totals {
+            padding-bottom: 6px;
+        }
+
+        &__promo-code-btn {
+            height: 44px;
+        }
+
+        &__shipping.shipping-discount {
+            color: $ada-green;
+        }
+
+        &__shipping-wrapper {
+            margin-bottom: 30px;
+            margin-top: 21px;
+            padding: 18px;
+        }
+
+        &__shipping-estimate {
+            display: flex;
+            padding-top: 22px;
+
+            &__grand-total {
+                margin-bottom: 10px;
+            }
+        }
+
+        &__shipping-methods-label {
+            display: block;
+        }
+
+        &__shipping-methods-select {
+            height: 44px;
+        }
+
+        &__shipping-methods-wrapper {
+            display: block;
+            position: relative;
+
+            &::after {
+                content: "";
+                height: 10px;
+                position: absolute;
+                right: 16px;
+                top: 15px;
+                transform: rotate(45deg);
+                width: 10px;
+            }
+        }
+
+        &__optional-promo {
+            position: relative;
+
+            &::after {
+                content: "";
+                height: 10px;
+                position: absolute;
+                right: 16px;
+                top: 6px;
+                transform: rotate(45deg);
+                transition: all 0.4s ease 0s;
+                width: 10px;
+            }
+
+            &.is-expand {
+                &::after {
+                    transform: rotate(-135deg);
+                }
+            }
+        }
+
+        &__form-group {
+            margin-bottom: 5px;
+        }
+
+        &__coupon-code {
+            align-items: center;
+
+            &::after {
+                clear: both;
+                content: "";
+            }
+
+            &__status {
+                align-items: center;
+                margin-top: -3px;
+            }
+
+            &__coupon-applied {
+                position: relative;
+
+                &::after {
+                    content: "";
+                    height: 12px;
+                    left: -17px;
+                    position: absolute;
+                    top: 4px;
+                    width: 12px;
+                }
+
+                &::before {
+                    content: "";
+                    left: -15px;
+                    height: 4px;
+                    position: absolute;
+                    top: 7px;
+                    transform: rotate(-45deg);
+                    width: 7px;
+                    z-index: 2;
+                }
+            }
+
+            &__remove-coupon {
+                border: none;
+                background: transparent;
+                cursor: pointer;
+                height: 22px;
+                margin-left: 13px;
+                padding: 0;
+                position: relative;
+                width: 22px;
+
+                &::after {
+                    background-color: $black;
+                    content: "";
+                    height: 2px;
+                    position: absolute;
+                    right: 2px;
+                    top: 10px;
+                    transform: rotate(45deg);
+                    width: 20px;
+                }
+
+                &::before {
+                    background-color: $black;
+                    content: "";
+                    height: 2px;
+                    position: absolute;
+                    right: 2px;
+                    top: 10px;
+                    transform: rotate(-45deg);
+                    width: 20px;
+                }
+
+                &:focus {
+                    outline: none;
+                }
+            }
+        }
+
+        &__coupon-promotion-relationship {
+
+            &__item {
+                padding-bottom: 8px;
+                padding-top: 3px;
+            }
+        }
+    }
+}

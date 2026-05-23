@@ -1,0 +1,13 @@
+// Dismissible alerts
+//
+// Expand the right padding and account for the close button's positioning.
+
+.alert-dismissible {
+
+  // Adjust close link position
+  .btn-close {
+    @include background-svg($svg-modal-close);
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}

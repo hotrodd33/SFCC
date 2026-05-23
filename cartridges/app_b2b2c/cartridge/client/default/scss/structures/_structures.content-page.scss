@@ -1,0 +1,17 @@
+/* ============================================================================
+Red Wing Authenticated Consumer Content Page
+============================================================================ */
+
+@import '~rws/structures/structures.content-page';
+
+$ns: st-content-page;
+
+.#{$ns} {
+    &__breadcrumbs {
+        border-bottom: none;
+
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,51 @@
+/* ============================================================================
+    Red Wing Theme Content
+    ============================================================================ */
+
+$ns: c-content;
+
+.#{$ns} {
+    font-size: 13px;
+    line-height: 1.54;
+
+    @include media-breakpoint-up(md) {
+        font-size: 16px;
+    }
+
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 20px;
+        letter-spacing: 1.5px;
+        line-height: 1;
+        text-transform: none;
+
+        @include media-breakpoint-up(md) {
+            font-size: 40px;
+        }
+    }
+
+    &__subheading {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        letter-spacing: 1.5px;
+    }
+
+    &__link {
+        font-size: 16px;
+
+        &:hover {
+            color: $secondary-brand-color;
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--alternate {
+    .#{$ns} {
+        &__heading {
+            font-size: 30px;
+        }
+    }
+}

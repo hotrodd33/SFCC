@@ -1,0 +1,25 @@
+/* ============================================================================
+    Red Wing Theme - Product Promo
+    ============================================================================ */
+
+    $ns: c-product-promo;
+
+    .#{$ns} {
+        color: $secondary-brand-color;
+        font-size: 16px;
+        padding: 8px 20px;
+        text-align: center;
+
+        &__details-link {
+            color: $secondary-brand-color;
+        }
+
+        &__modal-header {
+            background-color: $secondary-brand-color;
+            color: $white;
+            font-family: $font-family-primary-bold;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+    }

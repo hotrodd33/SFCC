@@ -1,0 +1,142 @@
+/* ============================================================================
+    Red Wing Megamenu Component
+    ============================================================================ */
+
+$ns: c-megamenu;
+
+.#{$ns} {
+    border: none;
+    border-radius: 0;
+
+    @include media-breakpoint-up(lg) {
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        padding-top: 20px;
+        padding-bottom: 20px;
+        top: 74px;
+        width: calc(100vw - 15px);
+    }
+
+    &__heading {
+        color: $grey4;
+        font-size: .75rem;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            color: $body-color;
+            font-size: 1.75rem;
+            text-transform: none;
+        }
+
+        &__link {
+            @include hover-underline-dark;
+        }
+    }
+
+    &__container {
+        height: 100%;
+        overflow: auto;
+        padding-bottom: 4rem;
+        scrollbar-width: none;
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            margin-right: auto;
+            margin-left: auto;
+            max-width: 1440px;
+            padding-left: calc($grid-gutter-width / 2);
+            padding-right: calc($grid-gutter-width / 2);
+            padding-bottom: 0;
+        }
+    }
+
+    &__section {
+        border-bottom: 1px solid $border-color;
+        padding-top: 20px;
+        padding-bottom: 20px;
+
+        @include media-breakpoint-up(lg) {
+            border-bottom: none;
+            border-right: 1px solid $grey3;
+            flex-basis: 237px;
+            min-height: 409px;
+            padding: 0 20px;
+        }
+
+        &--content {
+            border-top: none;
+            border-bottom: none;
+            display: inline-block;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding: 0;
+            vertical-align: text-top;
+
+            @include media-breakpoint-up(lg) {
+                margin: 0;
+                padding: 0 20px;
+            }
+
+            &:nth-of-type(even) {
+                padding-right: 16px;
+            }
+
+            &:nth-of-type(odd) {
+                border-left: 1px solid $border-color;
+                padding-left: 16px;
+
+                @include media-breakpoint-up(lg) {
+                    border-left: none;
+                }
+            }
+
+            &:last-of-type {
+                border-bottom: 0;
+                border-right: none;
+            }
+
+            .#{$ns}__heading {
+                color: $body-color;
+                font-size: 1rem;
+                margin-bottom: 20px;
+                text-transform: none;
+
+                @include media-breakpoint-up(md) {
+                    font-size: 1.125rem;
+                }
+
+                @include media-breakpoint-up(lg) {
+                    font-size: 1.75rem;
+                }
+            }
+
+            .#{$ns}__section__link {
+                @include hover-underline-dark;
+                display: flex;
+                    flex-direction: column;
+                height: 100%;
+            }
+        }
+    }
+
+    &__content-image-wrapper {
+        margin-top: auto;
+    }
+
+    &__content-image {
+        max-width: 156px;
+
+        @include media-breakpoint-up(lg) {
+            max-width: 100%;
+        }
+    }
+
+    &__marketing-tile {
+        display: none;
+
+        @include media-breakpoint-up(lg) {
+            display: block;
+            padding-left: 20px;
+        }
+    }
+}

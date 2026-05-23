@@ -1,0 +1,50 @@
+[
+    {
+        "value": "a2Z8C000000Go3MUAS",
+        "displayValue": "$100"
+    },
+    {
+        "value": "a2Z8C000000Go3RUAS",
+        "displayValue": "$150"
+    },
+    {
+        "value": "a2Z8C000000Go3WUAS",
+        "displayValue": "$200"
+    },
+    {
+        "value": "a2Z8C000000Go3bUAC",
+        "displayValue": "$500"
+    },
+    {
+        "value": "a2Z8C000000Go40UAC",
+        "displayValue": "100% max $500"
+    },
+    {
+        "value": "a2Z8C000000Go3qUAC",
+        "displayValue": "Payroll Deduct only"
+    },
+    {
+        "value": "a2Z8C000000Go3vUAC",
+        "displayValue": "Payroll Deduct NOT Mandatory"
+    },
+    {
+        "value": "a2Z8C000000Go3gUAC",
+        "displayValue": "$100 + Payroll Deduct Mandatory"
+    },
+    {
+        "value": "a2Z8C000000Go3lUAC",
+        "displayValue": "$200 + Payroll Deduct NOT Mandatory"
+    },
+    {
+        "value": "a2Z8C000000Go4AUAS",
+        "displayValue": "75% up to $200 + Payroll Deduct Mandatory"
+    },
+    {
+        "value": "a2Z0U000000GAMqUAO",
+        "displayValue": "$100 Will fail program API call"
+    },
+    {
+        "value": "a2Z0U000000GAN5UAO",
+        "displayValue": "$500 Will fail program API call"
+    }
+]

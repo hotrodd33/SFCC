@@ -1,0 +1,87 @@
+
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<div class="c-drawer modal fade ${isRedWing ? 'modal--auto-height-mobile' : ''}" id="customerLoginDrawer" tabindex="-1" role="dialog" aria-labelledby="customer-login-title">
+    <div class="c-drawer__dialog modal-dialog" role="document">
+        <div class="c-drawer__content modal-content">
+             <div class="c-drawer__content__body modal-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="c-drawer__heading mb-0" id="customer-login-title">${Resource.msg('heading.customer.sign.in', 'checkout', null)}</h2>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <issvg classname="c-icon-close-medium" name="svg-close-dark-large" />
+                    </button>
+                </div>
+                <iscontentasset aid="checkout-signin-drawer-lede" />
+                <div class="customer-error"></div>
+                <form autocomplete="on" id="checkoutSignin" method="POST" class="registered-form" action="${URLUtils.url('CheckoutServices-LoginCustomer')}"
+                    <isprint value=${pdict.forms.registeredCustomerForm.attributes} encoding="off" /> novalidate>
+                    <div class="alert alert-danger error-message js-form-error mt-0 mb-3" role="alert">
+                        <p class="error-message-text"></p>
+                    </div>
+                    <fieldset class="c-drawer__form customer-information-block">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-control-label" for="email">
+                                        ${Resource.msg('field.customer.email','checkout',null)}
+                                    </label>
+                                    <input
+                                        type="text"
+                                        class="form-control email"
+                                        id="email"
+                                        autocomplete="email"
+                                        data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                                        value="${(pdict.customer.registeredUser && pdict.customer.profile && pdict.customer.profile.email) ? pdict.customer.profile.email
+                                        : pdict.userName ? pdict.userName : ''}"
+                                        <isprint value=${pdict.forms.registeredCustomerForm.email.attributes} encoding="off"/>
+                                        aria-describedby="emailInvalidMessage" >
+                                    <div class="invalid-feedback" id="emailInvalidMessage"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="password-form form-group">
+                                    <div class="d-flex justify-content-between">
+                                        <label class="form-control-label" for="password">
+                                            ${Resource.msg('field.customer.password','checkout',null)}
+                                        </label>
+                                        <a class="c-drawer__link" href="${URLUtils.url('Account-PasswordReset')}" target="_blank">${Resource.msg('link.forgot.password','checkout',null)}</a>
+                                    </div>
+                                    <input
+                                        type="password"
+                                        class="form-control password"
+                                        id="password"
+                                        autocomplete="current-password"
+                                        data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                                        <isprint value=${pdict.forms.registeredCustomerForm.password.attributes} encoding="off"/>
+                                        aria-describedby="passwordInvalidMessage" >
+                                    <div class="invalid-feedback" id="passwordInvalidMessage"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="c-form-row form-group">
+                            <div class="c-form-element remember-me">
+                                <input type="checkbox" class="c-form-element__input form-check-input" id="rememberMe"
+                                <isprint value=${pdict.forms.registeredCustomerForm.drawerRememberMe.attributes} encoding="off"/>
+                                    <isif condition="${pdict.rememberMe}">checked</isif>
+                                >
+                                <label class="c-form-element__label form-check-label mb-0" for="rememberMe">
+                                    ${Resource.msg('label.checkbox.login.rememberme', 'login', null)}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="c-form-row mb-4">
+                            <button class="js-submit-form g-recaptcha btn btn-primary btn-block submit-customer-login" type="submit" name="submit" value="submit-login" data-sitekey="${recaptchaSiteKey}">
+                                ${Resource.msg('button.customer.signin', 'checkout', null)}
+                            </button>
+                        </div>
+                    </fieldset>
+                    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+                </form>
+                <isinclude template="account/components/oauth" />
+            </div>
+        </div>
+    </div>
+</div>

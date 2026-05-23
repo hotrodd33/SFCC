@@ -1,0 +1,90 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<div class="c-refinements">
+    <!--- Close button --->
+    <div class="c-refinements__filter-header filter-header">
+        <div class="c-refinements__filter-header__header-bar header-bar d-md-none clearfix">
+            <isif condition="${isRedWing}">
+                <h2 class="c-refinements__filter-header__title d-md-none">
+                    ${Resource.msg('label.header.filters', 'search', null)}
+                </h2>
+            </isif>
+            <button class="c-refinements__filter-header__close close pull-right">
+                <span class="sr-only">
+                    ${Resource.msg('button.close', 'search', null)}
+                </span>
+                <isif condition="${isRedWing}">
+                    <issvg classname="c-icon-close-dark pull-right" name="svg-close-dark-redwing" />
+                <iselse/>
+                    <issvg classname="c-icon-close-dark pull-right" name="svg-close-dark" />
+                </isif>
+            </button>
+        </div>
+    </div>
+
+    <isif condition="${pdict.productSearch.productIds.length > 0 && pdict.productSearch.refinements.length > 0 && !isRedWing}">
+        <div class="c-refinements__remove-filters row">
+            <div class="col-12 col-sm-6 col-md-12">
+                <button class="c-button c-refinements__reset-button c-button--full-width reset" data-href="${pdict.productSearch.resetLink}">
+                    ${Resource.msg('link.reset', 'search', null)}
+                </button>
+            </div>
+        </div>
+    </isif>
+
+    <div class="refinements">
+        <h2 class="c-refinements__attributes-header ${isRedWing ? 'd-none' : 'hidden-sm-down'}">
+            ${Resource.msg('label.header.filters', 'search', null)}
+        </h2>
+        <isloop items="${pdict.productSearch.refinements}" var="refinement" status="loopState">
+            <isif condition="${!refinement.visible}">
+                <iscomment>Leaving this blank for catalog search refinements listed in site preference hideCatalogSearchRefinement</iscomment>
+            <iselseif condition="${refinement.isCategoryRefinement && pdict.productSearch.category && pdict.productSearch.category.isFamily}"/>
+            <iscomment>Don't show anything for categories when listing a family</iscomment>
+            <iselseif condition="${refinement.isCategoryRefinement}"/>
+                <!--- CATEGORY REFINEMENTS --->
+                <div class="c-refinements__attribute--category">
+                    <isset name="categories" value="${refinement.values}" scope="page" />
+                    <isinclude template="search/refinements/categories" />
+                </div>
+            <iselse/>
+                <div class="c-refinements__attribute c-refinements__attribute--${refinement.displayName.toLowerCase().replace(/ /g, '-')} card collapsible-xl refinement refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}${refinement.isActive ? ' active' : ''}" role="group" aria-label="${refinement.displayName}">
+                        <${isRedWing ? 'h2' : 'h3'} class="mb-0">
+                            <button class="w-100 c-refinements__attribute__header card-header title" aria-expanded="true" aria-controls="refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}" data-qa="plp-filter-button">
+                                ${refinement.displayName}
+                            </button>
+                        </${isRedWing ? 'h2' : 'h3'}>
+                    <div class="c-refinements__attribute__options card-body" id="refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}" aria-label="${Resource.msg('label.aria.refineby', 'search', null)} ${refinement.displayName}">
+                        <!--- ATTRIBUTE REFINEMENTS --->
+                        <isif condition="${refinement.isAttributeRefinement}">
+                            <isinclude template="search/refinements/attributes" />
+                        </isif>
+
+                        <!--- PRICE REFINEMENTS --->
+                        <isif condition="${refinement.isPriceRefinement}">
+                            <isinclude template="search/refinements/prices" />
+                        </isif>
+                    </div>
+                </div>
+            </isif>
+        </isloop>
+        <isif condition="${pdict.productSearch.productIds.length > 0 && pdict.productSearch.refinements.length > 0 && isRedWing}">
+             <div class="c-refinements__apply-filters d-md-none">
+                <button class="js-close-mobile-refinement-panel btn btn-primary btn-block">
+                    ${Resource.msg('button.apply.filters', 'search', null)}
+                </button>
+                <button class="btn btn-link reset mt-3 d-block mx-auto" data-href="${pdict.productSearch.resetLink}">
+                    ${Resource.msg('button.clear.filters', 'search', null)}
+                </button>
+            </div>
+            <isif condition="${!empty(pdict.productSearch.selectedFilters)}">
+                <div class="d-none d-md-block c-refinements__remove-filters">
+                    <button class="c-refinements__reset-button btn-outline-dark btn-block reset" data-href="${pdict.productSearch.resetLink}">
+                        ${Resource.msg('link.reset', 'search', null)}
+                    </button>
+                </div>
+            </isif>
+        </isif>
+    </div>
+</div>

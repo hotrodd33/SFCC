@@ -1,0 +1,5 @@
+<isinclude template="components/modules"/>
+
+<button type="submit" class="c-wishlist__add-to add-to-wish-list" data-href="${URLUtils.url('Wishlist-AddProduct')}">
+    <issvg classname="c-icon-add-to-list" name="svg-add-to-list" /> ${Resource.msg('button.add_to_wishlist', 'common', null)}
+</button>

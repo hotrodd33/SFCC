@@ -1,0 +1,75 @@
+/* ============================================================================
+Red Wing Search Results Page
+============================================================================ */
+
+$ns: c-search-results;
+
+.#{$ns} {
+    padding-top: 20px;
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 50px;
+    }
+
+    &__category-description {
+        font-size: .875rem;
+    }
+
+    &__search-tips__title {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+    }
+
+    &__content-card {
+        display: block;
+
+        & + &  {
+            margin-top: 20px;
+        }
+    }
+
+    &__content-card-header {
+       background-color: $grey1;
+       padding: 20px;
+    }
+
+    &__results-link {
+        @include hover-underline-dark;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.75rem;
+    }
+
+    & &__search-nav {
+        margin-bottom: 20px;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 50px;
+        }
+
+        &__nav-item {
+            &.nav-item {
+                flex-grow: 0;
+                text-align: left;
+            }
+
+            + .#{$ns}__search-nav__nav-item {
+                margin-left: 20px;
+            }
+
+            &__nav-link {
+                border-bottom: 2px solid transparent;
+                font-family: $font-family-sans-serif-secondary;
+                font-size: 1.125rem;
+                text-decoration-color: transparent;
+
+                &:hover {
+                    color: $grey4;
+                }
+
+                &.active {
+                    border-color: $primary;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,93 @@
+{
+    "name": "Simple Content Page",
+    "description": "Simple static content page with optional left navigation and breadcrumbs",
+    "attribute_definition_groups": [
+        {
+            "id": "userInterfaceOptions",
+            "name": "User Interface Options",
+            "description": "Options to tweak the UI of the page",
+            "attribute_definitions": [
+                {
+                    "id": "enablePageNav",
+                    "name": "Enable Page Navigation",
+                    "type": "boolean",
+                    "required": false,
+                    "default_value": false
+                },
+                {
+                    "id": "applyTopMargin",
+                    "name": "Apply top margin to the page",
+                    "description": "Applies a top margin to the page to separate it from the header",
+                    "type": "boolean",
+                    "required": false,
+                    "default_value": false
+                },
+                {
+                    "id": "cid",
+                    "name": "Navigation Content Asset ID",
+                    "description": "The content asset id to display as the navigation on this page",
+                    "type": "enum",
+                    "required": false,
+                    "values": [
+                        "navigation-customer-service",
+                        "navigation-for-dealers",
+                        "navigation-policy"
+                    ]
+                },
+                {
+                    "id": "enableBreadcrumbs",
+                    "name": "Enable Breadcrumbs",
+                    "description": "Enable/Disable the breadcrumb list appearing at the top of the page.",
+                    "type": "boolean",
+                    "required": false,
+                    "default_value": false
+                },
+                {
+                    "id": "breadcrumbText",
+                    "name": "Breadcrumb Text",
+                    "description": "The text to display as the breadcrumb (will otherwise use Page Title).",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": [
+        {
+            "id":"headerbanner",
+            "name":"Header Banner Region",
+            "max_components": 1,
+            "component_type_exclusions": [
+                { "type_id": "commerce_assets.categorytile" },
+                { "type_id": "commerce_assets.category" },
+                { "type_id": "commerce_assets.editorialRichText" },
+                { "type_id": "commerce_assets.imageAndText" },
+                { "type_id": "commerce_assets.mainBanner" },
+                { "type_id": "commerce_assets.photoTile" },
+                { "type_id": "commerce_assets.popularCategory" },
+                { "type_id": "commerce_assets.productTile" },
+                { "type_id": "commerce_assets.shopTheLook" },
+                { "type_id": "commerce_layouts.carousel" },
+                { "type_id": "commerce_layouts.mobileGrid1r1c" },
+                { "type_id": "commerce_layouts.mobileGrid2r1c" },
+                { "type_id": "commerce_layouts.mobileGrid2r2c" },
+                { "type_id": "commerce_layouts.mobileGrid2r3c" },
+                { "type_id": "commerce_layouts.mobileGrid3r1c" },
+                { "type_id": "commerce_layouts.mobileGrid3r2c" },
+                { "type_id": "commerce_layouts.mobileGridLookBook" },
+                { "type_id": "commerce_layouts.popularCategories" },
+                { "type_id": "einstein.einsteinCarousel" },
+                { "type_id": "einstein.einsteinCarouselCategory" },
+                { "type_id": "einstein.einsteinCarouselProduct" }
+            ]
+        },
+        {
+            "id":"main",
+            "name":"Main Region",
+            "component_type_inclusions": [
+                { "type_id": "commerce_assets.editorialRichText" },
+                { "type_id": "redwingComponents.contentAsset" }
+            ]
+        }
+    ]
+}

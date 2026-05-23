@@ -1,0 +1,102 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/orderHistory.js');
+        assets.addCss('/css/account/profile.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+    <div class="container">
+        <div class="row py-3">
+            <!---Breadcrumbs--->
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+        <isif condition="${isRedWing && !empty(pdict.firstName)}">
+            <div class="row">
+                <div class="col-12 pt-3">
+                    <h1 class="st-account__heading">${Resource.msg('heading.dashboard.hello','account',null)} ${pdict.firstName}</h1>
+                    <h2 class="st-account__heading--grey">${Resource.msg('label.orderhistory','account',null)}</h2>
+                </div>
+            </div>
+        </isif>
+        <div class="row justify-content-center pt-4">
+            <isif condition="${isRedWing}">
+                <isinclude template="account/accountNavigation"/>
+            </isif>
+            <isif condition="${!isRedWing}">
+                <div class="col-12 col-md-8 d-sm-flex justify-content-between">
+                    <h1 class="st-account__heading h2">${Resource.msg('label.orderhistory','account',null)}</h1>
+                </div>
+            </isif>
+
+            <div class="col-12 ${isRedWing ? 'col-lg-8 c-order-history-tabs' : 'col-md-8'} order-list-container pb-3 mb-5 js-details-tabs js-tabs">
+                <ul class="c-order-history-tabs__tabs nav nav-tabs border-0" role="tablist">
+                    <li class="c-order-history-tabs__tab js-tab-item nav-item">
+                        <button class="c-order-history-tabs__tab__link js-tab-link nav-link active" id="online-orders-tab"
+                        data-target="${'#online-orders'}" data-toggle="tab" aria-controls="online-orders">
+                            <span>${Resource.msg('label.orderhistory.onlineorders', 'account', null)}</span>
+                        </button>
+                    </li>
+                    <isif condition="${pdict.isUCPSEnabled}">
+                        <li class="c-order-history-tabs__tab js-tab-item js-has-carousel-tab nav-item">
+                            <button class="c-order-history-tabs__tab__link js-tab-link nav-link" id="store-orders-tab"
+                            data-target="${'#store-orders'}" data-toggle="tab" aria-controls="store-orders">
+                                <span>${Resource.msg('label.orderhistory.storeorders', 'account', null)}</span>
+                            </button>
+                        </li>
+                    </isif>
+                </ul>
+                <div class="c-order-history-tabs__tab-content tab-content">
+                    <isif condition="${empty(pdict.orderHistoryList) || pdict.orderHistoryList.length === 0}">
+                            <div id="online-orders" class="c-order-history-tabs__card tab-pane collapsible-md active" role="tabpanel"
+                                aria-labelledby="online-orders-tab">
+                                <div class="${isRedWing ? 'pb-5 mb-5' : 'mb-5'}">
+                                <div class="${isRedWing ? 'bg-light p-4' : 'mb-5 p-5 text-center'} c-card--background">
+                                        <p class="mb-0 c-order-history-tabs__card__header"><b>${Resource.msg('label.no.orderhistory','account',null)}</b></p>
+                                        <p class="mb-0">${Resource.msg('msg.no.order.history','account',null)}</p>
+                                    </div>
+                                </div>
+                            </div>
+                    <iselse/>
+                        <div id="online-orders" class="c-order-history-tabs__card tab-pane collapsible-md active"
+                                role="tabpanel" aria-labelledby="online-orders-tab">
+                            <div class="js-order-history-list">
+                                <isinclude template="account/order/orderHistoryList"/>
+                            </div>
+                            <div class="pt-3 ${isRedWing ? 'py-4 d-flex align-items-center' : 'pb-5'}">
+                                <button type="button" class="js-show-more-history btn btn-primary mx-auto" data-action="${URLUtils.url('Order-HistoryListUpdate')}" data-pagecount="1">
+                                    ${Resource.msg('button.show.more','order',null)}
+                                </button>
+                            </div>
+                        </div>
+                    </isif>
+                    <isif condition="${pdict.isUCPSEnabled}">
+                        <isif condition="${empty(pdict.storeOrderHistoryList) || pdict.storeOrderHistoryList.length === 0}">
+                            <div id="store-orders" class="c-order-history-tabs__card tab-pane collapsible-md store-orders "
+                                role="tabpanel" aria-labelledby="store-orders-tab">
+                                <div class="${isRedWing ? 'pb-5 mb-5' : 'mb-5'}">
+                                    <div class="${isRedWing ? 'bg-light p-4' : 'mb-5 p-5 text-center'} c-card--background">
+                                        <p class="mb-0 c-order-history-tabs__card__header">${Resource.msg('label.no.orderhistory','account',null)}</p>
+                                        <p class="mb-0">${Resource.msg('msg.no.store.order.history','account',null)}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        <iselse/>
+                            <div id="store-orders" class="c-order-history-tabs__card tab-pane collapsible-md"
+                                role="tabpanel" aria-labelledby="store-orders-tab">
+                                <div class="js-store-order-history-list">
+                                    <isinclude template="account/order/storeOrderHistoryList" />
+                                </div>
+                                <div class="pt-3 pb-5 ${isRedWing ? 'py-4 d-flex align-items-center' : 'pb-5'}">
+                                    <button type="button" class="js-show-more-store-order-history btn btn-primary mx-auto" data-action="${URLUtils.url('Order-HistoryListUpdate', 'salesType', 'POS')}" data-pagecount="1">
+                                        ${Resource.msg('button.show.more','order',null)}
+                                    </button>
+                                </div>
+                            </div>
+                        </isif>
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

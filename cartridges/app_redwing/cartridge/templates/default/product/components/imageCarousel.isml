@@ -1,0 +1,103 @@
+<iscontent type="text/html" charset="UTF-8" />
+<isset name="hasVideo" value="${false}" scope="page"/>
+<isinclude template="components/dwSystemSiteSettings" />
+
+<div class="c-image-carousel js-pdp-carousel-redwing mx-auto d-flex"role="region" aria-label="main image carousel">
+    <isset name="thumbCount" value="${product.carouselAssets['small_white'].length}" scope="page"/>
+    <p class="sr-only">
+        ${Resource.msg('product.carousel.assistive.text','product',null)}
+    </p>
+    <isif condition="${thumbCount > 1}">
+        <div class="c-image-carousel__thumbnails-container d-flex align-items-center">
+            <button class="c-image-carousel__thumbnail-nav c-image-carousel__thumbnail-nav--up js-pdp-carousel-thumb-nav js-pdp-carousel-thumb-up" id="thumb-up" aria-label="Previous thumbnail">
+                <span class="c-image-carousel__arrow c-image-carousel__arrow--up" aria-hidden="true"></span>
+            </button>
+
+            <div class="c-image-carousel__thumbnails-wrapper">
+                <div class="c-image-carousel__thumbnails js-pdp-carousel-thumbnails d-flex" id="thumbnails">
+                    <isif condition="${product.carouselAssets && product.carouselAssets['small_white']}">
+                        <isloop items="${product.carouselAssets['small_white']}" var="item" status="loopStatus">
+                            <isif condition="${(item.type === 'stream' || item.type === 'video') && !isQuickView}">
+                                <div class="c-image-carousel__thumbnails__item--redwing c-image-carousel__thumbnails__item--video js-thumbnail-item">
+                                    <iscomment>Desktop: Interactive button</iscomment>
+                                    <button type="button" class="js-slide-indicator js-pdp-carousel-thumbnail-button c-image-carousel__thumbnails__item__button<isif condition="${loopStatus.index === 0}"> active</isif> d-none d-md-block" role="option" aria-label="${Resource.msg('product.carousel.indicator.image', 'product', null)} ${loopStatus.count} of <isprint value="${thumbCount}" style="INTEGER" />" aria-current="${loopStatus.index === 0}" data-index="${loopStatus.index}">
+                                        <img src="${URLUtils.staticURL('/images/video_placeholder_square.svg')}" class="c-image-carousel__thumbnail" alt="${Resource.msg('product.carousel.video.alt', 'product', null)}" itemprop="image">
+                                    </button>
+                                    <iscomment>Mobile: Non-interactive indicator play</iscomment>
+                                    <div class="c-image-carousel__thumbnails__item__indicator js-pdp-carousel-thumbnail-indicator<isif condition="${loopStatus.index === 0}"> active</isif> d-block d-md-none" role="img" aria-label="${Resource.msg('product.carousel.indicator.image', 'product', null)} ${loopStatus.count} of <isprint value="${thumbCount}" style="INTEGER" />" data-index="${loopStatus.index}">
+                                        <span class="c-image-carousel__indicator-play" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            <iselseif condition="${item.type === 'image'}" />
+                                <div class="c-image-carousel__thumbnails__item--redwing js-thumbnail-item">
+                                    <iscomment>Desktop: Interactive button</iscomment>
+                                    <button type="button" class="js-slide-indicator js-pdp-carousel-thumbnail-button c-image-carousel__thumbnails__item__button<isif condition="${loopStatus.index === 0}"> active</isif> d-none d-md-block" role="option" aria-label="${Resource.msg('product.carousel.indicator.image', 'product', null)} ${loopStatus.count} of <isprint value="${thumbCount}" style="INTEGER" />" aria-current="${loopStatus.index === 0}" data-index="${loopStatus.index}">
+                                        <img src="${item.url}" class="c-image-carousel__thumbnail" alt="${Resource.msgf('label.imageCarousel.thumbnail.alt.detailed','product', null, item.alt, loopStatus.count)}" itemprop="image">
+                                    </button>
+                                    <iscomment>Mobile: Non-interactive indicator square</iscomment>
+                                    <div class="c-image-carousel__thumbnails__item__indicator js-pdp-carousel-thumbnail-indicator<isif condition="${loopStatus.index === 0}"> active</isif> d-block d-md-none" role="img" aria-label="${Resource.msg('product.carousel.indicator.image', 'product', null)} ${loopStatus.count} of <isprint value="${thumbCount}" style="INTEGER" />" data-index="${loopStatus.index}">
+                                        <span class="c-image-carousel__indicator-square" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </isif>
+                        </isloop>
+                    </isif>
+                </div>
+            </div>
+
+            <button class="c-image-carousel__thumbnail-nav c-image-carousel__thumbnail-nav--down js-pdp-carousel-thumb-nav js-pdp-carousel-thumb-down" id="thumb-down" aria-label="Next thumbnail">
+                <span class="c-image-carousel__arrow c-image-carousel__arrow--down" aria-hidden="true"></span>
+            </button>
+        </div>
+    </isif>
+
+    <div class="c-image-carousel__main-image-container js-pdp-carousel-main-image" id="main-image-container">
+        <isif condition="${product.carouselAssets && product.carouselAssets['large']}">
+            <isloop items="${product.carouselAssets['large']}" var="item" status="loopStatus">
+                <isif condition="${item.type === 'video' && !isQuickView}" />
+                    <div class="c-image-carousel__main-image-slide ${loopStatus.index === 0 ? 'c-image-carousel__main-image-slide--active' : ''} js-pdp-carousel-main-image-slide c-image-carousel__main-image-slide--video js-carousel-video" data-index="${loopStatus.index}">
+                        <div class="carousel-item__wrapper">
+                            <video data-id="video-${item.id}" id="video-${item.id}" class="c-image-carousel__main-image js-video-file js-carousel-video-element w-100" controls muted loop autoplay playsinline preload="metadata" data-slide-index="${loopStatus.index}">
+                                <source src="https://embed.widencdn.net/stream/hd/redwing/${item.id}/${product.style}.mp4?u=no8lga" type="video/mp4">
+                            </video>
+                            <isset name="hasVideo" value="${true}" scope="page"/>
+                        </div>
+                    </div>
+                <iselseif condition="${item.type === 'image'}" />
+                    <div class="c-image-carousel__main-image-slide ${loopStatus.index === 0 ? 'c-image-carousel__main-image-slide--active' : ''} js-pdp-carousel-main-image-slide" data-index="${loopStatus.index}">
+                        <picture>
+                            <iscomment>Desktop: Use large images</iscomment>
+                            <source media="(min-width: 768px)"
+                                srcset="${product.carouselAssets['large_1x'][loopStatus.index].url} 1x, ${item.url.retinaUrl} 2x">
+                            <iscomment>Mobile: Use zoom_full images for higher quality</iscomment>
+                            <source media="(max-width: 767.98px)"
+                                srcset="${product.carouselAssets['zoom_full_1x'][loopStatus.index].url} 1x, ${product.carouselAssets['zoom_full'][loopStatus.index].url.retinaUrl} 2x">
+                            <img alt="${Resource.msgf('label.imageCarousel.image.alt','product', null, product.productName)} ${loopStatus.count}"
+                                class="c-image-carousel__main-image js-pdp-carousel-main-image img-fluid"
+                                itemprop="image"
+                                src="${product.carouselAssets['large_1x'][loopStatus.index].url}" />
+                        </picture>
+                        <button class="js-pdp-carousel-zoom-link c-image-carousel__zoom-btn btn btn-link" data-zoom-src="${product.carouselAssets['zoom_full'][loopStatus.index].url.retinaUrl}"><span class="sr-only">${Resource.msgf('label.zoom.image','product', null, loopStatus.count)}</span></button>
+                    </div>
+                </isif>
+            </isloop>
+        </isif>
+        <isif condition="${hasVideo}">
+            <isinclude template="product/components/videoTranscriptButton" />
+        </isif>
+    </div>
+
+    <isif condition="${!empty(product.countryOfOrigin)}">
+        <div class="c-image-carousel__badge-lower js-pdp-carousel-badge-lower" title="${product.countryOfOrigin}">
+            <issvg classname="c-icon-flag" name="svg-flag-us" />
+            <span class="c-image-carousel__badge-text">
+                ${product.countryOfOrigin}
+            </span>
+        </div>
+    </isif>
+</div>
+
+<iscomment>Don't load the video transcript modal on product quickview</iscomment>
+<isif condition="${!isQuickView}">
+    <isinclude template="product/components/videoTranscriptModal" />
+</isif>

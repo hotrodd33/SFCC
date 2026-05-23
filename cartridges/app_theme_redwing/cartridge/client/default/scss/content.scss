@@ -1,0 +1,13 @@
+@charset "UTF-8";
+
+@import '~rws/content';
+
+@import '~theme_redwing/helpers/helpers.variables-global';
+@import '~rws/components/components.content-navigation';
+
+
+@import 'components/components.content-navigation';
+
+.content-page-image {
+    background-image: none;
+}

@@ -1,0 +1,109 @@
+<isinclude template="components/modules"/>
+
+<isset name="totalCount" value="${pdict.totalCount}" scope="page" />
+<isset name="firstObj" value="${pdict.productSearches[0]}" scope="page" />
+
+<isloop items="${pdict.productSearches}" var="productSearch" status="statResult">
+    <isif condition="${productSearch.reportingURLs && productSearch.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+</isloop>
+
+<isslot id="search-top-banner" context="global" description="Banner at the top of Search Results Pages" />
+
+<div class="c-search-results c-search-results--segmented container search-results js-tabs">
+    <isif condition="${!pdict.isRootCat || totalCount === 0 }">
+        <div class="c-search-results__header row">
+            <div class="c-search-results__result-count c-search-header--segmented result-count col-12 col-xs-9 col-lg-8 col-md-8">
+                <isinclude template="search/resultsCollectionCount" />
+            </div>
+        </div>
+    </isif>
+    <div class="c-search-results__results <isif condition="${totalCount === 0}">justify-content-center</isif>">
+        <div class="tab-content">
+            <div class="c-search-results__tab-pane tab-pane active" id="product-search-results" role="tabpanel" aria-expanded="true">
+
+                <isif condition="${!totalCount}">
+                    <isinclude template="search/noResultsProduct" />
+                </isif>
+
+                <isif condition="${totalCount > 0}">
+                    <iscomment> Refinement bar </iscomment>
+                    <div class="row justify-content-center">
+                        <div class="col-md-3 d-none" role="region" aria-label="${Resource.msg('label.aria.filters', 'search', null)}">
+                            <span id="refinements" class="sr-only">${Resource.msg('label.aria.refinements', 'search', null)}</span>
+                            <div class="refinement-bar root-refinement">
+                                <div class="c-refinements col-12">
+                                    <!--- Close button --->
+                                    <div class="c-refinements__filter-header filter-header">
+                                        <div class="c-refinements__filter-header__header-bar header-bar d-md-none clearfix">
+                                            <div class="c-search-header pull-left result-count">
+                                                <isinclude template="search/resultsCollectionCount" />
+                                            </div>
+                                            <button class="c-refinements__filter-header__close close pull-right">
+                                                <span>${Resource.msg('button.close', 'search', null)}</span>
+                                                <issvg classname="c-icon-close-dark pull-right" name="svg-close-dark" />
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <iscomment>
+                                        TFS-70891: Disabling refinements in Authenticated Consumer because picking
+                                                   one brand for refinements will rarely be perfectly accurate.
+                                        <isloop items="${pdict.productSearches}" var="productSearch" status="statResult">
+                                            <isif condition="${productSearch.productSearch.count !== 0}">
+                                                <isinclude url="${productSearch.refineurl}" />
+                                                <isbreak/>
+                                            </isif>
+                                        </isloop>
+                                    </iscomment>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-9 root-search-content">
+                            <iscomment>
+                                Because a lot of the included partials are expecting pdict to have productSearch, and so that we don't need seperate version for Unified, we use the var="pdict" concept here.
+                            </iscomment>
+                            <isloop items="${pdict.productSearches}" var="pdict" status="statResult">
+                                <isif condition="${pdict.productSearch.productIds.length !== 0}">
+                                    <isif condition="${pdict.productSearch.count !== 0}">
+                                        <div class="c-search-results__section">
+                                            <isif condition="${!empty(pdict.productSearch.productCategoryLogo)}">
+                                                <div class="c-search-results__logo">
+                                                    <img src="${pdict.productSearch.productCategoryLogo}" alt="" />
+                                                </div>
+                                            </isif>
+                                            <div>
+                                                <div class="c-search-results__header-secondary">
+                                                    <h2 class="c-search-results__heading">${Resource.msgf('search.producttile.header.count.cgid', 'search', null, pdict.productSearch.count, Resource.msg('label.search.products.' + pdict.catID, 'search', null))}</h2>
+                                                </div>
+
+                                                <div class="c-search-results__description">
+                                                    <isif condition="${!empty(dw.catalog.CatalogMgr.getCategory(pdict.catID).getDescription())}">
+                                                        ${dw.catalog.CatalogMgr.getCategory(pdict.catID).getDescription()}
+                                                    </isif>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <iscomment> Product Grid </iscomment>
+                                        <div class="st-product-grid c-search-results__product-grid row product-grid" itemtype="https://schema.org/SomeProducts" itemid="#product" role="group" aria-label="Products">
+                                            <isinclude template="search/productGridCollection" />
+                                        </div>
+                                    </isif>
+                                </isif>
+                            </isloop>
+                         </div>
+                    </div>
+                </isif>
+            </div>
+
+            <iscomment> Content Grid </iscomment>
+            <div class="tab-pane container content-search-results" id="content-search-results-pane" role="tabpanel" aria-expanded="false">
+                <div id="content-search-results" class="row content-grid-header justify-content-center content-search-results__container"></div>
+            </div>
+
+        </div>
+    </div>
+</div>

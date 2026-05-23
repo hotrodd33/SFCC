@@ -1,0 +1,78 @@
+<isif condition="${!empty(product.technologyFeatures.technologies) || !empty(product.family.familyDescription)}">
+    <div class="c-product-features">
+        <div class="container">
+            <isif condition="${!empty(product.technologyFeatures.title)}">
+                <h2 class="c-product-features__heading" id="technology-features">
+                    <isprint value="${product.technologyFeatures.title}">
+                </h2>
+            </isif>
+
+            <div class="row <isif condition="${empty(product.family.images)}">justify-content-center</isif>">
+                <div class="col-12 col-lg-5">
+                     <isif condition="${!empty(product.technologyFeatures.title)}">
+                        <h3 class="c-product-features__family-name">
+                    <iselse>
+                        <h2 class="c-product-features__family-name">
+                    </isif>
+
+                    <isif condition="${product.family.familyName}">
+                        <isif condition="${product.isWorkClassification}">
+                            ${Resource.msgf('product.family.familynameformat.work', 'product', null, product.family.familyName)}
+                        <iselse>
+                            ${Resource.msgf('product.family.familynameformat', 'product', null, product.family.familyName)}
+                        </isif>
+                    <iselse>
+                        ${Resource.msgf('product.family.productnameformat', 'product', null, product.productName)}
+                    </isif>
+
+                    <isif condition="${!empty(product.technologyFeatures.title)}">
+                        </h3>
+                    <iselse>
+                        </h2>
+                    </isif>
+
+                    <div class="s-content">
+                        <isprint value="${product.family.familyDescription}" encoding="off" />
+                    </div>
+
+                    <isif condition="${!empty(product.technologyFeatures.technologies)}">
+                        <div class="c-product-features__technologies">
+                            <h4 class="c-product-features__technologies__heading">
+                                ${Resource.msgf('product.featurestitle', 'product', null, product.productName, product.style)}
+                            </h4>
+
+                            <isloop items="${product.technologyFeatures.technologies}" var="attribute" status="level2LoopState">
+                                <!-- dwMarker="content" dwContentID="${attribute.assetUUID}" -->
+                                <isif condition="${attribute.name}">
+                                    <div class="c-product-features__technologies__item">
+                                        <isif condition="${attribute.image}">
+                                            <div class="c-product-features__technologies__item__image-wrapper">
+                                                <img src="${attribute.image}" alt=""/>
+                                            </div>
+                                        </isif>
+                                        <dl class="c-product-features__technologies__list">
+                                            <dt class="c-product-features__technologies__item__name">
+                                                ${attribute.name}
+                                            </dt>
+                                            <dd class="c-product-features__technologies__item__description">
+                                                <isprint value="${attribute.description}" encoding="off">
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </isif>
+                                <!-- END_dwmarker -->
+                            </isloop>
+                        </div>
+                    </isif>
+                </div>
+
+                <isif condition="${!empty(product.family.images) && !empty(product.family.images.action)}">
+                    <div class="col-12 col-lg-6 c-product-features__image">
+                        <img src="${product.family.images.action[0].url}" alt="">
+                    </div>
+                </isif>
+
+            </div>
+        </div>
+    </div>
+</isif>

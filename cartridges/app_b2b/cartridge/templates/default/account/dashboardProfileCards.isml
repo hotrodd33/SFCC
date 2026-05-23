@@ -1,0 +1,21 @@
+<div class="row justify-content-center py-4">
+    <div class="col-sm-6">
+        <!---Profile--->
+        <isinclude template="account/profileCard"/>
+        <isif condition="${pdict.account.orderHistory}">
+        <!---Order History--->
+            <isset name="order" value="${pdict.account.orderHistory}" scope="page"/>
+            <isinclude template="account/order/orderHistoryCard"/>
+        </isif>
+    </div>
+    <div class="col-sm-6">
+        <!---Password--->
+        <isif condition="${!pdict.account.isExternallyAuthenticated}">
+            <isinclude template="account/passwordCard"/>
+        </isif>
+        <isif condition="${!empty(session.custom.multipleAccounts) && session.custom.multipleAccounts}">
+        <!-- Switch Account -->
+            <isinclude template="account/switchAccount"/>
+        </isif>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+/*  ============================================================================
+    Red Wing - Order History Tabs
+    ============================================================================ */
+
+$ns: c-order-history-tabs;
+
+.#{$ns} {
+    display: flex;
+        flex-direction: column;
+
+    &__tabs {
+        @include media-breakpoint-up(md) {
+            align-self: flex-end;
+        }
+    }
+
+    &__tab__link.nav-link {
+        font-family: $font-family-sans-serif-secondary;
+        padding: 0px;
+
+        &.active {
+            span {
+                border-bottom: 4px solid $primary;
+            }
+        }
+    }
+
+    &__card__header {
+        font-family: $font-family-sans-serif-secondary;
+    }
+}

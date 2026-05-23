@@ -1,0 +1,58 @@
+/* ============================================================================
+Red Wing Feature Card Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/links';
+@import '~rws/experience/components/redwingComponents/components.feature-card';
+
+$ns: c-feature-card;
+
+.#{$ns} {
+
+    &__container-heading {
+        @include pxl-heading('h5');
+    }
+
+    &__container {
+        @include media-breakpoint-up(md) {
+            gap: 20px;
+        }
+    }
+
+    &__heading {
+        @include pxl-heading('h2');
+    }
+
+    &__eyebrow {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+    }
+
+    &__link {
+        @include arrow-light;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+
+    // Color Theme
+    &--light-text {
+        .#{$ns}__text {
+            color: $white;
+        }
+    }
+    // Font Theme
+    &--sans-serif-alt  .#{$ns}__heading {
+        font-family: $font-family-sans-serif-tertiary;
+    }
+    // Heading Size
+    &--heading-large {
+        .#{$ns}__heading {
+            @include pxl-heading('h1');
+        }
+    }
+}

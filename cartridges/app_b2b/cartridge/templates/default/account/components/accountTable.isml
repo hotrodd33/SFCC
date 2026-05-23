@@ -1,0 +1,35 @@
+
+<table data-search="true" data-toggle="table" data-search-selector=".js-account-filter" data-action="${URLUtils.https('Login-SelectAccount')}" data-sort-reset="true" data-search-highlight="true" data-sort-priority='[{"sortName": "name","sortOrder":"desc"}]' class="table c-list-table js-account-table table-striped table-hover">
+    <thead>
+        <tr>
+            <th data-field="name" data-sortable="true">${Resource.msg('table.accountlist.header.name', 'account', null)}</th>
+            <th data-field="country" data-sortable="true">${Resource.msg('table.accountlist.header.country', 'account', null)}</th>
+            <th data-field="address" data-sortable="true">${Resource.msg('table.accountlist.header.address', 'account', null)}</th>
+            <th data-field="citystate" data-sortable="true">${Resource.msg('table.accountlist.header.citystatezip', 'account', null)}</th>
+            <th data-field="accountid" data-sortable="true">${Resource.msg('table.accountlist.header.accountid', 'account', null)}</th>
+            <th class="c-list-table__toggle-cell--inactive d-none">${Resource.msg('table.accountlist.checkbox.label.selectaccount', 'account', null)}</th>
+        </tr>
+    </thead>
+    <tbody>
+        <isloop items="${pdict.accounts}" var="account" status="loopstatus">
+            <isif condition="${account.isVisible}">
+                <tr class="c-list-table__list-row text-uppercase<isif condition="${!account.activationStatus.isValidAccount}"> c-list-table__list-row--inactive</isif>"
+                    data-customer-number="${account.customerNumber}"<isif condition="${!account.activationStatus.isValidAccount}">
+                    data-error="${Resource.msg('table.accountlist.error.message', 'account', null)}"</isif>>
+                    <td>${account.customerName}</td>
+                    <td>
+                        ${Resource.msg('label.country.'+ account.countryCode, 'countries', null)}
+                    </td>
+                    <td>
+                        ${account.address.split('<br>')[0]}
+                    </td>
+                    <td>
+                        ${(!empty(account.city) ? account.city + ', ' : '') + (!empty(account.state) ? account.state + ' ' : '') + (account.zip || '')}
+                    </td>
+                    <td class="c-list-table__customer-number">${account.customerNumber}</td>
+                    <td class="c-list-table__toggle-cell--inactive"><label class="sr-only">${Resource.msg('table.accountlist.checkbox.label.selectaccount', 'account', null)}</label><input class="c-list-table__toggle-checkbox js-select-account-checkbox" type="checkbox" name="selectAccount"></td>
+                </tr>
+            </isif>
+        </isloop>
+    </tbody>
+</table>

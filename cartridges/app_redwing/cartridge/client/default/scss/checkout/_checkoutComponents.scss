@@ -1,0 +1,255 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "../variables";
+
+$checkout-font-weight: normal;
+
+$receipt-font-size: 0.875rem;
+$receipt-spacing: 0.625em;
+$stored-payment-spacing: 1rem;
+
+.receipt {
+    max-width: 1440px;
+}
+
+.checkout-card-header {
+    font-size: 1.75rem;
+}
+
+.granzpcheckod-total {
+    font-size: 18px;
+}
+
+.leading-lines {
+
+    label {
+        background-color: white;
+    }
+
+    .start-lines {
+
+        span {
+            background-color: white;
+        }
+    }
+
+    .end-lines {
+
+        span {
+            background-color: white;
+        }
+    }
+}
+
+.summary-details {
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .875rem;
+    padding-bottom: 30px;
+
+    a {
+        text-decoration: underline;
+    }
+}
+
+.summary-section-label {
+    font-size: 1em;
+}
+
+.shipping-summary .card-header,
+.pickup-summary .card-header,
+.payment-summary .card-header {
+    display: flex;
+        justify-content: space-between;
+    padding-top: 40px;
+}
+
+
+.shipping-summary .card-header,
+.pickup-summary .card-header,
+.payment-form .card-header,
+.confirm-details .card-header,
+.shipping-summary .card-body,
+.pickup-summary .card-body,
+.payment-form .card-body,
+.confirm-details .card-body,
+.payment-summary .card-header,
+.shipping-summary .card-body,
+.payment-form .card-body,
+.payment-summary .card-body {
+    padding-right: 20px;
+    padding-left: 20px;
+}
+
+.pickup-summary,
+.shipping-summary {
+    border-bottom: 1px solid $border-color;
+    margin-bottom: 20px;
+}
+
+.shipping-discount,
+.order-discount .order-receipt-label {
+    color: $body-color;
+}
+
+.shipping-discount-total {
+    color: $ada-green;
+}
+
+.confirm-summary-details {
+    font-family: $font-family-sans-serif;
+}
+
+.address-selector-label,
+.summary-section-label,
+.address-selector-block label {
+    font-family: $font-family-sans-serif;
+    font-size: .875rem;
+    margin-bottom: 10px;
+}
+
+.credit-card-form .form-control-label,
+.billing-address .form-control-label,
+.contact-info-block .form-control-label {
+    font-size: .75rem;
+    margin-bottom: .5rem;
+}
+
+.credit-card-form .info-icon .icon {
+    background-color: $black;
+}
+
+.paypal-tab,
+.credit-card-tab,
+.klarna-tab,
+.purchase-order-tab,
+.payroll-tab {
+    padding: 0 10px 0 0;
+}
+
+.form-nav .payment-options {
+
+    .nav-item {
+        border-top: 1px solid $border-color;
+        padding-top: 10px;
+        padding-bottom: 10px;
+
+        .nav-link {
+            text-decoration: none;
+        }
+    }
+
+    .paypal-tab.active,
+    .credit-card-tab.active,
+    .klarna-tab.active,
+    .purchase-order-tab.active,
+    .payroll-tab.active,
+    .paypal-tab.active:focus,
+    .credit-card-tab.active:focus,
+    .klarna-tab.active:focus,
+    .purchase-order-tab.active:focus,
+    .payroll-tab.active:focus,
+    .paypal-tab.active:hover,
+    .credit-card-tab.active:hover,
+    .klarna-tab.active:hover,
+    .purchase-order-tab.active:hover,
+    .payroll-tab.active:hover {
+        background-color: transparent;
+
+        .shipping-method-option::after {
+            background-color: $black;
+            border-radius: 50%;
+            content: "";
+            height: 7px;
+            left: 3px;
+            position: absolute;
+            top: 7px;
+            width: 7px;
+        }
+    }
+}
+
+.product-summary-block {
+    .item-image {
+        height: 166px;
+        margin-right: 20px;
+        width: 166px;
+    }
+
+    .pricing,
+    .strike-through {
+        font-size: .875rem;
+        line-height: 1.5;
+    }
+
+    .product-summary-fulfillment-title {
+        font-size: .875rem;
+    }
+}
+
+.order-product-summary {
+    .line-item-pricing-info,
+    .line-item-total-text {
+        color: $grey4;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        line-height: 1.5;
+        padding-bottom: 0;
+    }
+
+    .item-attributes .line-item-attributes {
+        font-size: .875rem;
+        line-height: normal;
+    }
+}
+
+.order-total-summary {
+    background-color: $grey1;
+    margin-top: 20px;
+    padding: 20px 0 0;
+
+    .order-receipt-label:not(.c-checkout-order-summary__total-price-label) {
+        font-size: .875rem;
+        margin-bottom: 8px;
+    }
+
+    .line-item-total {
+        font-size: .875rem;
+        margin-bottom: 8px;
+    }
+}
+
+.order-thank-you {
+    border: 1px solid $success;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: 0px;
+        max-width: 58.3333%;
+    }
+
+    .order-thank-you-msg {
+        margin-bottom: 5px;
+    }
+}
+
+.order-thank-you-email-msg {
+    font-size: 16px;
+}
+
+select.form-control:not([size]):not([multiple]) {
+    height: 44px;
+}
+
+/* Flex Form different styling for a specific container */
+.flex-microform {
+    height: 44px;
+
+}
+
+.billing,
+.shipping {
+    .address-summary {
+        margin-bottom: 0;
+    }
+}

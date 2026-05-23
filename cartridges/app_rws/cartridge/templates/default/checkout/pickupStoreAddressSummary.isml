@@ -1,0 +1,24 @@
+<div class="text-uppercase" data-qa="pickup-store-address-name">
+    <isif condition="${shippingModel && shippingModel.sourcingLocation && shippingModel.sourcingLocation.fulfillmentDescription}">
+        ${shippingModel.sourcingLocation.fulfillmentDescription}
+    </isif>
+</div>
+<div class="address-${shippingLoop ? shippingLoop.index : 0}" data-qa="pickup-store-address-address1">
+    <isif condition="${address && address.address1}">${address.address1}</isif>
+</div>
+
+<div class="address2-${shippingLoop.index}" data-qa="pickup-store-address-address2">
+    <isif condition="${address && address.address2}">${address.address2}</isif>
+</div>
+
+<span class="city-${shippingLoop.index}" data-qa="pickup-store-address-city">
+    <isif condition="${address && !empty(address.city)}">${address.city},</isif>
+</span>
+
+<span class="stateCode-${shippingLoop.index}" data-qa="pickup-store-address-state-code">
+    <isif condition="${address && address.stateCode}">${address.stateCode}</isif>
+</span>
+
+<span class="postalCode-${shippingLoop.index}" data-qa="pickup-store-address-postal-code">
+    <isif condition="${address && address.postalCode}">${address.postalCode}</isif>
+</span>

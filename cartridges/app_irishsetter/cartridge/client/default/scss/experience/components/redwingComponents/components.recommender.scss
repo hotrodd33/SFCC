@@ -1,0 +1,38 @@
+/* ============================================================================
+Irish Setter Recommender Component
+============================================================================ */
+
+@import '~rws/experience/components/redwingComponents/components.recommender';
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+
+$ns: c-recommender;
+
+.#{$ns} {
+    &__container-heading {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: none;
+
+        @include media-breakpoint-up(md) {
+            font-size: 24px;
+        }
+    }
+    &__row {
+        gap: 16px;
+
+        @include media-breakpoint-up(xl) {
+            gap: 36px;
+        }
+    }
+    &__product-tile {
+        flex-basis: 47%;
+        margin-bottom: 16px;
+
+        @include media-breakpoint-up(md) {
+            flex-basis: 100%;
+            margin-bottom: 0;
+            max-width: 308px;
+        }
+    }
+}

@@ -1,0 +1,12 @@
+<isset name="miniCart" value="${false}" scope="page" />
+<isif condition="${!empty(pdict.layout)}">
+    <div class="container cart cart-page">
+        <isset name="layout" value="${pdict.layout}" scope="page" />
+        <isinclude template="cart/orderProductPivotTable" />
+        <div class="row justify-content-end my-4">
+            <div class="col-lg-4">
+                <isinclude template="cart/cartPromoCode" />
+            </div>
+        </div>
+    </div>
+</isif>

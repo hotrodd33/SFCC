@@ -1,0 +1,3 @@
+<div class="experience-content-asset-container">
+    <isinclude url="${URLUtils.url('Component-ContentSlot', 'template',pdict.renderingTemplate, 'asset', pdict.asset)}"/>
+</div>

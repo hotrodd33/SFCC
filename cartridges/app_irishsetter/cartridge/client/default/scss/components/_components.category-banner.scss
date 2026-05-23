@@ -1,0 +1,26 @@
+/* ============================================================================
+Irish Setter Category Banner
+============================================================================ */
+
+$ns: c-category-banner;
+
+.#{$ns} {
+    justify-content: center;
+    height: auto;
+    min-height: 0;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-align: center;
+
+    &__heading {
+        color: $secondary-brand-color;
+        font-family: $font-family-secondary;
+        font-size: 48px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 96px;
+        }
+
+    }
+}
+

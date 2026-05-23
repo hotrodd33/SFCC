@@ -1,0 +1,21 @@
+/* ============================================================================
+    Red Wing Theme Header Banner
+============================================================================ */
+
+$ns: c-header-banner;
+
+.#{$ns} {
+    background-color: $secondary-brand-color;
+    color: $tertiary-brand-color;
+    padding-top: 6px;
+    padding-bottom: 5px;
+
+    &__close:focus-visible {
+        outline-color: $white;
+    }
+
+    // Don't show the header promo on Red Wing Work pages
+    .redwing-work & {
+        display: none;
+    }
+}

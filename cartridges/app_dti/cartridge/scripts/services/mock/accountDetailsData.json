@@ -1,0 +1,81 @@
+{
+    "default": {
+        "customerNumber": "2423901",
+        "locationAddress1": "1020 LAUREL AVE",
+        "locationAddress2": "",
+        "locationAddress3": "WHITEWOOD  SD  57793",
+        "locationCity": "WHITEWOOD",
+        "locationState": "SD",
+        "locationZip": "57793",
+        "locationPhone": "6052692434",
+        "locationCountryCode": "US",
+        "poRequired": false,
+        "shippingAddress1": "1020 LAUREL AVE",
+        "shippingAddress2": "",
+        "shippingAddress3": "WHITEWOOD  SD  57793",
+        "shippingCity": "WHITEWOOD",
+        "shippingState": "SD",
+        "shippingZip": "57793",
+        "shippingPhone": "6052692434",
+        "shippingCountryCode": "US",
+        "currencyCode": "USD",
+        "orderType": "USA",
+        "customerAssortments":
+        [
+            {
+                "assortmentCode": "IRISH"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "purchaserAssortments":
+        [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "billingAddress1": "1020 LAUREL AVE",
+        "billingAddress2": "",
+        "billingAddress3": "WHITEWOOD  SD  57793",
+        "billingCity": "WHITEWOOD",
+        "billingState": "SD",
+        "billingZip": "57793",
+        "billingPhone": "6052692434",
+        "billingCountryCode": "US",
+        "defaultDeliveryMethod": "BW",
+        "priceLists":
+        [
+            {
+                "warehouse": "",
+                "rawMaterialType": "",
+                "priceListCode": "SL"
+            },
+            {
+                "warehouse": "",
+                "rawMaterialType": "",
+                "priceListCode": "SL"
+            },
+            {
+                "warehouse": "",
+                "rawMaterialType": "",
+                "priceListCode": "DM"
+            }
+        ]
+    }
+}

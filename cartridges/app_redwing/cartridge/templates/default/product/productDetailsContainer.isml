@@ -1,0 +1,162 @@
+
+<iscomment>Product Badge and Bazaarvoice</iscomment>
+<div class="st-product-detail__badge-bv-style">
+    <isif condition="${!empty(product.badge)}">
+        <div class="st-product-detail__badge-bv-style__badge">
+            ${Resource.msgf('product.label.badge', 'product', null, product.badge)}
+        </div>
+    </isif>
+    <div class="st-product-detail__badge-bv-style__rating">
+        <isinclude template="product/components/pidRating" />
+    </div>
+    <div class="st-product-detail__badge-bv-style__style">
+        ${Resource.msgf('product.label.hash', 'product', null, pdict.product.style)}
+    </div>
+</div>
+
+<iscomment>Product Name</iscomment>
+<h1 class="st-product-detail__name product-name${product.isHeritageFootwear ? ' st-product-detail__name--heritage' : ''}" itemprop="name">
+    <span itemprop="name">
+        ${product.productName}
+    </span>
+</h1>
+
+<iscomment>Product Short Description</iscomment>
+<isif condition="${product.shortDescription !== null}">
+    <h2 class="st-product-detail__short-description" itemprop="description">
+        ${product.shortDescription}
+    </h2>
+</isif>
+
+<iscomment>Product Pricing</iscomment>
+<div class="st-product-detail__prices">
+    <isset name="price" value="${product.price}" scope="page" />
+    <isinclude template="product/components/pricing/main" />
+    <isif condition="${!empty(price) && !empty(price.currency)}">
+        <div class="st-product-detail__prices__currency">
+            <span class="value" itemprop="currency" content="${price.currency}">
+                ${price.currency}
+            </span>
+        </div>
+    </isif>
+</div>
+
+<iscomment>Size Chart when no variations, if available</iscomment>
+<isif condition="${empty(product.variationAttributes) && product.sizeChartId}">
+    <div class="c-product-attribute__size-chart size-chart mt-4">
+        <isinclude template="product/components/sizeChart" />
+    </div>
+</isif>
+
+<iscomment>Product Variations and Hidden Quantity</iscomment>
+
+<isif condition="${product.availableOnline}">
+    <div class="st-product-detail__attribute__wrapper">
+        <isset name="isBundle" value="${false}" scope="page" />
+
+        <iscomment>Color Swatches</iscomment>
+        <isinclude template="product/components/colorSwatches" />
+
+        <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+            <div class="st-product-detail__attribute js-product-attribute-item" data-attr="${attr.id}">
+                <isif condition="${attributeStatus.last && !isBundle && product.options.length === 0}">
+                    <isinclude template="product/components/quantityHidden" />
+                </isif>
+                <isinclude template="product/components/variationAttribute" />
+            </div>
+        </isloop>
+
+        <isif condition="${!product.variationAttributes && product.options.length === 0}">
+            <isinclude template="product/components/quantityHidden" />
+        </isif>
+    </div>
+</isif>
+
+<iscomment>Sourcing Location</iscomment>
+<isif condition="${!isQuickView && currentSite.getCustomPreferenceValue('enableStorePickUp')}">
+    <div class="st-product-detail__sourcing-locations">
+        <div class="js-sourcing-locations">
+            <fieldset>
+                <legend class="sr-only">
+                    ${Resource.msg('legend.store.delivery.pickup.options', 'instorePickup', null)}
+                </legend>
+                <isinclude url="${URLUtils.url('Product-SourcingLocations', 'pid', product.id)}" />
+            </fieldset>
+        </div>
+    </div>
+</isif>
+
+<iscomment>Add to Cart</iscomment>
+<div class="st-product-detail__cta-container js-product-detail-cta-container">
+    <div class="st-product-detail__prices-add-to-cart-actions prices-add-to-cart-actions">
+        <div class="st-product-detail__prices-add-to-cart-actions__pricing">
+            <h2 class="display-3 mb-0">
+                ${Resource.msg('label.product.price', 'product', null)}
+            </h2>
+            <div>
+                <isset name="price" value="${product.price}" scope="page" />
+                <isinclude template="product/components/pricing/main" />
+                <isif condition="${!empty(price) && !empty(price.currency)}">
+                    <div class="st-product-detail__prices__currency">
+                        <span class="value" itemprop="currency" content="${price.currency}">
+                            ${price.currency}
+                        </span>
+                    </div>
+                </isif>
+            </div>
+        </div>
+
+        <div class="st-product-detail__cart-and-pay">
+            <isinclude template="product/components/addToCartProduct" />
+        </div>
+    </div>
+</div>
+
+<iscomment>Secondary Promotion Slot</iscomment>
+<div class="st-product-detail__promo-secondary">
+    <isslot id="pdp-promotion" description="Product Detail Page Secondary Promotion" context="global" />
+</div>
+<isif condition="${!empty(product.promotions)}">
+    <div class="st-product-detail__promo promotions">
+        <isinclude template="product/components/promotions" />
+    </div>
+</isif>
+
+<isif condition="${currentSite.getCustomPreferenceValue('Klarna_OSMEnabled')}">
+    <isinclude template="product/components/klarna" />
+</isif>
+
+<iscomment>Technology Snapshot</iscomment>
+<isinclude template="product/components/technologySnapshot" />
+
+<div class="st-product-detail__collapsible-containers${!product.technologySnapshot ? ' mt-5' : ''}">
+    <iscomment>Product Long Description</iscomment>
+    <isif condition="${product.longDescription !== null}">
+        <div class="st-product-detail__collapsible-containers__item st-product-detail__long-description collapsible-xl">
+            <h2 class="mb-0">
+                <button class="st-product-detail__collapsible-containers__item__button title" data-toggle="collapse" data-target="#product-long-description" type="button" aria-controls="product-long-description" aria-expanded="true">
+                    ${Resource.msg('product.heading.description','product',null)}
+                </button>
+            </h2>
+            <div class="st-product-detail__long-description__text collapse show" id="product-long-description">
+                <isprint value="${product.longDescription}" encoding="off" />
+            </div>
+        </div>
+    </isif>
+
+
+    <iscomment>Bazaarvoice Ratings</iscomment>
+    <div class="st-product-detail__collapsible-containers__item st-product-detail__bv-ratings collapsible-xl active">
+        <h2 class="mb-0">
+            <button class="st-product-detail__collapsible-containers__item__button title collapsed" data-toggle="collapse" data-target="#product-bv-ratings" type="button" aria-controls="product-bv-ratings" aria-expanded="false">
+                ${Resource.msg('product.heading.reviews','product',null)}
+            </button>
+        </h2>
+        <div class="collapse" id="product-bv-ratings">
+            <isinclude template="bv/display/rr/review-summaries" />
+            <button class="js-bv-ratings-see-all st-product-detail__see-all-reviews btn btn-link">
+                ${Resource.msg('product.bazaarvoice.seeallreviews','product',null)}
+            </button>
+        </div>
+    </div>
+</div>

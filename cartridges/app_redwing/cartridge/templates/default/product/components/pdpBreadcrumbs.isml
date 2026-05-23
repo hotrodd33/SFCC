@@ -1,0 +1,25 @@
+<nav aria-label="breadcrumbs">
+    <ol class="c-breadcrumbs c-breadcrumbs--pdp">
+        <isloop items="${pdict.breadcrumbs}" var="breadcrumbValue">
+            <li class="c-breadcrumbs__item">
+                <isif condition="${!empty(breadcrumbValue.url)}">
+                    <a class="c-breadcrumbs__link" href="${breadcrumbValue.url}">
+                        ${breadcrumbValue.htmlValue}
+                    </a>
+                <iselse/>
+                    <span>
+                        ${breadcrumbValue.htmlValue}
+                    </span>
+                </isif>
+            </li>
+            <span class="c-breadcrumbs__separator" aria-hidden="true">
+                &#124;
+            </span>
+        </isloop>
+        <li class="c-breadcrumbs__item c-breadcrumbs__item--style">
+            ${Resource.msgf('product.label.hash', 'product', null, pdict.product.style)}
+        </li>
+    </ol>
+</nav>
+
+

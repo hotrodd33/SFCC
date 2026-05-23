@@ -1,0 +1,26 @@
+<div class="modal fade js-garment-table-modal" tabindex="-1" role="dialog" aria-labelledby="garmentTableModalHeading" aria-modal="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="garmentTableModalHeading">${Resource.msg('garment.select.modal.header','garment',null)}</h2>
+                <button type="button" class="close" data-dismiss="modal" aria-label="${Resource.msg('label.close.dialog.button','common',null)}"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <table
+                    data-toggle="table"
+                    data-action="${URLUtils.url('OrderEntry-AddProduct')}"
+                    data-sort-reset="true"
+                    data-sort-priority='[{"sortName": "name","sortOrder":"desc"}]'
+                    class="table js-garment-table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th data-field="id" data-sortable="true">${Resource.msg('table.garment.header.styleNumber', 'garment', null)}</th>
+                            <th data-field="color" data-sortable="true">${Resource.msg('table.garment.header.color', 'garment', null)}</th>
+                            <th data-field="productName" data-sortable="true">${Resource.msg('table.garment.header.productName', 'garment', null)}</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

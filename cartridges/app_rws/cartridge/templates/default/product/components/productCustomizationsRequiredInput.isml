@@ -1,0 +1,32 @@
+<iscomment>js-product-attribute-item class to handle ATC validation</iscomment>
+<isset name="stringValue" value="${isSelectedLogoPackage && !empty(selectedOptions) && !empty(selectedOptions[location.name]) && !empty(selectedOptions[location.name].stringValue) ? selectedOptions[location.name].stringValue : ''}" scope="page" />
+
+<div class="js-namepatch c-form-element__input--hidden<isif condition="${preSelected}"> js-product-attribute-item</isif>">
+    <div class="form-group required mt-3">
+        <label class="c-form-row__label" for="namePatch">
+            <span class="form-control-label">
+                <isprint value="${pdict.namePatch.name.label}" encoding="htmlcontent" />
+            </span>
+            <span class="required-indicator">*</span>
+            <span class="c-product-attribute__error js-add-to-cart-validation text-danger d-none">
+                <b>${Resource.msg('error.message.required', 'forms', null)}</b>
+            </span>
+        </label>
+        <iscomment>js-option-string class to pass string value to cart, and pass back on edit product line item</iscomment>
+        <input type="text"
+            aria-describedby="name-patch-error"
+            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            data-pattern-mismatch="${Resource.msg('error.message.parse.special.characters.spaces','forms',null)}"
+            class="form-control js-required-field js-attribute-value js-option-string"
+            id="namePatch"
+            value="${stringValue}"
+            data-value="${stringValue}"
+            <isprint value="${pdict.namePatch.name.attributes}" encoding="off"/>
+            <isif condition="${preSelected}">required aria-required="true"</isif>
+        >
+        <div id="name-patch-error" class="invalid-feedback"></div>
+        <span class="c-form-row__caption">
+            ${Resource.msg('product.customization.input.25character', 'product', null)}
+        </span>
+    </div>
+</div>

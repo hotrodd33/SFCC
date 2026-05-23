@@ -1,0 +1,35 @@
+/* ============================================================================
+    Core Family Tile
+    ============================================================================ */
+
+$ns: c-family-tile;
+
+.#{$ns} {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    text-align: center;
+
+    @include media-breakpoint-up(md) {
+        margin-bottom: 70px;
+    }
+
+    &__name {
+        margin-top: 20px;
+    }
+
+    &__description {
+        margin-top: 12px;
+    }
+
+    &__learn-more {
+        margin-top: 18px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 28px;
+        }
+    }
+
+    &__see-all {
+        margin-top: 15px;
+    }
+}

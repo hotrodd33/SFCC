@@ -1,0 +1,34 @@
+<isset name="hx1" value="${pdict.titleBannerData.headingType}" scope="page" />
+
+<div class="c-title-banner
+    c-title-banner--${pdict.titleBannerData.fontTheme}
+    c-title-banner--${pdict.titleBannerData.alignment}
+    c-title-banner--${pdict.titleBannerData.colorTheme}
+    c-title-banner--heading-${pdict.titleBannerData.headingSize}
+    ${pdict.titleBannerData.containerClasses}">
+    <div class="c-title-banner__container">
+        <div class="c-title-banner__container-inner">
+            <div class="c-title-banner__row row">
+                <div class="${pdict.titleBannerData.colclasses ? 'col-12' + pdict.titleBannerData.colclasses : 'col-12'}">
+                    <div class="c-title-banner__content">
+                        <isif condition="${!empty(pdict.titleBannerData.eyebrow)}">
+                            <div class="c-title-banner__eyebrow">
+                                <isprint value="${pdict.titleBannerData.eyebrow}" encoding="off"/>
+                            </div>
+                        </isif>
+                        <isif condition="${!empty(pdict.titleBannerData.heading)}">
+                            <${hx1} class="c-title-banner__heading">
+                                <isprint value="${pdict.titleBannerData.heading}" encoding="off"/>
+                            </${hx1}>
+                        </isif>
+                        <isif condition="${!empty(pdict.titleBannerData.subheading)}">
+                            <div class="c-title-banner__subheading">
+                                <isprint value="${pdict.titleBannerData.subheading}" encoding="off"/>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

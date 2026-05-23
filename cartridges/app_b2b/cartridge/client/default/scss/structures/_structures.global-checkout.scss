@@ -1,0 +1,29 @@
+/*  ============================================================================
+    Red Wing B2B - Global Checkout
+    ============================================================================ */
+
+    $ns: st-global-checkout;
+
+    .#{$ns} {
+        &__section {
+            padding: 36px;
+        }
+        &__confirmation {
+        &__shipping-summary {
+            @include media-breakpoint-up(lg) {
+                flex-basis: 33.3%;
+            }
+        }
+        &__billing-summary {
+            @include media-breakpoint-up(lg) {
+                display: flex;
+                flex-basis: 66.6%;
+            }
+        }
+        &__product-summary-grid {
+            @include media-breakpoint-up(lg) {
+                padding-left: 60px;
+            }
+        }
+    }
+}

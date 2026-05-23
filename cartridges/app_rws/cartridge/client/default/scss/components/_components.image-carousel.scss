@@ -1,0 +1,128 @@
+/* ============================================================================
+    Core Image Carousel
+    ============================================================================ */
+
+$ns: c-image-carousel;
+
+.#{$ns} {
+    overflow: hidden;
+
+    &__slider-item {
+        position: relative;
+        text-align: center;
+    }
+
+    &__transcript-button {
+        @include sr-only;
+
+        &:focus {
+            clip: auto;
+            height: auto;
+            padding-right: 20px;
+            padding-left: 20px;
+            position: absolute;
+                top: 50%;
+                left: 50%;
+            transform: translateX(-50%);
+            width: auto;
+        }
+    }
+
+    &__badge-lower {
+        background-color: $grey-accent;
+        border-radius: 25px;
+        display: flex;
+            align-items: center;
+        font-size: 14px;
+        padding: 3px 15px;
+        position: absolute;
+            bottom: 15px;
+            left: 10px;
+
+            @include media-breakpoint-up(xl) {
+                left: 15px;
+            }
+    }
+
+    &__thumbnails {
+        margin-top: 10px;
+
+        @include media-breakpoint-up(lg) {
+            padding-right: 30px;
+            padding-left: 30px;
+        }
+
+        &__wrap {
+            background: #fff;
+            border-top: 1px solid $alto;
+            padding-bottom: 10px;
+            position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        &__item {
+            background-color: transparent;
+            height: 100%;
+            margin-right: 3px;
+            margin-left: 3px;
+            min-width: 50px;
+            width: 50px;
+
+            @include media-breakpoint-up(md) {
+                min-width: unset;
+                width: unset;
+            }
+
+            @include media-breakpoint-up(xxl) {
+                min-width: 80px;
+                width: 80px;
+            }
+
+
+            &__button {
+                background-color: transparent;
+                border: none;
+                display: block;
+                height: 100%;
+                padding: 0;
+
+                &:focus {
+                    outline: 2px solid $black;
+                    outline-offset: 2px;
+                }
+            }
+
+            &__img {
+                opacity: .5;
+                min-width: 50px;
+                width: 50px;
+
+
+                @include media-breakpoint-up(xxl) {
+                    min-width: 80px;
+                    width: 80px;
+                }
+
+               .active & {
+                    opacity: 1;
+               }
+            }
+        }
+    }
+
+    &__zoom-open {
+        display: none;
+        height: 50px;
+        position: absolute;
+            bottom: 0;
+            right: 0;
+
+        @include media-breakpoint-up(xl) {
+            display: block;
+        }
+    }
+}

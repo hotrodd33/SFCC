@@ -1,0 +1,164 @@
+// ============================================================================
+// Irish Setter Headings
+// ============================================================================
+
+$h1_font-family: $font-family-primary-bold;
+$h1_font-size: 25px;
+$h1--xs-up_font-size: 38px;
+$h1_font-weight: normal;
+$h1_line-height: 1;
+$h1_text-transform: uppercase;
+
+$h2_font-family: $font-family-primary-bold;
+$h2_font-size: 18px;
+$h2--xs-up_font-size: 24px;
+$h2_font-weight: normal;
+$h2_line-height: 1;
+$h2_text-transform: uppercase;
+
+$h3_font-family: $font-family-primary-bold;
+$h3_font-size: 18px;
+$h3_font-weight: normal;
+$h3_line-height: 1;
+$h3_text-transform: uppercase;
+
+$h4_font-family: $font-family-primary-bold;
+$h4_font-size: 16px;
+$h4_font-weight: normal;
+$h4_line-height: 1;
+$h4_text-transform: uppercase;
+
+/// Mixin for all our basic heading styles as to allow for double standard heading heirarchy, e.g.
+/// semantically we need an H2, but we want it to be sized like an H1.
+///
+/// @group Styling
+///
+/// @author PixelMEDIA (Jono Herrington)
+///
+/// @param {string} $type - Insert the type of heading style (h1 - h3)
+/// @param {list} $properties - Custom property values for heading
+///
+/// @example scss - Usage
+///   .usage {
+///      @include pxl-heading(h1);
+///   }
+///
+/// @example css - CSS Output
+///   .usage {
+///      font-family: sans-serif;
+///      font-size: 21px;
+///      font-weight: 400;
+///      line-height: 1.2;
+///      text-transform: uppercase;
+///   }
+///
+///   @media (min-width: 400px) {
+///      .usage {
+///         font-size: 24px;
+///      }
+///   }
+///
+///   @media (min-width: 781px) {
+///      .usage {
+///         font-size: 27px;
+///      }
+///   }
+
+@mixin pxl-heading($type: h1, $properties: ()) {
+
+    @if $properties != () {
+
+        $properties: map-merge((
+        font-family: $h1_font-family,
+        font-size: $h1_font-size,
+        font-size--xs-up: $h1--xs-up_font-size,
+        font-size--md-up: $h1--md-up_font-size,
+        font-weight: $h1_font-weight,
+        line-height: $h1_line-height,
+        text-transform: $h1_text-transform
+        ), $properties);
+
+        font-family: map_get($properties, font-family);
+        font-size: map_get($properties, font-size);
+        font-weight: map_get($properties, font-weight);
+        line-height: map_get($properties, line-height);
+        text-transform: map_get($properties, text-transform);
+
+        @include media-breakpoint-up(xs) {
+            font-size: map_get($properties, font-size--xs-up);
+        }
+
+        @include media-breakpoint-up(md) {
+            font-size: map_get($properties, font-size--md-up);
+        }
+
+    } @else {
+
+        @if $type == h1 {
+
+            $properties: (
+            font-family: $h1_font-family,
+            font-size: $h1_font-size,
+            font-size--xs-up: $h1--xs-up_font-size,
+            font-size--md-up: $h1--md-up_font-size,
+            font-weight: $h1_font-weight,
+            line-height: $h1_line-height,
+            text-transform: $h1_text-transform
+            )
+
+        } @else if $type == h2 {
+
+            $properties: (
+            font-family: $h2_font-family,
+            font-size: $h2_font-size,
+            font-size--xs-up: $h2--xs-up_font-size,
+            font-size--md-up: $h2--md-up_font-size,
+            font-weight: $h2_font-weight,
+            line-height: $h2_line-height,
+            text-transform: $h2_text-transform
+            )
+
+        } @else if $type == h3 {
+
+            $properties: (
+            font-family: $h3_font-family,
+            font-size: $h3_font-size,
+            font-weight: $h3_font-weight,
+            line-height: $h3_line-height,
+            text-transform: $h3_text-transform
+            )
+
+        } @else if $type == h4 {
+
+            $properties: (
+            font-family: $h4_font-family,
+            font-size: $h4_font-size,
+            font-weight: $h4_font-weight,
+            line-height: $h4_line-height,
+            text-transform: $h4_text-transform
+            )
+
+        } @else {
+            @error 'Invalid heading type'
+        }
+
+        @if $properties {
+            font-family: map_get($properties, font-family);
+            font-size: map_get($properties, font-size);
+            font-weight: map_get($properties, font-weight);
+            line-height: map_get($properties, line-height);
+            text-transform: map_get($properties, text-transform);
+
+            @include media-breakpoint-up(xs) {
+                font-size: map_get($properties, font-size--xs-up);
+            }
+
+            @include media-breakpoint-up(md) {
+                font-size: map_get($properties, font-size--md-up);
+            }
+
+        }
+
+    }
+
+}

@@ -1,0 +1,23 @@
+<isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+    <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+        <isinclude template="checkout/billing/paymentOptions/creditCardTab" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'PayPal'}">
+        <isinclude template="paypal/checkout/paypalTab" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'DW_APPLE_PAY'}">
+        <isinclude template="checkout/billing/paymentOptions/applePayTab" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'PURCHASE_ORDER'}">
+        <isinclude template="checkout/billing/paymentOptions/purchaseOrderTab" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'PAYROLL'}">
+        <isinclude template="checkout/billing/paymentOptions/payrollTab" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'GIFT_CERTIFICATE'}">
+        <isinclude template="checkout/billing/paymentOptions/giftCertificateTab" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'KLARNA'}">
+        <isinclude template="checkout/billing/paymentOptions/klarnaTab" />
+    </isif>
+</isloop>

@@ -1,0 +1,69 @@
+@each $size in map-keys($grid-breakpoints) {
+
+    @include media-breakpoint-down($size) {
+        .collapsible-#{$size} {
+            .title,
+            .card-header {
+                @include clearfix;
+
+                .st-global-footer & {
+                    &::after {
+                        background-image: url(../images/icon-footer-nav-arrow.svg);
+                        background-position: 100% 50%;
+                        background-repeat: no-repeat;
+                        float: right;
+                        content: "";
+                        display: block;
+                        height: 24px;
+                        width: 24px;
+                    }
+                }
+
+                .c-megamenu__sublevel-navigation & {
+                    &::after {
+                        @include background-svg($svg-expand-setter);
+                        background-position: 100% 0;
+                        background-repeat: no-repeat;
+                        float: right;
+                        content: "";
+                        display: block;
+                        height: 25px;
+                        width: 25px;
+                    }
+                }
+            }
+
+            .content,
+            .card-body {
+                display: none;
+            }
+
+            &.active {
+                .title::after,
+                .card-header::after {
+                    transform: rotate(180deg);
+
+                    .c-megamenu__sublevel-navigation & {
+                        @include background-svg($svg-collapse-setter);
+                        background-position: 100% 0;
+                        background-repeat: no-repeat;
+                        transform: none;
+                    }
+                }
+
+                .content,
+                .card-body {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    .container div.collapsible-#{$size} a.title {
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}

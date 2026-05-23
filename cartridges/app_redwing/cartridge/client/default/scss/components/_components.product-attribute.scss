@@ -1,0 +1,124 @@
+/* ============================================================================
+    Red Wing Product Attribute
+    ============================================================================ */
+
+$ns: c-product-attribute;
+
+.#{$ns} {
+
+    &__name {
+        font-size: 1rem;
+    }
+
+    &__swatch-name {
+        font-family: $font-family-sans-serif-secondary;
+        margin-bottom: 10px;
+    }
+
+    &__values {
+        display: flex;
+        flex-wrap: wrap;
+        padding-bottom: 1px;
+
+        &--color-swatch {
+            gap: 10px;
+        }
+    }
+
+    &__value {
+        background-color: $white;
+        border: 1px solid $grey3;
+        box-shadow: none;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        height: 28px;
+        line-height: 1;
+        text-align: center;
+        text-decoration: none;
+        min-width: 50px;
+        transition: background-color ease-in-out 0.3s;
+        width: auto;
+
+        &.selected {
+            background-color: $black;
+            color: $white;
+        }
+
+        &:hover:not(.selected) {
+            background-color: $grey3;
+            border: 1px solid $grey3;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $black;
+        }
+
+        &.unselectable {
+            color: $grey4;
+
+            &::after {
+                background: linear-gradient(to top left,transparent calc(50% - 1px),$grey3,transparent calc(50% + 1px));
+            }
+        }
+
+        &:hover:not(.selected) {
+            text-decoration: none;
+        }
+
+        &--color-swatch {
+            border: 1px solid transparent;
+            border-radius: 50%;
+            height: 30px;
+            position: relative;
+            width: 30px;
+
+            &__image {
+                border-radius: 50%;
+                height: 20px;
+                margin-bottom: 3px;
+                position: absolute;
+                    top: 4px;
+                    left: 4px;
+                width: 20px;
+            }
+
+            &--selected {
+                border-color: $body-color;
+            }
+        }
+
+        &.width-value {
+            min-width: 155px;
+            text-transform: none;
+
+            @include media-breakpoint-up(md) {
+                min-width: 155px;
+            }
+
+            @include media-breakpoint-up(lg) {
+                min-width: 120px;
+            }
+
+            @include media-breakpoint-up(xxl) {
+                min-width: 135px;
+            }
+        }
+    }
+
+    &__error {
+        color: $red;
+        font-size: .875rem;
+    }
+
+    &__size-chart {
+        align-self: flex-start;
+        line-height: 1;
+        margin-top: 0;
+
+        &__link {
+            font-family: $font-family-sans-serif-secondary;
+            font-size: .875rem;
+        }
+    }
+}
+

@@ -1,0 +1,9 @@
+<iscomment>Customization: Add keyboard support and change UI to be a radio button</iscomment>
+<li class="js-tab-item nav-item" data-method-id="${paymentOption.ID}" role="presentation">
+    <a class="js-tab-link js-tab-link-vertical nav-link paypal-tab" id="payment-tab2" data-toggle="tab" href="#paypal-content" role="tab" aria-controls="paypal-content" data-qa="paypal-tab-link">
+        <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option">
+            ${Resource.msg('label.paypal', 'checkout', null)}
+            <img class="credit-card-option ml-2" src="${URLUtils.staticURL('/images/paypal_logo.svg')}" height="32" alt="${paymentOption.name}" title="${paymentOption.name}">
+        </label>
+    </a>
+</li>

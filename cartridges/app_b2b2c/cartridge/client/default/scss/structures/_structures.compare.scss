@@ -1,0 +1,29 @@
+/* ============================================================================
+Red Wing Authenticated Consumer Compare Page
+============================================================================ */
+
+$ns: st-compare;
+
+.#{$ns} {
+    &__table {
+        border-top: 1px solid $alto;
+
+        &__row {
+            &:nth-child(odd) {
+                background-color: $grey2;
+            }
+        }
+
+        &__column-name,
+        &__column-value {
+            color: $ship-gray;
+            font-size: 20px;
+        }
+
+        &__column-value {
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+    }
+}
+

@@ -1,0 +1,37 @@
+<isdecorate template="common/layout/page">
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/account/dashboard.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isslot id="account-banner" description="Account Banner Slot" context="global" />
+
+    <div class="container">
+        <div class="row">
+
+            <div class="py-3">
+                <!---Breadcrumbs--->
+                <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+            </div>
+
+            <div class="col-12 pt-3">
+                <h1 class="sr-only">${Resource.msg('heading.account.dashboard','account',null)}</h1>
+
+                <isif condition="${(!pdict.account.isExternallyAuthenticated) && !isB2B && !isDTI}">
+                    <h2 class="st-account__heading h1">${Resource.msg('heading.dashboard.hello','account',null)} ${pdict.account.profile.firstName}</h2>
+                </isif>
+                <isif condition="${isRedWing}">
+                    <h3 class="st-account__heading--grey">${Resource.msg('heading.dashboard.your.account','account',null)}</h3>
+                </isif>
+            </div>
+        </div>
+
+        <isinclude template="account/dashboardProfileCards"/>
+    </div>
+
+</isdecorate>

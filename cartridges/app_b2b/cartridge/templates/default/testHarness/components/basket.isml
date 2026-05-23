@@ -1,0 +1,14 @@
+<isdecorate template="testHarness/layout">
+    <div class="basket-container container">
+        <h1>Basket Troubleshooter</h1>
+        <div class="alert alert-success">
+            <div class="service-response">
+                <isif condition="${empty(pdict.basket)}">
+                    <pre>Basket object is empty</pre>
+                <iselse/>
+                    <pre>${JSON.stringify(pdict.basket, null, 2)}</pre>
+                </isif>
+            </div>
+        </div>
+    </div>
+</isdecorate>

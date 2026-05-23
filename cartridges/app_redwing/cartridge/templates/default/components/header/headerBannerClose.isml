@@ -1,0 +1,4 @@
+
+<isinclude template="components/modules"/>
+
+<issvg classname="c-icon-close-light" name="svg-close-light" />

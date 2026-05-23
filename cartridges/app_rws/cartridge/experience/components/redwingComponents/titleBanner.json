@@ -1,0 +1,204 @@
+{
+    "name": "Title Banner",
+    "description": "Banner with Heading, Eyebrow and Subheading (all optional)",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "theme",
+            "name": "Theme",
+            "description": "The visual display of the banner",
+            "attribute_definitions": [
+                {
+                    "id": "colorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "dark-background",
+                        "light-background"
+                    ],
+                    "default_value": "light-background",
+                    "required": false
+                },
+                {
+                    "id": "fontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "sans-serif",
+                        "sans-serif-alt"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "titleBannerSettings",
+            "name": "Component Settings",
+            "description": "Settings for the Title Banner",
+            "attribute_definitions": [
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "shortVersion",
+                    "name": "Short Version",
+                    "description": "The short version has less padding on the top and bottom",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "hideSquareAccents",
+                    "name": "Hide Square Accents",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "alignment",
+                    "name": "Content Alignment",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "center",
+                    "required": false
+                },
+                {
+                    "id": "contentWidthTablet",
+                    "name": "Content Width Tablet",
+                    "type": "enum",
+                    "values": [
+                        "col-tablet-1",
+                        "col-tablet-2",
+                        "col-tablet-3",
+                        "col-tablet-4",
+                        "col-tablet-5",
+                        "col-tablet-6",
+                        "col-tablet-7",
+                        "col-tablet-8",
+                        "col-tablet-9",
+                        "col-tablet-10",
+                        "col-tablet-11",
+                        "col-tablet-12"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentWidthSmallDesktop",
+                    "name": "Content Width Small Desktop",
+                    "type": "enum",
+                    "values": [
+                        "col-lg-1",
+                        "col-lg-2",
+                        "col-lg-3",
+                        "col-lg-4",
+                        "col-lg-5",
+                        "col-lg-6",
+                        "col-lg-7",
+                        "col-lg-8",
+                        "col-lg-9",
+                        "col-lg-10",
+                        "col-lg-11",
+                        "col-lg-12"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentWidthDesktop",
+                    "name": "Content Width Desktop",
+                    "type": "enum",
+                    "values": [
+                        "col-xl-1",
+                        "col-xl-2",
+                        "col-xl-3",
+                        "col-xl-4",
+                        "col-xl-5",
+                        "col-xl-6",
+                        "col-xl-7",
+                        "col-xl-8",
+                        "col-xl-9",
+                        "col-xl-10",
+                        "col-xl-11",
+                        "col-xl-12"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "titleBannerText",
+            "name": "Text",
+            "description": "The overlay text on top of the banner image.",
+            "attribute_definitions": [
+                {
+                    "id": "eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "headingType",
+                    "name": "Heading Type",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h1",
+                    "required": false
+                },
+                {
+                    "id": "headingCase",
+                    "name": "Heading Case",
+                    "type": "enum",
+                    "values": [
+                        "uppercase",
+                        "capitalize"
+                    ],
+                    "default_value": "uppercase",
+                    "required": false
+                },
+                {
+                    "id": "headingSize",
+                    "name": "Heading Size",
+                    "type": "enum",
+                    "values": [
+                        "normal",
+                        "large"
+                    ],
+                    "default_value": "large",
+                    "required": false
+                },
+                {
+                    "id": "subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

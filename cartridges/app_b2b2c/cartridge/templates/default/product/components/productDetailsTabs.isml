@@ -1,0 +1,82 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="c-product-details">
+    <h2 class="c-product-details__heading">${Resource.msg('product.productdetails', 'product', null)}</h2>
+
+    <div class="js-details-tabs js-tabs">
+        <isscript>
+            var ContentMgr = require('dw/content/ContentMgr');
+            var careOptionsContent = ContentMgr.getContent('pdp-care-options');
+            var shippingAndReturnsContent = ContentMgr.getContent('pdp-shipping-and-returns');
+        </isscript>
+        <ul class="c-product-details__tabs nav nav-tabs border-0" role="tablist">
+            <isif condition="${!empty(product.technicalSpecifications)}">
+                <li class="c-product-details__tab js-tab-item nav-item">
+                    <button class="c-product-details__tab__link js-tab-link nav-link active" id="pdp-tech-specs-tab" data-target="${'#pdp-tech-specs'}" data-toggle="tab" aria-controls="pdp-tech-specs">
+                        ${Resource.msg('product.techspecs.card.title', 'product', null)}
+                    </button>
+                </li>
+            </isif>
+            <isif condition="${!empty(shippingAndReturnsContent) && !empty(shippingAndReturnsContent.name)}">
+                <li class="c-product-details__tab js-tab-item nav-item">
+                    <button class="c-product-details__tab__link js-tab-link nav-link<isif condition="${empty(product.technicalSpecifications)}"> active</isif>" id="pdp-shipping-and-returns-tab" data-target="${'#pdp-shipping-and-returns'}" data-toggle="tab" aria-controls="pdp-shipping-and-returns">
+                        <isprint value="${shippingAndReturnsContent.name}" encoding="off"/>
+                    </button>
+                </li>
+            </isif>
+        </ul>
+
+        <div class="c-product-details__tab-content tab-content">
+            <isif condition="${!empty(product.technicalSpecifications)}">
+                <div id="pdp-tech-specs" class="c-product-details__card tab-pane collapsible-md">
+                    <div class="c-product-details__card__header title">
+                        ${Resource.msg('product.techspecs.card.title', 'product', null)}
+                    </div>
+                    <div class="c-product-details__card__body c-product-details__card__body--content content">
+                        <div class="c-product-details__content">
+                            <h3 class="c-product-details__content__heading c-product-details__content__heading--center">
+                                <isprint value="${product.technicalSpecifications.title}" encoding="off" />
+                                -
+                                ${Resource.msgf('product.techspecs', 'product', null, product.productName, product.style)}
+                            </h3>
+
+                            <isif condition="${!empty(product.technicalSpecifications.attributes)}">
+                                <div class="c-product-details__content__tech-specs">
+                                    <dl class="c-product-details__content__tech-specs__list">
+                                        <isif condition="${!empty(product.protectionStandards) && !empty(product.protectionStandards.attributes)}">
+
+                                            <dt class="c-product-details__content__tech-specs__attr"><strong><isprint value="${product.protectionStandards.title}" encoding="off" /></strong></dt>
+                                            <dd class="c-product-details__content__tech-specs__value">
+                                                <isloop items="${product.protectionStandards.attributes}" var="attribute" status="level2LoopState">
+                                                    <isif condition="${!level2LoopState.first}"><br />
+                                                    </isif>
+                                                    <isprint value="${attribute.name}" encoding="off" />
+                                                </isloop>
+                                            </dd>
+
+                                        </isif>
+                                        <isloop items="${product.technicalSpecifications.attributes}" var="attribute" status="level2LoopState">
+                                            <isif condition="${attribute.value !== 'Non-Insulated'}" >
+                                                <dt class="c-product-details__content__tech-specs__attr"><strong><isprint value="${attribute.name}" encoding="off" /></strong></dt>
+                                                <dd class="c-product-details__content__tech-specs__value">
+                                                    <isif condition="${attribute.multiValueType}">
+                                                        <isloop items="${attribute.value}" var="value">
+                                                        ${value}<br/>
+                                                        </isloop>
+                                                    <iselse>
+                                                        <isprint value="${attribute.value}" encoding="off" />
+                                                    </isif>
+                                                </dd>
+                                            </isif>
+                                        </isloop>
+                                    </dl>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </isif>
+
+            <iscontentasset aid="pdp-shipping-and-returns" />
+        </div>
+    </div>
+</div>

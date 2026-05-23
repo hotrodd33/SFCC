@@ -1,0 +1,30 @@
+/* ============================================================================
+    Core Search Form
+    ============================================================================ */
+
+$ns: c-search-form;
+
+.#{$ns} {
+    height: auto;
+    position: relative;
+    width: 100%;
+
+    input[type="search"] {
+        position: relative;
+    }
+
+    & &__submit {
+        align-items: center;
+        cursor: pointer;
+        height: 100%;
+        position: absolute;
+            top: 0;
+            right: 0;
+        width: 66px;
+        max-height: 66px;
+    }
+
+    .is-menu-active & {
+        display: none;
+    }
+}

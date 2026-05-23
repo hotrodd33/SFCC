@@ -1,0 +1,89 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="miniCart" value="${false}" scope="page" />
+<div class="c-checkout-product-summary order-product-summary">
+    <div class="c-checkout-product-summary__card-body card-body<isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}"> px-0</isif>">
+        <div class="product-summary-block" data-qa="order-product-summary">
+            <div class="shipment-block">
+                <isif condition="${!empty(pdict.order.enableGridTemplate) && pdict.order.enableGridTemplate}">
+                    <isloop items="${pdict.order.layout}" var="layoutItem">
+                        <isinclude template="checkout/productCard/gridProductCard" />
+                    </isloop>
+                <iselse/>
+                    <isloop items="${pdict.order.shipping}" var="shipment">
+                        <div class="c-minicart__cart__product-summary__fulfillment-method${isRedWing ? ' mx-0 border-bottom-0' : ''}" data-qa="order-product-summary-fulfillment-method">
+                            <isif condition="${!isB2B && !isDTI && currentSite.getCustomPreferenceValue('enableStorePickUp') && shipment.productLineItems.items.length > 0}">
+                                <isset name="sourcingLocation" value="${shipment.sourcingLocation}" scope="page"/>
+                                <div class="shipment-${shipment.UUID}">
+                                    <div class="c-card-product-info__header js-card-product-info-header${!isRedWing ? ' mb-3' : ''}">
+                                        <isif condition="${shipment.selectedShippingMethod && shipment.selectedShippingMethod.ID && !shipment.selectedShippingMethod.storePickupEnabled}">
+                                            <div class="js-shipping-fulfillment-method d-flex align-items-center">
+                                                <issvg classname="c-icon-truck" name="svg-truck-cargo-container" />
+                                                <div class="w-100">
+                                                    <isif condition="${isRedWing}">
+                                                        <div class="d-flex justify-content-between">
+                                                    <iselse/>
+                                                        <div class="${pdict.returningCustomer === false && pdict.order.orderEmail ? 'd-lg-flex justify-content-lg-between' : ''}">
+                                                    </isif>
+                                                        <h3 class="c-card-product-info__fulfillment-method product-summary-fulfillment-title mb-0" data-qa="order-summary-fulfillment-method">
+                                                            ${sourcingLocation.fulfillmentLabel}
+                                                        </h3>
+                                                        <isif condition="${shipment.orderNumber}">
+                                                            <span class="summary-details${isRedWing ? ' confirm-summary-details' : ''} pb-0 d-block align-self-lg-end" data-qa="order-product-summary-order-number">
+                                                                ${Resource.msg('label.order.number', 'confirmation', null)} ${shipment.orderNumber}
+                                                            </span>
+                                                        </isif>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </isif>
+
+                                        <isif condition="${shipment.selectedShippingMethod && shipment.selectedShippingMethod.ID && shipment.selectedShippingMethod.storePickupEnabled}">
+                                            <div class="js-order-pick-up-fulfillment-method d-flex">
+                                                <issvg classname="c-icon-store-product-card" name="svg-store" />
+                                                <div class="w-100">
+                                                    <h3 class="c-card-product-info__fulfillment-method product-summary-fulfillment-title mb-0" data-qa="order-summary-fulfillment-method">
+                                                        ${sourcingLocation.fulfillmentLabel}
+                                                    </h3>
+                                                    <isif condition="${isRedWing}">
+                                                        <div class="d-flex justify-content-between">
+                                                    <iselse/>
+                                                        <div class="${pdict.returningCustomer === false && pdict.order.orderEmail ? 'd-lg-flex justify-content-lg-between' : ''}">
+                                                    </isif>
+                                                        <span class="c-card-product-info__store-name product-summary-fulfillment-title d-block js-product-card-store-name" data-qa="order-summary-store-name">
+                                                            ${sourcingLocation.fulfillmentDescription}
+                                                            <issvg classname="c-icon-location" name="svg-store-locator-redwing" />
+                                                        </span>
+                                                        <isif condition="${shipment.orderNumber}">
+                                                            <span class="summary-details${isRedWing ? ' confirm-summary-details pb-0' : ''}" data-qa="order-product-summary-order-number">
+                                                                ${Resource.msg('label.order.number', 'confirmation', null)} ${shipment.orderNumber}
+                                                            </span>
+                                                        </isif>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </isif>
+                                    </div>
+                                </div>
+                            </isif>
+                            <isloop items="${shipment.productLineItems.items}" var="lineItem">
+                                <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                    <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                                        <div class="card-body p-0">
+                                            <isinclude template="checkout/productCard/bonusProductCard" />
+                                        </div>
+                                    </div>
+                                <iselse/>
+                                    <isif condition="${isRedWing && (pdict.returningCustomer === false && pdict.order.orderEmail)}">
+                                        <isinclude template="checkout/confirmation/confirmationProductCard" />
+                                    <iselse/>
+                                        <isinclude template="checkout/productCard/productCard" />
+                                    </isif>
+                                </isif>
+                            </isloop>
+                        </div>
+                    </isloop>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

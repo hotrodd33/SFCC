@@ -1,0 +1,47 @@
+.card-number-wrapper {
+
+    &::after {
+        background-image: url('../../images/credit-cards.svg');
+        height: 30px;
+        right: 6px;
+        top: 10px;
+        width: 210px;
+    }
+
+    &[data-type="visa"]::after {
+        background-image: url('../../images/visa.svg');
+        background-size: auto;
+        background-position: 0;
+        height: 30px;
+        right: 6px;
+        width: 48px;
+    }
+
+    &[data-type="mastercard"]::after {
+        background-image: url('../../images/mastercard.svg');
+        background-size: auto;
+        background-position: 0;
+        height: 30px;
+        right: 6px;
+        width: 48px;
+    }
+
+    &[data-type="amex"]::after {
+        background-image: url('../../images/amex.svg');
+        background-size: auto;
+        background-position: 0;
+        height: 30px;
+        right: 6px;
+        width: 48px;
+    }
+
+    &[data-type="discover"]::after {
+        background-image: url('../../images/discover.svg');
+        background-size: auto;
+        background-position: 0;
+        height: 30px;
+        right: 6px;
+        width: 48px;
+    }
+
+}

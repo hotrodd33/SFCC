@@ -1,0 +1,49 @@
+@mixin scroll-button {
+        background-color: $white;
+        border: none;
+        box-shadow: 0 4px 5px -2px $grey-transparent-2;
+        display: flex;
+            justify-content: center;
+            align-items: center;
+        height: 40px;
+        padding: 10px;
+        cursor: pointer;
+        position: absolute;
+            top: 50%;
+            z-index: 1;
+        transform: translateY(-50%);
+        width: 40px;
+
+        &--forward {
+            right: 0;
+        }
+
+        &--back {
+            left: 0;
+
+            @include media-breakpoint-up(xxxl) {
+                left: calc((100% - 1920px) / 2 + 20px);
+            }
+        }
+
+        &:hover svg {
+            opacity: 1;
+        }
+}
+
+@mixin scroll-button-content-card {
+    top: 30%;
+    transform: translateY(-30%);
+}
+
+@mixin scroll-button-forward {
+    right: 0;
+}
+
+@mixin scroll-button-back {
+    left: 0;
+
+    @include media-breakpoint-up(xxxl) {
+        left: calc((100% - 1920px) / 2 + 20px);
+    }
+}

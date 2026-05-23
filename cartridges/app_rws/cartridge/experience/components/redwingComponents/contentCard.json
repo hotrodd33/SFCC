@@ -1,0 +1,854 @@
+{
+    "name": "Content Card",
+    "description": "Card with Image, Heading, Eyebrow and Subheading, Text and CTA (all optional)",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "contentCardSettings",
+            "name": "Settings",
+            "description": "Settings for the Content Card container and universal settings",
+            "attribute_definitions": [
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "componentOrientation",
+                    "name": "Component Orientation",
+                    "type": "enum",
+                    "values": [
+                        "layout-row-space-evenly",
+                        "layout-gallery-space-between",
+                        "layout-gallery-space-around"
+                    ],
+                    "default_value": "layout-row-space-evenly",
+                    "required": false
+                },
+                {
+                    "id": "fontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "sans-serif",
+                        "sans-serif-alt"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                },
+                {
+                    "id": "colorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-text",
+                        "dark-text"
+                    ],
+                    "default_value": "dark-text",
+                    "required": false
+                },
+                {
+                    "id": "linkStyle",
+                    "name": "Link Style",
+                    "type": "enum",
+                    "values": [
+                        "button",
+                        "underline",
+                        "muted"
+                    ],
+                    "default_value": "underline",
+                    "required": false
+                },
+                {
+                    "id": "textAlignment",
+                    "name": "Text Alignment",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "left",
+                    "required": false
+                },
+                {
+                    "id": "headingType",
+                    "name": "Heading Type (for cards)",
+                    "type": "enum",
+                    "values": [
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h2",
+                    "required": false
+                },
+                {
+                    "id": "headingCase",
+                    "name": "Heading Case (for cards)",
+                    "type": "enum",
+                    "values": [
+                        "uppercase",
+                        "none"
+                    ],
+                    "default_value": "none",
+                    "required": false
+                },
+                {
+                    "id": "headingSize",
+                    "name": "Heading Size",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "normal",
+                        "large"
+                    ],
+                    "default_value": "normal",
+                    "required": false
+                },
+                {
+                    "id": "subheadingType",
+                    "name": "Subheading Type (for cards)",
+                    "type": "enum",
+                    "values": [
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h3",
+                    "required": false
+                },
+                {
+                    "id": "subheadingSize",
+                    "name": "Subheading Size",
+                    "type": "enum",
+                    "values": [
+                       "normal",
+                       "large"
+                    ],
+                    "default_value": "normal",
+                    "required": false
+                },
+                {
+                    "id": "headingText",
+                    "name": "Container Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "subHeadingText",
+                    "name": "Container Subheading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "headingAlignment",
+                    "name": "Container Heading Alignment",
+                    "type": "enum",
+                    "values": [
+                        "center",
+                        "left"
+                    ],
+                    "default_value": "center",
+                    "required": false
+                },
+                {
+                    "id": "viewAllLink",
+                    "name": "View All Link",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "contentCard1",
+            "name": "Content Card One",
+            "description": "The display of the first content card",
+            "attribute_definitions": [
+                {
+                    "id": "contentCard1Image",
+                    "name": "Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1MobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1Caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1Eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1Heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1Subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1Copy",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1LinkCTA",
+                    "name": "Link CTA",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1Link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "contentCard1LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentCard1AlignmentX",
+                    "name": "Alignment X",
+                     "type": "enum",
+                    "values": [
+                        "right",
+                        "center",
+                        "left"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "contentCard2",
+            "name": "Content Card Two",
+            "description": "The display of the second content card",
+            "attribute_definitions": [
+                {
+                    "id": "contentCard2Image",
+                    "name": "Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2MobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2Caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2Eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2Heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2Subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2Copy",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2LinkCTA",
+                    "name": "Link CTA",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard2Link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                   {
+                    "id": "contentCard2LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentCard2AlignmentX",
+                    "name": "Alignment X",
+                     "type": "enum",
+                    "values": [
+                        "right",
+                        "center",
+                        "left"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "contentCard3",
+            "name": "Content Card Three",
+            "description": "The display of the third content card",
+            "attribute_definitions": [
+                {
+                    "id": "contentCard3Image",
+                    "name": "Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3MobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3Caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3Heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3Subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3Eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3Copy",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3LinkCTA",
+                    "name": "Link CTA",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3Link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "contentCard3LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentCard3AlignmentX",
+                    "name": "Alignment X",
+                     "type": "enum",
+                    "values": [
+                        "right",
+                        "center",
+                        "left"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+           {
+            "id": "contentCard4",
+            "name": "Content Card Four",
+            "description": "The display of the fourth content card",
+            "attribute_definitions": [
+                {
+                    "id": "contentCard4Image",
+                    "name": "Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4MobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4Caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4Heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4Subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4Eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4Copy",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4LinkCTA",
+                    "name": "Link CTA",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4Link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "contentCard4LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentCard4AlignmentX",
+                    "name": "Alignment X",
+                    "type": "enum",
+                    "values": [
+                        "right",
+                        "center",
+                        "left"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "contentCard5",
+            "name": "Content Card Five",
+            "description": "The display of the fifth content card",
+            "attribute_definitions": [
+                {
+                    "id": "contentCard5Image",
+                    "name": "Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5MobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5Caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5Heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5Subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5Eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5Copy",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5LinkCTA",
+                    "name": "Link CTA",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5Link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "contentCard5LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentCard5AlignmentX",
+                    "name": "Alignment X",
+                    "type": "enum",
+                    "values": [
+                        "right",
+                        "center",
+                        "left"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "contentCard6",
+            "name": "Content Card Six",
+            "description": "The display of the sixth content card",
+            "attribute_definitions": [
+                {
+                    "id": "contentCard6Image",
+                    "name": "Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6MobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6Caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6Heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6Subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6Eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6Copy",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6LinkCTA",
+                    "name": "Link CTA",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6Link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "contentCard6LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentCard6AlignmentX",
+                    "name": "Alignment X",
+                    "type": "enum",
+                    "values": [
+                        "right",
+                        "center",
+                        "left"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "contentCard7",
+            "name": "Content Card Seven",
+            "description": "The display of the seventh content card",
+            "attribute_definitions": [
+                {
+                    "id": "contentCard7Image",
+                    "name": "Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7MobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7Caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7Heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7Subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7Eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7Copy",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7LinkCTA",
+                    "name": "Link CTA",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7Link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "contentCard7LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentCard7AlignmentX",
+                    "name": "Alignment X",
+                    "type": "enum",
+                    "values": [
+                        "right",
+                        "center",
+                        "left"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "contentCard8",
+            "name": "Content Card Eight",
+            "description": "The display of the eighth content card",
+            "attribute_definitions": [
+                {
+                    "id": "contentCard8Image",
+                    "name": "Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8MobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8Caption",
+                    "name": "Caption",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8Heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8Subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8Eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8Copy",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8LinkCTA",
+                    "name": "Link CTA",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8Link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "contentCard8LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentCard8AlignmentX",
+                    "name": "Alignment X",
+                    "type": "enum",
+                    "values": [
+                        "right",
+                        "center",
+                        "left"
+                    ],
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

@@ -1,0 +1,73 @@
+<isscript>
+    var ImageUtils = require('*/cartridge/scripts/util/imageUtils');
+</isscript>
+<isinclude template="rendering/content/featuredBannerTwo/graphicalAssetFeaturedBannerTwo_UI" />
+<div class="c-featured-banner-alt ${assetID} s-graphical-asset">
+    <isif condition="${!empty(assetID) && (!empty(graphicalAsset.heading) || !empty(graphicalAsset.body)
+                    || !empty(graphicalAsset.links))}">
+        <div class="c-featured-banner-alt__content col-12 col-lg-6 order-lg-2">
+            <div class="c-featured-banner-alt__content__wrapper">
+                <div class="c-featured-banner-alt__content__header">
+                    <isif condition="${!empty(graphicalAsset.heading)}">
+                        <h1 class="c-featured-banner-alt__content__heading">
+                            <isprint value="${graphicalAsset.heading}" encoding="off" />
+                        </h1>
+                    </isif>
+
+                    <isif condition="${!empty(graphicalAsset.subheading)}">
+                        <div class="c-featured-banner-alt__content__subheading">
+                            <isprint value="${graphicalAsset.subheading}" encoding="off" />
+                        </div>
+                    </isif>
+                </div>
+                <isif condition="${!empty(graphicalAsset.links)}">
+                    <div class="c-featured-banner-alt__content__links s-graphical-asset__links hidden-xs-down">
+                        <isprint value="${graphicalAsset.links}" encoding="off" />
+                    </div>
+                </isif>
+            </div>
+            <div class="c-featured-banner-alt__images">
+                <isif condition="${!empty(graphicalAsset.image)}">
+                    <div class="c-featured-banner-alt__image-wrapper c-featured-banner-alt__image-wrapper--one">
+                        <img class="c-featured-banner-alt__image"
+                            src="${ImageUtils.transformImage(graphicalAsset.image, 700)}"
+                            srcset="${ImageUtils.transformImage(graphicalAsset.image, 200)} 200w,
+                                    ${ImageUtils.transformImage(graphicalAsset.image, 250)} 250w,
+                                    ${ImageUtils.transformImage(graphicalAsset.image, 300)} 300w,
+                                    ${ImageUtils.transformImage(graphicalAsset.image, 350)} 350w,
+                                    ${ImageUtils.transformImage(graphicalAsset.image, 410)} 410w,
+                                    ${ImageUtils.transformImage(graphicalAsset.image, 700)} 700w"
+                            sizes="(max-width: 1024px) 40vw,
+                                    (max-width: 1399px) 300px, 350px"
+                            alt="${graphicalAsset.imageAlt ? graphicalAsset.imageAlt : ''}"
+                            title="${graphicalAsset.heading ? graphicalAsset.heading : ''}" />
+                    </div>
+                </isif>
+                <isif condition="${!empty(graphicalAsset.imageTwo)}">
+                    <div class="c-featured-banner-alt__image-wrapper c-featured-banner-alt__image-wrapper--two">
+                        <img class="c-featured-banner-alt__image"
+                            src="${ImageUtils.transformImage(graphicalAsset.imageTwo, 700)}"
+                            srcset="${ImageUtils.transformImage(graphicalAsset.imageTwo, 200)} 200w,
+                                    ${ImageUtils.transformImage(graphicalAsset.imageTwo, 250)} 250w,
+                                    ${ImageUtils.transformImage(graphicalAsset.imageTwo, 300)} 300w,
+                                    ${ImageUtils.transformImage(graphicalAsset.imageTwo, 350)} 350w,
+                                    ${ImageUtils.transformImage(graphicalAsset.imageTwo, 410)} 410w,
+                                    ${ImageUtils.transformImage(graphicalAsset.imageTwo, 700)} 700w"
+                            sizes="(max-width: 1024px) 40vw,
+                                    (max-width: 1399px) 300px, 350px"
+                            alt="${graphicalAsset.imageTwoAlt ? graphicalAsset.imageTwoAlt : ''}"
+                            title="${graphicalAsset.heading ? graphicalAsset.heading : ''}" />
+                    </div>
+                </isif>
+            </div>
+        </div>
+
+        <isif condition="${!empty(graphicalAsset.links)}">
+            <div class="c-featured-banner-alt__content col-12 d-sm-none">
+                <div class="c-featured-banner-alt__content__links s-graphical-asset__links">
+                    <isprint value="${graphicalAsset.links}" encoding="off" />
+                </div>
+            </div>
+        </isif>
+    </isif>
+</div>

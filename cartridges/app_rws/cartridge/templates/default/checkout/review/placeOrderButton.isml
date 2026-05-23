@@ -1,0 +1,31 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+
+<isset name="showTermsAndConditions" value="${isAuthCon}" scope="page" />
+
+<div class="col-12 btn-place-order-container">
+    <button
+        class="c-button btn btn-block btn-primary btn-place-order js-place-order-button ${showTermsAndConditions ? 'js-show-terms js-show-modal' : 'js-recaptcha-place-order'}"
+        ${pdict.currentStage === 'placeOrder' ? '' : 'disabled'}
+        ${!showTermsAndConditions ? 'data-recaptcha-key=' + recaptchaSiteKey : ''}
+        ${!showTermsAndConditions ? 'data-recaptcha-action=placeOrder' : ''}
+        type="submit" name="submit" value="place-order" data-qa="checkout-place-order-button"
+    >
+        ${Resource.msg('button.place.order', 'checkout', null)}
+    </button>
+</div>
+
+<iscomment>Hidden place order button to enable recaptcha and Terms and Conditions Modal</iscomment>
+<div class="js-place-order-container next-step-button">
+    <button class="place-order"
+        data-base-action="${URLUtils.url('CheckoutServices-PlaceOrder')}"
+        data-action="${URLUtils.url('CheckoutServices-PlaceOrder')}"
+        type="submit" name="submit" value="place-order"
+    >
+        ${Resource.msg('button.place.order', 'checkout', null)}
+    </button>
+</div>
+
+<isif condition="${showTermsAndConditions}">
+    <isinclude template="checkout/review/termsAndConditions" />
+</isif>

@@ -1,0 +1,42 @@
+/* ============================================================================
+Core Title Banner Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-title-banner;
+
+.#{$ns} {
+    &__container {
+        display: flex;
+            flex-direction: column;
+    }
+    &__heading {
+        margin-bottom: 0;
+    }
+    &__eyebrow {
+        margin-bottom: 10px;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    // Text Alignment
+    &--center .#{$ns}__row {
+        justify-content: center;
+        text-align: center;
+    }
+    &--right .#{$ns}__row {
+      justify-content: flex-end;
+    }
+    &--heading-uppercase .#{$ns}__heading {
+      text-transform: uppercase;
+    }
+    &--heading-capitalize .#{$ns}__heading {
+      text-transform: capitalize;
+    }
+}

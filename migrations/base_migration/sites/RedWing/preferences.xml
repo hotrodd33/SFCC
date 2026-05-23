@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences xmlns="http://www.demandware.com/xml/impex/preferences/2007-03-31">
+    <custom-preferences>
+        <all-instances>
+            <preference preference-id="Cybersource_AllowedCardNetworks">
+                <value>VISA</value>
+                <value>MASTERCARD</value>
+                <value>AMEX</value>
+                <value>DISCOVER</value>
+            </preference>
+            <preference preference-id="Cybersource_CartridgeEnabled">true</preference>
+            <preference preference-id="Cybersource_DAVEnabled">false</preference>
+            <preference preference-id="Cybersource_DecisionManager">true</preference>
+            <preference preference-id="Cybersource_DeveloperId">1snn5n9w</preference>
+            <preference preference-id="Cybersource_DeviceFingerprintEnabled">true</preference>
+            <preference preference-id="Cybersource_FlexMicroform">true</preference>
+            <preference preference-id="Cybersource_MerchantID">heritage_webna</preference>
+            <preference preference-id="Cybersource_MerchantKeyId">66327e81-1617-4579-a2e9-5bf83dc4ebf8</preference>
+            <preference preference-id="Cybersource_MerchantKeySecret">zy1IRrzx/Ns2w5BMDAZDA3kO/W6/sPkEp+DLgrJ5pUQ=</preference>
+            <preference preference-id="Cybersource_OrganizationId">1snn5n9w</preference>
+            <preference preference-id="Cybersource_TaxCalculationEnabled">false</preference>
+            <preference preference-id="IDme_ClientID">421daf41e6c84624e6adc6cf0e95b102</preference>
+            <preference preference-id="IDme_Enabled">true</preference>
+            <preference preference-id="IDme_Scopes">
+                <value>military</value>
+                <value>responder</value>
+                <value>student</value>
+                <value>teacher</value>
+                <value>government</value>
+                <value>employee</value>
+                <value>hospital_employee</value>
+                <value>alumni</value>
+                <value>nurse</value>
+                <value>medical</value>
+            </preference>
+            <preference preference-id="defaultStoreID">0000000</preference>
+        </all-instances>
+        <production>
+            <preference preference-id="Cybersource_DeveloperId">k8vif92e</preference>
+            <preference preference-id="Cybersource_MerchantKeyId">afb27baf-510f-4331-821f-e46efc077a8b</preference>
+            <preference preference-id="Cybersource_MerchantKeySecret">triF+tqoSKLS1zZGxk7tDgWP7LjdL5PIYNUN4uhtyu4=</preference>
+            <preference preference-id="Cybersource_OrganizationId">k8vif92e</preference>
+        </production>
+    </custom-preferences>
+</preferences>
+

@@ -1,0 +1,155 @@
+/* ============================================================================
+    Core Button
+    ============================================================================ */
+
+$ns: c-button;
+
+.#{$ns} {
+    border-radius: 0;
+    text-transform: uppercase;
+
+    &:hover, &:focus {
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    &:disabled:hover {
+        cursor: not-allowed;
+    }
+
+}
+
+// Attribute Selector Buttons
+.#{$ns}-attr {
+    background-color: $white;
+    color: $black;
+}
+
+
+/**
+* Handles vertically aligning better then padding
+*/
+a.#{$ns},
+span.#{$ns} {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+    text-decoration: none;
+    vertical-align: top;
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--small {
+    font-size: 12px;
+    height: 35px;
+    padding-right: 20px;
+    padding-left: 20px;
+}
+
+.#{$ns}--short {
+    height: 50px;
+}
+
+.#{$ns}--quickview {
+    position: absolute;
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+    //width: $button-quickview-width;
+}
+
+.#{$ns}--wide {
+
+    padding-right: 40px;
+    padding-left: 40px;
+
+    @include media-breakpoint-up(md) {
+        padding-right: 60px;
+        padding-left: 60px;
+    }
+
+}
+
+.#{$ns}--full-width {
+    width: 100%;
+}
+
+.#{$ns}--main-cta {
+    width: 100%;
+
+    @include media-breakpoint-up(md) {
+        max-width: 272px;
+    }
+
+}
+
+.#{$ns}--main-cta-secondary {
+
+    @include media-breakpoint-up(md) {
+        max-width: 100%;
+        width: 272px;
+    }
+
+}
+
+.#{$ns}--link {
+    background-color: transparent;
+    border: none;
+    height: unset;
+    letter-spacing: normal;
+    padding: 0;
+    text-decoration: underline;
+    text-transform: none;
+
+    &--large {
+        font-size: 12px;
+    }
+
+    &-border {
+        text-decoration: underline;
+    }
+
+    &-normal {
+        font-family: $font-family-primary;
+        font-size: 16px;
+        letter-spacing: normal;
+    }
+
+}
+
+.#{$ns}--mobile-fixed {
+
+    @include media-breakpoint-down(md) {
+        font-size: 14px;
+        height: auto;
+        padding-top: 23px;
+        padding-bottom: 23px;
+        position: fixed;
+            z-index: 999999;
+            left: 0;
+            bottom: 0;
+    }
+}
+
+.#{$ns}--disabled,
+.#{$ns}:disabled {
+
+    cursor: default;
+
+    &:hover {
+        box-shadow: none;
+    }
+}
+
+.#{$ns}--transparent {
+    background-color: transparent;
+    padding: 0;
+}
+
+// Klarna Button in Checkout
+.btn-klarna.btn {
+    background-color: #ffb3c7;
+}

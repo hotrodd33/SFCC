@@ -1,0 +1,48 @@
+<isdecorate template="testHarness/layout">
+    <div class="container">
+        <h1>RWS Create New Voucher Web Service Test Harness</h1>
+        <isif condition="${pdict.submitted}">
+            <h2>Voucher Create API Result :</h2>
+            <div class="alert alert-${pdict.alert}">
+                <div class="service-response">
+                    <pre>${JSON.stringify(pdict.serviceResponse, null, 2)}</pre>
+                </div>
+            </div>
+            <h2>Program Information :</h2>
+            <div class="alert alert-${pdict.alert}">
+                <div class="service-response">
+                    <pre>${JSON.stringify(pdict.programResult, null, 2)}</pre>
+                </div>
+            </div>
+        <iselse/>
+            <form name="createVoucher" action="${URLUtils.https('TestHarness-CreateVoucherServiceResult')}" method="get">
+                <table>
+                    <td border="0" cellpadding="0" cellspacing="0" width="45%">
+                        <table>
+                            <tr><label for="programId">Program ID</label></tr>
+                            <tr><select id="programId" name="programId">
+                                <isloop items="${ pdict.devPrograms }" var="programs">
+                                    <option value="${programs.value}">${programs.value}: ${programs.displayValue}</option>
+                                </isloop>
+                            </select></tr>
+                            <tr><label for="lastName">Last Name</label></tr>
+                            <tr><input type="text" id="lastName" name="lastName"/></tr>
+                        </table>
+                    </td>
+                    <td border="0" cellpadding="0" cellspacing="0" width="10%" style="text-align:center;">
+                        <span>OR</span>
+                    </td>
+                    <td border="0" cellpadding="0" cellspacing="0" width="45%">
+                        <table>
+                            <tr><label for="programIdManual">Program ID</label></tr>
+                            <tr><input type="text" id="programIdManual" name="programIdManual" value='85148c55cb343bb33a' /></tr>
+                            <tr><label for="lastNameManual">Last Name</label></tr>
+                            <tr><input type="text" id="lastNameManual" name="lastNameManual" /></tr>
+                        </table>
+                    </td>
+                </table>
+                <button class="btn">Submit</button>
+            </form>
+        </isif>
+    </div>
+</isdecorate>

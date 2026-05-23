@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+	<field formid="name" label="name.label" type="string" binding="name" whitespace="remove" regexp="^([a-zA-Z0-9.\-'\s])*[a-zA-Z0-9.\-']+[\s]*" parse-error="error.message.parse.special.characters.spaces" min-length="1" max-length="25"/>
+    <action formid="submit" valid-form="true"/>
+</form>

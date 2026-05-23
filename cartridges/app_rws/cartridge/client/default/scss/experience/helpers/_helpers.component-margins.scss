@@ -1,0 +1,27 @@
+@import "../variables";
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+.component-bottom-margin--small {
+    margin-bottom: 32px;
+}
+
+.component-bottom-margin--medium {
+    margin-bottom: 32px;
+
+    @include media-breakpoint-up(xl) {
+        margin-bottom: 64px;
+    }
+}
+
+.component-bottom-margin--large {
+    margin-bottom: 32px;
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: 52px;
+    }
+
+    @include media-breakpoint-up(xl) {
+        margin-bottom: 100px;
+    }
+}

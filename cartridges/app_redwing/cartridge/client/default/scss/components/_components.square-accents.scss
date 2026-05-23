@@ -1,0 +1,70 @@
+/* ============================================================================
+    Red Wing Square Accents
+    ============================================================================ */
+
+$ns: c-square-accents;
+
+.#{$ns} {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    position: relative;
+
+    @include media-breakpoint-up(tablet) {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    @include media-breakpoint-up(xl) {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    &::before {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            top: 0;
+            left: 0;
+        width: 8px;
+    }
+
+    &::after {
+        background-color: $grey3;
+        content: '';
+        display: block;
+        height: 8px;
+        position: absolute;
+            top: 0;
+            right: 0;
+        width: 8px;
+    }
+
+    &__inner {
+        padding-top: 20px;
+        padding-bottom: 20px;
+
+        &::before {
+            background-color: $grey3;
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                bottom: 0;
+                left: 0;
+            width: 8px;
+        }
+
+        &::after {
+            background-color: $grey3;
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                bottom: 0;
+                right: 0;
+            width: 8px;
+        }
+    }
+}

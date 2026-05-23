@@ -1,0 +1,58 @@
+<div class="c-order-status__card__details">
+    <div>
+        <span class="firstName" data-qa="order-details-first-name">
+            <isif condition="${address && address.firstName}">
+                ${address.firstName}
+            </isif>
+        </span>
+
+        <span class="lastName" data-qa="order-details-last-name">
+            <isif condition="${address && address.lastName}">
+                ${address.lastName}
+            </isif>
+        </span>
+    </div>
+
+    <div class="address1" data-qa="order-details-address1">
+        <isif condition="${address && address.address1}">
+            ${address.address1}
+        </isif>
+    </div>
+
+    <div class="address2" data-qa="order-details-address2">
+        <isif condition="${address && address.address2}">
+            ${address.address2}
+        </isif>
+    </div>
+
+    <span class="city" data-qa="order-details-city">
+        <isif condition="${address && address.city}">
+            ${address.city + ', '}
+        </isif>
+    </span>
+    <span class="stateCode" data-qa="order-details-state-code">
+        <isif condition="${address && address.stateCode}">
+            ${address.stateCode}
+        </isif>
+    </span>
+
+
+
+    <span class="postalCode" data-qa="order-details-postal-code">
+        <isif condition="${address && address.postalCode}">
+            ${address.postalCode}
+        </isif>
+    </span>
+
+    <div class="phone" data-qa="order-details-phone">
+        <isif condition="${address && address.phone}">
+            ${address.phone}
+        </isif>
+    </div>
+
+    <isif condition="${typeof shippingModel === 'object' && pdict.order.orderEmail}">
+        <div class="order-summary-email" data-qa="order-details-email">
+            ${pdict.order.orderEmail}
+        </div>
+    </isif>
+</div>

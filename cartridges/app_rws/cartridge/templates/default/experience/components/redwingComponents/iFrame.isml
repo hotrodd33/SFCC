@@ -1,0 +1,26 @@
+<isif condition="${pdict.iFrameData.minHeightMobile && pdict.iFrameData.minHeightDesktop}">
+    <style>
+        .c-iframe iframe {
+            min-height: ${pdict.iFrameData.minHeightMobile + 'px'};
+        }
+
+        @media only screen and (min-width: 768px) {
+            .c-iframe iframe {
+                min-height: ${pdict.iFrameData.minHeightDesktop + 'px'};
+            }
+        }
+    </style>
+</isif>
+<div class="c-iframe${pdict.iFrameData.classes}">
+    <isif condition="${pdict.iFrameData.heading}">
+        <h2 class="c-iframe__heading text-center">
+            <isprint value="${pdict.iFrameData.heading}" encoding="off"/>
+        </h2>
+    </isif>
+    <isif condition="${pdict.iFrameData.text}">
+        <p class="text-center">
+            <isprint value="${pdict.iFrameData.text}" encoding="off"/>
+        </p>
+    </isif>
+    <isprint value="${pdict.iFrameData.iFrameSnippet}" encoding="off"/>
+</div>

@@ -1,0 +1,25 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "command": "bl",
+            "name": "Debug Build",
+            "request": "launch",
+            "type": "node-terminal"
+        },
+        {
+            "command": "npm start",
+            "name": "Debug Start",
+            "request": "launch",
+            "type": "node-terminal"
+        },
+        {
+            "type": "prophet",
+            "request": "launch",
+            "name": "Attach to Sandbox"
+        }
+    ]
+}

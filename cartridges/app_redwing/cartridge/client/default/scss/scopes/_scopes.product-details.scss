@@ -1,0 +1,52 @@
+/* ============================================================================
+Product Details Scope (PDP)
+============================================================================ */
+
+/**
+ * Establishes a scope and styles HTML elements created in Business Manager
+ */
+
+$ns: s-product-details;
+
+.#{$ns} {
+    .content-asset {
+        > div {
+            padding-top: 10px;
+            padding-bottom: 10px;
+
+            @include media-breakpoint-up(md) {
+                display: flex;
+            }
+
+            div:first-child {
+                align-self: flex-end;
+                flex: 1;
+
+                @include media-breakpoint-up(md) {
+                    padding-right: 120px;
+                }
+            }
+        }
+        h3 {
+            border-bottom: 1px solid $border-color;
+            font-family: $font-family-sans-serif-secondary;
+            font-size: 1.125rem;
+            margin-bottom: 10px;
+            padding-bottom: 20px;
+        }
+        h4 {
+            font-family: $font-family-sans-serif-secondary;
+            font-size: .875rem;
+        }
+        p {
+            @include media-breakpoint-up(md) {
+                margin-bottom: 0;
+            }
+        }
+        p, a {
+            color: $grey4;
+            font-size: .875rem;
+        }
+    }
+}
+

@@ -1,0 +1,53 @@
+<isdecorate template="common/layout/page">
+     <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+    </isscript>
+    <iscomment>
+    <isslot id="category-plp-top-banner" context="category" description="Banner at the top of Category Landing Pages" context-object="${pdict.category}" />
+    <isslot id="marketing-tile-a" description="Marketing Tile A" context="category" context-object="${pdict.category}"/>
+    <isslot id="marketing-tile-b" description="Marketing Tile B" context="category" context-object="${pdict.category}"/>
+    <isslot id="marketing-tile-c" description="Marketing Tile C" context="category" context-object="${pdict.category}"/>
+    <isslot id="category-plp-marketing-area" context="category" description="Marketing space at the top of Category Landing Pages" context-object="${pdict.category}" />
+    </iscomment>
+    <div class="c-slot--category-landing">
+        <isslot id="cat-landing-a" description="Category Landing Content Slot A" context="category" context-object="${pdict.category}">
+    </div>
+
+    <isif condition="${pdict.productSearch.isCategorySearch}">
+        <div class="c-search-results container search-results">
+            <div class="c-search-results__breadcrumbs row">
+                <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+            </div>
+        </div>
+    </isif>
+
+    <div class="c-slot--category-landing">
+        <isslot id="cat-landing-b" description="Category Landing Content Slot B" context="category" context-object="${pdict.category}">
+    </div>
+
+    <div class="c-slot--category-landing">
+        <isslot id="cat-landing-c" description="Category Landing Content Slot C" context="category" context-object="${pdict.category}">
+    </div>
+
+    <div class="c-slot--category-landing">
+        <isslot id="cat-landing-d" description="Category Landing Content Slot D" context="category" context-object="${pdict.category}">
+    </div>
+
+    <div class="c-slot--category-landing">
+        <isslot id="cat-landing-e" description="Category Landing Content Slot e" context="category" context-object="${pdict.category}">
+    </div>
+
+     <div class="c-slot--category-landing">
+        <isslot id="cat-landing-f" description="Category Landing Content Slot f" context="category" context-object="${pdict.category}">
+    </div>
+
+    <isif condition="${pdict.isHeritage}">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12">
+                    <isinclude url="${URLUtils.url('Content-CareSearchForm')}" />
+                </div>
+            </div>
+        </div>
+    </isif>
+</isdecorate>

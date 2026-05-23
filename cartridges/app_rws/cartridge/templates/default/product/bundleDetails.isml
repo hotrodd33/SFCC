@@ -1,0 +1,148 @@
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/productDetail.js');
+        assets.addCss('/css/product/detail.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <iscomment>
+        It is necessary to set both "bundle" and "product" to pdict.product here as the downstream,
+        reusable templates expect "product" for certain properties.  "product" can be the "bundle"
+        or a bundle product item.  We need to set "product" back to equal "bundle" in the
+        .bundle-footer section below.
+    </iscomment>
+    <isset name="bundle" value="${pdict.product}" scope="page" />
+    <isset name="product" value="${pdict.product}" scope="page" />
+    <isobject object="${product.raw}" view="detail" />
+
+    <div class="st-product-detail container product-detail" data-pid="${product.id}" itemscope itemtype="https://schema.org/Product">
+        <!---Breadcrumbs--->
+        <div class="product-breadcrumb">
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="d-md-none">
+                    <!-- Product Name -->
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <!-- Product Id -->
+                            <span class="st-product-detail__style" itemprop="productID">
+                                ${Resource.msg('info.style', 'product', null)} ${product.id}
+                            </span>
+
+                            <h1 class="st-product-detail__name product-name" itemprop="name">${product.productName}</h1>
+
+                            <!-- Product Short Description -->
+                            <isif condition="${product.shortDescription !== null}">
+                                <span class="st-product-detail__short-description" itemprop="description">
+                                    ${product.shortDescription}
+                                </span>
+                            </isif>
+
+                            <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+                                <div class="st-product-detail__rating">
+                                    <isinclude template="product/components/pidRating" />
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row product-bundle">
+            <!-- Product Images Carousel -->
+            <div class="col-12 col-md-6">
+                <div class="st-product-detail__image-carousel">
+                    <isif condition="${!empty(product.badge)}">
+                        <div class="st-product-detail__badge">
+                            ${product.badge}
+                        </div>
+                    </isif>
+                    <isinclude template="product/components/imageCarousel" />
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="row">
+                    <div class="col-lg-10 hidden-sm-down">
+                        <!-- Product Id -->
+                        <span class="st-product-detail__style" itemprop="productID">
+                            ${Resource.msg('info.style', 'product', null)} ${product.id}
+                            <div class="d-none">
+                                <isinclude template="product/components/productNumber" />
+                            </div>
+                        </span>
+
+                        <!-- Product Name -->
+                        <h1 class="st-product-detail__name product-name">${product.productName}</h1>
+
+                        <!-- Product Short Description -->
+                        <isif condition="${product.shortDescription !== null}">
+                            <span class="st-product-detail__short-description" itemprop="description">
+                                ${product.shortDescription}
+                            </span>
+                        </isif>
+
+                        <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+                            <div class="st-product-detail__rating">
+                                <isinclude template="product/components/pidRating" />
+                            </div>
+                        </isif>
+                    </div>
+
+                    <div class="col-12">
+                        <!-- Applicable Promotions -->
+                        <div class="st-product-detail__promo promotions">
+                            <isinclude template="product/components/promotions" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <isinclude template="product/components/bundleItems" />
+
+        <hr>
+
+        <div class="col-12 col-sm-6 offset-sm-6 bundle-footer">
+            <!-- Quantity -->
+            <isset name="product" value="${bundle}" scope="page" />
+            <isset name="loopState" value="{count: 1}" scope="page" />
+            <isinclude template="product/components/quantity" />
+
+            <!-- Availability -->
+            <div class="availability clearfix global-availability" data-ready-to-order="${bundle.readyToOrder}">
+                <isinclude template="product/components/availabilityBundleContainer" />
+            </div>
+
+            <div class="st-product-detail__prices-add-to-cart-actions col-12 prices-add-to-cart-actions">
+                <!-- Prices -->
+                <div class="st-product-detail__prices prices">
+                    <isset name="price" value="${product.price}" scope="page" />
+                    <isinclude template="product/components/pricing/main" />
+
+                    <div class="st-product-detail__prices__currency">
+                        <span class="value" itemprop="currency" content="${price.currency}">
+                            ${price.currency}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Cart and [Optionally] Apple Pay -->
+                <isinclude template="product/components/addToCartGlobal" />
+            </div>
+
+        </div>
+
+        <div class="recommendations">
+            <isslot id="product-recommendations-m" description="Recommended products" context="global" />
+        </div>
+    </div>
+</isdecorate>

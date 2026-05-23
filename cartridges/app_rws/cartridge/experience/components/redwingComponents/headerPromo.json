@@ -1,0 +1,128 @@
+{
+    "name": "Header Promo",
+    "description": "Renders the header promo at the top of the site",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "headerPromoOne",
+            "name": "Header Promo Banner One",
+            "description": "The content/settings for header promo banner one",
+            "attribute_definitions": [
+                {
+                    "id": "colorThemeOne",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "theme-primary",
+                        "theme-secondary"
+                    ],
+                    "default_value": "theme-primary",
+                    "required": false
+                },
+                {
+                    "id": "displayOptionsOne",
+                    "name": "Display options for the Red Wing Site",
+                    "type": "enum",
+                    "values": [
+                        "display-sitewide",
+                        "display-rw-work-only",
+                        "display-rw-heritage-only",
+                        "hide-rw-heritage-only",
+                        "hide-rw-work-only"
+                    ],
+                    "default_value": "display-sitewide",
+                    "required": false
+                },
+                {
+                    "id": "textOne",
+                    "name": "Text",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "com.sfcc.customWysiwyg"
+                    }
+                },
+                {
+                    "id": "ctaTextOne",
+                    "name": "CTA Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkOne",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkExternalOptionOne",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "headerPromoTwo",
+            "name": "Header Promo Banner Two",
+            "description": "The content/settings for header promo banner two (Red Wing only)",
+            "attribute_definitions": [
+                {
+                    "id": "colorThemeTwo",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "theme-primary",
+                        "theme-secondary"
+                    ],
+                    "default_value": "theme-primary",
+                    "required": false
+                },
+                {
+                    "id": "displayOptionsTwo",
+                    "name": "Display options for the Red Wing Site",
+                    "type": "enum",
+                    "values": [
+                        "display-sitewide",
+                        "display-rw-work-only",
+                        "display-rw-heritage-only",
+                        "hide-rw-heritage-only",
+                        "hide-rw-work-only"
+                    ],
+                    "default_value": "display-sitewide",
+                    "required": false
+                },
+                {
+                    "id": "textTwo",
+                    "name": "Text",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "com.sfcc.customWysiwyg"
+                    }
+                },
+                {
+                    "id": "ctaTextTwo",
+                    "name": "CTA Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkTwo",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkExternalOptionTwo",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

@@ -1,0 +1,32 @@
+/*  ============================================================================
+    Red Wing Authenticated Consumer - Search Results Page
+    ============================================================================ */
+
+$ns: c-search-results;
+
+.#{$ns} {
+
+    &__results-for {
+        display: none;
+    }
+
+    &__section {
+        border-top: 1px solid $alto;
+        display: flex;
+            align-items: flex-start;
+        padding-top: 33px;
+
+        @include media-breakpoint-up(lg) {
+            align-items: baseline;
+            padding-top: 20px;
+        }
+    }
+
+    &__logo {
+        margin-right: 20px;
+    }
+
+    &__search-nav {
+        display: none;
+    }
+}

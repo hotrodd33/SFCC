@@ -1,0 +1,51 @@
+/* ============================================================================
+   Irish Setter Featured Banner Alternative
+   ============================================================================ */
+
+ $ns: c-featured-banner-alt;
+
+ .#{$ns} {
+    &__content {
+        background-color: $black;
+
+        &__header {
+            border-bottom: 7px solid $primary-brand-color;
+            border-top: 7px solid $primary-brand-color;
+        }
+
+        &__heading {
+            font-size: 48px;
+            font-family: $font-family-primary-bold;
+            line-height: 1;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(xl) {
+                font-size: 75px;
+            }
+
+            @include media-breakpoint-up(xxl) {
+                font-size: 100px;
+            }
+        }
+
+        &__subheading {
+            font-family: $font-family-primary-bold;
+            font-size: 24px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(md) {
+                font-size: 28px;
+            }
+
+            @include media-breakpoint-up(lg) {
+                font-size: 36px;
+            }
+        }
+
+        &__links {
+            & .btn {
+                text-decoration: none;
+            }
+        }
+    }
+ }

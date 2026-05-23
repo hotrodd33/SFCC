@@ -1,0 +1,19 @@
+/* ============================================================================
+Irish Setter Postcard Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.postcard';
+
+$ns: c-postcard;
+
+.#{$ns} {
+    &__eyebrow {
+        color: $senary-brand-color;
+        font-family: $font-family-primary-bold;
+    }
+    &__heading {
+        text-transform: none;
+    }
+}

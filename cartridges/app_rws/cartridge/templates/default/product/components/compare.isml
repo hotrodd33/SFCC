@@ -1,0 +1,8 @@
+<isif condition="${pdict.display.compare}">
+    <div class="c-form-element c-form-element--small pull-right">
+        <input class="c-form-element__input" type="checkbox" id="${product.id}" value="true" />
+        <label class="c-form-element__label" for="${product.id}">
+            ${Resource.msg('checkbox.tile.compare', 'product', null)}
+        </label>
+     </div>
+</isif>

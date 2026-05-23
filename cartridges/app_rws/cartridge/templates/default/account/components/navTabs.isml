@@ -1,0 +1,37 @@
+<div class="js-account-nav-tabs nav nav-tabs d-flex flex-column${!isRedWing ? ' align-items-sm-center flex-sm-row justify-content-between' : ' align-items-center'}
+    ${pdict.navTabValue === 'register' ? ' nav-tabs--register-active' : '' }">
+    <div class="nav-item ${!pdict.navTabValue === 'register' ? 'active' : ''}" role="presentation" data-toggle="tab" data-target="#login">
+        <isif condition="${!isRedWing}">
+            <div class="nav-item-heading">
+                <h1 class="st-account__heading">${Resource.msg('link.header.signin.module', 'login', null)}</h1>
+            </div>
+        </isif>
+        <span class="nav-text">${Resource.msg('label.already.have.account', 'login', null)}</span>
+        <button
+            <isif condition="${pdict.navTabValue === 'login'}">
+                class="nav-link active"
+            <iselse>
+                class="nav-link"
+            </isif>
+           data-qa="create-account-signin-link">
+            <span>${Resource.msg('link.text.signin', 'login', null)}</span>
+        </button>
+    </div>
+    <div class="nav-item" role="presentation" data-toggle="tab" data-target="#register">
+        <isif condition="${!isRedWing}">
+            <div class="nav-item-heading">
+                <h1 class="st-account__heading">${Resource.msg('link.header.register.module', 'login', null)}</h1>
+            </div>
+        </isif>
+        <span class="nav-text">${Resource.msg('label.dont.have.account', 'login', null)}</span>
+        <button
+            <isif condition="${pdict.navTabValue === 'register'}">
+                class="nav-link--register nav-link active"
+            <iselse>
+                class="nav-link--register nav-link"
+            </isif>
+            data-qa="create-account-link">
+            <span>${Resource.msg('link.create.account', 'login', null)}</span>
+        </button>
+    </div>
+</div>

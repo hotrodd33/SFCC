@@ -1,0 +1,20 @@
+<iscache type="relative" hour="24" varyby="price_promotion"/>
+<isscript>
+    var GraphicalAssetUtils = require("~/cartridge/scripts/util/graphicalAssetUtils");
+</isscript>
+
+<isif condition="${!empty(slotcontent)}">
+        <div class="row">
+            <div class="col-12 d-md-flex justify-content-center">
+                <isloop items="${slotcontent.content}" var="contentAsset">
+                    <isif condition="${!empty(contentAsset)}">
+                        <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                        <isset name="assetID" value="${contentAsset.ID}" scope="page" />
+                        <isif condition="${!empty(graphicalAsset)}">
+                            <isinclude template="rendering/content/callToActionGrid/graphicalAssetCallToActionGrid" />
+                        </isif>
+                    </isif>
+                </isloop>
+            </div>
+        </div>
+</isif>

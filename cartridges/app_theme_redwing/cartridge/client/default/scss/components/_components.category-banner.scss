@@ -1,0 +1,76 @@
+/* ============================================================================
+Red Wing Theme Category Banner
+============================================================================ */
+
+$ns: c-category-banner;
+$ns-work: redwing-work;
+$ns-heritage: redwing-heritage;
+
+
+.#{$ns} {
+    background-color: $secondary-brand-color;
+    justify-content: center;
+    text-align: left;
+
+    &__content {
+        display: flex;
+            justify-content: center;
+        max-width: 1440px;
+        padding-right: 15px;
+        padding-left: 15px;
+        width: 100%;
+
+        @include media-breakpoint-up(md) {
+            padding-right: 30px;
+            padding-left: 30px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding-right: 60px;
+            padding-left: 60px;
+        }
+    }
+}
+
+/* Red Wing Work Specific Styles
+
++============================================================================ */
+
+.#{$ns-work} {
+
+    .#{$ns} {
+        background-color: $secondary-brand-color;
+    }
+
+    .#{$ns}__heading {
+        font-family: $font-family-secondary;
+        font-size: 40px;
+        letter-spacing: 1px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 60px;
+        }
+    }
+}
+
+/* Red Wing Heritage Specific Styles
+
++============================================================================ */
+
+.#{$ns-heritage} {
+    .#{$ns} {
+        background-color: $tertiary-brand-color;
+    }
+
+    .#{$ns}__heading {
+        color: $secondary-brand-color;
+        font-family: $font-family-tertiary;
+        font-size: 32px;
+        letter-spacing: 3px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 60px;
+            letter-spacing: 4px;
+        }
+    }
+}

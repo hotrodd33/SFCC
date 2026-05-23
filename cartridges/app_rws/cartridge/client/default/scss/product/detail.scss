@@ -1,0 +1,47 @@
+// @import "~base/product/detail";
+@import "../variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "~base/utilities/shapes";
+@import "~base/utilities/responsiveUtils";
+@import "../utilities/swatch";
+
+.product-number-rating {
+    border: none;
+}
+
+@include media-breakpoint-only(sm) {
+    .product-name {
+        border-bottom: none;
+    }
+}
+
+.product-number-rating .ratings {
+    background-color: transparent;
+    margin-top: 0;
+
+    @include media-breakpoint-only(xs) {
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
+
+.product-number-rating .ratings-container {
+    min-height: 20px;
+}
+
+.promotions {
+    height: auto;
+
+    .callout {
+        list-style: none;
+    }
+}
+
+.product-id {
+    display: none;
+}
+
+.family-page-image {
+    background-image: url(../../images/account.jpg);
+}

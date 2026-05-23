@@ -1,0 +1,20 @@
+/* ============================================================================
+Irish Setter Slim Banner
+============================================================================ */
+
+$ns: c-slim-banner;
+
+.#{$ns} {
+    &__heading {
+        color: $secondary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 48px;
+        max-width: 100%;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 64px;
+        }
+    }
+}
+

@@ -1,0 +1,18 @@
+/* ============================================================================
+Link
+============================================================================ */
+
+/**
+ * Establish base link style. No hover effect is handled in order to keep the base
+ * styes as minimal as possible
+ */
+
+a {
+    text-decoration: underline;
+    transition: $transition-primary;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+}

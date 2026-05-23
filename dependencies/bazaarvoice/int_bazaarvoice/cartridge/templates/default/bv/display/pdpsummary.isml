@@ -1,0 +1,23 @@
+<!--- TEMPLATENAME: pdpsummary.isml --->
+<isset name="productID" value="${pdict.product.id}" scope="page" />
+<isscript>
+var BVHelper = require('int_bazaarvoice/cartridge/scripts/lib/libBazaarvoice').getBazaarVoiceHelper();
+BVHelper.setBvReveal();
+var ProductMgr = require('dw/catalog/ProductMgr');
+var bvPid = BVHelper.setProductId(ProductMgr.getProduct(productID));
+// Obtain Cloud SEO content
+var CSEO = null;
+if(!empty(bvPid)) {
+	CSEO = require('int_bazaarvoice/cartridge/scripts/lib/libCloudSEO.ds').getBVSEO({'product_id' : bvPid});
+}
+</isscript>
+
+<isif condition="${BVHelper.isRREnabled() || BVHelper.isQAEnabled()}">
+	<!-- Reviews Summary -->
+	<div data-bv-show="rating_summary" data-bv-product-id="${bvPid}">
+		<isif condition="${CSEO != null}">
+	    	<isprint value="${CSEO.reviews().getAggregateRating()}" encoding="off" />
+	    </isif>
+	</div>
+	<!-- End Reviews Summary -->
+</isif>

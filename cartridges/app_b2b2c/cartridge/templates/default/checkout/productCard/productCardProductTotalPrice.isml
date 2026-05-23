@@ -1,0 +1,1 @@
+<div class="c-card-product-info__total-price-amount pricing js-line-item-total-price-amount line-item-total-price-amount item-total-${lineItem.UUID}">${lineItem.priceTotal.price}</div>

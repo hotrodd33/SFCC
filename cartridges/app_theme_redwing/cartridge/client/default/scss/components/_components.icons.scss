@@ -1,0 +1,59 @@
+/* ============================================================================
+    Red Wing Theme Icons
+    ============================================================================ */
+
+  $ns: c-icon;
+
+  .#{$ns} {
+    fill: $secondary-brand-color;
+
+    &-close-light {
+        height: 15px;
+        width: 15px;
+    }
+
+    &-close-dark {
+      height: 14px;
+      width: 14px;
+    }
+
+    &-cart {
+      color: $secondary-brand-color;
+    }
+
+    &-search {
+      color: $secondary-brand-color;
+      display: block;
+
+      &-desktop {
+        height: 20px;
+        width: 20px;
+      }
+
+      &-mobile {
+        display: none;
+      }
+    }
+
+    &-print {
+        align-self: center;
+        height: 20px;
+        margin-right: 5px;
+        width: 20px;
+    }
+    &-account,
+    &-store-locator {
+        color: $secondary-brand-color;
+    }
+    &-account {
+        height: 19px;
+        width: 19px;
+    }
+    &-store-product-card {
+      color: $primary-brand-color;
+    }
+    &-truck,
+    &-credit {
+      color: $primary-brand-color;
+    }
+}

@@ -1,0 +1,82 @@
+/* ============================================================================
+    Core Content Navigation
+    ============================================================================ */
+
+$ns: c-content-navigation;
+
+.#{$ns} {
+    &__header {
+        text-align: center;
+        padding-bottom: 10px;
+
+        @include media-breakpoint-up(lg) {
+            border-bottom: 2px solid $dark-gray;
+            text-align: left;
+        }
+    }
+
+    &__heading {
+        margin-left: 15px;
+    }
+
+    &__folder {
+        border-bottom: 1px solid $alto;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        margin-bottom: 0;
+        margin-top: 0;
+
+        &> .#{$ns}__folder__content-link {
+            padding: 15px;
+        }
+
+        &.active {
+            .#{$ns}__folder {
+
+                &__content {
+                    display: block;
+                }
+
+            }
+        }
+
+        &__header {
+            display: flex;
+                align-items: center;
+                justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 0;
+            padding: 15px;
+        }
+
+        &__button {
+            background: none;
+            border: none;
+            color: unset;
+            display: block;
+            font-family: unset;
+            font-size: 16px;
+            height: auto;
+            line-height: 1;
+            padding: 0;
+            text-align: left;
+            text-transform: none;
+            width: 100%;
+        }
+
+        &__content {
+            display: none;
+            list-style: none;
+            margin-bottom: 20px;
+            margin-left: 15px;
+            padding: 0;
+
+            &-item {
+                height: 40px;
+                line-height: 40px;
+                padding-left: 15px;
+            }
+        }
+    }
+}

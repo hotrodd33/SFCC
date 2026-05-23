@@ -1,0 +1,152 @@
+[
+  {
+    "GroupID": "Medical",
+    "Users": [
+      {
+        "Email": "partner+red-wing-shoe-co-med-251229-3cc308@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-med-251229-653339@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-med-251229-0d2371@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-med-251229-ec0d73@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-med-251229-e48432@id.me",
+        "Subgroup": ""
+      }
+    ]
+  },
+  {
+    "GroupID": "Military",
+    "Users": [
+      {
+        "Email": "partner+red-wing-shoe-co-mil-251229-d355c9@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-mil-251229-9d9292@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-mil-251229-0d5dd7@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-mil-251229-8f7f5b@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-mil-251229-200eab@id.me",
+        "Subgroup": ""
+      }
+    ]
+  },
+  {
+    "GroupID": "Nurse",
+    "Users": [
+      {
+        "Email": "partner+red-wing-shoe-co-nur-251229-407ef8@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-nur-251229-ae95f9@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-nur-251229-548bce@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-nur-251229-64a322@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-nur-251229-36d787@id.me",
+        "Subgroup": ""
+      }
+    ]
+  },
+  {
+    "GroupID": "Responder",
+    "Users": [
+      {
+        "Email": "partner+red-wing-shoe-co-res-251229-541866@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-res-251229-57c6f3@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-res-251229-2e0551@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-res-251229-cd4b98@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-res-251229-a8d779@id.me",
+        "Subgroup": ""
+      }
+    ]
+  },
+  {
+    "GroupID": "Student",
+    "Users": [
+      {
+        "Email": "partner+red-wing-shoe-co-stu-251229-faf4ac@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-stu-251229-cce22f@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-stu-251229-d5ceca@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-stu-251229-a18cb5@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-stu-251229-573aeb@id.me",
+        "Subgroup": ""
+      }
+    ]
+  },
+  {
+    "GroupID": "Teacher",
+    "Users": [
+      {
+        "Email": "partner+red-wing-shoe-co-tea-251229-667f5a@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-tea-251229-00c566@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-tea-251229-12ca7d@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-tea-251229-a06d72@id.me",
+        "Subgroup": ""
+      },
+      {
+        "Email": "partner+red-wing-shoe-co-tea-251229-ebb50c@id.me",
+        "Subgroup": ""
+      }
+    ]
+  }
+]

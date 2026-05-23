@@ -1,0 +1,323 @@
+/* ============================================================================
+   Red Wing Shoes
+   ============================================================================ */
+
+/**
+ * Red Wing Work/Heritage, by @pixelmedia
+ */
+
+// RED WING CORE
+// ============================================================================
+
+// This includes the base RWS styles in order that we may share variables and only output 1
+// stylesheet for production
+
+// @import '~theme_redwing/global';
+
+$grid-breakpoints: (
+    xs: 0,
+    sm: 544px,
+    tablet: 768px,
+    md: 769px,
+    lg: 1025px,
+    xl: 1200px,
+    xxl: 1400px,
+    xxxl: 1920px
+) !default;
+
+
+// HELPERS
+// ============================================================================
+
+// Please Note: All partials inside the helpers directory should be namespaced with helpers.
+
+// Helpers are made up of the global variables, mixins, and functions that are used within the
+// codebase.
+
+@import 'variables';
+
+@import 'helpers/helpers.variables-global';
+
+@import "~rws/helpers/helpers.svg-url";
+@import "~rws/helpers/helpers.svg-inline";
+
+@import 'mixins/square-accents';
+
+@import 'helpers/helpers.fonts';
+
+
+// BASE SG
+// ============================================================================
+
+// This includes the base SG styles in order that we may share variables and only output 1
+// stylesheet for production
+
+// Do not edit this in app_storefront_base; Copy out to overlay cartridge and update reference
+// here
+
+@import "bootstrap-custom-import"; // RWS
+@import "~base/utilities/responsiveUtils"; // SFRA Base
+@import "~rws/components/common";  // RWS
+@import "components/header"; // Red Wing
+@import "~rws/components/footer"; // RWS
+@import "~rws/components/hero"; // RWS
+@import 'components/pricing';  // Red Wing
+@import "~base/components/tabs";  // SFRA Base
+@import "~rws/components/spinner"; // RWS
+@import "productCard"; // Red Wing
+@import "miniCart";  // Red Wing
+@import "components/tooltip"; // Red Wing
+@import "~rws/components/headerSearch"; // RWS
+
+@import 'helpers/helpers.headings';
+
+// FOUNDATION
+// ============================================================================
+
+// Please Note: All partials inside the foundation directory should be namespaced with foundation.
+
+/**
+ * Foundation files are more like normalizing partials. They are the only place where it is is ok to
+ * style properties based on an HTML element. If a partial falls outside of the foundation directory,
+ * you should not be styling HTML elements, only classes. The only excepion to this case is if
+ * it is a scope or a component that deals with content assets or slots.
+ */
+
+@import 'foundation/foundation.fonts';
+
+@import '~rws/foundation/foundation.js-media-flags';
+@import 'foundation/foundation.global-classes';
+@import '~rws/foundation/foundation.images';
+@import '~rws/foundation/foundation.table';
+@import '~rws/foundation/foundation.print';
+@import 'foundation/foundation.link';
+@import 'foundation/foundation.button';
+@import 'foundation/foundation.table';
+@import 'bootstrap-overrides/forms';
+@import 'bootstrap-overrides/alert';
+
+
+
+
+// COMPONENTS
+// ============================================================================
+
+// Please Note: All partials inside the components directory should be namespaced with components.
+
+/**
+ * Components are concrete, implementation-specific pieces of UI. All of the changes you make to
+ * its styles should be detectable in the context you're currently looking at. Modifying these
+ * styles should be safe and have no side effects.
+ *
+ * Please namespace all component classes with c-.
+ *
+ * Do not remove the {{COMPONENTS}} Sass comment below as it is needed to scaffold
+ * out components.
+ */
+
+// Global
+@import 'components/components.buttons';
+@import '~rws/components/components.liveagent';
+@import 'components/components.liveagent';
+@import 'components/components.spliced-header';
+@import 'components/components.card';
+@import 'components/components.square-accents';
+@import 'components/components.modal';
+@import 'components/components.link';
+@import 'components/components.form-row';
+@import 'components/components.form-element';
+@import 'components/components.switch-toggle';
+@import 'components/components.heading-banner';
+@import 'components/components.fulfillment-method';
+@import 'components/components.related-product';
+@import '~rws/components/components.recommendation';
+@import '~rws/components/components.flash';
+@import '~rws/components/components.content';
+@import '~rws/components/components.slot';
+@import '~rws/components/components.image-transition';
+
+@import '~rws/components/components.id-me';
+@import 'components/components.id-me';
+
+@import '~rws/components/components.drawer';
+@import 'components/components.drawer';
+
+@import '~rws/components/components.icons';
+@import 'components/components.icons';
+
+@import '~rws/components/components.search-form';
+@import 'components/components.search-form';
+
+@import '~rws/components/components.mobile-nav-toggle';
+@import 'components/components.mobile-nav-toggle';
+
+@import '~rws/components/components.breadcrumbs';
+@import 'components/components.breadcrumbs';
+
+@import '~rws/components/components.search-suggestions';
+@import 'components/components.search-suggestions';
+
+@import '~rws/components/components.product-price';
+@import 'components/components.product-price';
+
+@import '~rws/components/components.address-validation-modal';
+@import 'components/components.address-validation-modal';
+
+@import '~rws/components/components.account-dropdown';
+@import 'components/components.account-dropdown';
+
+@import '~rws/components/components.back-to-top';
+@import 'components/components.back-to-top';
+
+@import '~rws/components/components.store-card';
+@import 'components/components.store-card';
+
+// Navigation
+@import 'components/components.navigation-secondary';
+@import 'components/components.side-navigation';
+
+@import '~rws/components/components.navigation-global';
+@import 'components/components.navigation-global';
+
+@import '~rws/components/components.megamenu';
+@import 'components/components.megamenu';
+
+// Footer
+@import 'components/components.email-signup';
+
+// PLP and Search
+@import 'components/components.product-tile';
+
+@import '~rws/components/components.search-results';
+@import 'components/components.search-results';
+
+@import '~rws/components/components.plp-navigation';
+@import 'components/components.plp-navigation';
+
+// PDP
+@import 'components/components.product-features';
+@import 'components/components.product-showcase';
+@import 'components/components.pdp-leather-type';
+@import '~rws/components/components.product-images';
+@import '~rws/components/components.product-attribute';
+@import 'components/components.product-attribute';
+@import '~rws/components/components.product-availability';
+@import '~rws/components/components.product-promo';
+@import 'components/components.product-promo';
+
+@import '~rws/components/components.carousel-zoom';
+
+@import 'components/components.product-details';
+
+@import 'components/components.image-carousel';
+@import 'components/components.zoom-modal';
+
+
+// Cart and Checkout
+@import '~rws/components/components.minicart';
+@import 'components/components.minicart';
+
+@import '~rws/components/components.checkout-order-summary';
+@import 'components/components.checkout-order-summary';
+
+@import '~rws/components/components.checkout-product-summary';
+@import 'components/components.checkout-product-summary';
+
+@import 'components/cart/productCard/components.cart-product-card';
+
+// Order Status
+@import 'components/components.order-status';
+
+
+// Page Designer Helpers and Components
+// ============================================================================
+@import 'experience/helpers/helpers.component-margins';
+@import '~rws/experience/helpers/helpers.page-margins';
+@import '~rws/experience/helpers/helpers.component-overlays';
+@import 'experience/helpers/helpers.component-overlays';
+@import '~rws/experience/helpers/helpers.component-borders';
+@import '~rws/experience/helpers/helpers.custom-video-controls';
+
+
+// Structures
+@import '~rws/components/components.order-history-tabs';
+@import 'components/components.order-history-tabs';
+
+ // Structures
+// ============================================================================
+
+// Please Note: All partials inside the structures directory should be namespaced with structures.
+
+/**
+ * Like components, structures are concrete, implementation-specific pieces of UI. All of the changes you make to
+ * its styles should be detectable in the context you're currently looking at. Modifying these
+ * styles should be safe and have no side effects. The difference between structures and components
+ * is that structures are made up of multiple components.
+ *
+ * Please namespace all component classes with st-.
+ */
+
+@import 'structures/structures.global-footer';
+@import 'structures/structures.account';
+@import 'structures/structures.content-page';
+@import 'structures/structures.customer-service';
+@import 'structures/structures.product-grid';
+@import 'structures/structures.care-guide';
+
+@import '~rws/structures/structures.global-header';
+@import 'structures/structures.global-header';
+
+@import '~rws/structures/structures.global-cart';
+@import 'structures/structures.global-cart';
+
+@import '~rws/structures/structures.global-checkout';
+@import 'structures/structures.global-checkout';
+
+@import '~rws/structures/structures.product-detail';
+@import 'structures/structures.product-detail';
+
+@import '~rws/structures/structures.error';
+@import 'structures/structures.error';
+
+
+// SCOPES
+// ============================================================================
+
+// Please Note: All partial filenames inside this directory should be namespaced with scopes.
+
+/**
+ * Scopes create a new styling context. These should be used sparingly. they can be open to abuse
+ * and lead to poor CSS if not used wisely. The primary use case for scopes within an SFCC standup
+ * is to provide styles within a content asset or content slot. The secondary use case is when
+ * styling an SG component in order to easily style the SG classes that are in place.
+ *
+ * Please namespace all scope classes with s-
+ */
+
+ @import 'scopes/scopes.global-footer';
+ @import '~rws/scopes/scopes.slick';
+ @import '~rws/scopes/scopes.category-description';
+ @import 'scopes/scopes.brand-navigation';
+ @import 'scopes/scopes.email-signup';
+ @import 'scopes/scopes.content';
+ @import 'scopes/scopes.product-features';
+ @import 'scopes/scopes.product-details';
+ @import 'scopes/scopes.reviews';
+ @import 'scopes/scopes.checkout-intro';
+ @import '~rws/scopes/scopes.klarna';
+ @import 'scopes/scopes.klarna';
+
+
+// UTILITIES
+// ============================================================================
+
+// Please Note: All partial filenames inside this directory should be namespaced with utilities.
+
+/**review
+ * Utilities have a very specific role (often providing only one declaration) and should not be
+ * bound onto or changed. They can be reused and are not tied to any specific piece of UI.
+ *
+ * Please namespace all utility classes with u-
+ */
+
+@import '~rws/utilities/utilities.visually-hidden';

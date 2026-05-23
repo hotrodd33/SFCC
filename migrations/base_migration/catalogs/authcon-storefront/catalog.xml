@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="http://www.demandware.com/xml/impex/catalog/2006-10-31" catalog-id="authcon-storefront">
+
+    <category category-id="her">
+       <categorization-rules-and-excluded-products>
+            <categorization-rules xml:lang="x-default" site-id="AuthenticatedConsumer" primary-category-assignment="true" classification-category-assignment="false">
+                <categorization-rule id="rule-2823" enabled-flag="true" exclusion="false">
+                    <categorization-condition id="condition-2735" attribute-id="taxClassID" operator="starts_with">
+                        <attribute-value>10</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-3410" attribute-id="Brand Code" operator="is_one_of">
+                        <attribute-value>RWLS,RWCS</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-3949" attribute-id="onlineFlag" operator="equals">
+                        <attribute-value>true</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-4612" attribute-id="OwningCatalogId" operator="equals">
+                        <attribute-value>rws-master</attribute-value>
+                    </categorization-condition>
+                </categorization-rule>
+            </categorization-rules>
+        </categorization-rules-and-excluded-products>
+    </category>
+
+    <category category-id="iriw">
+       <categorization-rules-and-excluded-products>
+            <categorization-rules xml:lang="x-default" site-id="AuthenticatedConsumer" primary-category-assignment="true" classification-category-assignment="false">
+                <categorization-rule id="rule-2823" enabled-flag="true" exclusion="false">
+                    <categorization-condition id="condition-2735" attribute-id="taxClassID" operator="starts_with">
+                        <attribute-value>10</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-3410" attribute-id="Brand Code" operator="is_one_of">
+                        <attribute-value>IRIW</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-3949" attribute-id="onlineFlag" operator="equals">
+                        <attribute-value>true</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-4612" attribute-id="OwningCatalogId" operator="equals">
+                        <attribute-value>rws-master</attribute-value>
+                    </categorization-condition>
+                </categorization-rule>
+            </categorization-rules>
+        </categorization-rules-and-excluded-products>
+    </category>
+
+    <category category-id="rwbr">
+        <categorization-rules-and-excluded-products>
+            <categorization-rules xml:lang="x-default" site-id="AuthenticatedConsumer" primary-category-assignment="true" classification-category-assignment="false">
+                <categorization-rule id="rule-2823" enabled-flag="true" exclusion="false">
+                    <categorization-condition id="condition-2735" attribute-id="taxClassID" operator="starts_with">
+                        <attribute-value>10</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-3410" attribute-id="Brand Code" operator="is_one_of">
+                        <attribute-value>RWBR</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-3949" attribute-id="onlineFlag" operator="equals">
+                        <attribute-value>true</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-4612" attribute-id="OwningCatalogId" operator="equals">
+                        <attribute-value>rws-master</attribute-value>
+                    </categorization-condition>
+                </categorization-rule>
+            </categorization-rules>
+        </categorization-rules-and-excluded-products>
+    </category>
+
+    <category category-id="worx">
+        <categorization-rules-and-excluded-products>
+            <categorization-rules xml:lang="x-default" site-id="AuthenticatedConsumer" primary-category-assignment="true" classification-category-assignment="false">
+                <categorization-rule id="rule-2823" enabled-flag="true" exclusion="false">
+                    <categorization-condition id="condition-2735" attribute-id="taxClassID" operator="starts_with">
+                        <attribute-value>10</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-3410" attribute-id="Brand Code" operator="is_one_of">
+                        <attribute-value>WORX</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-3949" attribute-id="onlineFlag" operator="equals">
+                        <attribute-value>true</attribute-value>
+                    </categorization-condition>
+                    <categorization-condition id="condition-4612" attribute-id="OwningCatalogId" operator="equals">
+                        <attribute-value>rws-master</attribute-value>
+                    </categorization-condition>
+                </categorization-rule>
+            </categorization-rules>
+        </categorization-rules-and-excluded-products>
+    </category>
+
+</catalog>

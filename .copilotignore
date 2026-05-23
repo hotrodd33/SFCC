@@ -1,0 +1,16 @@
+/node_modules/*
+/dist/*
+/build/*
+/out/*
+/.env
+/.env.local
+/.env.*.local
+/logs/*
+*.log
+/tmp/*
+/temp/*
+/coverage/*
+/docs/*
+/data/*
+/dw.json
+/static/*

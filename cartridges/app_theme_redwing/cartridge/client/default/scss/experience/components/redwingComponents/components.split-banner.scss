@@ -1,0 +1,118 @@
+/* ============================================================================
+Red Wing Theme Split Banner Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.split-banner';
+
+$ns: c-split-banner;
+
+.#{$ns} {
+
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: uppercase;
+    }
+
+    &__heading {
+        color: $secondary-brand-color;
+    }
+
+    &__link {
+        font-family: $font-family-secondary;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Font Theme
+    &--sans-serif {
+        .#{$ns}__heading {
+            font-family: $font-family-secondary;
+            font-size: 45px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 64px;
+            }
+        }
+        .#{$ns}__subheading {
+            font-family: $font-family-secondary;
+            font-size: 20px;
+            letter-spacing: 1px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 38px;
+            }
+        }
+    }
+
+    &--sans-serif-alt {
+        .#{$ns}__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 34px;
+            letter-spacing: 1px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 55px;
+            }
+        }
+    }
+
+    &--serif {
+        .#{$ns}__heading {
+            font-family: $font-family-tertiary;
+            font-size: 36px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(xl) {
+                font-size: 55px;
+            }
+        }
+
+        .#{$ns}__subheading {
+            font-family: $font-family-tertiary;
+            font-size: 30px;
+            letter-spacing: 3px;
+        }
+    }
+
+    // Color Theme
+    &--theme-primary {
+        .#{$ns}__content {
+            background-color: $senary-brand-color;
+            color: $secondary-brand-color;
+        }
+        .#{$ns}__cta-link  {
+            color: $secondary-brand-color;
+        }
+    }
+    &--theme-secondary {
+        .#{$ns}__content {
+            background-color: $tertiary-brand-color;
+            color: $secondary-brand-color;
+        }
+        .#{$ns}__cta-link  {
+            color: $secondary-brand-color;
+        }
+    }
+    &--theme-tertiary {
+        .#{$ns}__content {
+            background-color: $secondary-brand-color;
+            color: $white;
+        }
+        .#{$ns}__heading {
+            color: $white;
+        }
+        .#{$ns}__cta-link  {
+            color: $white;
+
+            &:hover {
+                border-color: $white;
+            }
+        }
+    }
+}

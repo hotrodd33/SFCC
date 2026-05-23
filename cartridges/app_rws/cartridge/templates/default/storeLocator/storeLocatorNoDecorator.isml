@@ -1,0 +1,16 @@
+<div class="container">
+    <div class="row">
+        <div class="col-lg-4 mb-3">
+            <div class="store-locator-container">
+                <isslot id="store-locator-slot-b" description="Store Locator Content Slot B" context="global" />
+                <div class="store-locator__card card search-form">
+                    <isinclude template="storeLocator/storeLocatorForm" />
+                    <isinclude template="storeLocator/storeLocatorResults" />
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8 store-map-container mb-3 d-none d-lg-block">
+            <isinclude template="storeLocator/storeLocatorMap" />
+        </div>
+    </div>
+</div>

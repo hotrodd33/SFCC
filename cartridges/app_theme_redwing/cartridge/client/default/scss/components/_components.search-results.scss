@@ -1,0 +1,234 @@
+/* ============================================================================
+Red Wing Search Results Page
+============================================================================ */
+
+$ns: c-search-results;
+
+.#{$ns} {
+    padding-bottom: 20px;
+    padding-top: 20px;
+
+    @include media-breakpoint-up(lg) {
+        display: block;
+        padding-bottom: 10px;
+    }
+
+    &__results-for {
+        color: $boulder;
+    }
+
+    &__header {
+        padding-bottom: 0;
+        padding-top: 2px;
+
+        @include media-breakpoint-up(md) {
+            border-bottom: 1px solid $gray;
+            padding-top: 20px;
+        }
+
+        @include media-breakpoint-up(lg) {
+            padding-bottom: 13px;
+            padding-top: 33px;
+        }
+    }
+
+    &__result-count {
+        font-family: $font-family-secondary;
+        letter-spacing: 2px;
+        text-align: center;
+        width: 80%;
+
+        @include media-breakpoint-up(md) {
+            text-align: left;
+            width: 100%;
+        }
+    }
+
+    & &__search-nav {
+        border-top: 2px solid $gray;
+        border-bottom: 0;
+        margin: 0 auto;
+        padding-right: 0;
+        padding-top: 22px;
+
+        padding-left: 0;
+
+        @include media-breakpoint-up(md) {
+            border-bottom: 0;
+            border-top: 0;
+            justify-content: flex-end;
+            margin: 0;
+            padding-right: 26px;
+            padding-top: 0;
+        }
+
+        &__nav-tabs {
+            margin-bottom: 20px;
+
+            @include media-breakpoint-up(md) {
+                justify-content: flex-end;
+                margin-bottom: 0;
+            }
+        }
+
+        &__nav-item {
+            flex-grow: 1;
+            max-width: 50%;
+            padding: 0;
+            padding-left: 7px;
+            padding-right: 7px;
+
+            @include media-breakpoint-up(md) {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            @include media-breakpoint-up(lg) {
+                padding-left: 23px;
+                padding-right: 23px;
+            }
+
+            &.is-first-child {
+                padding-left: 0;
+            }
+
+            &.is-last-child {
+                padding-right: 0;
+            }
+
+            &.is-only-child {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            &__nav-link {
+                color: $secondary-brand-color;
+                font-size: 18px;
+                letter-spacing: 0.3px;
+                line-height: 24px;
+                text-align: center;
+                text-decoration: none;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: 24px;
+                }
+
+                &.active {
+                    border-bottom: 3px solid $primary-brand-color;
+
+                    @include media-breakpoint-up(lg) {
+                        border-bottom-width: 5px;
+                    }
+                }
+            }
+        }
+    }
+
+    &__search-tips {
+        &__title {
+            font-family: $font-family-secondary;
+            font-size: 36px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        &__list {
+            &__item {
+                font-size: 16px;
+            }
+        }
+    }
+
+    &__results-link {
+        color: $secondary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 16px;
+        letter-spacing: 1.5px;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+// Segmented Search Results Styles
+.#{$ns} {
+    &--segmented {
+        .#{$ns} {
+            &__header {
+                border-bottom: none;
+            }
+
+            &__search-nav {
+                border: none;
+                padding-top: 10px;
+
+                &__nav-item {
+                    flex-grow: 0;
+                }
+            }
+
+            &__header-secondary {
+                display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                @include media-breakpoint-up(lg) {
+                    justify-content: flex-start;
+                }
+            }
+
+            &__heading {
+                font-family: $font-family-primary-bold;
+                font-size: 16px;
+                letter-spacing: 1px;
+                margin-bottom: 0;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: 24px;
+                }
+            }
+
+            &__product-grid {
+                padding-bottom: 40px;
+            }
+
+            &__see-all-link {
+                color: $secondary-brand-color;
+                font-size: 12px;
+                letter-spacing: 1px;
+                text-decoration: none;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: 14px;
+                    margin-left: 20px;
+                }
+
+                &::after {
+                    border-top: 5px solid transparent;
+                    border-bottom: 5px solid transparent;
+                    border-left: 5px solid $primary-brand-color-alt;
+                    content: "";
+                    display: inline-block;
+                    margin-left: 5px;
+                    width: 0;
+                    height: 0;
+                }
+            }
+
+            &__description {
+                font-size: 12px;
+                letter-spacing: 1px;
+                margin-top: 15px;
+                margin-bottom: 36px;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}

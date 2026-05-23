@@ -1,0 +1,27 @@
+{
+    "default": {
+        "applyPromotions": true,
+        "accounts": [
+            {
+                "customerName": "* NORTHERN REPUBLIC",
+                "customerNumber": "2787702",
+                "address": "2730 STILLWATER RD E<br>MAPLEWOOD, MN 55119<br>UNITED STATES",
+                "city": "MAPLEWOOD",
+                "state": "MN",
+                "zip": "55119",
+                "customerStatus": "20",
+                "stopCode": "2"
+            },
+            {
+                "customerName": "A & J CLOTHING",
+                "customerNumber": "2423901",
+                "address": "1020 LAUREL AVE<br>WHITEWOOD, SD 57793<br>UNITED STATES",
+                "city": "WHITEWOOD",
+                "state": "SD",
+                "zip": "57793",
+                "customerStatus": "20",
+                "stopCode": "0"
+            }
+        ]
+    }
+}

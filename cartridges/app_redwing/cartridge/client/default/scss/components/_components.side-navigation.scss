@@ -1,0 +1,68 @@
+/*  ============================================================================
+    Red Wing - Side Navigation
+    ============================================================================ */
+
+$ns: c-side-navigation;
+
+.#{$ns} {
+
+    &__header {
+        display: none;
+    }
+
+    &__folder + &__folder {
+        margin-top: 60px;
+    }
+
+    &__heading {
+        border-bottom: 1px solid $border-color;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        padding-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    &__item.active .#{$ns}__link {
+        color: $primary;
+        padding-left: 15px;
+        position: relative;
+
+        &:hover {
+            text-decoration-color: $primary;
+        }
+
+        &::before {
+            background: $primary;
+            content: '';
+            display: block;
+            height: 8px;
+            left: 0;
+            position: absolute;
+            top: 11px;
+            width: 8px;
+        }
+    }
+
+    &__link {
+        @include hover-underline-dark;
+        display: block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+// Account Navigation
+.#{$ns}--account {
+    .#{$ns}__item.active .#{$ns}__link::before {
+        top: 8px;
+    }
+    .#{$ns}__link {
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+}

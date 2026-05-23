@@ -1,0 +1,94 @@
+/*  ============================================================================
+    Red Wing Theme - Product Details
+    ============================================================================ */
+
+$ns: c-product-details;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-secondary;
+        font-size: 30px;
+        letter-spacing: 1px;
+        text-align: center;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 50px;
+        }
+    }
+
+    &__tab {
+        &__link.nav-link {
+            color: $secondary-brand-color;
+            font-family: $font-family-primary-bold;
+            font-size: 16px;
+
+            &.active {
+                border-bottom: 4px solid $primary-brand-color;
+            }
+        }
+    }
+
+    &__card {
+        &__header {
+            border-color: $alto;
+            font-family: $font-family-primary-bold;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+    }
+
+    &__content {
+        & + & {
+            margin-top: 30px;
+        }
+
+        &__tech-specs__list {
+            letter-spacing: .5px;
+        }
+
+        &__attr {
+            font-family: $font-family-primary-bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+        }
+
+        &__value,
+        &__attr {
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        &__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            line-height: 1.3;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 24px;
+            }
+        }
+
+        &__subheading {
+            font-family: $font-family-primary-bold;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 18px;
+            }
+        }
+
+        &__button {
+            display: inline-flex;
+            padding-right: 40px;
+            padding-left: 40px;
+        }
+    }
+}

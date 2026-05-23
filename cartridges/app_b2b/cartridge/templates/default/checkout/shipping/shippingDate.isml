@@ -1,0 +1,54 @@
+<isset name="dateField" value="${pdict.forms.shippingForm.shippingAddress.requestedShippingDate}" scope="page"/>
+<isif condition="${shippingModel.shippingAddress}">
+    <isset name="shippingAddress" value="${shippingModel.shippingAddress}" scope="page" />
+<iselse/>
+    <isset name="shippingAddress" value="${{}}" scope="page" />
+</isif>
+
+<h3 class="st-global-checkout__legend">${Resource.msg('heading.ship.date', 'checkout', null)}</h3>
+
+<div class="small mb-3">${Resource.msg('label.required.field.indicator', 'checkout', null)}</div>
+
+<div class="c-form-element c-form-element__radio<isif condition="${empty(shippingModel.requestedShippingDate)}"> c-form-element--selected</isif> mb-3">
+    <input
+        id="ship-asap"
+        class="sr-only js-ship-date"
+        name="ship-date"
+        type="radio"
+        value="asap"
+        <isif condition="${empty(shippingModel.requestedShippingDate)}">checked</isif>
+    >
+    <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option" for="ship-asap">
+        <span class="display-name">${Resource.msg('label.ship.at.once', 'checkout', null)}</span>
+    </label>
+</div>
+<div class="c-form-element c-form-element__radio mb-3<isif condition="${!empty(shippingModel.requestedShippingDate)}"> c-form-element--selected</isif>">
+    <input
+        id="ship-date"
+        class="sr-only js-ship-date"
+        name="ship-date"
+        type="radio"
+        value="requested"
+        <isif condition="${!empty(shippingModel.requestedShippingDate)}">checked</isif>
+    >
+    <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option" for="ship-date">
+        <span class="display-name">${Resource.msg('label.future.ship.date', 'checkout', null)}</span>
+    </label>
+</div>
+<div class="js-requested-ship-date-container row d-none<isif condition="${!empty(shippingModel.requestedShippingDate)}"> d-block</isif>">
+    <div class="col-sm-6">
+        <div class="form-group c-form-row
+            ${dateField.mandatory === true ? 'required' : ''}
+            ${dateField.htmlName}">
+            <label class="c-form-row__label form-control-label" for="requestedShippingDate${lineItem ? lineItem.UUID : 'default'}"  >
+                ${Resource.msg('label.input.requestedShippingDate','forms',null)}
+                <isif condition="${dateField.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <input autofocus onkeydown="return false" type="date" class="form-control" id="requestedShippingDate${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}requestedShippingDate"
+                value="${shippingModel.requestedShippingDate||'1970-01-01'}" <isprint value="${dateField.attributes}" encoding="off"/>>
+            <div class="invalid-feedback" role="alert" id="${lineItem ? lineItem.UUID : 'default'}requestedShippingDate"><isprint value="${dateField.error}" /></div>
+        </div>
+    </div>
+</div>

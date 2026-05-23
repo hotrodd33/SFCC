@@ -1,0 +1,12 @@
+/* ============================================================================
+    Core Product Images
+    ============================================================================ */
+
+$ns: c-product-images;
+
+.#{$ns} {
+    &__carousel-wrapper {
+        background-color: $concrete;
+        position: relative;
+    }
+}

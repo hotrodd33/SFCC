@@ -1,0 +1,99 @@
+/*  ============================================================================
+    Red Wing DTI - Product Detail Page
+    ============================================================================ */
+
+$ns: st-product-detail;
+
+.#{$ns} {
+    margin-top: 2em;
+
+    &__name {
+        font-family: $font-family-secondary;
+        font-size: 30px;
+
+        @include media-breakpoint-up(lg) {
+                font-size: 50px;
+        }
+    }
+
+    &__logo {
+
+        &--brand-rwbr,
+        &--brand-rwcs,
+        &--brand-rwls,
+        &--brand-worx,
+        &--brand-vasq {
+            max-width: 84px;
+
+            @include media-breakpoint-up(lg) {
+                max-width: 114px;
+            }
+
+        }
+
+        &--brand-iriw {
+            max-width: 59px;
+
+            @include media-breakpoint-up(lg) {
+                max-width: 80px;
+            }
+        }
+    }
+
+    &__technology-snapshot {
+        padding-top: 12px;
+        padding-bottom: 12px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 0;
+        }
+
+        &--two-column {
+            @include media-breakpoint-up(xxl) {
+                column-count: 2;
+            }
+
+            &__value__ {
+                &__details {
+                    flex-basis: 75%;
+                }
+                &__image {
+                    flex-basis: 25%;
+                }
+            }
+        }
+
+        &__value {
+            width: 100%;
+
+            &__details {
+                vertical-align: middle;
+            }
+
+            &__image {
+                min-width: 40px;
+                margin-right: 10px;
+                width: 40px;
+            }
+
+            &__name {
+                font-size: 14px;
+                line-height: 1.2;
+            }
+
+            &__description {
+                display: none;
+            }
+        }
+    }
+
+    &__prices__currency {
+        @include sr-only;
+    }
+
+    &__product-customizations {
+        background-color: $senary-brand-color;
+        padding-top: 40px;
+        padding-bottom: 30px;
+    }
+}

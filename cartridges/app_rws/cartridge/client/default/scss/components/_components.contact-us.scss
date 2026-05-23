@@ -1,0 +1,26 @@
+/* ============================================================================
+    Core Contact Us Form
+    ============================================================================ */
+
+$ns: c-contact-us;
+
+.#{$ns} {
+    margin-top: 60px;
+
+    @include media-breakpoint-up(md) {
+        margin-top: 90px;
+    }
+
+    &__header {
+        margin-bottom: 10px;
+    }
+
+    &__action-btn {
+        max-width: 307px;
+    }
+
+    &__form {
+        margin-top: 24px;
+    }
+
+}

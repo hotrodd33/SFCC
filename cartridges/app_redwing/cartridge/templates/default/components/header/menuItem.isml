@@ -1,0 +1,52 @@
+<isscript>
+    var generateRetinaUrl = require('*/cartridge/scripts/util/responsiveImageUtils.js').generateRetinaUrl;
+</isscript>
+
+<div class="back d-lg-none">
+    <button class="btn btn-link c-navigation-global__mobile-button-traverse c-navigation-global__mobile-button-traverse--back" aria-label="${Resource.msgf('link.back.from.category', 'navigation', null, category.name)}">
+        ${Resource.msg('link.header.menu.back', 'common', null)}
+    </button>
+</div>
+<h2 class="js-submenu-heading c-navigation-global__level-2__heading d-lg-none">
+    <a class="c-navigation-global__level-2__heading__link" href="<isprint value="${category.url}" encoding="htmldoublequote"/>">
+        ${category.name}
+    </a>
+</h2>
+<isloop items="${menuItem.subCategories}" var="subCategory" status="loopStatus">
+    <isif condition="${subCategory.subCategories}">
+        <div class="c-megamenu__section">
+            <h2 class="c-megamenu__heading" id="${subCategory.id}-heading">
+                ${subCategory.name}
+            </h2>
+            <isset name="menuItem" value="${subCategory}" scope="page" />
+            <isinclude template="components/header/subMenuItem" />
+        </div>
+        <iscomment>Show Content Navigation</iscomment>
+    <iselseif condition="${subCategory.isContent}" />
+        <div class="c-megamenu__section c-megamenu__section--content">
+            <a class="c-megamenu__section__link" href="${subCategory.url}">
+                <h2 class="c-megamenu__heading" id="${subCategory.id}-heading">
+                    ${subCategory.name}
+                </h2>
+                <isif condition="${!empty(subCategory.contentImage)}">
+                    <div class="c-megamenu__content-image-wrapper">
+                        <picture>
+                            <img srcset="${subCategory.contentImage} 1x, ${generateRetinaUrl(subCategory.contentImage)} 2x"
+                                alt=""
+                                class="c-megamenu__content-image"
+                                src="${subCategory.contentImage}"/>
+                        </picture>
+                    </div>
+                </isif>
+            </a>
+        </div>
+        <isif condition="${loopStatus.count === 2 || loopStatus.count === 4}">
+            <hr class="m-0 d-lg-none" />
+        </isif>
+    </isif>
+</isloop>
+<isif condition="${!empty(topCategory.featuredNavigationMenuPageDesignerID)}">
+    <div class="c-megamenu__section">
+        <isinclude url="${URLUtils.url('Page-IncludePD', 'cid', topCategory.featuredNavigationMenuPageDesignerID)}" />
+    </div>
+</isif>

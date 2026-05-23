@@ -1,0 +1,10 @@
+<div class="c-drawer__store-no-results js-store-no-results pt-5 text-center">
+    <h3 role="alert" class="c-store-results__heading">
+        ${Resource.msgf('label.search.no.results','storeDrawer', null)}
+    </h3>
+    <isif condition="${pdict.inventoryLimit}">
+        <p class="mt-4 text-center">
+            ${Resource.msg('msg.united.states.stores.only','storeDrawer', null)}
+        </p>
+    </isif>
+</div>

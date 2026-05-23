@@ -1,0 +1,74 @@
+/* ============================================================================
+    Irish Setter Info Banner
+    ============================================================================ */
+
+$ns: c-info-banner;
+
+.#{$ns} {
+    &__content {
+        background-color: $black;
+        color: $white;
+
+        &__header {
+            border-bottom: 7px solid $primary-brand-color;
+            border-top: 7px solid $primary-brand-color;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: 30px;
+                margin-top: 30px;
+            }
+        }
+
+        &__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 32px;
+            line-height: 1;
+            margin-bottom: 0;
+            margin-top: 0;
+
+            @include media-breakpoint-up(md) {
+                font-size: 60px;
+            }
+        }
+
+        &__eyebrow,
+        &__subheading {
+            font-family: $font-family-primary-bold;
+            font-size: 20px;
+            line-height: 1;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(md) {
+                font-size: 24px;
+            }
+        }
+    }
+
+    &__controls {
+        font-size: 20px;
+    }
+}
+
+.#{$ns}--shorty {
+
+    .#{$ns}__content {
+
+        &__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 24px;
+        }
+
+        &__links {
+
+            a {
+                border-bottom: 3px solid $primary-brand-color;
+                font-family: $font-family-primary-bold;
+                padding-bottom: 5px;
+            }
+        }
+    }
+}

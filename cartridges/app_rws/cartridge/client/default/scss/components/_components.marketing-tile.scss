@@ -1,0 +1,70 @@
+/* ============================================================================
+    Core Marketing Tile Component
+    ============================================================================ */
+
+$ns: c-marketing-tile;
+
+.#{$ns} {
+    display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+
+    &__content {
+        display: flex;
+            flex-direction: column;
+            justify-content: center;
+        height: 100%;
+        padding: 30px 10px;
+
+        @include media-breakpoint-up(xl) {
+            padding-right: 25px;
+            padding-left: 25px;
+        }
+    }
+
+    // Suppress heading hover style when full component link is implemented
+    > a,
+    > a:hover,
+    > a:active,
+    > a:focus {
+        height: 100%;
+        text-decoration: none;
+        width: 100%;
+    }
+
+    &__heading {
+        margin-bottom: 3px;
+    }
+
+    &__subheading,
+    &__image,
+    &__body {
+        margin-bottom: 25px;
+    }
+
+    &__links a,
+    &__links span {
+        font-size: 12px;
+        white-space: normal;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 14px;
+         }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--align-top .#{$ns}__content {
+    justify-content: flex-start;
+}
+
+.#{$ns}--align-bottom .#{$ns}__content {
+    justify-content: flex-end;
+}
+
+.#{$ns}--button-bottom .#{$ns}__content {
+    justify-content: space-between;
+}

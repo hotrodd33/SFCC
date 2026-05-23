@@ -1,0 +1,56 @@
+/* ============================================================================
+Red Wing Theme Compare Page
+============================================================================ */
+
+$ns: st-compare;
+
+.#{$ns} {
+    &__table {
+        border-top: 1px solid $alto;
+
+        &__row {
+            &:nth-child(odd) {
+                background-color: $grey2;
+            }
+        }
+
+        &__column-name,
+        &__column-value {
+            color: $ship-gray;
+            font-size: 20px;
+        }
+
+        &__column-value {
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+    }
+}
+
+.#{$ns} {
+    // For use on content pages like family landing
+    &--standalone {
+        .#{$ns}__heading {
+            font-family: $font-family-secondary;
+        }
+
+        .#{$ns}__product-name {
+            font-family: $font-family-primary-bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+            white-space: nowrap;
+
+            @include media-breakpoint-up(sm) {
+                font-size: 24px;
+                margin-bottom: 0;
+            }
+        }
+
+        .#{$ns}__product-style {
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+    }
+}
+
+

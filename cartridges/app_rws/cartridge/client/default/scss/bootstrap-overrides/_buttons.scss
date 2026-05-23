@@ -1,0 +1,21 @@
+// stylelint-disable selector-no-qualifying-type
+
+//
+// Base styles
+//
+
+// Buttons
+
+.btn {
+
+  &:not(:disabled):not(.disabled) {
+
+    &:active,
+    &.active {
+
+      &:focus {
+        box-shadow: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+/* ============================================================================
+    Red Wing Authenticated Consumer - Checkout Product Summary
+    ============================================================================ */
+
+$ns: c-checkout-product-summary;
+
+.#{$ns} {
+    &__card-body {
+        padding: 0;
+
+        @include media-breakpoint-up(md) {
+            padding: 20px;
+        }
+    }
+
+    &__item-price {
+        font-family: $font-family-primary-bold;
+        letter-spacing: .67px;
+    }
+
+    &__item-count {
+        display: none;
+    }
+}

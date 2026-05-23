@@ -1,0 +1,37 @@
+/* ============================================================================
+    Core Product Promo
+    ============================================================================ */
+
+$ns: c-product-promo;
+
+.#{$ns} {
+    background-color: $concrete;
+    list-style: none;
+
+    & + & {
+        margin-top: 10px;
+    }
+
+    &__details-link {
+        margin-left: 3px;
+
+        @include media-breakpoint-up(sm) {
+            margin-left: 10px;
+        }
+    }
+
+    &__details-link--cart {
+        letter-spacing: normal;
+
+        // Hide on minicart
+        .c-minicart & {
+            display: none;
+        }
+    }
+
+    &__details {
+        &-wrapper {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,54 @@
+<isinclude template="components/modules"/>
+
+<isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+    <isinclude template="reporting/reportingUrls" />
+</isif>
+
+<isslot
+    id="category-plp-top-banner"
+    context="category"
+    description="Banner at the top of Category Landing Pages"
+    context-object="${pdict.category}"
+/>
+
+<div class="c-search-results container search-results">
+    <isif condition="${pdict.productSearch.isCategorySearch}">
+        <div class="c-search-results__breadcrumbs row">
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+    </isif>
+    <div class="c-search-results__results <isif condition="${pdict.productSearch.productIds.length === 0}">justify-content-center</isif>">
+        <div class="tab-content">
+
+            <div class="c-search-results__tab-pane tab-pane active" id="product-search-results" role="tabpanel" aria-expanded="true">
+                <isif condition="${!pdict.productSearch.productIds.length}">
+                    <isinclude template="search/noResultsProduct" />
+                </isif>
+                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                    <div class="row">
+                        <div class="col-12">
+                            <iscomment> Product Grid </iscomment>
+                            <div class="st-product-grid row product-grid" itemtype="https://schema.org/SomeProducts" itemid="#product" role="group" aria-label="Product Families">
+                                <isset name="isFamily" value="${true}" scope="page"/>
+                                <isscript>
+                                    pdict.productSearch.showMoreUrl = '';
+                                </isscript>
+                                <isinclude template="search/productGrid" />
+                            </div>
+                        </div>
+                    </div>
+                </isif>
+            </div>
+
+        </div>
+    </div>
+    <isif condition="${pdict.productSearch.isCategorySearch}">
+        <isif condition="${!empty(pdict.productSearch.category.seoDescription)}">
+            <div class="c-search-results__category-description row">
+                <div class="col-12 col-md-9 offset-md-3">
+                    ${pdict.productSearch.category.seoDescription}
+                </div>
+            </div>
+        </isif>
+    </isif>
+</div>

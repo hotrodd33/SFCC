@@ -1,0 +1,387 @@
+/* ============================================================================
+Core Product Detail Page
+============================================================================ */
+
+$ns: st-product-detail;
+
+.#{$ns} {
+    margin-bottom: 2em;
+
+    @include media-breakpoint-only(xs) {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    &__wrapper {
+        display: flex;
+            flex-direction: column;
+
+        @include media-breakpoint-up(md) {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            grid-template-columns: 50% 50%;
+        }
+    }
+
+    &__left-rail {
+        order: 2;
+
+        @include media-breakpoint-up(md) {
+            grid-column-start: 1;
+            grid-row-start: 1;
+            grid-row-end: 3;
+            order: 1;
+        }
+    }
+
+    &__right-rail {
+
+        &__top {
+            order: 1;
+
+            @include media-breakpoint-up(md) {
+                order: 2;
+                grid-column-start: 2;
+                grid-row-start: 1;
+            }
+        }
+
+        &__mid {
+            order: 3;
+
+            @include media-breakpoint-up(md) {
+                grid-column-start: 2;
+                grid-row-start: 2;
+            }
+        }
+    }
+
+    &__name {
+        margin-bottom: 3px;
+        margin-top: 6px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 7px;
+        }
+    }
+
+    &__rating {
+        @include media-breakpoint-up(md) {
+            margin-bottom: 22px;
+            margin-top: 19px;
+        }
+    }
+
+    &__image-carousel {
+        position: relative;
+
+        // When video slide is active, hide the logo, badge and zoom icon
+        &--video-active {
+            .#{$ns}__logo,
+            .#{$ns}__badge,
+            .c-image-carousel__zoom-open,
+            .c-image-carousel__badge-lower {
+                display: none;
+            }
+        }
+
+        .carousel-item {
+            height: 100%;
+        }
+
+        .carousel-item__wrapper {
+            position: relative;
+            height: 100%;
+        }
+
+        .carousel-item--video {
+
+            .carousel-item__wrapper {
+                display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                .video-link {
+
+                    &::after {
+                        @include background-svg($svg-play-icon);
+                        background-position: 50%;
+                        background-repeat: no-repeat;
+                        background-size: 48px;
+                        content: "";
+                        display: block;
+                        height: 48px;
+                        position: absolute;
+                            top: 50%;
+                            left: 50%;
+                        transform: translateX(-50%);
+                        width: 48px;
+                    }
+                }
+            }
+        }
+    }
+
+    &__logo {
+        position: absolute;
+            top: 21px;
+            left: 14px;
+            z-index: 1;
+
+        @include media-breakpoint-up(lg) {
+            left: 20px;
+        }
+    }
+
+    &__badge {
+        height: 26px;
+        padding-left: 10px;
+        padding-right: 10px;
+        position: absolute;
+            right: 14px;
+            top: 21px;
+            z-index: 15;
+        text-align: center;
+
+        @include media-breakpoint-up(lg) {
+            right: 20px;
+        }
+    }
+
+    &__long-description {
+        margin-bottom: 20px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 34px;
+        }
+
+        &__full {
+            display: none;
+        }
+
+        &__link {
+            display: inline;
+        }
+    }
+
+    &__technology-snapshot {
+        margin-bottom: 23px;
+        margin-top: 24px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 39px;
+        }
+
+        &__header {
+            display: flex;
+                align-items: center;
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        &__heading {
+            margin-bottom: 0;
+        }
+
+        &__more {
+            line-height: 18px;
+            margin-left: 15px;
+        }
+
+        &__value {
+            background-color: $concrete;
+            display: flex;
+                align-items: center;
+            margin-bottom: 5px;
+            padding: 14px;
+
+            &__details {
+                line-height: 1.5;
+                margin-bottom: 0;
+                margin-left: 10px;
+            }
+
+            &__image {
+                flex-basis: 42px;
+                margin-right: 8px;
+                text-align: center;
+            }
+
+            &__description {
+                margin-top: 3px;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    &__content-zone {
+        padding-bottom: 23px;
+        padding-top: 34px;
+    }
+
+    &__description {
+        margin-top: 20px;
+        margin-bottom: 25px;
+    }
+
+    &__attribute {
+        & + & {
+            margin-top: 34px;
+        }
+    }
+
+    &__cta-container {
+        position: relative;
+    }
+
+    &__prices-add-to-cart-actions {
+
+        &.sticky {
+            padding: 15px;
+        }
+
+        @include media-breakpoint-up(sm) {
+            padding-top: 1px;
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+
+    &__prices {
+        margin: auto;
+        padding-top: 0;
+        padding-bottom: 0;
+
+        .sticky & {
+            text-align: center;
+        }
+
+        @include media-breakpoint-up(sm) {
+            margin: 0;
+        }
+
+        &__currency {
+            display: inline-block;
+        }
+    }
+
+    &__cart-and-pay {
+        position: relative;
+        @include media-breakpoint-up(sm) {
+            margin-top: 22px;
+        }
+    }
+
+    &__promo {
+        margin-bottom: 20px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 34px;
+        }
+    }
+
+    &__promo-secondary {
+        margin-bottom: 10px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 0;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        margin-top: 5px;
+        padding-top: 1px;
+
+        .st-product-quickview & {
+            padding-left: 0;
+        }
+    }
+}
+
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--family.#{$ns} {
+    margin-top: 20px;
+
+    .#{$ns} {
+        &__main {
+            text-align: center;
+        }
+
+        &__long-description {
+            margin-top: 20px;
+            margin-bottom: 20px;
+
+            @include media-breakpoint-up(md) {
+                margin-bottom: 34px;
+            }
+        }
+
+        &__long-description-family {
+            max-width: 650px;
+            margin: 20px auto 0 auto;
+        }
+
+        &__shop-the-family {
+            display: flex;
+                justify-content: center;
+            margin-top: 34px;
+            margin-bottom: 20px;
+
+            &__link {
+                min-width: 223px;
+            }
+        }
+
+        &__image-wrapper {
+            margin-bottom: 0px;
+            margin-top: 0px;
+            text-align: center;
+
+            @include media-breakpoint-up(md) {
+                margin-bottom: 0px;
+            }
+        }
+
+        &__technology-and-features {
+            margin-top: 31px;
+
+            &__disclaimer {
+                margin-bottom: -4px;
+                margin-top: 9px;
+            }
+        }
+
+        &__top-styles {
+            margin-bottom: 33px;
+
+            &__products {
+                margin-bottom: 40px;
+                margin-top: 30px;
+            }
+        }
+
+        &__product-families {
+            margin-bottom: 20px;
+            margin-top: 50px;
+
+            @include media-breakpoint-up(md) {
+                margin-top: 40px;
+            }
+
+            &--slick-uninitialized {
+                .#{$ns}__carousel-item:nth-child(n+4) {
+                    display: none;
+                }
+            }
+        }
+
+        &__carousel-item {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+    }
+}

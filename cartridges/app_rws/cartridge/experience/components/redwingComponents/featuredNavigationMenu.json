@@ -1,0 +1,245 @@
+{
+    "name": "Featured Navigation Menu",
+    "description": "Category links that display in the global navigation menu.",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "featuredNavigationHeading",
+            "name": "Heading",
+            "description": "Heading that displays above the categories.",
+            "attribute_definitions": [
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": true
+                }
+            ]
+        },
+        {
+            "id": "categories",
+            "name": "Categories",
+            "description": "Categories to be displayed in the navigation menu.",
+            "attribute_definitions": [
+                {
+                    "id": "category1",
+                    "name": "Category 01",
+                    "description": "Select Category to be displayed.",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryName1",
+                    "name": "Custom Category Name 01",
+                    "description": "Overwrite the category name if needed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryURL1",
+                    "name": "Custom Category URL 01",
+                    "description": "Override the category URL if needed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "category2",
+                    "name": "Category 02",
+                    "description": "Select Category to be displayed.",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryName2",
+                    "name": "Custom Category Name 02",
+                    "description": "Overwrite the category name if needed.",
+                    "type": "string",
+                    "required": false
+                },
+                   {
+                    "id": "customCategoryURL2",
+                    "name": "Custom Category URL 02",
+                    "description": "Override the category URL if needed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "category3",
+                    "name": "Category 03",
+                    "description": "Select Category to be displayed.",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryName3",
+                    "name": "Custom Category Name 03",
+                    "description": "Overwrite the category name if needed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryURL3",
+                    "name": "Custom Category URL 03",
+                    "description": "Override the category URL if needed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "category4",
+                    "name": "Category 04",
+                    "description": "Select Category to be displayed.",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryName4",
+                    "name": "Custom Category Name 04",
+                    "description": "Overwrite the category name if needed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryURL4",
+                    "name": "Custom Category URL 04",
+                    "description": "Override the category URL if needed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "category5",
+                    "name": "Category 05",
+                    "description": "Select Category to be displayed.",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryName5",
+                    "name": "Custom Category Name 05",
+                    "description": "Overwrite the category name if needed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryURL5",
+                    "name": "Custom Category URL 05",
+                    "description": "Override the category URL if needed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "category6",
+                    "name": "Category 06",
+                    "description": "Select Category to be displayed.",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryName6",
+                    "name": "Custom Category Name 06",
+                    "description": "Overwrite the category name if needed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryURL6",
+                    "name": "Custom Category URL 06",
+                    "description": "Override the category URL if needed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "category7",
+                    "name": "Category 07",
+                    "description": "Select Category to be displayed.",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryName7",
+                    "name": "Custom Category Name 07",
+                    "description": "Overwrite the category name if needed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryURL7",
+                    "name": "Custom Category URL 07",
+                    "description": "Override the category URL if needed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "category8",
+                    "name": "Category 08",
+                    "description": "Select Category to be displayed.",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryName8",
+                    "name": "Custom Category Name 08",
+                    "description": "Overwrite the category name if needed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "customCategoryURL8",
+                    "name": "Custom Category URL 08",
+                    "description": "Override the category URL if needed.",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "customLinks",
+            "name": "Custom Links",
+            "description": "Custom links to be displayed in the navigation menu.",
+            "attribute_definitions": [
+                {
+                    "id": "link1",
+                    "name": "Link 01",
+                    "description": "Select Category to be displayed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkText1",
+                    "name": "Link Text 01",
+                    "description": "The text that displays for the link.",
+                    "type": "string",
+                    "required": false
+                },
+               {
+                    "id": "link2",
+                    "name": "Link 02",
+                    "description": "Select Category to be displayed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkText2",
+                    "name": "Link Text 02",
+                    "description": "The text that displays for the link.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "link3",
+                    "name": "Link 03",
+                    "description": "Select Category to be displayed.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkText3",
+                    "name": "Link Text 03",
+                    "description": "The text that displays for the link.",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

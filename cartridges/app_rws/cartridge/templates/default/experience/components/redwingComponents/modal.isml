@@ -1,0 +1,24 @@
+<div class="${pdict.modalData.containerClasses} modal--auto-height-mobile modal fade" tab-index="-1" id="contentModal" role="dialog" aria-labelledby="modal-heading" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="c-modal__content modal-content">
+            <div class="c-modal__header modal-header">
+                <h2 class="modal-title<isif condition="${pdict.modalData.headingSrOnly}"> sr-only</isif>" id="modal-heading">${pdict.modalData.heading}</h2>
+                <button type="button" class="c-modal__close close" data-dismiss="modal" aria-label="Close">
+                    <span>x</span>
+                </button>
+            </div>
+            <div class="c-modal__body modal-body">
+                <isif condition="${!empty(pdict.modalData.content)}">
+                    <div>
+                        <isprint value="${pdict.modalData.content}" encoding="off" />
+                    </div>
+                </isif>
+                <isif condition="${!empty(pdict.modalData.iframeContent)}">
+                    <div class="c-modal__iframe-container">
+                        <isprint value="${pdict.modalData.iframeContent}" encoding="off" />
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

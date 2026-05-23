@@ -1,0 +1,40 @@
+<isif condition="${empty(request.httpCookies['hideHeaderBanner']) || request.httpCookies['hideHeaderBanner'].value === 'false'}">
+    <isif condition="${!empty(pdict.headerPromoData.textOne) || !empty(pdict.headerPromoData.ctaTextOne)}">
+        <div class="js-top-bar c-header-promo c-header-promo--${pdict.headerPromoData.colorThemeOne} ${pdict.headerPromoData.displayOptionsOne} s-header-promo" role="region" aria-label="${Resource.msg('header.promo.aria.label', 'common', null)}">
+            <div class="container ${pdict.isRedWing ? ' text-sm-center' : 'text-center'}">
+                <div class="position-relative">
+                    <isif condition="${!empty(pdict.headerPromoData.textOne)}">
+                        <isprint value="${pdict.headerPromoData.textOne}" encoding="off"/>
+                    </isif>
+                    <isif condition="${!empty(pdict.headerPromoData.linkOne)}">
+                        <a class="c-header-promo__link" href="<isprint value="${pdict.headerPromoData.linkOne}" encoding="off"/>" <isif condition="${(pdict.headerPromoData.linkExternalOptionOne)}"> target="_blank"</isif>>
+                            <isprint value="${pdict.headerPromoData.ctaTextOne}" encoding="off"/>
+                        </a>
+                    </isif>
+                    <button type="button" class="c-header-promo__close c-button--transparent close" aria-label="${Resource.msg('label.header.banner.close', 'common', null)}">
+                        <isinclude template="components/header/headerBannerClose"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </isif>
+    <isif condition="${!empty(pdict.headerPromoData.textTwo) || !empty(pdict.headerPromoData.ctaTextTwo)}">
+        <div class="js-top-bar c-header-promo c-header-promo--${pdict.headerPromoData.colorThemeTwo} ${pdict.headerPromoData.displayOptionsTwo} s-header-promo" role="region" aria-label="${Resource.msg('header.promo.aria.label', 'common', null)}">
+            <div class="container ${pdict.isRedWing ? ' text-sm-center' : 'text-center'}">
+                <div class="position-relative">
+                    <isif condition="${!empty(pdict.headerPromoData.textOne)}">
+                        <isprint value="${pdict.headerPromoData.textTwo}" encoding="off"/>
+                    </isif>
+                    <isif condition="${!empty(pdict.headerPromoData.ctaTextTwo) && !empty(pdict.headerPromoData.linkTwo)}">
+                        <a class="c-header-promo__link" href="<isprint value="${pdict.headerPromoData.linkTwo}" encoding="off"/>" <isif condition="${(pdict.headerPromoData.linkExternalOptionTwo)}"> target="_blank"</isif>>
+                            <isprint value="${pdict.headerPromoData.ctaTextTwo}" encoding="off"/>
+                        </a>
+                    </isif>
+                    <button type="button" class="c-header-promo__close c-button--transparent close" aria-label="${Resource.msg('label.header.banner.close', 'common', null)}">
+                        <isinclude template="components/header/headerBannerClose"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </isif>
+</isif>

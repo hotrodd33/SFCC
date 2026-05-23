@@ -1,0 +1,33 @@
+/* ============================================================================
+Red Wing Theme Card
+============================================================================ */
+
+$ns: c-card;
+
+.#{$ns} {
+    &__top {
+        display: flex;
+        justify-content: center;
+        min-height: 120px;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns} {
+    &--brand {
+        border: 1px solid $alto;
+        font-size: 14px;
+        height: 100%;
+        letter-spacing: 1px;
+        margin-top: 18px;
+        padding: 25px 42px 42px;
+        text-align: center;
+    }
+    &--checkout-confirmation {
+        .#{$ns}__heading {
+            font-family: $font-family-secondary;
+        }
+    }
+}

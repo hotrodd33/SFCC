@@ -1,0 +1,45 @@
+<div class="col-lg-4">
+    <div class="d-lg-none form-group mb-5">
+        <select class="form-control custom-select" id="contentNavigation" name="content-navigation">
+            <option value="${URLUtils.url('Account-Show')}" ${pdict.action === 'Account-Show' ? 'selected' : ''}>${Resource.msg('navlink.account','account',null)}</option>
+            <option value="${URLUtils.url('Account-EditProfile')}" ${pdict.action === 'Account-EditProfile' ? 'selected' : ''}>${Resource.msg('navlink.edit.profile','account',null)}</option>
+            <option value="${URLUtils.url('Account-EditPassword')}" ${pdict.action === 'Account-EditPassword' ? 'selected' : ''}>${Resource.msg('navlink.edit.password','account',null)}</option>
+            <option value="${URLUtils.url('Address-List', 'selected', 'orderHistory')}" ${pdict.action.indexOf('Address') === 0 ? 'selected' : ''}>${Resource.msg('navlink.addressbook','account',null)}</option>
+            <option value="${URLUtils.url('Order-HistoryList')}" ${pdict.action.indexOf('Order-HistoryList') === 0 ? 'selected' : ''}>${Resource.msg('navlink.orderhistory','account',null)}</option>
+            <option value="${URLUtils.url('Login-Logout')}">${Resource.msg('link.text.signout', 'common', null)}</option>
+        </select>
+    </div>
+
+    <ul class="c-side-navigation c-side-navigation--account list-unstyled d-none d-lg-block">
+        <li class="c-side-navigation__item${pdict.action === 'Account-Show' ? ' active' : '' }" ${pdict.action === 'Account-Show' ? 'aria-current="page"' : ''}>
+            <a class="c-side-navigation__link" href="${URLUtils.url('Account-Show')}" data-qa="my-account-link">
+                ${Resource.msg('navlink.account','account',null)}
+            </a>
+        </li>
+        <li class="c-side-navigation__item${pdict.action === 'Account-EditProfile' ? ' active' : ''}" ${pdict.action === 'Account-EditProfile' ? 'aria-current="page"' : ''}>
+            <a class="c-side-navigation__link" href="${URLUtils.url('Account-EditProfile')}" data-qa="my-account-profile-link">
+                ${Resource.msg('navlink.profile','account',null)}
+            </a>
+        </li>
+        <li class="c-side-navigation__item${pdict.action === 'Account-EditPassword' ? ' active' : ''}" ${pdict.action === 'Account-EditPassword' ? 'aria-current="page"' : ''}>
+            <a class="c-side-navigation__link" href="${URLUtils.url('Account-EditPassword')}" data-qa="my-account-password-link">
+                ${Resource.msg('navlink.password','account',null)}
+            </a>
+        </li>
+        <li class="c-side-navigation__item${pdict.action.indexOf('Address') === 0 ? ' active' : ''}" ${pdict.action.indexOf('Address') === 0 ? 'aria-current="page"' : ''}>
+            <a class="c-side-navigation__link" href="${URLUtils.url('Address-List', 'selected', 'orderHistory')}" data-qa="my-account-addressbook-link">
+                ${Resource.msg('navlink.addressbook','account',null)}
+            </a>
+        </li>
+        <li class="c-side-navigation__item${pdict.action.indexOf('Order-HistoryList') === 0 || pdict.action.indexOf('Order-Details') === 0 ? ' active' : ''}"  ${pdict.action.indexOf('Order-HistoryList') === 0 || pdict.action.indexOf('Order-Details') === 0 ? 'aria-current="page"' : ''}>
+            <a class="c-side-navigation__link" href="${URLUtils.url('Order-HistoryList')}" data-qa="my-account-orderhistory-link">
+                ${Resource.msg('navlink.orderhistory','account',null)}
+            </a>
+        </li>
+        <li class="c-side-navigation__item mt-3">
+            <a class="c-side-navigation__link" href="${URLUtils.url('Login-Logout')}" data-qa="my-account-signout-link">
+                ${Resource.msg('link.text.signout','common',null)}
+            </a>
+        </li>
+    </ul>
+</div>

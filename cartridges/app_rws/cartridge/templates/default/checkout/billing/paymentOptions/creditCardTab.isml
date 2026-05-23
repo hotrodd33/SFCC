@@ -1,0 +1,8 @@
+<li class="nav-item js-tab-item" data-method-id="${paymentOption.ID}" role="presentation">
+    <a class="js-tab-link js-tab-link-vertical nav-link credit-card-tab active" data-toggle="tab" id="payment-tab1" href="#credit-card-content" role="tab" aria-controls="credit-card-content" aria-selected="true" data-qa="credit-card-tab-link">
+        <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option">
+            ${Resource.msg('label.credit.card', 'checkout', null)}
+        </label>
+    </a>
+    <img class="ml-2" alt="${Resource.msg('label.credit.card.types', 'checkout', null)}" src="${URLUtils.staticURL('/images/credit-cards.svg')}" />
+</li>

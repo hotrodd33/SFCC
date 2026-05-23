@@ -1,0 +1,141 @@
+/* ============================================================================
+    Red Wing Radio Buttons and Checkboxes
+    ============================================================================ */
+
+$ns: c-form-element;
+
+.#{$ns} {
+    position: relative;
+
+    &__input {
+        @include sr-only;
+
+        &:focus {
+            outline: 1px solid $black;
+
+            + .#{$ns}__label::before {
+                outline: 1px solid $black;
+            }
+        }
+    }
+
+    &__label {
+        display: inline-flex;
+            align-items: center;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+
+        &::before {
+            border: solid 1px $black;
+            content: '';
+            display: inline-block;
+            flex-shrink: 0;
+            height: 13px;
+            margin-right: 10px;
+            width: 13px;
+        }
+    }
+
+    &__input:checked + &__label,
+    &--selected &__label {
+        &::after {
+            background-color: $black;
+            content: '';
+            height: 7px;
+            position: absolute;
+                top: 7px;
+                left: 3px;
+            width: 7px;
+        }
+    }
+
+    &__input:disabled + &__label::before {
+        @include background-svg($svg-input-disabled);
+        background-position: top -2px left -2px;
+    }
+
+    &__radio &__label {
+        &::before {
+            border-radius: 50%;
+        }
+        &::after {
+            border-radius: 50%;
+        }
+    }
+}
+
+/* ============================================================================
+Modifiers
+============================================================================ */
+
+// Checkout Radio Labels
+.#{$ns}__label--checkout {
+    display: block;
+    position: relative;
+
+    .c-form-element--selected & {
+        &::after {
+            left: 3px;
+            top: 7px;
+        }
+    }
+
+    .c-form-element__input:checked + & {
+        &::after {
+            top: 5px;
+        }
+    }
+}
+// Refinement Labels
+.#{$ns} .c-refinements__attribute__value__link .#{$ns}__label::before {
+    margin-right: 10px;
+
+    @include media-breakpoint-up(md) {
+        margin-right: 4px;
+    }
+
+    @include media-breakpoint-up(lg) {
+        margin-right: 10px;
+    }
+}
+
+.#{$ns}--selected {
+    .c-refinements__attribute__value__link {
+        & .#{$ns}__label::after {
+            left: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+    }
+}
+
+// Checkout Radio Labels
+.#{$ns}__label--sourcing-location {
+    display: inline-block;
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .875rem;
+    margin-bottom: 0;
+
+    &::before {
+        border: solid 1px $black;
+        content: '';
+        display: inline-block;
+        height: 13px;
+        margin-right: 10px;
+        width: 13px;
+    }
+
+    .c-form-element--selected & {
+        &::after {
+            left: 3px;
+            top: 10px;
+        }
+    }
+
+    .c-form-element__input:checked + & {
+        &::after {
+            top: 5px;
+        }
+    }
+}

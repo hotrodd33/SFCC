@@ -1,0 +1,38 @@
+/* ============================================================================
+Red Wing Authenticated Consumer - Product Detail Page
+============================================================================ */
+
+$ns: st-product-detail;
+
+.#{$ns} {
+    &__name {
+        font-family: $font-family-secondary;
+        font-size: 30px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 50px;
+        }
+    }
+
+    &__logo {
+        &--red-wing,
+        &--worx {
+            max-width: 84px;
+
+            @include media-breakpoint-up(lg) {
+                max-width: 114px;
+            }
+
+        }
+        &--irish-setter {
+            max-width: 59px;
+
+            @include media-breakpoint-up(lg) {
+                max-width: 80px;
+            }
+        }
+    }
+    &__prices__currency {
+        @include sr-only;
+    }
+}

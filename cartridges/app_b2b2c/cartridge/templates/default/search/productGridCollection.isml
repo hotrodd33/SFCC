@@ -1,0 +1,23 @@
+<isinclude template="search/components/productTilesCollection" />
+
+<div class="col-12 grid-footer"
+     data-sort-options="${JSON.stringify(pdict.productSearch.productSort)}"
+     data-page-size="${pdict.productSearch.pageSize}"
+     data-page-number="${pdict.productSearch.pageNumber}"
+>
+    <!--- More button --->
+    <isif condition="${pdict.productSearch.permalink !== ''}">
+        <div class="text-center">
+            <a class="show-more-btn btn btn-outline-primary col-12 col-sm-4"
+                    href="${pdict.viewAllUrl}"
+            >
+                ${Resource.msgf('search.label.button', 'search', null, Resource.msg('label.search.button.' + pdict.catID, 'search', null))}
+            </a>
+        </div>
+    </isif>
+
+    <input type="hidden" class="permalink" value="${pdict.productSearch.permalink}" />
+    <isif condition="${pdict.productSearch.category != null}">
+        <input type="hidden" class="category-id" value="${pdict.productSearch.category.id}" />
+    </isif>
+</div>

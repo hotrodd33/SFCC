@@ -1,0 +1,117 @@
+@charset "UTF-8";
+
+@import "~rws/storeLocator";
+@import "helpers/helpers.variables-global";
+@import "~rws/helpers/helpers.visually-hidden";
+
+
+.store-locator-container {
+
+    @include media-breakpoint-up(md) {
+        padding-top: 20px;
+    }
+
+    .detect-location {
+        &:focus:visible {
+            border: 1px solid $primary-brand-color;
+        }
+    }
+
+    .filters-header {
+        color: $black;
+        font-family: $font-family-primary-bold;
+        font-size: 1.125rem;
+        padding-left: 0;
+    }
+
+    .store-name {
+        font-family: $font-family-primary-bold;
+    }
+}
+
+.store-map-container {
+    @include media-breakpoint-up(lg) {
+        border-left: 1px solid $black-haze;
+    }
+}
+
+$ns: store-locator;
+
+.#{$ns} {
+    &__heading {
+        text-transform: none;
+    }
+
+    &__map-marker {
+        background-color: $black-haze;
+        border: 1px solid $grey3;
+        font-family: $font-family-primary-bold;
+        font-size: 15px;
+    }
+
+    &__pin-key__name {
+        font-family: $font-family-primary-bold;
+    }
+
+    &__filters {
+        &__header__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 1.125rem;
+            text-transform: none;
+        }
+        &__legend {
+            @include pxl-visually-hidden();
+        }
+    }
+
+    .clear-filters {
+        background-color: transparent;
+        color: $black;
+        font-size: 14px;
+        min-height: 0;
+        padding: 0;
+        text-decoration: underline;
+        text-transform: none;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+
+    &__card-header {
+        background-color: transparent;
+
+        &__heading {
+            font-family: $font-family-primary-bold;
+        }
+    }
+
+    &__card-body {
+        padding: 0;
+    }
+
+    &__brand-header {
+        font-family: $font-family-primary-bold;
+    }
+
+    &__link {
+        @include media-breakpoint-up(sm) {
+            display: flex;
+        }
+    }
+
+     &__link {
+        display: block;
+        margin-bottom: 8px;
+
+        @include media-breakpoint-up(sm) {
+            display: inline-block;
+            margin-right: 16px;
+            margin-bottom: 0;
+        }
+
+        &:last-of-type {
+            margin-right: 0;
+        }
+    }
+}

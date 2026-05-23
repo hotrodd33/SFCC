@@ -1,0 +1,32 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addCss('/css/content.css');
+        assets.addCss('/css/service.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+    <div class="c-category-banner content-page-image">
+        <div class="c-category-banner__content">
+            <div class="c-category-banner__header">
+                <h1 class="c-category-banner__heading">${pdict.content.name}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="st-customer-service container customer-service">
+        <div class="row">
+            <!--- Navigation bar --->
+            <div class="st-customer-service__navigation-bar navigation-bar col-lg-3">
+                <isinclude url="${URLUtils.url('CustomerService-Navigation', 'cid', pdict.content.ID)}"/>
+            </div>
+
+            <!--- Customer Service Content --->
+            <div class="st-customer-service__content s-content col-lg-9">
+                <!-- dwMarker="content" dwContentID="${pdict.content.UUID}" -->
+                <isprint value="${pdict.content.body}" encoding="off" />
+                <!-- END_dwmarker -->
+            </div>
+        </div>
+    </div>
+</isdecorate>

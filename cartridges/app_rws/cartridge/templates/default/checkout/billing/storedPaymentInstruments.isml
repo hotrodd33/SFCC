@@ -1,0 +1,45 @@
+<isinclude template="components/modules"/>
+
+<isloop items="${pdict.customer.customerPaymentInstruments}" var="paymentInstrument" status="loopSate">
+    <button class="saved-payment-instrument saved-payment-instrument-button c-button--transparent ${loopSate.first ? 'selected-payment' : ''}" data-uuid="${paymentInstrument.UUID}">
+        <div class="d-sm-flex">
+            <div class="d-flex">
+                <img class="card-image"
+                        src="${paymentInstrument.cardTypeImage.src}"
+                        alt="${paymentInstrument.cardTypeImage.alt}"
+                >
+                <div class="saved-payment-information ml-3">
+                    <div class="saved-credit-card-type">
+                        <span>
+                            ${Resource.msg('msg.payment.type.credit', 'confirmation', null)}
+                            ${paymentInstrument.creditCardType}
+                        </span>
+                    </div>
+                    <div class="saved-credit-card-number mt-2">
+                        ${paymentInstrument.maskedCreditCardNumber}
+                    </div>
+                    <div class="saved-credit-card-expiration-date mt-2">
+                        <span>
+                            ${Resource.msg('msg.card.type.ending', 'confirmation', null)}
+                            ${paymentInstrument.creditCardExpirationMonth}/${paymentInstrument.creditCardExpirationYear}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group required saved-security-code">
+                <div class="security-code-input ${loopSate.first ? '' : 'checkout-hidden'}">
+                    <label class="form-control-label" for="saved-payment-security-code">${Resource.msg('field.credit.card.security.code','creditCard',null)} <span class="required-indicator">*</span></label>
+                    <span class="info-icon ml-2" tabindex="0">
+                        <issvg classname="c-icon-info c-icon-info--red align-top" name="svg-info" />
+                        <div class="c-form-element__tooltip tooltip d-none">
+                            ${Resource.msg('tooltip.security.code','creditCard',null)}
+                        </div>
+                    </span>
+
+                    <input type="text" class="form-control saved-payment-security-code" id="saved-payment-security-code" maxlength="4">
+                    <div class="invalid-feedback">${Resource.msg('error.message.security.code.required', 'checkout', null)}</div>
+                </div>
+            </div>
+        </div>
+    </button>
+</isloop>

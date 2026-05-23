@@ -1,0 +1,9 @@
+<isif condition="${pdict.isScript}">
+    <isinclude template="volumental/components/script"/>
+</isif>
+<volumental-measurement
+    size-locale="${pdict.sizeLocale}"
+    variant="${pdict.variant}"
+    scan-id="${pdict.scanId}"
+    >
+</volumental-measurement>

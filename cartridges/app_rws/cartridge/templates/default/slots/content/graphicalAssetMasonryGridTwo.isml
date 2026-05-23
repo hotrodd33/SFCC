@@ -1,0 +1,38 @@
+<iscache type="relative" hour="24" varyby="price_promotion"/>
+<isscript>
+    var GraphicalAssetUtils = require("~/cartridge/scripts/util/graphicalAssetUtils");
+</isscript>
+
+<isif condition="${!empty(slotcontent)}">
+    <isset name="homepageMasonryGrid" value="${true}" scope="page" />
+    <div class="c-masonry-grid container">
+        <isloop items="${slotcontent.content}" var="contentAsset" status="loopStatus">
+            <isif condition="${!empty(contentAsset)}">
+                <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                <isset name="assetID" value="${contentAsset.ID}" scope="page" />
+                <isif condition="${!empty(graphicalAsset)}">
+                        <isif condition="${loopStatus.first}">
+                            <div class="row align-items-stretch">
+                                <div class="col-lg-6 d-flex flex-column justify-content-between">
+                                    <div class="c-masonry-grid__stacked-row">
+                                        <isinclude template="rendering/content/callToActionGrid/graphicalAssetCallToActionGrid" />
+                                    </div>
+                        </isif>
+                        <isif condition="${loopStatus.index == 1}">
+                                    <div class="mt-5 c-masonry-grid__stacked-row c-masonry-grid__item--last">
+                                        <isinclude template="rendering/content/callToActionGrid/graphicalAssetCallToActionGrid" />
+                                    </div>
+                                </div>
+                        </isif>
+                        <isif condition="${loopStatus.last}">
+                                    <div class="col-lg-6 mt-5 mt-lg-0">
+                                        <isinclude template="rendering/content/callToActionGrid/graphicalAssetCallToActionGrid" />
+                                    </div>
+                                </div> 
+                            </div>
+                        </isif>
+                 </isif>
+            </isif>
+        </isloop>
+    </div>
+</isif>

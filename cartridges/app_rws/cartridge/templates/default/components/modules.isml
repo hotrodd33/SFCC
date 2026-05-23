@@ -1,0 +1,15 @@
+<ismodule template="/components/content/contentAsset"
+	name="contentasset"
+	attribute="aid"
+/>
+
+<iscomment>
+	Insert a SVG Symbol Reference
+</iscomment>
+<ismodule template="components/svg.isml"
+	name="svg"
+	attribute="name"
+	attribute="classname"
+/>
+
+

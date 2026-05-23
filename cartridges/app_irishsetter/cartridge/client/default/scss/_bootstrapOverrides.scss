@@ -1,0 +1,175 @@
+.alert-success {
+    background-color: $salad-green;
+    font-family: $font-family-primary-bold;
+    font-size: 18px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+// Modal window overrides (specific styles for Irish Setter)
+
+.modal-body {
+    font-family: $font-family-primary;
+}
+
+.modal-header, #removeProductLineItemModal {
+    background-color: $black;
+    color: $white;
+    font-family: $font-family-primary-bold;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.modal-header .close:hover,
+.modal-header .close:focus {
+    color: $white;
+    box-shadow: 0 0 0 2px $white inset;
+    opacity: 1;
+}
+
+.modal-title {
+    font-family: $font-family-primary-bold;
+}
+
+.close {
+    color: $white;
+    display: flex;
+        align-items: normal;
+        justify-content: center;
+    font-family: $font-family-primary;
+    font-size: 30px;
+    font-weight: normal;
+    height: auto;
+}
+
+.navbar-toggler {
+    height: auto;
+}
+
+// Specific updates for cartRemoveProductModal
+
+.product-to-remove {
+    font-family: $font-family-primary-bold;
+    text-transform: uppercase;
+}
+
+// Specific to Content Search Container and Cards
+
+.content-search-results {
+
+    &__container {
+        flex-direction: column;
+    }
+
+    .card {
+        background-color: $black-haze;
+
+        .card-header {
+            background-color: $black-haze;
+        }
+    }
+}
+
+// Minicart
+
+.minicart {
+
+    a.minicart-link, a.minicart-link-no-items {
+
+        &:focus {
+            outline-color: $black;
+        }
+    }
+
+    .minicart-quantity {
+        font-size: 11px;
+        width: 18px;
+        height: 18px;
+        line-height: 19px;
+        color: $white;
+    }
+
+    .line-item-name {
+        font-size: 16px;
+    }
+
+    .line-item-total-price {
+        text-align: right;
+    }
+
+    .strike-through {
+        font-size: 18px;
+    }
+
+    .sub-total-label {
+        font-family: $font-family-primary-bold;
+    }
+
+    .sub-total {
+        font-family: $font-family-primary-bold;
+    }
+}
+
+// Brand Logo
+
+ .brand {
+    position: absolute;
+        left: 50%;
+        top: 45px;
+     transform: translateX(-50%);
+
+    @include media-breakpoint-up(md) {
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $black;
+    }
+ }
+
+ // Navbar Toggler
+ .navbar-toggler:focus {
+    outline-color: $black;
+ }
+
+// Tooltip
+
+.info-icon {
+    .tooltip {
+        font-size: 14px;
+
+        .c-refinements__attribute__value__link & {
+            padding: 15px 19px;
+        }
+
+        &::after {
+            bottom: -8px;
+        }
+    }
+}
+
+// Header - Account
+.navbar-header .user {
+    .popover {
+        border: 2px solid $grey4;
+        box-shadow: 0 -3px 16px rgba(0, 0, 0, 0.5);
+
+        @include media-breakpoint-up(lg) {
+            box-shadow: 0 0 16px rgba(0, 0, 0, 0.5);
+        }
+    }
+    .dropdown-toggle::after {
+        @include background-svg($svg-caret);
+    }
+}
+
+// Custom Select
+.custom-select {
+    border-color: $black;
+}
+
+a.normal {
+    color: $primary-brand-color;
+}
+

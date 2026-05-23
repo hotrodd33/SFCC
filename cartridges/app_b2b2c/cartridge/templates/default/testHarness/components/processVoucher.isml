@@ -1,0 +1,32 @@
+<isdecorate template="testHarness/layout">
+    <div class="container">
+        <h1>RWS Process Voucher Harness</h1>
+        <isif condition="${pdict.submitted}">
+            <h2>Process Voucher Response:</h2>
+            <div class="alert alert-${pdict.alert}">
+                <div class="service-response">
+                    <pre>${JSON.stringify(pdict.serviceResponse, null, 2)}</pre>
+                </div>
+            </div>
+        <iselse/>
+            <form name="ProcessVoucher" action="${URLUtils.https('TestHarness-ProcessVoucherResult')}" method="post">
+                <label for="programId">Enter a Program ID:</label>
+                <input type="text" id="programId" name="programId" value="a2Z0U000000G54uUAC" placeholder="programId" />
+
+                <label for="voucherCode">Enter a Voucher Code:</label>
+                <input type="text" id="voucherCode" name="voucherCode" value="52c812c7" placeholder="voucherCode" />
+
+                <label for="employeeId">Enter Employee ID:</label>
+                <input type="text" id="employeeId" name="employeeId" value="1023" placeholder="voucherCode" />
+
+                <label for="voucherAction">Choose Voucher Action:</label>
+                <select name="voucherAction" id="voucherAction">
+                    <option value="authorize">Authorize</option>
+                    <option value="void">Void</option>
+                </select>
+
+                <button>Submit</button>
+            </form>
+        </isif>
+    </div>
+</isdecorate>

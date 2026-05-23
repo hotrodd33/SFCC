@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+    <field formid="vouchercode" label="authgate.vouchercode.label" type="string" mandatory="true"/>
+    <field formid="lastname" label="authgate.lastname.label" type="string" mandatory="true"/>
+    <action formid="submit" valid-form="true"/>
+</form>

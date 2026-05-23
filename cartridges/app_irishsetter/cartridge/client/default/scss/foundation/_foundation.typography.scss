@@ -1,0 +1,55 @@
+/* ============================================================================
+Irish Setter Typography
+============================================================================ */
+
+/**
+ * Base typography styles for both body copy and headings
+ */
+
+body,
+.base-copy {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #000;
+    font-family: $font-family-primary;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+h1,
+.h1 {
+    @include pxl-heading('h1');
+}
+
+h2,
+.h2 {
+    @include pxl-heading('h2');
+}
+
+h3,
+.h3 {
+    @include pxl-heading('h3');
+}
+
+h4,
+.h4 {
+    @include pxl-heading('h4');
+}
+
+h5, h6 {
+    font-family: $font-family-primary-bold;
+}
+
+.page-header {
+    margin-bottom: 20px;
+
+    &--secondary {
+        text-align: center;
+    }
+
+}
+
+pre {
+    white-space: pre-wrap;
+}

@@ -1,0 +1,55 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isif condition="${pdict.productSearch.isCategorySearch}">
+    <div class="${!isRedWing ? 'd-md-flex align-items-center' : ''}">
+        <h1 class="c-search-header__results-count__category mb-0">
+            ${pdict.productSearch.category.seoHeading}
+        </h1>
+        <div class="c-search-header__results-count__number ${!isRedWing ? 'ml-md-3' : ''}" role="alert">
+            ${Resource.msgf('label.results', 'search', null, pdict.productSearch.count)}
+        </div>
+    </div>
+<iselse/>
+    <h1 class="c-search-header__results-count">
+        <isif condition="${pdict.totalResultsCount > 0}">
+            <isif condition="${isRedWing}">
+                <span class="c-search-header__results-count-number">
+                    ${Resource.msg('label.resultsfor', 'search', null)}
+                </span>
+            <iselse/>
+                <span class="c-search-header__results-count-number">
+                    ${Resource.msgf('label.resultsforcount', 'search', null, pdict.totalResultsCount)}
+                </span>
+            </isif>
+        <iselse/>
+            ${Resource.msg('label.noresultsfor', 'search', null)}
+        </isif>
+        <span class="search-keywords">
+            "${pdict.productSearch.searchKeywords ? pdict.productSearch.searchKeywords : ''}"
+        </span>
+    </h1>
+
+    <isif condition="${isRedWing && pdict.totalResultsCount > 0}">
+        <div class="c-search-header__results-count__number mb-4" role="alert">
+            ${Resource.msgf('label.results', 'search', null, pdict.totalResultsCount)}
+        </div>
+    </isif>
+
+    <isif condition="${pdict.productSearch.isSearchSuggestionsAvailable}">
+        <isloop items="${pdict.productSearch.suggestionPhrases}" alias="phrase" status="loopState" >
+            <isif condition="${loopState.first}">
+                <p class="c-search-header__results-mean">
+                    <span>${Resource.msg('label.didyoumean', 'search', null)}</span>
+                    <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                </p>
+            <isif condition="${!loopState.last}">
+                <p class="c-search-header__results-mean">
+                    <span>${Resource.msg('label.ormaybe', 'search', null)}</span>
+            </isif>
+            <iselse/>
+                <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                <isif condition="${loopState.last}">
+                </p><iselse>,&nbsp;</isif>
+            </isif>
+        </isloop>
+    </isif>
+</isif>

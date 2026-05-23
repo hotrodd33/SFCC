@@ -1,0 +1,32 @@
+/* ============================================================================
+Core Product Grid
+============================================================================ */
+
+$ns: st-product-grid;
+
+.#{$ns} {
+    padding-left: 7.5px;
+    padding-right: 7.5px;
+
+    @include media-breakpoint-up(md) {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    &__item {
+        margin-bottom: 15px;
+        padding-left: 7.5px;
+        padding-right: 7.5px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 30px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        > div {
+            background-color: $grey-accent;
+            height: 100%;
+        }
+    }
+}

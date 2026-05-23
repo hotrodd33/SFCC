@@ -1,0 +1,19 @@
+ /* ============================================================================
+Irish Setter - Scope Navigation Utility
+============================================================================ */
+
+$ns: s-navigation-utility;
+
+.#{$ns} {
+
+    a.st-global-header__utility-navigation__item,
+    .st-global-header__utility-navigation__item > a,
+    .st-global-header__utility-navigation__item {
+        color: $black;
+
+        &:focus-visible {
+            outline: 2px solid $black;
+        }
+    }
+}
+

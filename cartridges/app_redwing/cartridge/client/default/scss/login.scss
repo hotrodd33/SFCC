@@ -1,0 +1,57 @@
+@import "variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.login-page {
+    .login-form-nav {
+        .nav-item {
+            &.active {
+                .nav-text,
+                .nav-link {
+                    display: none;
+                }
+            }
+
+            .nav-text,
+            .nav-link {
+                font-family: $font-family-sans-serif-secondary;
+                font-size: .875rem;
+            }
+        }
+
+        .nav-link,
+        .nav-link.active {
+            @include hover-no-underline-dark;
+            border: none;
+            color: $body-color;
+            display: inline-block;
+            font-size: .875rem;
+            margin-left: 10px;
+            padding: 0;
+        }
+    }
+
+	.login,
+    .registration {
+        margin: 0 auto;
+
+        .error-group {
+            display: none;
+        }
+
+        .forgot-password {
+            .password-reset {
+                font-family: $font-family-sans-serif-secondary;
+                font-size: .875rem;
+            }
+        }
+
+        .privacy-policy .privacy-link {
+            font-family: $font-family-sans-serif-secondary;
+        }
+    }
+    .add-to-email {
+        align-items: flex-start;
+        line-height: 1;
+    }
+}

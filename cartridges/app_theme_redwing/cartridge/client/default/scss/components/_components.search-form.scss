@@ -1,0 +1,74 @@
+/* ============================================================================
+    Red Wing Theme Search Form
+    ============================================================================ */
+
+    $ns: c-search-form;
+
+    .#{$ns} {
+
+        @include media-breakpoint-up(lg) {
+            padding-right: 30px;
+            padding-left: 30px;
+            position: absolute;
+                right: 0;
+                top: 0;
+                z-index: 100;
+            width: 420px;
+        }
+
+        @include media-breakpoint-up(xxl) {
+            padding-right: 0;
+            padding-left: 0;
+        }
+
+        input[type="search"] {
+            background-color: $tertiary-brand-color;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid $primary-brand-color;
+            border-left: none;
+            font-size: 16px;
+            height: 38px;
+            padding-top: 0;
+            padding-left: 0;
+
+            @include media-breakpoint-up(lg) {
+                background-color: $white;
+                border: 3px solid $primary-brand-color;
+                font-size: 20px;
+                height: 66px;
+                padding-left: 15px;
+            }
+
+            @include media-breakpoint-up(xl) {
+                padding-left: 30px;
+            }
+        }
+
+        & &__submit {
+            background-color: transparent;
+            color: $secondary-brand-color;
+            min-height: 0;
+            padding: 0;
+            width: auto;
+
+            &:hover {
+                border-color: transparent;
+            }
+
+            @include media-breakpoint-up(lg) {
+                background-color: $primary-brand-color;
+                border: 3px solid transparent;
+                color: $white;
+                padding: 6px 12px;
+                right: 0;
+                max-height: 66px;
+
+                &:hover {
+                    background-color: $white;
+                    border: 3px solid $primary-brand-color;
+                    color: $secondary-brand-color;
+                }
+            }
+        }
+    }

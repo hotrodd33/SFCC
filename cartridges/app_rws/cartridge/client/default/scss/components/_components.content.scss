@@ -1,0 +1,33 @@
+/* ============================================================================
+    Core Content
+    ============================================================================ */
+
+$ns: c-content;
+
+.#{$ns} {
+    &__heading {
+        margin-bottom: 20px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 15px;
+        }
+    }
+
+    &__button-wrapper {
+        & + & {
+            margin-top: 20px;
+
+            @include media-breakpoint-up(md) {
+                margin-top: 0;
+            }
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+
+.#{$ns}--alternate {
+    margin-bottom: 30px;
+}

@@ -1,0 +1,72 @@
+<div class="mb-3">
+    <form class="store-locator" name="geolocation">
+        <div class="d-flex justify-content-between mb-3">
+            <h2 class="store-locator__heading mb-0">
+                ${Resource.msg('label.find.stores','storeLocator',null)}
+            </h2>
+            <div class="d-flex align-items-center">
+                <button type="button" class="js-detect-location store-locator__detect-location-button c-button--link text-decoration-none">
+                    ${Resource.msg('button.use.my.location','storeLocator',null)}
+                </button>
+            </div>
+        </div>
+        <div class="invalid-feedback">
+            ${Resource.msg('info.locationservices.blocked','storeLocator',null)}
+        </div>
+    </form>
+    <form action="${URLUtils.url('Stores-FindStores')}" class="store-locator" method="get" name="storelocator">
+        <div class="d-flex justify-content-between">
+            <div class="js-storefields c-form-row form-group store-locator__form required">
+                <label class="c-form-row__label form-control-label sr-only" for="store-postal-code">
+                    ${Resource.msg('field.search.your.location','storeLocator',null)}
+                </label>
+                <input
+                autofocus
+                type="text"
+                class="form-control"
+                aria-required="true"
+                aria-describedby="store-postal-code-error instructions"
+                id="store-postal-code"
+                name="postalCode"
+                value=""
+                autocomplete="off"
+                required
+                />
+                <div class="invalid-feedback" id="store-postal-code-error">
+                </div>
+                <div id="instructions" class="d-none">
+                    ${Resource.msg('assistive.autocomplete.instructions','forms',null)}
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <ul class="store-locator__pin-key__container pb-0 mb-0">
+                    <li class="store-locator__pin-key mb-0">
+                        <div class="store-locator__icon--legend position-static">
+                            <img src="${URLUtils.staticURL('/images/redwing-logo.svg')}" alt="Red Wing logo" width="51" height="34" />
+                        </div>
+                        <div>
+                            <div class="store-locator__pin-key__name">
+                                ${Resource.msg('label.icons.redwing', 'storeLocator', null)}
+                            </div>
+                        </div>
+                    </li>
+                    <li class="store-locator__pin-key mb-0">
+                        <img src="${URLUtils.staticURL('/images/reseller-store-pin.svg')}" alt="Reseller Map Marker" />
+                        <div>
+                            <div class="store-locator__pin-key__name">
+                                ${Resource.msg('label.icons.branded', 'storeLocator', null)}
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <isinclude template="storeLocator/storeLocatorFilters" />
+
+        <input class="form-control" type="hidden" name="showMap" id="showMap" value="${pdict.showMap}" />
+        <input class="form-control" type="hidden" name="lat" id="lat" value="${pdict.lat}" />
+        <input class="form-control" type="hidden" name="long" id="long" value="${pdict.long}" />
+    </form>
+</div>

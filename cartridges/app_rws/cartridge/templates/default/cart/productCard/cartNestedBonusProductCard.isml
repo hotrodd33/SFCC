@@ -1,0 +1,59 @@
+<div class="bundled-line-item clearfix">
+    <div class="c-line-item-header row">
+        <div class="col line-item-name">${productLineItem.productName}</div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="row">
+                <div class="col-lg-12 d-flex flex-row">
+                    <div class="c-card-product-info__item-image item-image">
+                    <img class="product-image"
+                        src="${productLineItem.images.small[0].url}"
+                        alt=""
+                        title="${productLineItem.images.small[0].title}"
+                    >
+                    </div>
+                    <div class="c-card-product-info__item-attributes item-attributes d-flex flex-column">
+                        <isif condition="${!empty(productLineItem.style)}">
+                            <div class="line-item-attributes">
+                                ${Resource.msg('info.style', 'product', null)}: ${productLineItem.style}
+                            </div>
+                        </isif>
+                        <isloop items="${productLineItem.variationAttributes}" var="attribute">
+                            <div class="c-card-product-info__line-item-attributes line-item-attributes">
+                                ${attribute.displayName}: ${attribute.displayValue}
+                            </div>
+                        </isloop>
+                        <div class="item-options">
+                            <isloop items="${productLineItem.options}" var="option">
+                                <div class="line-item-option">${option.displayName}</div>
+                            </isloop>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 product-card-footer">
+            <div class="row">
+                <div class="col-4">
+                    <p class="line-item-price-info">${Resource.msg('label.each.item.price','cart',null)}</p>
+                    <span class="c-product-price pricing value">${productLineItem.bonusUnitPrice}</span>
+                </div>
+                <div class="col-4 line-item-quantity">
+                    <p class="line-item-price-info">${Resource.msg('field.selectquantity','cart',null)}</p>
+                    <p><isprint value="${productLineItem.quantity}" formatter="#"/></p>
+                </div>
+                <div class="col-4 line-item-total-price">
+                    <p class="line-item-price-info">
+                        ${Resource.msg('label.total.price','cart',null)}
+                    </p>
+                    <div class="c-product-price price">
+                        <div class="pricing js-line-item-total-price-amount line-item-total-price-amount item-total-${productLineItem.UUID}">
+                            ${productLineItem.priceTotal.price}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

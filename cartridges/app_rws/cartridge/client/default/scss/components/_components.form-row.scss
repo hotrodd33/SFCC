@@ -1,0 +1,23 @@
+/* ============================================================================
+    Core Form Row
+    ============================================================================ */
+
+$ns: c-form-row;
+
+.#{$ns} {
+
+    &__label {
+        margin-bottom: 8px;
+    }
+
+    &__caption {
+        display: block;
+        font-size: 14px;
+        letter-spacing: .35px;
+        margin-top: 10px;
+
+        &--small {
+            font-size: 12px;
+        }
+    }
+}

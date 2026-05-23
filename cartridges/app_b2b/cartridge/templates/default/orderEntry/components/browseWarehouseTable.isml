@@ -1,0 +1,86 @@
+<isset name="product" value="${pdict.product}" scope="page" />
+<isset name="orderEntryAttributes" value="${product.orderEntry.orderEntryAttributes}" scope="page" />
+<isset name="orderEntryConfig" value="${product.orderEntry.orderEntryConfig}" scope="page" />
+<isset name="orderEntryModel" value="${product.orderEntry.orderEntryModel}" scope="page" />
+<isset name="apiResults" value="${product.orderEntry.apiResults}" scope="page" />
+
+<iscomment>Assign row and column attributes</iscomment>
+<isset name="rowAttributes" value="${orderEntryAttributes[1]}" scope="page" />
+<isset name="columnAttributes" value="${orderEntryAttributes[0]}" scope="page" />
+<isset name="isFactoryDirect" value="${pdict.accountDetails.selectedWarehouseDetails.factoryDirect}" scope="page" />
+
+<input type="hidden" name="productId" value="${product.id}" />
+<div class="c-order-entry__table-wrapper">
+    <iscomment>Warehouse Details</iscomment>
+    <isinclude template="orderEntry/components/warehouseDetails" />
+    <div class="row p-3">
+        <isinclude template="orderEntry/components/visibilityToggles" />
+    </div>
+    <div class="row justify-content-center px-3">
+        <div class="table table-responsive">
+            <table class="table-striped c-order-entry-table" data-class-category="${product.productClassification}">
+                <caption class="sr-only">${Resource.msgf('table.browseWarehouse.caption', 'warehouse', null, pdict.accountDetails.selectedWarehouseDetails.warehouse)}</caption>
+                <thead>
+                    <tr>
+                        <iscomment>Check to see if the product is a singleton, if it is not then create and empty th for formatting purposes</iscomment>
+                        <isif condition="${rowAttributes.values[0].id.length < 20}">
+                            <th class="c-order-entry-table__heading--blank"></th>
+                        </isif>
+                        <th class="c-order-entry-table__heading--x" scope="col" colspan="${orderEntryConfig.columnValues.length.toFixed(0)}">
+                            <isprint value="${product.uuid !== columnAttributes.displayName ? columnAttributes.displayName : Resource.msg('label.quantity', 'common', null)}" encoding="on" />
+                        </th>
+                        <tr>
+                        <iscomment>Check to see if the product is a singleton, if it is not then display the attribute header</iscomment>
+                        <isif condition="${rowAttributes.values.length > 1 || rowAttributes.values[0].id.length < 20}">
+                            <th class="c-order-entry-table__heading--x">${rowAttributes.displayName}</th>
+                        </isif>
+                        <isloop items="${orderEntryConfig.columnValues}" var="columnValue">
+                            <th class="c-order-entry-table__heading--x${product.uuid === columnAttributes.displayName ? ' d-none' : ''}" scope="col">
+                                <isprint value="${product.uuid !== columnValue.displayValue ? columnValue.displayValue : ''}" encoding="on" />
+                            </th>
+                        </isloop>
+                        </tr>
+                    </tr>
+                </thead>
+                <tbody>
+                    <isloop items="${rowAttributes.values}" var="rowAttribute">
+                        <tr class="c-order-entry-table__row">
+                            <isif condition="${product.uuid === rowAttribute.displayValue}">
+                            <iselseif condition="${product.uuid !== rowAttribute.displayValue}" />
+                                <th class="c-order-entry-table__heading--y" scope="row">
+                                    <isprint value="${product.uuid !== rowAttribute.displayValue ? rowAttribute.displayValue : ''}" encoding="on" />
+                                </th>
+                            </isif>
+                            <isloop items="${orderEntryConfig.columnValues}" var="columnValue">
+                                <isset name="currentColumn" value="${orderEntryModel[rowAttribute.id][columnValue.id]}" scope="page" />
+                                <td class="c-order-entry-table__cell">
+                                    <isif condition="${!empty(currentColumn.products)}">
+                                        <isloop items="${currentColumn.products}" var="currentCell">
+                                            <isif condition="${!empty(currentCell) && !empty(currentCell.sku) && currentCell.availability !== 'none'}">
+                                                <div class="c-order-entry-table__label js-inventory ${pdict.gridToggles.showInventory ? '' : 'd-none'}">
+                                                    <isif condition="${isFactoryDirect || (apiResults.inventory && apiResults.inventory.error)}">
+                                                        -
+                                                    <iselse/>
+                                                        <isprint value="${currentCell.inventory || '-'}" style="INTEGER" />
+                                                    </isif>
+                                                </div>
+                                                <div class="c-order-entry-table__label js-pricing ${pdict.gridToggles.showPricing ? '' : 'd-none'}">
+                                                    <isprint value="${currentCell.price}" style="INTEGER" />
+                                                </div>
+                                            </isif>
+                                        </isloop>
+                                    </isif>
+                                </td>
+                            </isloop>
+                        </tr>
+                    </isloop>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 text-right my-4">
+            <span class="c-order-entry__table-info">${Resource.msg('table.warehouseList.footer.select.warehouse.alert', 'warehouse', null)}<button class="c-button--link d-inline js-switch-warehouse-button c-order-entry__table-info--button" data-pid="${product.id}" data-action="${URLUtils.https('Login-CheckWarehouse')}">${Resource.msg('link.header.select.warehouse', 'account', null)}</button></span>
+        </div>
+    </div>
+</div>

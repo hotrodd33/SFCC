@@ -1,0 +1,147 @@
+/* ============================================================================
+Core Split Banner Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+@import '../../mixins/buttons';
+
+
+$ns: c-split-banner;
+
+.#{$ns} {
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+
+        @include media-breakpoint-up(lg) {
+            flex-direction: row;
+        }
+    }
+
+    &__component-link {
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: none;
+        }
+
+        &:focus-visible .#{$ns}__cta {
+            outline: 2px solid $black;
+        }
+    }
+
+    &__content {
+        display: flex;
+            flex-direction: column;
+            justify-content: center;
+        flex-grow: 1;
+        order: 2;
+        padding: 30px;
+
+        @include media-breakpoint-up(lg) {
+            order: unset;
+        }
+
+        @include media-breakpoint-up(xxl) {
+            padding: 50px;
+        }
+    }
+
+    &__eyebrow {
+        margin-bottom: 28px;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 32px;
+        }
+    }
+
+    &__heading,
+    &__subheading {
+        margin-bottom: 0;
+    }
+
+    &__body {
+        line-height: 1.5;
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    &__ctas {
+        padding-top: 25px;
+
+        @include media-breakpoint-up(lg) {
+            padding-top: 50px;
+        }
+    }
+
+    &__cta + .#{$ns}__cta {
+        margin-left: 20px;
+
+        @include media-breakpoint-up(lg) {
+            margin-left: 8px;
+        }
+
+        @include media-breakpoint-up(xxl) {
+            margin-left: 20px;
+        }
+    }
+
+    // Link Style
+    &__cta-link {
+        // border-bottom: 3px solid;
+        display: inline-flex;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    // Button Style
+     &__cta-button  {
+        display: inline-flex;
+    }
+
+    &__media {
+        order: 1;
+
+        @include media-breakpoint-up(lg) {
+            order: unset;
+        }
+
+        @include media-breakpoint-up(xl) {
+            flex-basis: 757px;
+            flex-shrink: 0;
+        }
+
+        &--video {
+            height: 100%;
+            width: 100%;
+        }
+
+        &__image {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Orientation
+    &--text-right {
+        .#{$ns}__content {
+            @include media-breakpoint-up(lg) {
+                order: 2;
+            }
+        }
+        .#{$ns}__media {
+            @include media-breakpoint-up(lg) {
+                order: 1;
+            }
+        }
+    }
+  }

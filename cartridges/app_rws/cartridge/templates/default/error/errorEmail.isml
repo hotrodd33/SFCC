@@ -1,0 +1,41 @@
+<body>
+    <style>
+        .body {
+            padding-bottom: 20px;
+        }
+
+        .details__table-container {
+            padding-top: 20px;
+        }
+
+        .details__table {
+            border-collapse: collapse;
+        }
+
+        .details__table th {
+            padding-right: 20px;
+            text-align: left;
+        }
+    </style>
+    <h1>${Resource.msg('email.msg.heading', 'error', null)}</h1>
+    <div class="body">${Resource.msg('email.msg.body', 'error', null)}</div>
+    <div class="details">
+        <div class="heading">
+            <strong>${Resource.msg('email.msg.description', 'error', null)}</strong>
+        </div>
+        <div class="description">
+            ${pdict.description}
+        </div>
+        <div class="details__table-container">
+            <table class="details__table">
+                <isloop items="${pdict.details}" var="item" status="loopstatus">
+                    <tr>
+                        <th>${item.label}</th>
+                        <td>${item.value}</td>
+                    </tr>
+                </isloop>
+            </table>
+        </div>
+    </div>
+
+</body>

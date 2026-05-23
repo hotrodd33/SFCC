@@ -1,0 +1,17 @@
+/* ============================================================================
+Core Back to Top
+============================================================================ */
+
+$ns: c-back-to-top;
+
+.#{$ns} {
+    padding: 0;
+    position: fixed;
+        bottom: 130px;
+        right: 20px;
+    z-index: 99;
+
+    @include media-breakpoint-up(md) {
+        bottom: 120px;
+    }
+}

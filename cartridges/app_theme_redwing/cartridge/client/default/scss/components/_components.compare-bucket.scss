@@ -1,0 +1,41 @@
+/* ============================================================================
+    Red Wing Theme Compare Bucket
+    ============================================================================ */
+
+    $ns: c-compare-bucket;
+
+    .#{$ns} {
+        &__wrapper {
+            background-color: $grey8;
+        }
+
+        &__clear-all {
+            font-family: $font-family-secondary;
+        }
+    }
+
+    .compare-bar-wrapper .#{$ns} {
+        .slot {
+            background-color: $white;
+
+            &:not([data-pid]) {
+                background-color: $secondary-brand-color;
+                border: 2px solid $grey3;
+            }
+
+            .close {
+                background-color: $primary-brand-color;
+
+                &:hover {
+                    background-color: $primary-brand-color-alt;
+                }
+            }
+        }
+
+        .min-products-msg {
+            color: $white;
+            font-size: 16px;
+            line-height: 1.19;
+            padding: 54px 13px;
+        }
+    }

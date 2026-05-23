@@ -1,0 +1,19 @@
+<isdecorate template="testHarness/layout">
+    <div class="container">
+        <h1>RWS Dynamic Category Test Harness</h1>
+        <isif condition="${pdict.submitted}">
+            <h2>Price List API Result :</h2>
+            <div class="alert alert-${pdict.alert}">
+                <div class="service-response">
+                    <pre>${JSON.stringify(pdict.serviceResponse, null, 2)}</pre>
+                </div>
+            </div>
+        <iselse/>
+            <form name="Eligibility" action="${URLUtils.https('TestHarness-PriceListServiceResult')}" method="get">
+                <label for="programId">Enter a Program ID:</label>
+                <input type="text" id="programId" name="programId" value="a2Z8C000000Go3MUAS" placeholder="programId" /><br />
+                <button>Submit</button>
+            </form>
+        </isif>
+    </div>
+</isdecorate>

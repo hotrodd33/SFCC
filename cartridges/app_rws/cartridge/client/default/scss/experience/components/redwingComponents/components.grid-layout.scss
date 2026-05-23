@@ -1,0 +1,35 @@
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+/* ============================================================================
+Core Grid Layout
+============================================================================ */
+
+$ns: c-grid-layout;
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    // Background Color
+    &--background-dark {
+        position: relative;
+
+        &::before {
+            background-image: none;
+            content: '';
+            display: block;
+            height: 100%;
+            width: 100vw;
+            position: absolute;
+            top: auto;
+            left: auto;
+
+            @include media-breakpoint-up(sm) {
+                width: calc(100vw - 15px);
+            }
+        }
+    }
+}
+

@@ -1,0 +1,47 @@
+<body>
+<div style="width:400px;padding:20px 0;background-color:#FFFFFF;margin:0 auto;font-size:14px;">
+    <div style="width:100%;text-align:center;margin-bottom:20px;">
+        <img src="${URLUtils.httpStatic('/images/red_wing_email_logo.png')}" style="width:90px;"
+             alt="${Resource.msg('global.storename', 'common', null)}" />
+    </div>
+    <br/>
+
+    <isif condition="${pdict.isuseremail}">
+        <h1 style="font-weight:normal;font-size:14px;">${Resource.msg('msg.hi', 'email', null)}&nbsp;${pdict.firstname},</h1>
+        <p>${Resource.msg('email.msg.privacy.intro.confirmation','service',null)}</p>
+    </isif>
+
+    <p>
+        <u><strong>${Resource.msg('email.msg.label.request.details','service',null)}</strong></u><br/>
+        ${Resource.msg('email.msg.label.requesttype','service',null)} ${pdict.requesttype}<br/>
+        ${Resource.msg('email.msg.label.state.residence','service',null)} ${pdict.state}<br/>
+        ${Resource.msg('email.msg.label.consumer.firstname','service',null)} ${pdict.firstname}<br/>
+        ${Resource.msg('email.msg.label.consumer.lastname','service',null)} ${pdict.lastname}<br/>
+        ${Resource.msg('email.msg.label.consumer.email','service',null)} ${pdict.email}<br/>
+        ${Resource.msg('email.msg.label.consumer.phone','service',null)} ${pdict.phone}<br/>
+    </p>
+
+    <p>${Resource.msg('email.msg.label.consent.confirmation','service',null)}</p>
+
+    <isif condition="${pdict.isuseremail}">
+        <p> ${Resource.msg('email.msg.privacy.content.statement','service',null)}</p>
+        <p> ${Resource.msg('email.msg.privacy.content.contact','service',null)}
+            <a href="mailto:${Resource.msg('email.msg.label.privacy.email','service',null)}"><strong>${Resource.msg('email.msg.label.privacy.email','service',null)}</strong></a>
+        </p>
+        <p>
+            <strong>${Resource.msg('email.msg.privacy.content.hours.header','service',null)}</strong><br/>
+            ${Resource.msg('email.msg.privacy.content.hours.monday','service',null)}<br/>
+            ${Resource.msg('email.msg.privacy.content.hours.saturday','service',null)}
+        </p>
+        <br/>
+        <p> ${Resource.msg('email.msg.privacy.content.regards','service',null)}<br/>
+            ${Resource.msg('email.msg.privacy.content.signature','service',null)}
+        </p>
+    </isif>
+
+    <br/><br/>
+    <div style="width:100%;text-align:center;font-size:10px;margin-top:50px;">
+        <span>${Resource.msg('msg.footer.rights.reserved','email',null)}</span>
+    </div>
+</div>
+</body>

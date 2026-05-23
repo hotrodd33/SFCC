@@ -1,0 +1,34 @@
+<isdecorate template="testHarness/layout">
+    <div class="container">
+        <h1>Inventory Web Service Test Harness</h1>
+        <form name="createVoucher" action="${URLUtils.https('TestHarness-Inventory')}" method="get">
+            <table>
+                <td border="0" cellpadding="0" cellspacing="0" width="45%">
+                    <table>
+                        <tr><label for="warehouses">Warehouses (OD poolGroups)</label></tr>
+                        <tr><input type="text" id="warehouses" name="warehouses" value="${pdict.warehouses}" /></tr>
+                        <tr><label for="productIDs">Last Name</label></tr>
+                        <tr><input type="text" id="productIDs" name="productIDs" value="${pdict.productIDs}" /></tr>
+                    </table>
+                </td>
+                <td border="0" cellpadding="0" cellspacing="0" width="80%" style="text-align:center;word-wrap:break-word;">
+                    <span>All Warehouses</span>
+                    <div class="alert alert-${pdict.alert}">
+                        <div style="text-transform:none;background-color:whitesmoke;">
+                            ${pdict.allWarehouses}
+                        </div>
+                    </div>
+                </td>
+            </table>
+            <button class="btn">Submit</button>
+        </form>
+        <isif condition="${pdict.apiResponse}">
+            <h2>Inventory Repsonse :</h2>
+            <div class="alert alert-${pdict.alert}">
+                <div class="service-response" style="text-transform:none;background-color:whitesmoke;">
+                    <pre>${pdict.apiResponse}</pre>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

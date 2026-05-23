@@ -1,0 +1,24 @@
+<h2 class="c-megamenu__heading" id="featured-heading">${pdict.heading}</h2>
+<isif condition="${pdict.categories || pdict.customLinks}">
+    <ul class="c-navigation-global__level-3 list-unstyled" id="featured-menu" aria-labelledby="featured-heading">
+        <isloop items="${pdict.customLinks}" var="link">
+            <li class="c-navigation-global__level-3__item">
+                <a class="c-navigation-global__level-3__link" href="<isprint value="${link.url}" encoding="off"/>">
+                    ${link.name}
+                </a>
+            </li>
+        </isloop>
+        <isloop items="${pdict.categories}" var="category">
+            <li class="c-navigation-global__level-3__item">
+                <isif condition="${!empty(pdict.customCategoryURLs[category.id])}">
+                    <a class="c-navigation-global__level-3__link" href="<isprint value="${pdict.customCategoryURLs[category.id]}" encoding="off"/>">
+                <iselse/>
+                    <a class="c-navigation-global__level-3__link" href="${category.url}">
+                </isif>
+                    ${pdict.customCategoryNames[category.id] ? pdict.customCategoryNames[category.id] : category.name}
+                </a>
+            </li>
+        </isloop>
+    </ul>
+</isif>
+

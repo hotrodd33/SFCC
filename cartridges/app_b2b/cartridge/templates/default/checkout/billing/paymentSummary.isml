@@ -1,0 +1,12 @@
+<isif condition="${isPunchOut}">
+    <p>${Resource.msg('shipping.punchout.noselectionneeded', 'checkout', null)}</p>
+<iselse/>
+    <!-- Payment Information -->
+    <div class="summary-details<isif condition="${pdict.order.steps.billing.iscompleted}"> flex-grow-1</isif>">
+        <h3 class="summary-section-label payment-info-label">
+            ${Resource.msg('label.order.payment.info', 'confirmation', null)}
+        </h3>
+        ${Resource.msg('msg.payment.type.invoice', 'confirmation', null)}
+        <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
+    </div>
+</isif>

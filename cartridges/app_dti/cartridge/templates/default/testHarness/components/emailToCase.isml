@@ -1,0 +1,31 @@
+<isdecorate template="testHarness/layout">
+    <div class="ariba-order-export__container container">
+        <h1>Email To Case Test Harness</h1>
+        <isif condition="${pdict.submitted}">
+            <h2>Success</h2>
+            <div class="alert alert-success">
+                <div class="service-response">
+                    <pre>Email has been delivered.</pre>
+                </div>
+            </div>
+        <iselse>
+            <form action="${URLUtils.https('TestHarness-EmailToCaseSubmit')}" method="post">
+                <div>
+                    <label for="subject">Subject</label>
+                    <input type="text" name="subject" id="subject" value="${pdict.subject ? pdict.subject : ''}" />
+                </div>
+                <div>
+                    <label for="description">Description</label>
+                    <input type="text" name="description" id="description" value="${pdict.description ? pdict.description : ''}" />
+                </div>
+                <div>
+                    <label for="details">Details</label>
+                    <textarea name="details" id="details" rows="13"><isprint value="${pdict.details ? JSON.stringify(JSON.parse(pdict.details), null, 2) : ''}" /></textarea>
+                </div>
+                <div>
+                    <button>Send Error Email</button>
+                </div>
+            </form>
+        </isif>
+    </div>
+</isdecorate>

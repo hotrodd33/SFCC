@@ -1,0 +1,109 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="c-checkout-product-summary__product product-line-item" data-product-line-item="${lineItem.UUID}" role="group" aria-label="${Resource.msg('label.product.card.aria', 'checkout', null)}">
+    <div class="row">
+        <div class="col-12 col-lg-7 c-checkout-order-summary__product product-line-item-details d-flex">
+            <div class="item-image">
+                <img class="product-image" src="${lineItem.images.small[0].url}" alt="${lineItem.images.small[0].alt}" title="${lineItem.images.small[0].title}">
+            </div>
+
+            <div class="item-attributes pt-0 flex-grow-1">
+                <div class="h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 class="line-item-name h6" data-qa="product-name">
+                            ${lineItem.productName}
+                        </h4>
+                        <isif condition="${!empty(lineItem.style)}">
+                            <h5 class="line-item-style h6" data-qa="product-style">
+                                <isif condition="${!empty(lineItem.productTagline)}">
+                                    ${lineItem.productTagline}
+                                <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(lineItem.brandLabel)}" />
+                                    ${lineItem.brandLabel}
+                                <iselse/>
+                                    ${Resource.msg('product.label.style', 'product', null)}
+                                </isif>
+                                ${Resource.msgf('product.label.hash', 'product', null, lineItem.style)}
+                            </h5>
+                        </isif>
+                    </div>
+                    <div>
+                        <isif condition="${!empty(lineItem.color) && !empty(lineItem.colorways)}">
+                            <dl class="line-item-attributes clearfix">
+                                <dt>
+                                    ${Resource.msg('product.colorways.colorlabel', 'product', null)}
+                                </dt>
+                                <dd data-qa="product-color">
+                                    ${lineItem.color}
+                                </dd>
+                            </dl>
+                        </isif>
+                        <isif condition="${!empty(lineItem.variationAttributes) && lineItem.variationAttributes.length > 0}">
+                            <dl class="clearfix mb-0">
+                                <isloop items="${lineItem.variationAttributes}" var="attribute">
+                                    <isif condition="${attribute.id !== 'Color' || empty(lineItem.color)}">
+                                        <span class="line-item-attributes ${attribute.displayName.toLowerCase().replace(/ /g, '-')}">
+                                            <dt>
+                                                ${Resource.msgf('product.label.attribute.name', 'product', null, attribute.displayName)}
+                                            </dt>
+                                            <dd data-qa="product-attribute-value">
+                                                ${attribute.displayValue}
+                                            </dd>
+                                        </span>
+                                    </isif>
+                                </isloop>
+                            </dl>
+                        </isif>
+                        <isif condition="${!empty(lineItem.options)}">
+                            <div class="line-item-attributes clearfix">
+                                <div class="line-item-attributes">
+                                    <b>
+                                        ${Resource.msg('product.heading.options', 'product', null)}
+                                    </b>
+                                </div>
+                                <dl>
+                                    <isloop items="${lineItem.options}" var="option">
+                                        <isif condition="${(!!option) && option.selectedValueId !== "00000"}">
+                                            <div class="c-card-product-info__line-item-attributes line-item-attributes align-items-end" data-option-id="${option.optionId}" data-value-id="${option.selectedValueId}">
+                                                <span class="font-weight-bold">
+                                                    ${Resource.msgf('product.label.attribute.name', 'product', null, option.displayLocation)}
+                                                </span>&nbsp;${option.displayOption}
+                                                <isif condition="${option.price.value !== 0}">
+                                                    &nbsp;&plus; ${option.price.formatted}
+                                                </isif>
+
+                                                <isif condition="${!empty(option.stringValue)}">
+                                                    <div>
+                                                        <i>
+                                                            ${Resource.msg('label.product.option.namepatch', 'product', null)}
+                                                        </i> ${option.stringValue}
+                                                    </div>
+                                                </isif>
+                                            </div>
+                                        </isif>
+                                    </isloop>
+                                </dl>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5 mt-3 mt-lg-0 d-flex justify-content-between pt-0">
+            <!--- quantity --->
+            <div class="line-item-quantity${!isRedWing ? ' text-center' : ''}">
+                <isinclude template="checkout/productCard/productCardQuantityDisplay" />
+            </div>
+            <!--- line item total price --->
+            <div class="line-item-total-price">
+                <div class="line-item-pricing-info">
+                    <div class="line-item-total-text line-item-total-price-label${isRedWing ? ' d-flex justify-content-end' : ''}">
+                        ${Resource.msg('label.total.price','cart',null)}
+                    </div>
+                    <div class="item-total-${lineItem.UUID} price">
+                        <isinclude template="checkout/productCard/productCardProductTotalPrice" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<isdecorate template="testHarness/layout">
+    <div class="get-accounts-container container">
+        <h3>Basket Troubleshooter</h3>
+        <table>
+            <tr>
+                <td style="width:25%">
+                    <form action="${pdict.submitUrl}" method="get">
+                        <label for="product">Product</label>
+                        <input type="text" name="product" id="product" value="00875E 080"/>
+                        <button>Submit</button>
+                    </form>
+                </td>
+                <td style="width:10%;opacity:0">gndn</td>
+                <td valign='bottom'>
+                    <form class="${empty(pdict.redirectUrl) ? 'd-none' : ''}" action="${pdict.redirectUrl}" method="get">
+                        <button>Go To Cart</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+        <isif condition="${!empty(pdict.currentBasket)}">
+            <div class="alert alert-success" style="text-transform:none;background-color:whitesmoke;">
+                <pre><isprint value="${JSON.stringify(pdict.currentBasket, null, 2)}" /></pre>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

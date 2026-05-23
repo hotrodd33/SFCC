@@ -1,0 +1,5 @@
+<div>
+    <a href="${URLUtils.https('Cart-Show')}" class="c-button btn btn-primary btn-block checkout-btn js-checkout-btn ${pdict.valid.error ? 'disabled' : ''}">
+        ${Resource.msg('button.cart','cart',null)}
+    </a>
+</div>

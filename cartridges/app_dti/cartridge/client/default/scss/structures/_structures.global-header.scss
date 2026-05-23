@@ -1,0 +1,70 @@
+/*  ============================================================================
+    Red Wing DTI - Global Header
+    ============================================================================ */
+
+$ns: st-global-header;
+
+.#{$ns} {
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    @include media-breakpoint-up(xl) {
+        padding-top: 21px;
+        padding-bottom: 21px;
+    }
+
+    &__inner {
+        justify-content: center;
+
+        @include media-breakpoint-up(lg) {
+            min-height: 125px;
+        }
+
+        @include media-breakpoint-up(xxl) {
+            min-height: 25px;
+        }
+    }
+
+    &__right {
+        align-self: flex-start;
+        margin-top: 0;
+    }
+
+    &__utility-navigation__item__logout {
+        color: $secondary-brand-color;
+        display: block;
+        font-family: $font-family-primary;
+        font-size: 18px;
+        letter-spacing: 1px;
+        margin: 23px 15px 21px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            margin: 0;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns}--minimal {
+    min-height: 68px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+
+    .#{$ns}__logo {
+        position: absolute;
+            left: 50%;
+            top: 0;
+        transform: translateX(-50%);
+        width: 80px;
+    }
+
+    .c-minicart {
+        padding-top: 17px;
+    }
+}

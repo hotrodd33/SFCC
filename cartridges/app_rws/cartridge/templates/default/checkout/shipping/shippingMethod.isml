@@ -1,0 +1,79 @@
+<isset name="shippingAddress" value="${pdict.forms.shippingForm.shippingAddress}" scope="page"/>
+
+<div class="d-xxl-flex row">
+    <div class="shipping-method-list js-shipping-methods ${!isRedWing ? 'col-xxl-6' : 'col-12'}" data-select-shipping-method-url="${URLUtils.https('CheckoutShippingServices-SelectShippingMethod')}" data-action-url="${URLUtils.https('CheckoutShippingServices-UpdateShippingMethodsList')}" <isif condition="${shippingModel && shippingModel.applicableShippingMethods && shippingModel.applicableShippingMethods.length === 0}">style="display:none;"</isif>>
+    <input name="shipmentUUID" type="hidden" value="${shippingModel.UUID}" />
+    <isloop items="${shippingModel.applicableShippingMethods}" var="shippingMethod">
+        <div class="shipping-method-list-element js-tab-item">
+            <div class="row w-100">
+                <div class="shipping-method-list-option c-form-element c-form-element__radio col-9 col-xxl-6 <isif condition="${shippingModel.selectedShippingMethod && shippingMethod.ID === shippingModel.selectedShippingMethod.ID}">c-form-element--selected</isif>" data-qa="shipping-method-${shippingMethod.ID}">
+                    <isif condition="${shippingModel.selectedShippingMethod && shippingMethod.ID === shippingModel.selectedShippingMethod.ID}">
+                        <input
+                            id="shippingMethod-${shippingMethod.ID}-${shippingModel.UUID}${lineItem ? '-' + lineItem.UUID : ''}"
+                            class="sr-only js-tab-link js-tab-link-vertical"
+                            name="${shippingAddress.shippingMethodID.htmlName}"
+                            type="radio"
+                            value="${shippingMethod.ID}"
+                            checked>
+                    <iselse/>
+                        <input id="shippingMethod-${shippingMethod.ID}-${shippingModel.UUID}" name="${shippingAddress.shippingMethodID.htmlName}" class="sr-only js-tab-link js-tab-link-vertical" type="radio" value="${shippingMethod.ID}">
+                    </isif>
+                    <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option" for="shippingMethod-${shippingMethod.ID}-${shippingModel.UUID}${lineItem ? '-' + lineItem.UUID : ''}">
+                        <span class="display-name">${shippingMethod.displayName}</span>
+                        <isif condition="${shippingMethod.estimatedArrivalTime}">
+                            <div class="arrival-time">(${shippingMethod.estimatedArrivalTime})</div>
+                        </isif>
+                        </label>
+                    </div>
+                    <div class="col-3 col-xxl-6 text-right shipping-method-pricing">
+                        <isif condition="${shippingMethod.adjustedShippingCost === shippingMethod.shippingCost}">
+                            <span class="shipping-cost">
+                                ${shippingMethod.shippingCost}
+                            </span>
+                        <iselse/>
+                            <span class="sr-only" >${Resource.msg('original.price','checkout',null)}</span>
+                            <span class="shipping-cost c-product-price__strike-through">
+                                ${shippingMethod.shippingCost}
+                            </span>
+                            <span class="sr-only">${Resource.msg('current.price','checkout',null)}</span>
+                            <span class="adjusted-shipping-cost">
+                                ${shippingMethod.adjustedShippingCost}
+                            </span>
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </isloop>
+    </div>
+    <div class="col-12 col-xxl-6">
+        <iscontentasset aid="shipping-method-supporting-content" />
+    </div>
+</div>
+
+<!---------------------------------------------------------------------------------->
+<!-- Template used by client to redraw shipping methods                           -->
+<!---------------------------------------------------------------------------------->
+<div id="shipping-method-template" style="display:none;" >
+    <div class="shipping-method-list-element js-tab-item">
+        <div class="row w-100">
+            <div class="shipping-method-list-option c-form-element c-form-element__radio col-9 col-xxl-6">
+                <input class="sr-only js-tab-link js-tab-link-vertical" type="radio" id="shippingMethodRadioButton-${shippingModel.UUID}${lineItem ? '-' + lineItem.UUID : ''}">
+                <label class="c-form-element__label c-form-element__label--checkout form-check-label shipping-method-option" for="shippingMethodRadioButton-${shippingModel.UUID}${lineItem ? '-' + lineItem.UUID : ''}">
+                    <span class="display-name"></span>
+                    <div class="arrival-time" style="display:none"></div>
+                </label>
+            </div>
+            <div class="col-3 col-xxl-6 text-right shipping-method-pricing">
+                <span class="sr-only" >${Resource.msg('original.price','checkout',null)}</span>
+                <span class="shipping-cost"></span>
+                <span class="sr-only">${Resource.msg('current.price','checkout',null)}</span>
+                <span class="adjusted-shipping-cost"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="shipping-method-restrictions" class="js-shipping-method-restrictions" <isif condition="${shippingModel.applicableShippingMethods.length !== 0}">style="display:none;"</isif>>
+    <isinclude template="components/modules"/>
+    <iscontentasset aid="shipping-restrictions-cart" />
+</div>

@@ -1,0 +1,320 @@
+/* ============================================================================
+    Red Wing Theme Video Banner
+    ============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '~rws/helpers/helpers.svg-inline';
+@import '~rws/helpers/helpers.svg-url';
+@import '../../../mixins/buttons';
+@import '../../../mixins/links';
+@import '~rws/experience/components/redwingComponents/components.video-banner';
+
+$ns: c-video-banner;
+
+.#{$ns} {
+    &:not(.c-video-banner--plays-inline):not(.c-video-banner--hide-the-doodads) {
+        .#{$ns}__background-container {
+            position: relative;
+
+            &::before {
+                @include background-svg($svg-video-banner-doodad);
+                background-position: top left;
+                background-repeat: no-repeat;
+                background-size: 100% auto;
+                content: '';
+                display: block;
+                position: absolute;
+                    top: 20px;
+                    left: 20px;
+                    z-index: 1;
+                height: 23px;
+                width: 22px;
+            }
+
+            &::after {
+                @include background-svg($svg-video-banner-doodad);
+                background-position: top right;
+                background-repeat: no-repeat;
+                background-size: 100% auto;
+                content: '';
+                display: block;
+                position: absolute;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 1;
+                height: 23px;
+                width: 22px;
+            }
+        }
+
+        .#{$ns}__background-container-inner {
+            &::before {
+                @include background-svg($svg-video-banner-doodad);
+                background-position: top left;
+                background-repeat: no-repeat;
+                background-size: 100% auto;
+                content: '';
+                display: block;
+                position: absolute;
+                    bottom: 20px;
+                    left: 20px;
+                    z-index: 1;
+                height: 23px;
+                width: 22px;
+            }
+
+            &::after {
+                @include background-svg($svg-video-banner-doodad);
+                background-position: top right;
+                background-repeat: no-repeat;
+                background-size: 100% auto;
+                content: '';
+                display: block;
+                position: absolute;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 1;
+                height: 23px;
+                width: 22px;
+            }
+        }
+    }
+
+    &.#{$ns}--plays-inline {
+        @include media-breakpoint-up(md) {
+            .#{$ns}__background-container {
+                position: relative;
+
+                &::before {
+                    @include background-svg($svg-video-banner-doodad);
+                    background-position: top left;
+                    background-repeat: no-repeat;
+                    background-size: 100% auto;
+                    content: '';
+                    display: block;
+                    position: absolute;
+                        top: 20px;
+                        left: 20px;
+                        z-index: 1;
+                    height: 23px;
+                    width: 22px;
+                }
+                &::after {
+                    @include background-svg($svg-video-banner-doodad);
+                    background-position: top right;
+                    background-repeat: no-repeat;
+                    background-size: 100% auto;
+                    content: '';
+                    display: block;
+                    position: absolute;
+                        top: 20px;
+                        right: 20px;
+                        z-index: 1;
+                    height: 23px;
+                    width: 22px;
+                }
+            }
+            .#{$ns}__background-container-inner {
+                &::before {
+                    @include background-svg($svg-video-banner-doodad);
+                    background-position: top left;
+                    background-repeat: no-repeat;
+                    background-size: 100% auto;
+                    content: '';
+                    display: block;
+                    position: absolute;
+                        bottom: 20px;
+                        left: 20px;
+                        z-index: 1;
+                    height: 23px;
+                    width: 22px;
+                }
+                &::after {
+                    @include background-svg($svg-video-banner-doodad);
+                    background-position: top right;
+                    background-repeat: no-repeat;
+                    background-size: 100% auto;
+                    content: '';
+                    display: block;
+                    position: absolute;
+                        bottom: 20px;
+                        right: 20px;
+                        z-index: 1;
+                    height: 23px;
+                    width: 22px;
+                }
+            }
+        }
+    }
+
+    &__eyebrow {
+        display: inline-block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 10px;
+        padding-left: 20px;
+        position: relative;
+
+        &::before {
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                top: 4px;
+                left: 0;
+            width: 8px;
+        }
+    }
+
+    &__heading,
+    &__subheading {
+        @include pxl-heading('h5');
+        margin-bottom: 0;
+
+        @include media-breakpoint-up(tablet) {
+            @include pxl-heading('h4');
+        }
+    }
+
+    &__links {
+        margin-top: 20px;
+    }
+
+    &__cta + .#{$ns}__cta {
+        margin-left: 20px;
+    }
+
+    &__transcript__button {
+        color: unset;
+
+        text-transform: uppercase;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+.#{$ns} {
+    // Content Alignment Y
+    &--position-y-top  .#{$ns}__content {
+        padding-top: 20px;
+    }
+
+    // Content Alignment X
+    &--position-x-left  .#{$ns}__content {
+        padding-left: 20px;
+    }
+
+    // Doodads - just hide the effing doodads and don't try to be smart about it
+    &--hide-the-doodads {
+        .#{$ns}__background-container,
+        .#{$ns}__background-container-inner {
+            &::before,
+            &::after {
+                display: none;
+
+                @include media-breakpoint-up(md) {
+                    display: none !important;
+                }
+            }
+        }
+    }
+    // Color Theme
+    &--light-text  {
+        .#{$ns}__subheading {
+            color: $grey3;
+        }
+        .#{$ns}__content {
+            color: $white;
+        }
+        .#{$ns}__button:not(.btn-light-with-play-dark) {
+            @include btn;
+            @include btn-outline-light-with-arrow;
+        }
+        .#{$ns}__link {
+            @include arrow-light;
+        }
+        // Use the dark arrow link and dark text if the content is positioned below on desktop
+        &.#{$ns}--desktop-position-below {
+            @include media-breakpoint-up(md) {
+                .#{$ns}__link {
+                    @include arrow-dark;
+                }
+                .#{$ns}__content {
+                    color: $body-color;
+                }
+            }
+        }
+        .#{$ns}__eyebrow::before {
+            background-color: $white;
+        }
+    }
+    &--dark-text {
+        .#{$ns}__button {
+            @include btn;
+            @include btn-outline-dark-with-arrow;
+        }
+        .#{$ns}__link {
+            @include arrow-dark;
+        }
+        .#{$ns}__eyebrow::before {
+            background-color: $grey7;
+        }
+    }
+    // If we're using the light text theme, change the color to dark on mobile and desktop
+    &--light-text.#{$ns}--mobile-position-below {
+        .#{$ns}__eyebrow,
+        .#{$ns}__heading,
+        .#{$ns}__link {
+            color: $body-color;
+        }
+        .#{$ns}__subheading {
+            color: $grey4;
+        }
+    }
+
+    // Font Theme
+    &--sans-serif-alt {
+        .#{$ns}__heading {
+            font-family: $font-family-sans-serif-tertiary;
+        }
+    }
+    // Desktop Position Below
+    &--desktop-position-below {
+        .#{$ns}__eyebrow {
+            padding-left: 20px;
+            position: relative;
+
+            &::before {
+                background-color: $grey7;
+                content: '';
+                display: block;
+                height: 8px;
+                position: absolute;
+                    top: 4px;
+                    left: 0;
+                width: 8px;
+            }
+        }
+        .#{$ns}__heading {
+            @include pxl-heading(h4);
+        }
+        .#{$ns}__subheading {
+            @include pxl-heading(h4);
+            color: $grey4;
+        }
+        .#{$ns}__button {
+            @include btn;
+            @include btn-outline-dark-with-arrow;
+        }
+        .#{$ns}__link {
+            @include arrow-dark;
+        }
+    }
+    // Mobile Text Position
+    &--mobile-position-overlay.#{$ns}--position-y-mobile-top .#{$ns}__foreground-container {
+        @include media-breakpoint-down(tablet) {
+            top: 0;
+        }
+    }
+}

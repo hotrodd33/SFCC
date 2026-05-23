@@ -1,0 +1,59 @@
+/* ============================================================================
+    Core Dealers Landing
+    ============================================================================ */
+
+$ns: c-dealers-landing;
+
+.#{$ns} {
+    margin-bottom: 40px;
+
+    &__column {
+        display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        min-height: 260px;
+        text-align: center;
+
+        &-wrapper {
+            margin-bottom: 20px;
+            margin-top: 20px;
+            padding: 15px;
+
+            @include media-breakpoint-up(md) {
+                margin-bottom: 40px;
+                margin-top: 40px;
+            }
+        }
+
+        &__header {
+            padding-top: 10px;
+        }
+
+        &__link-wrapper {
+            padding-bottom: 10px;
+        }
+    }
+
+    &__request {
+        margin-bottom: 40px;
+        text-align: center;
+
+        &__cta {
+            margin-top: 10px;
+        }
+    }
+
+    &__questions {
+        max-width: 500px;
+        min-height: 100px;
+        display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+
+        @include media-breakpoint-up(md) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+}

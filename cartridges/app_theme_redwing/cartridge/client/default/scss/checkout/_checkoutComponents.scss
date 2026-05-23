@@ -1,0 +1,288 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+$checkout-font-weight: normal;
+
+$receipt-font-size: 0.875rem;
+$receipt-spacing: 0.625em;
+$stored-payment-spacing: 1rem;
+
+.checkout-card-header {
+    font-family: $font-family-secondary;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.granzpcheckod-total {
+    font-size: 18px;
+}
+
+.shipping-method-price {
+    font-family: $font-family-secondary;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.leading-lines {
+
+    label {
+        background-color: white;
+    }
+
+    .start-lines {
+
+        span {
+            background-color: white;
+        }
+    }
+
+    .end-lines {
+
+        span {
+            background-color: white;
+        }
+    }
+}
+
+.summary-details {
+    font-family: $font-family-primary;
+    font-size: 14px;
+    a {
+        text-decoration: underline;
+    }
+}
+
+.summary-section-label {
+    font-size: 1em;
+    padding-bottom: 14px;
+}
+
+.shipping-summary,
+.pickup-summary,
+.payment-form,
+.shipping-summary .card-header,
+.payment-form .card-header,
+.payment-summary,
+.shipping-summary .card-header,
+.pickup-summary .card-header,
+.payment-form .card-header,
+.payment-summary .card-header {
+    background-color: $senary-brand-color;
+}
+
+.shipping-summary .card-header,
+.pickup-summary .card-header,
+.payment-form .card-header,
+.confirm-details .card-header,
+.shipping-summary .card-body,
+.pickup-summary .card-body,
+.payment-form .card-body,
+.confirm-details .card-body,
+.payment-summary .card-header,
+.shipping-summary .card-body,
+.payment-form .card-body,
+.payment-summary .card-body{
+    padding-left: 36px;
+    padding-right: 36px;
+}
+
+.shipping-summary .card-header,
+.pickup-summary .card-header,
+.payment-form .card-header,
+.confirm-details .card-header,
+.payment-summary .card-header {
+    padding-top: 36px;
+}
+
+.pickup-summary {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.shipping-summary .card-header h4,
+.payment-form .card-header h4 {
+    font-family: $font-family-secondary;
+    font-size: 24px;
+}
+
+.shipping-summary .card-body,
+.payment-form .card-body,
+.confirm-details .card-body,
+.payment-summary .card-body{
+    padding-top: 12px;
+}
+
+.shipping-summary .card-body,
+.payment-summary .card-body {
+    padding-bottom: 5px;
+}
+
+.single-shipping .summary-section-label {
+    margin-bottom: 0;
+}
+
+
+.shipping-method-list-element {
+    display: flex;
+        flex-wrap: nowrap;
+    min-height: 33px;
+
+    @include media-breakpoint-up(xxl) {
+        margin-bottom: 10px;
+    }
+
+}
+
+.confirm-details .card-header h4 {
+    font-family: $font-family-secondary;
+    font-size: 28px;
+}
+
+.confirm-details {
+    border-top: 2px solid $alto;
+}
+
+.address-selector-label,
+.summary-section-label,
+.address-selector-block label {
+    font-family: $font-family-secondary;
+    font-size: 18px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.address-selector-block label {
+    line-height: normal;
+    padding-bottom: 24px;
+}
+
+
+.address-selector-label {
+    margin-bottom: 0;
+    padding-bottom: 20px;
+}
+
+
+.credit-card-form .form-control-label,
+.billing-address .form-control-label,
+.contact-info-block .form-control-label {
+    font-family: $font-family-primary;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+}
+
+.credit-card-form .info-icon .icon {
+    background-color: $black;
+}
+
+.form-nav .payment-options {
+
+    .nav-item + .nav-item {
+        margin-top: 23px;
+    }
+
+    .nav-item:last-of-type {
+        align-items: center;
+
+        .nav-link {
+            margin-bottom: 12px;
+        }
+    }
+
+    .paypal-tab,
+    .credit-card-tab,
+    .klarna-tab,
+    .purchase-order-tab,
+    .payroll-tab {
+        color: $secondary-brand-color;
+    }
+
+    .paypal-tab.active,
+    .credit-card-tab.active,
+    .klarna-tab.active,
+    .purchase-order-tab.active,
+    .payroll-tab.active,
+    .paypal-tab.active:focus,
+    .credit-card-tab.active:focus,
+    .klarna-tab.active:focus,
+    .purchase-order-tab.active:focus,
+    .payroll-tab.active:focus,
+    .paypal-tab.active:hover,
+    .credit-card-tab.active:hover,
+    .klarna-tab.active:hover,
+    .purchase-order-tab.active:hover,
+    .payroll-tab.active:hover {
+        background-color: transparent;
+        color: $secondary-brand-color;
+
+          .shipping-method-option {
+            min-height: 25px;
+
+           &::after {
+                background-color: $primary-brand-color;
+                border-radius: 50%;
+                content: "";
+                height: 12px;
+                left: 4px;
+                position: absolute;
+                top: 4px;
+                width: 12px;
+            }
+        }
+    }
+}
+
+.credit-card-form {
+    .info-icon {
+
+        .tooltip {
+            font-family: $font-family-primary;
+            font-size: 14px;
+        }
+    }
+}
+
+
+.order-product-summary {
+
+    .qty-card-quantity-count {
+        font-family: $font-family-secondary;
+    }
+}
+
+.order-total-summary {
+    background-color: $senary-brand-color;
+    padding: 20px 4px 10px 4px;
+
+    p {
+        line-height: 1.63;
+        margin: 0;
+        padding-bottom: 9px;
+    }
+}
+
+.order-thank-you .order-thank-you-msg {
+    font-family: $font-family-secondary;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.order-thank-you-email-msg {
+    font-size: 16px;
+}
+
+select.form-control:not([size]):not([multiple]) {
+    height: 50px;
+}
+
+.saved-payment-instrument-button {
+    color: $secondary-brand-color;
+    font-family: $font-family-primary;
+}
+
+/* Flex Form different styling for a specific container */
+.flex-microform {
+    height: 50px;
+    border: 1px solid $ship-gray;
+}

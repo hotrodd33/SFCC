@@ -1,0 +1,27 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+
+<isdecorate template="common/layout/page">
+    <div class="storepage ${pdict.storePageData.containerClasses}" id="${pdict.page.ID}">
+
+        <isif condition="${!empty(pdict.storePageData.seoPageHeading)}">
+            <h1 class="sr-only">
+                ${pdict.storePageData.seoPageHeading}
+            </h1>
+        </isif>
+
+        <isprint value="${pdict.regions.headerbanner.render()}" encoding="off" />
+
+        <iscomment>Breadcrumbs</iscomment>
+        <isinclude template="experience/components/redwingComponents/components/breadcrumbs" />
+
+        <isif condition="${pdict.suppressGridDefault}">
+            <isprint value="${pdict.regions.main.render()}" encoding="off" />
+        <iselse/>
+            <div class="container">
+                <div class="row">
+                    <isprint value="${pdict.regions.main.setClassName("col-12 experience-region experience-main").render()}" encoding="off" />
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

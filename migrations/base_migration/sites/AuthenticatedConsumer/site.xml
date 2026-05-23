@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site xmlns="http://www.demandware.com/xml/impex/site/2007-04-30" site-id="AuthenticatedConsumer">
+    <name>AuthenticatedConsumer</name>
+    <currency>USD</currency>
+    <taxation>net</taxation>
+    <custom-cartridges>app_b2b2c:app_theme_redwing:int_ups:app_rws:int_gtm_sfra:app_enhanced_meta:app_marketing_tiles:app_widen:lib_util:plugin_productcompare:int_recaptcha:int_batch:int_silverpop:int_bazaarvoice:int_paypal_rwsc:int_paypal:int_vertex:int_order_dynamics:int_cybs_sfra_base_rwsc:int_cybs_sfra_base:int_cybs_sfra_rwsc:int_cybs_sfra:app_b2b2c_base:int_order_dynamics_base:app_storefront_base_rwsc:app_storefront_base</custom-cartridges>
+</site>

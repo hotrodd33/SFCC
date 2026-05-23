@@ -1,0 +1,90 @@
+@import "../variables";
+@import "bootstrap/scss/variables";
+@import "~rws/checkout/checkout";
+@import "checkoutComponents";
+@import "bootstrap/scss/mixins/breakpoints";
+
+
+$checkout-font-weight: normal;
+
+.form-group .required-indicator {
+    color: $body-color;
+}
+
+.card.ghost {
+    background-color: $grey1;
+    color: $grey5;
+    padding: 20px;
+}
+
+.arrival-time,
+.leading-lines .start-lines .shipping-method-arrival-time {
+    display: block;
+}
+
+.edit-button,
+.btn-show-details,
+.btn-add-new,
+.btn.add-payment,
+.btn-cancel-payment {
+    background-color: transparent;
+    border: none;
+    font-family: $font-family-sans-serif-secondary;
+    font-size: .875rem;
+    height: auto;
+    letter-spacing: normal;
+    padding: 0;
+    text-decoration: underline;
+    text-transform: none;
+}
+
+.next-step-button,
+.btn-place-order-container {
+
+    @include media-breakpoint-down(md) {
+        background-color: rgba(255, 255, 255, 0.95);
+
+        > div {
+            background-color: $white;
+        }
+    }
+}
+
+.shipping-method-block {
+    margin-bottom: 20px;
+}
+
+.shipping-method-list-element {
+    border-bottom: 1px solid $border-color;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.shipping-method-list-option input:focus-visible + label::before {
+    outline: 2px solid $black;
+}
+
+.shipping-method-option {
+    font-family: $font-family-sans-serif;
+    font-size: .875rem;
+
+    .display-name {
+        display: block;
+        font-family: $font-family-sans-serif-secondary;
+    }
+}
+
+.shipping-method-option {
+    &::before {
+        background-color: $white;
+        position: absolute;
+            top: 4px;
+            left: 0;
+    }
+}
+
+.shipping-method-pricing {
+    font-family: $font-family-sans-serif-secondary;
+    font-size:.875rem;
+    padding-right: 0;
+}

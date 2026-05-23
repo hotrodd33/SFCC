@@ -1,0 +1,131 @@
+<isset name="addressFields" value="${pdict.forms.shippingForm.shippingAddress.addressFields}" scope="page"/>
+<isif condition="${shippingModel.shippingAddress}">
+    <isset name="shippingAddress" value="${shippingModel.shippingAddress}" scope="page" />
+<iselse/>
+    <isset name="shippingAddress" value="${{}}" scope="page" />
+</isif>
+
+<div class="row">
+    <div class="col-sm-6">
+        <div class="form-group c-form-row
+            ${addressFields.firstName.mandatory === true ? 'required' : ''}
+            ${addressFields.firstName.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingFirstName${lineItem ? lineItem.UUID : 'default'}"  >
+                ${Resource.msg('field.shipping.address.first.name','address',null)}
+                <isif condition="${addressFields.firstName.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <input autofocus
+                type="text"
+                class="form-control shippingFirstName"
+                id="shippingFirstName${lineItem ? lineItem.UUID : 'default'}"
+                aria-describedby="${lineItem ? lineItem.UUID : 'default'}FirstName"
+                autocomplete="shipping given-name"
+                ${pdict.customer.registeredUser ? 'disabled="disabled"' : ''}
+                value="${shippingAddress.firstName||''}"
+                <isprint value="${addressFields.firstName.attributes}" encoding="off"/>
+            />
+            <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}FirstName"><isprint value="${addressFields.firstName.error}" /></div>
+        </div>
+    </div>
+    <div class="col-sm-6">
+        <div class="form-group c-form-row
+            ${addressFields.lastName.mandatory === true ? 'required' : ''}
+            ${addressFields.lastName.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingLastName${lineItem ? lineItem.UUID : 'default'}">
+                ${Resource.msg('field.shipping.address.last.name','address',null)}
+                <isif condition="${addressFields.lastName.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <input
+                type="text"
+                class="form-control shippingLastName"
+                id="shippingLastName${lineItem ? lineItem.UUID : 'default'}"
+                aria-describedby="${lineItem ? lineItem.UUID : 'default'}LastName"
+                autocomplete="shipping family-name"
+                ${pdict.customer.registeredUser ? 'disabled="disabled"' : ''}
+                value="${shippingAddress.lastName||''}"
+                <isprint value="${addressFields.lastName.attributes}" encoding="off"/>
+            />
+            <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}LastName"><isprint value="${addressFields.lastName.error}" /></div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="form-group c-form-row
+            ${addressFields.email.mandatory === true ? 'required' : ''}
+            ${addressFields.email.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingEmailGuest${lineItem ? lineItem.UUID : 'default'}"  >
+                ${Resource.msg('field.customer.email', 'checkout', null)}
+                <isif condition="${addressFields.email.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <input
+                type="text"
+                class="form-control email"
+                id="shippingEmailGuest${lineItem ? lineItem.UUID : 'default'}"
+                autocomplete="shipping email"
+                aria-describedby="guestEmailInvalidMessage"
+                value="${pdict.order.orderEmail || ''}"
+                ${pdict.customer.registeredUser ? 'disabled="disabled"' : ''}
+                <isprint value="${addressFields.email.attributes}" encoding="off" />
+            />
+            <div class="invalid-feedback" id="guestEmailInvalidMessage"><isprint value="${addressFields.email.error}" /></div>
+            <div class="c-form-row__caption">
+                ${Resource.msg('orderpickup.shipping.email', 'checkout', null)}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+        <div class="col-sm-12">
+        <div class="form-group c-form-row
+            ${addressFields.phone.mandatory === true ? 'required' : ''}
+            ${addressFields.phone.htmlName}">
+            <label class="c-form-row__label form-control-label" for="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}">
+                ${Resource.msg('field.shipping.address.phone','address',null)}
+                <isif condition="${addressFields.phone.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <input
+                type="tel"
+                class="form-control shippingPhoneNumber"
+                id="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}"
+                aria-describedby="${lineItem ? lineItem.UUID : 'default'}TelephoneNumber shipping-phone-ex"
+                autocomplete="shipping tel"
+                value="${shippingAddress.phone||''}"
+                ${pdict.customer.registeredUser ? 'disabled="disabled"' : ''}
+                <isprint value="${addressFields.phone.attributes}" encoding="off"/>
+            />
+            <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}TelephoneNumber"><isprint value="${addressFields.phone.error}" /></div>
+            <span class="c-form-row__caption shipping-phone-number-caption" id="shipping-phone-ex">${Resource.msg('example.phone','forms',null)}</span>
+        </div>
+    </div>
+</div>
+
+<isif condition="${!pdict.customer.registeredUser}">
+    <iscomment>Contact Subscribe</iscomment>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="c-form-element c-form-element--checkout c-form-row form-group
+            ${pdict.forms.shippingForm.shippingAddress.subscribe.htmlName}">
+                <input type="checkbox" class="c-form-element__input js-subscribe-checkbox" id="subscribe-${lineItem ? lineItem.UUID : 'default'}-${shippingModel.UUID}"
+                    <isprint value="${pdict.forms.shippingForm.shippingAddress.subscribe.attributes}" encoding="off" />
+                    <isif condition="${empty(pdict.order.subscribe) || pdict.order.subscribe}">
+                        <isprint value="${'checked=checked'}" encoding="htmlsinglequote" />
+                    </isif>
+                />
+                <label class="c-form-element__label c-form-element__label--checkout"
+                    for="subscribe-${lineItem ? lineItem.UUID : 'default'}-${shippingModel.UUID}">
+                    ${Resource.msg('shipping.subscribe.email', 'checkout', null)}
+                </label>
+            </div>
+        </div>
+    </div>
+</isif>

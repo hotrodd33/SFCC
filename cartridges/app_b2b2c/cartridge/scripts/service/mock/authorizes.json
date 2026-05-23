@@ -1,0 +1,36 @@
+{
+    "data": {
+        "id": "83302e874234dc476821",
+        "type": "authorizes",
+        "links": {
+            "self": "https://beta.redwing.msts.com:3000/trx/v2/authorizes/83302e874234dc476821"
+        },
+        "attributes": {
+            "approval-code": "epwktr",
+            "auth-reference": "4837495420",
+            "client-merchant-id": "2791301",
+            "data-capture": [
+                "{\"fl\"=>\"EmployeeID\", \"fv\"=>\"Default\"}",
+                "{\"fl\"=>\"Purchaseorder\", \"fv\"=>\"Default\"}",
+                "{\"fl\"=>\"Authform\", \"fv\"=>\"Default\"}",
+                "{\"fl\"=>\"BusinessUnit\", \"fv\"=>\"Default\"}"
+            ],
+            "payroll-deduct-tax-total": "0.00",
+            "payroll-deduct-total": "0.00",
+            "program-id": "a2Z0U000000GAMqUAO",
+            "register-id": "26410",
+            "related-reference-id": null,
+            "response-code": "000",
+            "response-message": "APPROVED",
+            "subsidized-tax-total": "0.00",
+            "subsidized-total": "100.00",
+            "transaction-ref": "VC000070071",
+            "transaction-time-zone": null,
+            "transaction-total": "305.19",
+            "transaction-ts": "2020-09-12T10:24:22.593-05:00",
+            "transaction-type": "Sale",
+            "voucher-code": "81dc7c31",
+            "voucher-total": "100.00"
+        }
+    }
+}

@@ -1,0 +1,18 @@
+<div class="minicart">
+    <div class="minicart-total">
+        <a class="st-global-header__utility-navigation__item minicart-link d-flex" href="${URLUtils.https('Cart-Show')}" title="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-label="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}">
+            <isinclude template="components/header/miniCartIcon"/>
+            <span class="c-minicart__quantity minicart-quantity" aria-label="${StringUtils.formatInteger(pdict.quantityTotal)} ${Resource.msg('minicart.label.itemsincart','common',null)}">
+                <isif condition="${pdict.quantityTotal < 1}">
+                    <span class="d-none">${Resource.msg('minicart.label.items','common',null)}</span>
+                <iselseif condition="${pdict.quantityTotal > 1}"/>
+                    <isprint value="${pdict.quantityTotal}" formatter="##" />
+                    <span class="d-none d-md-inline-block">${Resource.msg('minicart.label.items','common',null)}</span>
+                <iselse/>
+                    <isprint value="${pdict.quantityTotal}" formatter="##" />
+                    <span class="d-none d-md-inline-block">${Resource.msg('minicart.label.item','common',null)}</span>
+                </isif>
+            </span>
+        </a>
+    </div>
+</div>

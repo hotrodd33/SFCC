@@ -1,0 +1,83 @@
+/* ============================================================================
+Irish Setter Marketing Tile Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.marketing-tile';
+
+$ns: c-marketing-tile;
+
+.#{$ns} {
+
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 30px;
+        line-height: 1;
+        text-transform: uppercase;
+
+    @include media-breakpoint-up(xl) {
+            font-family: $font-family-primary-bold;
+            font-size: 50px;
+        }
+    }
+
+    &__subheading,
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+        font-size: 20px;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Theme
+    &--light-background {
+        background-color: $quaternary-brand-color;
+
+        .#{$ns}__heading,
+        .#{$ns}__subheading,
+        .#{$ns}__eyebrow {
+            color: $black;
+        }
+    }
+    &--dark-background {
+        background-color: $secondary-brand-color;
+
+        .#{$ns}__heading,
+        .#{$ns}__subheading,
+        .#{$ns}__eyebrow {
+            color: $white;
+        }
+    }
+    // Font Theme
+    &--serif {
+        .#{$ns}__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 30px;
+            line-height: 1;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(xl) {
+                font-family: $font-family-primary-bold;
+                font-size: 50px;
+            }
+        }
+    }
+    &--sans-serif {
+        .#{$ns}__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 30px;
+            line-height: 1;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(xl) {
+                font-family: $font-family-primary-bold;
+                font-size: 50px;
+            }
+        }
+    }
+}

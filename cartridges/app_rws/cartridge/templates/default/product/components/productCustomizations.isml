@@ -1,0 +1,226 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="product" value="${typeof product === 'undefined' || empty(product) ? pdict.product : product}" scope="page" />
+<isset name="selectedOptions" value="${pdict.selectedOptions && pdict.selectedOptions.logoPackage ? pdict.selectedOptions : null}" scope="page" />
+<isset name="selectedLogoPackage" value="${pdict.selectedOptions && pdict.selectedOptions.logoPackage && pdict.selectedOptions.logoPackage.selectedValueId || (product.customizations && product.customizations.length > 0 && product.customizations[0].name)}" scope="page" />
+
+<div class="c-product-customizations__section">
+    <isif condition="${!isB2B && product.availableOnline}">
+        <div class="row justify-content-center mb-4">
+            <div class="col-xl-6">
+                <isset name="isBundle" value="${false}" scope="page" />
+                <h2 class="c-product-customizations__heading">
+                    ${Resource.msg('product.customization.attribute.heading.product.options', 'product', null)}
+                </h2>
+
+                <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                    <div class="st-product-detail__attribute js-product-attribute-item" data-attr="${attr.id}">
+                        <isif condition="${attributeStatus.last && !isBundle}">
+                            <!-- Hidden Quantity -->
+                            <isinclude template="product/components/quantityHidden" />
+                        </isif>
+                        <isinclude template="product/components/variationAttribute" />
+                    </div>
+                </isloop>
+
+                <!-- Product Availability -->
+                <isinclude template="product/components/productAvailability" />
+
+                <isif condition="${!product.variationAttributes && product.options.length === 0}">
+                    <isinclude template="product/components/quantityHidden" />
+                </isif>
+            </div>
+        </div>
+    </isif>
+</div>
+<div class="js-product-customization-load">
+    <isif condition="${!empty(product.customizations) && product.customizations.length >= 1}">
+        <div class="row justify-content-center${product.customizations.length === 1 ? ' d-none' : ''}">
+            <div class="col-sm-6 col-md-4 col-xl-3">
+                <h2 class="c-product-customizations__heading">
+                    ${Resource.msg('product.customization.attribute.heading.company', 'product', null)}
+                </h2>
+                <label class="sr-only" for="companySelect">
+                    ${Resource.msg('product.customization.attribute.heading.company', 'product', null)}
+                </label>
+                <select class="js-swap-company form-control custom-select js-preset-selection" id="companySelect">
+                    <isloop items="${product.customizations}" var="company" status="companyLoopStatus">
+                        <option value="${company.name}" data-value="${companyLoopStatus.index}"
+                            <isprint value="${selectedLogoPackage === company.name ? 'selected="selected"' : ''}" encoding="htmlSingleQuote" />
+                        >
+                        ${company.name}
+                        </option>
+                    </isloop>
+                </select>
+            </div>
+        </div>
+    </isif>
+
+    <isloop items="${product.customizations}" var="company" status="companyLoopStatus">
+        <isset name="isSelectedLogoPackage" value="${(selectedLogoPackage === company.name) || (empty(selectedLogoPackage) && companyLoopStatus.first)}" scope="page" />
+
+        <div class="js-customizations-${companyLoopStatus.index}">
+            <iscomment>Required Customizations</iscomment>
+            <div class="c-product-customizations__section js-required-selections">
+                <iscomment>Required Customizations Header</iscomment>
+                <isloop items="${company.locations}" var="location" status="loopStatus">
+                    <isif condition="${location.required}">
+                        <div class="row">
+                            <div class="col-12">
+                                <h2 class="c-product-customizations__heading">
+                                    ${Resource.msg('product.customization.heading.requiredcustomizations', 'product', null)}
+                                </h2>
+                            </div>
+                        </div>
+                        <isbreak/>
+                    </isif>
+                </isloop>
+
+                <iscomment>Required Customizations - Single Options</iscomment>
+                <isloop items="${company.locations}" var="location" status="loopStatus">
+                    <isif condition="${location.required === true && location.options.length === 1}">
+                        <div class="row justify-content-center${!location.visible ? ' d-none' : ''}">
+                            <div class="${isB2B ? 'col-12' : 'col-xl-6'}">
+                                <form class="js-validate-form d-md-flex flex-wrap">
+                                    <isloop items="${location.options}" var="option" status="optionStatus">
+                                        <div class="c-product-customizations__container-multi mt-0 js-product-option js-customizations-${companyLoopStatus.index}" data-option-id="${location.name}">
+                                            <h3 class="c-product-customizations__subheading"
+                                                title="${!location.enabled ? 'Invalid Location: ' + location.name : ''}"
+                                                >
+                                                ${location.name}
+                                            </h3>
+                                            <div class="c-product-customizations__item options-select">
+                                                <input
+                                                    class="sr-only c-form-element__input js-required-option-no-selection js-attribute-value"
+                                                    type="checkbox"
+                                                    id="company-${companyLoopStatus.index}-location-${loopStatus.index}-required-single-${optionStatus.index}"
+                                                    value="${option.sku}"
+                                                    data-value-id="${option.sku}"
+                                                    checked="checked"
+                                                    <isprint value="${!location.enabled || !option.enabled ? ' disabled' : ''}" encoding="htmlSingleQuote" />
+                                                />
+                                                <label class="mb-0" for="company-${companyLoopStatus.index}-location-${loopStatus.index}-required-single-${optionStatus.index}"
+                                                    title="${!location.enabled || !option.enabled ? 'Invalid Option: ' : ''}${option.sku + ' ' + option.name}"
+                                                    >
+                                                    ${option.name}<isif condition="${option.price.value > 0}">&nbsp;&nbsp;(<b>+ ${option.price.formatted}</b>)</isif>
+                                                </label>
+                                                <isif condition="${option.isTextBox}">
+                                                    <isset name="preSelected" scope="page" value="${isSelectedLogoPackage}" />
+                                                    <isinclude template="product/components/productCustomizationsRequiredInput" />
+                                                </isif>
+                                            </div>
+                                        </div>
+                                    </isloop>
+                                </form>
+                            </div>
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+
+            <iscomment>Optional Customizations</iscomment>
+            <div class="c-product-customizations__section">
+                <iscomment>Optional Customizations Header</iscomment>
+                <isloop items="${company.locations}" var="location" status="loopStatus">
+                    <isif condition="${!location.required && location.visible && location.options.length}">
+                        <div class="row">
+                            <div class="col-12">
+                                <h2 class="c-product-customizations__heading">${Resource.msg('product.customization.heading.optionalcustomizations', 'product', null)}</h2>
+                            </div>
+                        </div>
+                        <isbreak/>
+                    </isif>
+                </isloop>
+
+                <iscomment>Optional - Single Options</iscomment>
+                <isloop items="${company.locations}" var="location" status="loopStatus">
+
+                    <iscomment>Optional - Single Options</iscomment>
+                    <isif condition="${location.required === false && location.options.length === 1}">
+                        <div class="row justify-content-center${!location.visible ? ' d-none' : ''}">
+                            <div class="${isB2B ? 'col-12' : 'col-xl-6'}">
+                                <div class="js-validate-form js-product-option js-customizations-${companyLoopStatus.index}" data-option-id="${location.name}">
+                                    <h3 class="c-product-customizations__subheading"
+                                        title="${!location.enabled ? 'Invalid Location: ' + location.name : ''}"
+                                        >
+                                        ${location.name}
+                                    </h3>
+                                    <form class="js-validate-form">
+                                        <isloop items="${location.options}" var="option" status="optionStatus">
+                                            <div class="c-product-customizations__item c-form-element">
+                                                <div class="options-select">
+                                                    <input id="company-${companyLoopStatus.index}-location-${loopStatus.index}-option-${optionStatus.index}"
+                                                        class="js-conditional-required-input sr-only c-form-element__input"
+                                                        name="${option.name}"
+                                                        type="checkbox"
+                                                        value="${option.sku}"
+                                                        data-value-id="${option.sku}"
+                                                        data-selected-id="${isSelectedLogoPackage && !empty(selectedOptions) && selectedOptions[location.name] ? selectedOptions[location.name].selectedValueId : '00000'}"
+                                                        <isprint value="${!location.enabled || !option.enabled ? ' disabled' : ''}" encoding="htmlSingleQuote" />
+                                                    />
+
+                                                    <label class="c-form-element__label" for="company-${companyLoopStatus.index}-location-${loopStatus.index}-option-${optionStatus.index}"
+                                                        title="${!location.enabled || !option.enabled ? 'Invalid Option: ' : ''}${option.sku + ' ' + option.name}"
+                                                        >
+                                                        <span class="display-name">
+                                                            ${option.name}<isif condition="${option.price.value > 0}">&nbsp;&nbsp;(<b>+ ${option.price.formatted}</b>)</isif>
+                                                        </span>
+                                                    </label>
+                                                    <isif condition="${option.isTextBox}">
+                                                        <isset name="preSelected" scope="page" value="${false}" />
+                                                        <isinclude template="product/components/productCustomizationsRequiredInput" />
+                                                    </isif>
+                                                </div>
+                                            </div>
+                                        </isloop>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </isif>
+
+                    <iscomment>Optional - Mulitple Options</iscomment>
+                    <isif condition="${location.required === false && location.options.length > 1}">
+                        <div class="row justify-content-center${!location.visible ? ' d-none' : ''}">
+                            <div class="${isB2B ? 'col-12' : 'col-xl-6'}">
+                                <div class="js-product-option js-customizations-${companyLoopStatus.index}" data-option-id="${location.name}">
+                                    <h3 class="c-product-customizations__subheading mt-5">
+                                        ${location.name}
+                                    </h3>
+                                    <form class="js-validate-form">
+                                        <isloop items="${location.options}" var="option" status="loopStatusInner">
+                                            <div class="c-product-customizations__container-multi'}">
+                                                <div class="c-product-customizations__item options-select c-form-element c-form-element__radio">
+                                                    <input
+                                                        id="company-${companyLoopStatus.index}-location-${loopStatus.index}-option-${loopStatusInner.index}"
+                                                        class="js-conditional-required-input sr-only c-form-element__input"
+                                                        name="optional-${companyLoopStatus.index}-multi-${loopStatus.index}"
+                                                        type="radio"
+                                                        value="${option.sku}"
+                                                        data-value-id="${option.sku}"
+                                                        data-selected-id="${isSelectedLogoPackage && !empty(selectedOptions) && selectedOptions[location.name] ? selectedOptions[location.name].selectedValueId : '00000'}"
+                                                        <isprint value="${!location.enabled || !option.enabled ? ' disabled' : ''}" encoding="htmlSingleQuote" />
+                                                    />
+                                                    <label class="c-form-element__label" for="company-${companyLoopStatus.index}-location-${loopStatus.index}-option-${loopStatusInner.index}"
+                                                        title="${!location.enabled || !option.enabled ? 'Invalid Option: ' : ''}${option.sku + ' ' + option.name}"
+                                                        >
+                                                        <span class="display-name">
+                                                            ${option.name}<isif condition="${option.price.value > 0}">&nbsp;&nbsp;(<b>+ ${option.price.formatted}</b>)</isif>
+                                                        </span>
+                                                    </label>
+                                                    <isif condition="${option.isTextBox}">
+                                                        <isset name="preSelected" scope="page" value="${false}" />
+                                                        <isinclude template="product/components/productCustomizationsRequiredInput" />
+                                                    </isif>
+                                                </div>
+                                            </div>
+                                        </isloop>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+        </div>
+    </isloop>
+</div>

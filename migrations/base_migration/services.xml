@@ -1,0 +1,1432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns="http://www.demandware.com/xml/impex/services/2014-09-26">
+    <service-credential service-credential-id="int_paypal.http.credentials.AuthenticatedConsumer">
+        <url>https://api-3t.sandbox.paypal.com/nvp</url>
+        <user-id>sb-xivds1317874_api1.business.example.com</user-id>
+        <password encrypted="true" encryption-type="common.export">St0Ot/GdWIuynk0Xs3i5xEN/3U9ni8YLfY6FFAandUo=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_idme.http">
+        <url>https://api.id.me</url>
+        <user-id>421daf41e6c84624e6adc6cf0e95b102</user-id>
+        <password encrypted="true" encryption-type="common.export">2Sna2ASlOhfj/SUvCYsfVicrWcPYwMtcM667S9ghGzk/lPc140yWF5cMPT1vG4DNCiO0rxlRuURoDzgsn8t1RQ==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.B2B">
+        <url>https://api-3t.sandbox.paypal.com/nvp</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.DTI">
+        <url>https://api-3t.sandbox.paypal.com/nvp</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.IrishSetter">
+        <url>https://api-3t.sandbox.paypal.com/nvp</url>
+        <user-id>sb-czxze3098093_api1.business.example.com</user-id>
+        <password encrypted="true" encryption-type="common.export">Ggp5wG9/iAQBGviBJOKl6zGlVIGIRr+icHUTkD+A1Ww=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.RedWing">
+        <url>https://api-3t.sandbox.paypal.com/nvp</url>
+        <user-id>sb-4330ny3098103_api1.business.example.com</user-id>
+        <password encrypted="true" encryption-type="common.export">QVcOIELag2/XGc9ZRrVPnCH3BIdEvMvapxorLXA7LJ0=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="PaymentServiceCredentials">
+        <url>https://apitest.cybersource.com</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">OxnNxVpa8isc9I0XRqazMF/+QYBASQySl44dPxybptk=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.token.AuthenticatedConsumer">
+        <url>https://api-m.sandbox.paypal.com/v1/</url>
+        <user-id>AZMMsH-9CvEe23tvPMgiytXK7l-rDzwdcLRS3ZyapGDWXEAt2mPJS1iQ9G5iKzTJXT-BZoOcSw62hLf0</user-id>
+        <password encrypted="true" encryption-type="common.export">L0Lh2CrSPZarqhhIFUPZOOrSTgbaEMTYN5AU03ZPY+PbuBgkcLlpAgTi3PMIKg6PI1AQP8pSgjXRcuXAnc7EBNKb+pQVoGOYGNnCuRiU11/KlzJ6Pk5tb4Oi/b20jwJzTyvojf4fNkFMfZJbpJ79rQ==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.token.B2B">
+        <url>https://api-m.sandbox.paypal.com/v1/</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.token.DTI">
+        <url>https://api-m.sandbox.paypal.com/v1/</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.token.IrishSetter">
+        <url>https://api-m.sandbox.paypal.com/v1/</url>
+        <user-id>AZGh_rITGJWqSolFWxnwP9rGzOTJf_etvA9YsViEhUzKYw1D3_Pr_G57-Pz8hyCf83eC8fBDJBb69zIx</user-id>
+        <password encrypted="true" encryption-type="common.export">L+kIGidqMkiErCApA2+Wz/4zR70zXxqcQWR4TmCVr8OMhpVPWV3zTqBFuOzy4u5ktq6p2oUqlN2udcYwH/P7N4c4lUWWk217dTHCCkhOIQ1joSUowQHLcanJpMYG6bNfdrbjBckRGLrgnmKly0zhRw==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.token.RedWing">
+        <url>https://api-m.sandbox.paypal.com/v1/</url>
+        <user-id>AbaDx7VVUamFl9PnHrKj4JVQKB_tb0B-sa4lFp8ZodJE9JtcV-GKtNjk1BVOyfJBj2wsy3R0IYsaRVtE</user-id>
+        <password encrypted="true" encryption-type="common.export">u31EZmj1Th8Vw7qZToek6xh5mnW/WuegsdiJENOHFHY11KMJ0+ijuoQsZ9TRfONfUKCS+YyxtEjGcz5gk/QBCAsHJ/MXoWDifuN6p9W0kSG6QWUUMwuy0zv+eiB4/PMsEp3/f/aJr1qUaQVs50ezcQ==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.AuthenticatedConsumer">
+        <url>https://api.sandbox.paypal.com/</url>
+        <user-id>AZMMsH-9CvEe23tvPMgiytXK7l-rDzwdcLRS3ZyapGDWXEAt2mPJS1iQ9G5iKzTJXT-BZoOcSw62hLf0</user-id>
+        <password encrypted="true" encryption-type="common.export">L0Lh2CrSPZarqhhIFUPZOOrSTgbaEMTYN5AU03ZPY+PbuBgkcLlpAgTi3PMIKg6PI1AQP8pSgjXRcuXAnc7EBNKb+pQVoGOYGNnCuRiU11/KlzJ6Pk5tb4Oi/b20jwJzTyvojf4fNkFMfZJbpJ79rQ==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.B2B">
+        <url>https://api.sandbox.paypal.com/</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.DTI">
+        <url>https://api.sandbox.paypal.com/</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.IrishSetter">
+        <url>https://api.sandbox.paypal.com/</url>
+        <user-id>AZGh_rITGJWqSolFWxnwP9rGzOTJf_etvA9YsViEhUzKYw1D3_Pr_G57-Pz8hyCf83eC8fBDJBb69zIx</user-id>
+        <password encrypted="true" encryption-type="common.export">L+kIGidqMkiErCApA2+Wz/4zR70zXxqcQWR4TmCVr8OMhpVPWV3zTqBFuOzy4u5ktq6p2oUqlN2udcYwH/P7N4c4lUWWk217dTHCCkhOIQ1joSUowQHLcanJpMYG6bNfdrbjBckRGLrgnmKly0zhRw==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_paypal.http.credentials.RedWing">
+        <url>https://api.sandbox.paypal.com/</url>
+        <user-id>AbaDx7VVUamFl9PnHrKj4JVQKB_tb0B-sa4lFp8ZodJE9JtcV-GKtNjk1BVOyfJBj2wsy3R0IYsaRVtE</user-id>
+        <password encrypted="true" encryption-type="common.export">u31EZmj1Th8Vw7qZToek6xh5mnW/WuegsdiJENOHFHY11KMJ0+ijuoQsZ9TRfONfUKCS+YyxtEjGcz5gk/QBCAsHJ/MXoWDifuN6p9W0kSG6QWUUMwuy0zv+eiB4/PMsEp3/f/aJr1qUaQVs50ezcQ==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="bazaarvoice.http.bot.credentials">
+        <url/>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">NM9C+lUcwxrG8sI3W+VeG4ExHhpFi0fM71oBfjR9wNM=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="bazaarvoice.http.credentials">
+        <url/>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">hzLNbP5l+ZsoKEl2g0qopFB4r7OH355IsVW9Y9zOVHI=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="bazaarvoice.sftp.AuthenticatedConsumer">
+        <url>sftp-stg.bazaarvoice.com</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="bazaarvoice.sftp.B2B">
+        <url>sftp-stg.bazaarvoice.com</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="bazaarvoice.sftp.DTI">
+        <url>sftp-stg.bazaarvoice.com</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="bazaarvoice.sftp.IrishSetter">
+        <url>sftp-stg.bazaarvoice.com</url>
+        <user-id>irishsetter</user-id>
+        <password encrypted="true" encryption-type="common.export">2lVmdRU9MNRSUBTx0qOdgBw1lUwXe1RDv81ScIy4Ijkr/1eYFSsbNSokuHg1loqYk/1eDZuWMYskZEhGEZo1Sw==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="bazaarvoice.sftp.RedWing">
+        <url>sftp-stg.bazaarvoice.com</url>
+        <user-id>redwingheritage</user-id>
+        <password encrypted="true" encryption-type="common.export">7viEXVDOJJrGT14ZJXm5tnMpA3sP9mkjJSRUYxw9CCbjmKE2SIXIZBPjJEi/AuB0k/1eDZuWMYskZEhGEZo1Sw==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_order_dynamics.soap.service">
+        <url>https://webservices.sandbox3.orderdynamics.net/RedWingShoesUAT/RedWingShoesOrderService.svc</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="int_order_dynamics.soap.oauth">
+        <url>https://webservices.sandbox3.orderdynamics.net/AuthenticationService.svc</url>
+        <user-id>E5579B53-6ABC-4168-8CE0-9490094E84D7</user-id>
+        <password encrypted="true" encryption-type="common.export">5eH/7VK8m2/wVWCgmyixDtDt9RKcisOIZayqg5+AypuBKoF/ewQ5J9RGnm+d4VrPMnt58nSYZmTuna/sVtNbRcsFsTfIo4oueZbwa0xZXDKW5zJHKUR+lZZPV+fnok5zeG/uOL0j3aeNx+aq80tzqvrj69sgIl5M4dLKV1h/bDw=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="google.maps.distancematrix.credentials">
+        <url>https://maps.googleapis.com/maps/api/distancematrix/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">ik35DLCeNilo2Qjcr6wiADXRNHTj1JZe45FTsBrZA7o=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="google.maps.geocode">
+        <url>https://maps.googleapis.com</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">7b8AOtGrdS8ykozY/5ss/ELrLwDpF4m45kweAZFTvv8=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="https.pricelist.redwingshoes.credential">
+        <url>https://apis.tst.redwingshoes.com/programs/</url>
+        <user-id>b21905a5b23f40d88bacbcd01b51fe2e</user-id>
+        <password encrypted="true" encryption-type="common.export">XB497leirAHjBrWedecxjwnw5xOTpLLR6bg8lPFOukQ=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="https.voucherCreate.redwing">
+        <url>https://apis.tst.redwingshoes.com/voucher/create</url>
+        <user-id>b21905a5b23f40d88bacbcd01b51fe2e</user-id>
+        <password encrypted="true" encryption-type="common.export">6PrV5iGW9jHV/dr28eASdg06wX7CCisqYZ9wq8Sk+Go=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_silverpop.email.cred">
+        <url>https://transact-campaign-us-5.goacoustic.com/XTMail</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">TVyOeFERUjHc8yyIenoZoRYL0eU3BTSG/FotX5nq4SE=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_silverpop.email.oauth.cred">
+        <url>https://api-campaign-us-5.goacoustic.com/oauth/token</url>
+        <user-id>2ea47504-b2d8-46c8-9ad6-62f765f2d0db</user-id>
+        <password encrypted="true" encryption-type="common.export">GKAFyOdVW0kFU1VIkdHXh/qhqPhda3g47vYhY6aj3fQf7rjJzGDwPYFmCrI7IvpC1AsOIjp6AoYUPAP16zbGDZP9Xg2bljGLJGRIRhGaNUs=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="refresh_token">rWyq2BBkccgYfcylsX74svUKGUYIOpdz-dbMSo1Rm3DkS1</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-credential service-credential-id="int_silverpop.optin.cred">
+        <url>https://api-campaign-us-5.goacoustic.com/XMLAPI</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">0fhFg3isrQgsZk8efUUGKHD1CxZAtUFdEcYZciElNKs=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="int_silverpop.optin.oauth.cred">
+        <url>https://api-campaign-us-5.goacoustic.com/oauth/token</url>
+        <user-id>2ea47504-b2d8-46c8-9ad6-62f765f2d0db</user-id>
+        <password masked="true">********</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="refresh_token">rWyq2BBkccgYfcylsX74svUKGUYIOpdz-dbMSo1Rm3DkS1</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-credential service-credential-id="int_ups.https.cred">
+        <url>https://onlinetools.ups.com</url>
+        <user-id>8AJBrv8R3RkJZaTdNlHk8PGZBA0WqY9DoaOVBadvsZpsSwWw</user-id>
+        <password encrypted="true" encryption-type="common.export">d8wqoGhWlumcooA4P/DJKwYYLPnxKSwProCxeULxotZI5h7v5xwyKHd1OYHA7rIMQfG0ADxolrg7UT9TECFMUONlocYau0BiRnf9Cm1HaA6n/LtHt+qQO7XzFYw2jGrD</password>
+    </service-credential>
+
+    <service-credential service-credential-id="recaptcha.http">
+        <url>https://www.google.com/recaptcha/api/siteverify</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">nXqNq4f/xvgeGhM2vt+R/nmMQKyNQ++Ne2tlK0twIxUU2a/xwNBe3eYXHiuNehAC5Y7tP0EI7fr8xa04sFKsjfhRZ7Go6DI+dYgbqcpuXlM=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="redwingshoes.http.credential">
+        <url>https://apis.tst.redwingshoes.com</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">VSuIwgfzQX/nAkSmMbKy9DxZZ96dRb31RZmcyr2hIgPis6/cYFaoZGL30GcoAF9oNOIR0b+AIwlf9eJ+qlGdGg==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="redwingshoes.http.rad.oauth">
+        <url>https://login.microsoftonline.com/9ce83773-ccc5-486d-b7a8-75038586fb71/oauth2/token</url>
+        <user-id>5830b291-f038-4bf0-bdef-c6634d32ec2c</user-id>
+        <password encrypted="true" encryption-type="common.export">KyqeBe+BfX0IUKih9iJA/JDbSE324hBd0elr7Tw4hIGDs8eJEPeM7whrH28BfPY3PG2yJx0JxEW24boD596+jb1oANzE5wqu9DKtN25IVPw=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="rwsc.accountbylocation.cred">
+        <url>https://apis.tst.redwingshoes.com/purchaser/AccountByLocation</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">MsroUCpdgoqBjBooQbP4HfeKn6lTLpUtiR3CFwaD9yvgxF497WvNwkqODyWXqEpGZlgLS6nmGEw020CRo82F1Q==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="rwsc.accountdetails.cred">
+        <url>https://apis.tst.redwingshoes.com/purchaser/AccountDetails</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">Q/bvp/iAhx8rABAxxMiDJjxZZ96dRb31RZmcyr2hIgP/+D3X1Kae62RTVmiCE+EjVoLNESc1tL5Kaw/GQrRKog==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="rwsc.accountportfolio.cred">
+        <url>https://apis.tst.redwingshoes.com/purchaser/AccountPortfolio</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">etubTNNmS4woyxvleRI3NDxZZ96dRb31RZmcyr2hIgNNYzAjW+oe4MeNcTVIB1TAPm169a1EkiJ6frtkL4WoEA==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="rwsc.productcustomizations.cred">
+        <url>https://apis.tst.redwingshoes.com/styles/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">mW3Ha7hJQg29KLAbPXOpBPeKn6lTLpUtiR3CFwaD9ytngcs/V2pIBlC7znno7Wyjlp1Cmkutpht2H1dwOp6cdA==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="batch.ftp">
+        <url>sftp://sftp.redwingshoes.com:2222</url>
+        <user-id>SFCCDATAP</user-id>
+        <password encrypted="true" encryption-type="common.export">IxAs1d+8gN35Snr3tl0Y0JQtlmpzFXZJMiFJpMkGgzu0q59N5xURS3bYEwOw6/UK2GFiJ2mqM6OyIb1tekU7Yg==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="https.msts.authorize">
+        <url>https://beta.redwingbusinessadvantageaccount.com/trx/v2/authorize</url>
+        <user-id>ACiou4j6IksNgIgwX8mojCDuw5M34kasdf023a</user-id>
+        <password encrypted="true" encryption-type="common.export">VicSft9Yh+fj5KksGWTd23D2CGkrB9UM5Mw7RCFpBn4=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="https.msts.eligibility">
+        <url>https://beta.redwingbusinessadvantageaccount.com/trx/v1/ecommerce-eligibility-check/</url>
+        <user-id>ACiou4j6IksNgIgwX8mojCDuw5M34kasdf023a</user-id>
+        <password encrypted="true" encryption-type="common.export">VicSft9Yh+fj5KksGWTd23D2CGkrB9UM5Mw7RCFpBn4=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="ups.http.credentials">
+        <url>https://onlinetools.ups.com/webservices/Ship</url>
+        <user-id>RWecommerce</user-id>
+        <password encrypted="true" encryption-type="common.export">1/B2mbYWOlzm86nqha/Pn1WhjeaUqGhWM+K5g2b3DbCh5af1BBYqP6GdTQLptP2D</password>
+    </service-credential>
+
+
+    <service-credential service-credential-id="int_vertex.soap.credentials">
+        <url>https://redwingshoes2.na1.ondemand.vertexinc.com/vertex-ws/services</url>
+        <user-id>vertexsfcc_tst2</user-id>
+        <password encrypted="true" encryption-type="common.export">BhxR9nxKru7uZ1W6pN2eLEwnrvzV9blzS6cLSi8pwtIt45adQmNYouACQyistTbo</password>
+    </service-credential>
+
+    <service-credential service-credential-id="volumental.http.credential">
+        <url>https://api.volumental.com/v1/auth</url>
+        <user-id>XIm6fD494uIOfVR5Kl5DtHyONmwHR6a7</user-id>
+        <password encrypted="true" encryption-type="common.export">P4vVLaAtGUrv6L+TkD9eXApkWqx7H4mzrr+/I1WfI3BUcN2qWw4izPul0PYyK+boSRerSfEiHJvbZ1uIZvTse9nuPmTFXchmW4/jolEkvEIIQqgHefVWugcHqw1FkzPF</password>
+    </service-credential>
+
+    <service-credential service-credential-id="volumental.http.api">
+        <url>https://api.volumental.com</url>
+        <user-id>redwing</user-id>
+        <password encrypted="true" encryption-type="common.export">70K931DUNHwIsfYI+4rHfvX9Rp0BNuCRozf201w9IqM=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="volumental.http.widget">
+        <url>https://widget.volumental.com</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-profile service-profile-id="int_idme.http">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="int_paypal.http.profile">
+        <timeout-millis>60000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="PaymentServiceProfile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="batch.ftp">
+        <timeout-millis>120000</timeout-millis>
+        <rate-limit-enabled>true</rate-limit-enabled>
+        <rate-limit-calls>20</rate-limit-calls>
+        <rate-limit-millis>1000</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>5000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="bazaarvoice.http">
+        <timeout-millis>500</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>3</cb-calls>
+        <cb-millis>2000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="bazaarvoice.http.bot">
+        <timeout-millis>2000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>3</cb-calls>
+        <cb-millis>10000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="bazaarvoice.sftp">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>3</cb-calls>
+        <cb-millis>20000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="google.maps.distancematrix.profile">
+        <timeout-millis>1000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>3</cb-calls>
+        <cb-millis>1000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="google.maps.geocode">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="https.authorize.msts.profile">
+        <timeout-millis>130000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="https.eligibility.msts.profile">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="https.voucherCreate.redwingshoes">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="retryEnabled">false</custom-attribute>
+        </custom-attributes>
+    </service-profile>
+
+    <service-profile service-profile-id="int_order_dynamics.soap.profile">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="int_silverpop.email.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>true</rate-limit-enabled>
+        <rate-limit-calls>5</rate-limit-calls>
+        <rate-limit-millis>1000</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>1000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="int_silverpop.optin.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>5</rate-limit-calls>
+        <rate-limit-millis>1000</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>1000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="int_ups.https.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>true</rate-limit-enabled>
+        <rate-limit-calls>5</rate-limit-calls>
+        <rate-limit-millis>1000</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>1000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="recaptcha.http">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>4</cb-calls>
+        <cb-millis>10000</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="retryEnabled">false</custom-attribute>
+        </custom-attributes>
+    </service-profile>
+
+    <service-profile service-profile-id="redwingshoes.http.portfolio">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="redwingshoes.http.price">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="redwingshoes.http.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="rwsc.accountbylocation.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="rwsc.accountdetails.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="retryEnabled">false</custom-attribute>
+        </custom-attributes>
+    </service-profile>
+
+    <service-profile service-profile-id="rwsc.accountportfolio.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="retryEnabled">false</custom-attribute>
+        </custom-attributes>
+    </service-profile>
+
+    <service-profile service-profile-id="rwsc.productcustomizations.profile">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="retryEnabled">false</custom-attribute>
+        </custom-attributes>
+    </service-profile>
+
+    <service-profile service-profile-id="ups.http.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>true</rate-limit-enabled>
+        <rate-limit-calls>5</rate-limit-calls>
+        <rate-limit-millis>1000</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>1000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="int_vertex.soap.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>5</rate-limit-calls>
+        <rate-limit-millis>1000</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>1000</cb-millis>
+    </service-profile>
+
+    <service service-id="PaymentHttpService">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>cybersource</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>PaymentServiceProfile</profile-id>
+        <credential-id>PaymentServiceCredentials</credential-id>
+    </service>
+
+    <service service-id="batch.ftp">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>rwsftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>batch.ftp</profile-id>
+        <credential-id>batch.ftp</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.http">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_http</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.http</profile-id>
+        <credential-id>bazaarvoice.http.credentials</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.http.bot">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_http</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.http.bot</profile-id>
+        <credential-id>bazaarvoice.http.bot.credentials</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.export.AuthenticatedConsumer">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.AuthenticatedConsumer</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.export.B2B">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.B2B</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.export.DTI">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.DTI</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.export.IrishSetter">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.IrishSetter</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.export.RedWing">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.RedWing</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.import.AuthenticatedConsumer">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.AuthenticatedConsumer</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.import.B2B">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.B2B</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.import.DTI">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.DTI</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.import.IrishSetter">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.IrishSetter</credential-id>
+    </service>
+
+    <service service-id="bazaarvoice.sftp.import.RedWing">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bazaarvoice_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>bazaarvoice.sftp</profile-id>
+        <credential-id>bazaarvoice.sftp.RedWing</credential-id>
+    </service>
+
+    <service service-id="google.maps.distancematrix">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>google_distancematrix</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>google.maps.distancematrix.profile</profile-id>
+        <credential-id>google.maps.distancematrix.credentials</credential-id>
+    </service>
+
+    <service service-id="google.maps.geocode">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>google_maps</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>google.maps.geocode</profile-id>
+        <credential-id>google.maps.geocode</credential-id>
+    </service>
+
+    <service service-id="https.authorize.msts">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>mstsauth</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>https.authorize.msts.profile</profile-id>
+        <credential-id>https.msts.authorize</credential-id>
+    </service>
+
+    <service service-id="https.eligibility.msts">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>eligibility_msts</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>https.eligibility.msts.profile</profile-id>
+        <credential-id>https.msts.eligibility</credential-id>
+    </service>
+
+    <service service-id="https.pricelist.redwingshoes">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>rw_pricelist</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>https.eligibility.msts.profile</profile-id>
+        <credential-id>https.pricelist.redwingshoes.credential</credential-id>
+    </service>
+
+    <service service-id="https.voucherCreate.redwingshoes">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>voucherCreate_redwingsh</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>https.voucherCreate.redwingshoes</profile-id>
+        <credential-id>https.voucherCreate.redwing</credential-id>
+    </service>
+
+    <service service-id="int_idme.http">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>int_idme</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_idme.http</profile-id>
+        <credential-id>int_idme.http</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.rest.AuthenticatedConsumer">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPalRest</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.credentials.AuthenticatedConsumer</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.rest.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPalRest</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.credentials.B2B</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.rest.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPalRest</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.credentials.DTI</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.rest.IrishSetter">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPalRest</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.credentials.IrishSetter</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.rest.RedWing">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPalRest</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.credentials.RedWing</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.token.service.AuthenticatedConsumer">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPal_token_service</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.token.AuthenticatedConsumer</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.token.service.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPal_token_service</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.token.B2B</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.token.service.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPal_token_service</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.token.DTI</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.token.service.IrishSetter">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPal_token_service</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.token.IrishSetter</credential-id>
+    </service>
+
+    <service service-id="int_paypal.http.token.service.RedWing">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PayPal_token_service</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_paypal.http.profile</profile-id>
+        <credential-id>int_paypal.http.token.RedWing</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.email.AuthenticatedConsumer">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>authcon_silverpop_email</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.email.profile</profile-id>
+        <credential-id>int_silverpop.email.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.email.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>b2b_silverpop_email</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.email.profile</profile-id>
+        <credential-id>int_silverpop.email.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.email.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>dti_silverpop_email</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.email.profile</profile-id>
+        <credential-id>int_silverpop.email.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.email.IrishSetter">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>iris_silverpop_email</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.email.profile</profile-id>
+        <credential-id>int_silverpop.email.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.email.RedWing">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>redwing_silverpop_email</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.email.profile</profile-id>
+        <credential-id>int_silverpop.email.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.email.oauth">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>oauth_silverpop_email</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.email.profile</profile-id>
+        <credential-id>int_silverpop.email.oauth.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.optin.AuthenticatedConsumer">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>authcon_silverpop_optin</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.optin.profile</profile-id>
+        <credential-id>int_silverpop.optin.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.optin.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>b2b_silverpop_optin</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.optin.profile</profile-id>
+        <credential-id>int_silverpop.optin.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.optin.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>dti_silverpop_optin</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.optin.profile</profile-id>
+        <credential-id>int_silverpop.optin.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.optin.IrishSetter">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>iris_silverpop_optin</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.optin.profile</profile-id>
+        <credential-id>int_silverpop.optin.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.optin.RedWing">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>redwing_silverpop_optin</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.optin.profile</profile-id>
+        <credential-id>int_silverpop.optin.cred</credential-id>
+    </service>
+
+    <service service-id="int_silverpop.optin.oauth">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>oauth_silverpop_optin</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_silverpop.optin.profile</profile-id>
+        <credential-id>int_silverpop.optin.oauth.cred</credential-id>
+    </service>
+
+    <service service-id="int_ups.http.AuthenticatedConsumer">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>int_ups_authcon</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_ups.https.profile</profile-id>
+        <credential-id>int_ups.https.cred</credential-id>
+    </service>
+
+    <service service-id="int_ups.http.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>int_ups_b2b</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_ups.https.profile</profile-id>
+        <credential-id>int_ups.https.cred</credential-id>
+    </service>
+
+    <service service-id="int_ups.http.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>int_ups_dti</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_ups.https.profile</profile-id>
+        <credential-id>int_ups.https.cred</credential-id>
+    </service>
+
+    <service service-id="int_ups.http.IrishSetter">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>int_ups_iris</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_ups.https.profile</profile-id>
+        <credential-id>int_ups.https.cred</credential-id>
+    </service>
+
+    <service service-id="int_ups.http.RedWing">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>int_ups_redwing</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_ups.https.profile</profile-id>
+        <credential-id>int_ups.https.cred</credential-id>
+    </service>
+
+    <service service-id="recaptcha.http">
+        <service-type>HTTPForm</service-type>
+        <enabled>true</enabled>
+        <log-prefix>RECAPTCHA</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>recaptcha.http</profile-id>
+        <credential-id>recaptcha.http</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>redwingshoes-b2b</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.profile</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>redwingshoes-dti</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.profile</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.account.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>b2b-account</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.profile</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.account.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>b2b-account</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.profile</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.portfolio.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>b2b-portfolio</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.portfolio</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.portfolio.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>dti-portfolio</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.portfolio</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.price.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>b2b-price</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.price</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.OrderList">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>orderhistory-list</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.profile</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.rad.oauth">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>redwingshoes_rad_oauth</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.profile</profile-id>
+        <credential-id>redwingshoes.http.rad.oauth</credential-id>
+    </service>
+
+    <service service-id="rwsc.accountbylocation.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>rwsc-accountlocate-dti</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>rwsc.accountbylocation.profile</profile-id>
+        <credential-id>rwsc.accountbylocation.cred</credential-id>
+    </service>
+
+    <service service-id="rwsc.accountdetails.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>rwsc-accountdetails-b2b</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>rwsc.accountdetails.profile</profile-id>
+        <credential-id>rwsc.accountdetails.cred</credential-id>
+    </service>
+
+    <service service-id="rwsc.accountdetails.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>dti-account</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>rwsc.accountdetails.profile</profile-id>
+        <credential-id>rwsc.accountdetails.cred</credential-id>
+    </service>
+
+    <service service-id="rwsc.accountportfolio.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>rwsc-accountportfolio-b2b</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>rwsc.accountportfolio.profile</profile-id>
+        <credential-id>rwsc.accountportfolio.cred</credential-id>
+    </service>
+
+    <service service-id="rwsc.accountportfolio.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>dti-portfolio</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>rwsc.accountportfolio.profile</profile-id>
+        <credential-id>rwsc.accountportfolio.cred</credential-id>
+    </service>
+
+    <service service-id="rwsc.productcustomizations.B2B">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>rwsc-customizations</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>rwsc.productcustomizations.profile</profile-id>
+        <credential-id>rwsc.productcustomizations.cred</credential-id>
+    </service>
+
+    <service service-id="rwsc.productcustomizations.DTI">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>rwsc-customizations</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>rwsc.productcustomizations.profile</profile-id>
+        <credential-id>rwsc.productcustomizations.cred</credential-id>
+    </service>
+
+    <service service-id="int_order_dynamics.soap.oauth">
+        <service-type>SOAP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>order_dynamics_oauth</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_order_dynamics.soap.profile</profile-id>
+        <credential-id>int_order_dynamics.soap.oauth</credential-id>
+    </service>
+
+    <service service-id="int_order_dynamics.soap.service">
+        <service-type>SOAP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>int_order_dynamics</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_order_dynamics.soap.profile</profile-id>
+        <credential-id>int_order_dynamics.soap.service</credential-id>
+    </service>
+
+    <service service-id="int_vertex.soap.AuthenticatedConsumer">
+        <service-type>SOAP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>vertex_authcon</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_vertex.soap.profile</profile-id>
+        <credential-id>int_vertex.soap.credentials</credential-id>
+    </service>
+
+    <service service-id="int_vertex.soap.B2B">
+        <service-type>SOAP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>vertex_b2b</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_vertex.soap.profile</profile-id>
+        <credential-id>int_vertex.soap.credentials</credential-id>
+    </service>
+
+    <service service-id="int_vertex.soap.DTI">
+        <service-type>SOAP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>vertex_dti</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_vertex.soap.profile</profile-id>
+        <credential-id>int_vertex.soap.credentials</credential-id>
+    </service>
+
+    <service service-id="int_vertex.soap.IrishSetter">
+        <service-type>SOAP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>vertex_iris</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_vertex.soap.profile</profile-id>
+        <credential-id>int_vertex.soap.credentials</credential-id>
+    </service>
+
+    <service service-id="int_vertex.soap.RedWing">
+        <service-type>SOAP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>vertex_redwing</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int_vertex.soap.profile</profile-id>
+        <credential-id>int_vertex.soap.credentials</credential-id>
+    </service>
+
+    <service service-id="volumental.http.auth">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>volumental-auth</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id/>
+        <credential-id>volumental.http.credential</credential-id>
+    </service>
+
+    <service service-id="volumental.http.api">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>volumental-api</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id/>
+        <credential-id>volumental.http.api</credential-id>
+    </service>
+
+    <service service-id="volumental.http.widget">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>volumental-widget</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id/>
+        <credential-id>volumental.http.widget</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.OrderDetail">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>OrderDetail</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.profile</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+    <service service-id="redwingshoes.http.UniversalProfile">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>UniversalProfile</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>redwingshoes.http.profile</profile-id>
+        <credential-id>redwingshoes.http.credential</credential-id>
+    </service>
+
+</services>

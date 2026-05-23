@@ -1,0 +1,93 @@
+<style>
+th { width: 10%}
+</style>
+<isdecorate template="testHarness/layout">
+    <div class="ariba-order-export__container container">
+        <h1>PunchOut Login Test Harness</h1>
+        <isif condition="${pdict.submitted}">
+            <h2>Success</h2>
+            <div class="alert alert-success">
+                <div class="service-response">
+                    <pre>Email has been delivered.</pre>
+                </div>
+            </div>
+        <iselse/>
+            <form action="${pdict.actionURL}" method="GET">
+                <label class="form-control-label" for="accountId">
+                    <span>Accounts</span>
+                </label>
+                <select id="accountId" name="accountId" onchange="this.form.submit()">
+                <option value="default">select account</option>
+                    <isloop items="${pdict.accounts}" var="account">
+                        <option
+                            id="${account.id}"
+                            value="${account.id}"
+                            <isprint value="${pdict.selectedAccount && account.id === pdict.selectedAccount.id ? 'selected="selected"' : ''}" encoding="on" />
+                            >${account.id + ' (' + account.name +')'}</option>
+                    </isloop>
+                </select>
+            </form>
+        </isif>
+
+        <isif condition="${pdict.selectedAccount && pdict.xml}">
+            <form id="logInForm" class="logInForm"
+            action="https://punchoutcommerce.com/tools/cxml-punchout-tester"
+            target="${pdict.punchOutURL}"
+            method="POST"
+            onsubmit="return onFormSubmit()"
+            enctype="application/x-www-form-urlencoded">
+                <input type="hidden" id="cxmlUrlencoded" name="cXML-urlencoded" value="${pdict.xml}"/>
+                <input type="hidden" id="punchout_url" name="url" value="${pdict.punchOutURL}"/>
+                <br/>
+                <button>Login ${pdict.selectedAccount.id}</button>
+            </form>
+        </isif>
+
+        <br/><br/><br/>
+
+        <isif condition="${pdict.selectedAccount && pdict.xml}">
+            <table>
+                <tbody>
+                    <tr>
+                        <th>PunchOut Tester:</th>
+                        <td>
+                            <a href="https://punchoutcommerce.com/tools/cxml-punchout-tester">https://punchoutcommerce.com/tools/cxml-punchout-tester</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>URL:</th>
+                        <td><input type="text" value="${pdict.punchOutURL}" /></td>
+                    </tr>
+                    <tr>
+                        <th>FromDomain</th>
+                        <td><input type="text"  id="value0" value="NetworkId"/></td>
+                    </tr>
+                    <tr>
+                        <th>FromIdentity</th>
+                        <td><input type="text"  id="value1" value="${pdict.selectedAccount.id}"/></td>
+                    </tr>
+                    <tr>
+                        <th>ToDomain</th>
+                        <td><input type="text"  id="value2" value="DUNS"/></td>
+                    </tr>
+                    <tr>
+                        <th>ToIdentity</th>
+                        <td><input type="text"  id="value3" value="${pdict.selectedAccount.id}"/></td>
+                    </tr>
+                    <tr>
+                        <th>SenderDomain</th>
+                        <td><input type="text"  id="value4" value="NetworkId"/></td>
+                    </tr>
+                    <tr>
+                        <th>SenderIdentity</th>
+                        <td><input type="text"  id="value5" value="${pdict.selectedAccount.id}"/></td>
+                    </tr>
+                    <tr>
+                        <th>SharedSecret</th>
+                        <td><input type="text"  id="value6" value="${pdict.selectedAccount.sharedSecret}"/></td>
+                    </tr>
+                </tbody>
+            </table>
+        </isif>
+    </div>
+</isdecorate>

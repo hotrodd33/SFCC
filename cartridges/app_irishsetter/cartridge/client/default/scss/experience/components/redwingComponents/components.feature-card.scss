@@ -1,0 +1,60 @@
+/* ============================================================================
+Irish Setter Feature Card Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.feature-card';
+
+$ns: c-feature-card;
+
+.#{$ns} {
+
+    &__container-heading {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: none;
+
+        @include media-breakpoint-up(md) {
+            font-size: 24px;
+        }
+    }
+
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+    }
+
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 24px;
+        text-transform: none;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Color Theme
+    &--light-text {
+        .#{$ns}__text {
+            color: $white;
+        }
+
+        .#{$ns}__link {
+            color: $white;
+        }
+
+        .#{$ns}__link-cover:hover .#{$ns}__link {
+            border-bottom: 3px solid $white;
+        }
+    }
+    &--dark-text {
+        .#{$ns}__text {
+            color: $black;
+        }
+
+        .#{$ns}__link-cover:hover .#{$ns}__link {
+            border-bottom: 3px solid $black;
+        }
+    }
+}

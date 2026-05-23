@@ -1,0 +1,157 @@
+/* ============================================================================
+Irish Setter Results Page
+============================================================================ */
+
+$ns: c-search-results;
+
+.#{$ns} {
+    padding-bottom: 20px;
+    padding-top: 20px;
+
+    @include media-breakpoint-up(lg) {
+        display: block;
+        padding-bottom: 10px;
+    }
+
+    &__results {
+        @include media-breakpoint-up(md) {
+            border-top: 1px solid $gray;
+            padding-top: 15px;
+        }
+    }
+
+    &__results-for {
+        border-bottom: 2px solid $gray;
+        color: $abbey;
+        font-family: $font-family-primary;
+    }
+
+    &__header {
+        padding-bottom: 0;
+        padding-top: 2px;
+
+        @include media-breakpoint-up(md) {
+            padding-top: 20px;
+        }
+
+        @include media-breakpoint-up(lg) {
+            padding-bottom: 13px;
+            padding-top: 33px;
+        }
+    }
+
+    &__category-description {
+        font-size: 14px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 18px;
+        }
+    }
+
+    &__result-count {
+        color: $black;
+        font-family: $font-family-primary;
+        font-size: 24px;
+        text-align: center;
+        width: 80%;
+
+        @include media-breakpoint-up(md) {
+            text-align: left;
+            width: 100%;
+        }
+
+        @include media-breakpoint-up(lg) {
+            font-size: 36px;
+        }
+    }
+
+    & &__search-nav {
+        margin: 0 auto;
+        padding-right: 0;
+        padding-top: 22px;
+
+        @include media-breakpoint-up(md) {
+            border-bottom: 0;
+            border-top: 0;
+            margin: 36px 0 0;
+            padding-right: 26px;
+            padding-top: 0;
+        }
+
+        &__nav-tabs {
+            margin-bottom: 20px;
+
+            @include media-breakpoint-up(md) {
+                margin-bottom: 0;
+            }
+        }
+
+        &__nav-item {
+            padding: 0;
+            padding-left: 7px;
+            padding-right: 7px;
+
+            @include media-breakpoint-up(md) {
+                padding-left: 10px;
+                padding-right: 10px;
+                text-align: left;
+            }
+
+            @include media-breakpoint-up(lg) {
+                padding-left: 23px;
+                padding-right: 23px;
+            }
+
+            &.is-first-child {
+                padding-left: 0;
+            }
+
+            &.is-last-child {
+                padding-right: 0;
+            }
+
+            &.is-only-child {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            &__nav-link {
+                color: $black;
+                font-family: $font-family-primary-bold;
+                font-size: 18px;
+                line-height: 24px;
+                text-align: center;
+                text-decoration: none;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: 24px;
+                }
+
+                &.active {
+                    border-bottom: 3px solid $primary-brand-color;
+
+                    @include media-breakpoint-up(lg) {
+                        border-bottom-width: 5px;
+                    }
+                }
+            }
+        }
+    }
+
+    &__search-tips {
+        &__title {
+            font-size: 36px;
+        }
+
+        &__list {
+            &__item {
+                font-size: 16px;
+            }
+        }
+    }
+    &__results-link {
+        font-family: $font-family-primary-bold;
+        text-decoration: none;
+    }
+}

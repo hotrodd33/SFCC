@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <g fill="transparent" fill-rule="evenodd">
+        <path d="M0 0h24v24H0z"/>
+        <path stroke="#000" d="M4.707 18.545l.748.748L12 12.747l6.545 6.546.748-.748L12.747 12l6.546-6.545-.748-.748L12 11.253 5.455 4.707l-.748.748L11.253 12l-6.546 6.545z"/>
+    </g>
+</svg>

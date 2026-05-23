@@ -1,0 +1,44 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<iscomment>MYR - File forked for B2B since we direct the "edit" link to the PDP not quickview</iscomment>
+<!--- Edit product --->
+
+<div class="c-card-product-info__product-edit product-edit mt-2">
+    <isif condition="${!empty(layoutObj) && !layoutObj.product.isBonusProductLineItem}">
+        <isif condition="${!layoutObj.product.invalidCartItem || !lineItem.invalidCartItem}">
+            <a class="c-card-product-info__product-edit__edit mr-3"
+            title="${Resource.msg('link.edit.item', 'cart',null)}"
+            aria-label="${Resource.msgf('text.edit.line.item','cart', null, layoutObj.product.productName)}"
+            href="${URLUtils.https('Product-Show','pid', layoutObj.product.id, 'options', layoutObj.product.productOptions, 'logoPackage', layoutObj.product.logoPackage)}">
+            ${Resource.msg('link.edit.item', 'cart', null)}</a>
+        </isif>
+        <div class="c-card-product-info__remove-line-item">
+            <button type="button" class="c-card-product-info__remove-btn ${isB2B ? 'remove-product' : 'js-remove-product'}"
+                    data-target="#removeProductModal"
+                    data-toggle="modal"
+                    data-pid="${layoutObj.product.id}"
+                    data-uuid="${layoutObj.product.UUID}"
+                    data-name="${layoutObj.product.productName}"
+                    data-action="${pdict.actionUrls.removeStyleUrl}"
+                    aria-label="${Resource.msgf('text.remove.line.item','cart', null, layoutObj.product.productName)}">
+                ${Resource.msg('button.remove', 'cart',null)}
+            </button>
+        </div>
+    <iselse/>
+        <isif condition="${!lineItem.invalidCartItem}">
+            <a aria-label="${Resource.msgf('text.edit.line.item','cart', null, lineItem.productName)}" href="${URLUtils.https('Product-Show','pid', lineItem.id,'uuid',lineItem.UUID)}" class="c-card-product-info__product-edit__edit mr-3" title="${Resource.msg('link.edit.item', 'cart',null)}">${Resource.msg('link.edit.item', 'cart', null)}</a>
+        </isif>
+
+        <div class="c-card-product-info__remove-line-item">
+             <button type="button" class="c-card-product-info__remove-btn ${isB2B ? 'remove-product' : 'js-remove-product'}"
+                data-target="#removeProductModal" data-pid="${lineItem.id}"
+                data-name="${lineItem.productName}"
+                data-action="${pdict.actionUrls.removeProductLineItemUrl}"
+                data-uuid="${lineItem.UUID}"
+                data-toggle="modal"
+                aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}">
+                    ${Resource.msg('button.remove', 'cart',null)}
+            </button>
+        </div>
+    </isif>
+</div>

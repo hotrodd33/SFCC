@@ -1,0 +1,5 @@
+<button class="js-video-transcript-button c-button c-image-carousel__transcript-button d-none" data-toggle="modal"
+    data-target="#videoTranscriptModal"
+    aria-label="${Resource.msg('product.carousel.transcript.button', 'product', null)}">
+        ${Resource.msg('product.carousel.transcript.button', 'product', null)}
+</button>

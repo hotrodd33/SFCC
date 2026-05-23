@@ -1,0 +1,1370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <type-extension type-id="Store">
+        <system-attribute-definitions>
+            <attribute-definition attribute-id="ID">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="UUID">
+                <min-length>0</min-length>
+                <field-length>28</field-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="address1">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="address2">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="city">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countryCode">
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">Andorra</display>
+                        <value>AD</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">United Arab Emirates</display>
+                        <value>AE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Afghanistan</display>
+                        <value>AF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Antigua and Barbuda</display>
+                        <value>AG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Anguilla</display>
+                        <value>AI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Albania</display>
+                        <value>AL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Armenia</display>
+                        <value>AM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Netherlands Antilles</display>
+                        <value>AN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Angola</display>
+                        <value>AO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Antarctica</display>
+                        <value>AQ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Argentina</display>
+                        <value>AR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">American Samoa</display>
+                        <value>AS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Austria</display>
+                        <value>AT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Australia</display>
+                        <value>AU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Aruba</display>
+                        <value>AW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Åland Islands</display>
+                        <value>AX</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Azerbaijan</display>
+                        <value>AZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bosnia and Herzegovina</display>
+                        <value>BA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Barbados</display>
+                        <value>BB</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bangladesh</display>
+                        <value>BD</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Belgium</display>
+                        <value>BE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Burkina Faso</display>
+                        <value>BF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bulgaria</display>
+                        <value>BG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bahrain</display>
+                        <value>BH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Burundi</display>
+                        <value>BI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Benin</display>
+                        <value>BJ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Saint Barthélemy</display>
+                        <value>BL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bermuda</display>
+                        <value>BM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Brunei Darussalam</display>
+                        <value>BN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bolivia (Plurinational State of)</display>
+                        <value>BO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bonaire, Sint Eustatius and Saba</display>
+                        <value>BQ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Brazil</display>
+                        <value>BR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bahamas</display>
+                        <value>BS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bhutan</display>
+                        <value>BT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Bouvet Island</display>
+                        <value>BV</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Botswana</display>
+                        <value>BW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Belarus</display>
+                        <value>BY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Belize</display>
+                        <value>BZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Canada</display>
+                        <value>CA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cocos (Keeling) Islands</display>
+                        <value>CC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Congo, Democratic Republic of the</display>
+                        <value>CD</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Central African Republic</display>
+                        <value>CF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Congo</display>
+                        <value>CG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Switzerland</display>
+                        <value>CH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Côte dIvoire</display>
+                        <value>CI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cook Islands</display>
+                        <value>CK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Chile</display>
+                        <value>CL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cameroon</display>
+                        <value>CM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">China</display>
+                        <value>CN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Colombia</display>
+                        <value>CO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Costa Rica</display>
+                        <value>CR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cuba</display>
+                        <value>CU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cabo Verde</display>
+                        <value>CV</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Curaçao</display>
+                        <value>CW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Christmas Island</display>
+                        <value>CX</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cyprus</display>
+                        <value>CY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Czechia</display>
+                        <value>CZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Germany</display>
+                        <value>DE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Djibouti</display>
+                        <value>DJ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Denmark</display>
+                        <value>DK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Dominica</display>
+                        <value>DM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Dominican Republic</display>
+                        <value>DO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Algeria</display>
+                        <value>DZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Ecuador</display>
+                        <value>EC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Estonia</display>
+                        <value>EE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Egypt</display>
+                        <value>EG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Greece</display>
+                        <value>EL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Western Sahara</display>
+                        <value>EH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Eritrea</display>
+                        <value>ER</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Spain</display>
+                        <value>ES</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Ethiopia</display>
+                        <value>ET</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Finland</display>
+                        <value>FI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Fiji</display>
+                        <value>FJ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Falkland Islands (Malvinas)</display>
+                        <value>FK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Micronesia (Federated States of)</display>
+                        <value>FM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Faroe Islands</display>
+                        <value>FO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">France</display>
+                        <value>FR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Gabon</display>
+                        <value>GA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">United Kingdom of Great Britain and Northern Ireland</display>
+                        <value>GB</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Grenada</display>
+                        <value>GD</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Georgia</display>
+                        <value>GE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">French Guiana</display>
+                        <value>GF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Guernsey</display>
+                        <value>GG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Ghana</display>
+                        <value>GH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Gibraltar</display>
+                        <value>GI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Greenland</display>
+                        <value>GL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Gambia</display>
+                        <value>GM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Guinea</display>
+                        <value>GN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Guadeloupe</display>
+                        <value>GP</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Equatorial Guinea</display>
+                        <value>GQ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Greece</display>
+                        <value>GR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">South Georgia and the South Sandwich Islands</display>
+                        <value>GS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Guatemala</display>
+                        <value>GT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Guam</display>
+                        <value>GU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Guinea-Bissau</display>
+                        <value>GW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Guyana</display>
+                        <value>GY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Hong Kong</display>
+                        <value>HK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Heard Island and McDonald Islands</display>
+                        <value>HM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Honduras</display>
+                        <value>HN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Croatia</display>
+                        <value>HR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Haiti</display>
+                        <value>HT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Hungary</display>
+                        <value>HU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Canary Islands</display>
+                        <value>IC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Indonesia</display>
+                        <value>ID</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Ireland</display>
+                        <value>IE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Israel</display>
+                        <value>IL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Isle of Man</display>
+                        <value>IM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">India</display>
+                        <value>IN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">British Indian Ocean Territory</display>
+                        <value>IO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Iraq</display>
+                        <value>IQ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Iran (Islamic Republic of)</display>
+                        <value>IR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Iceland</display>
+                        <value>IS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Italy</display>
+                        <value>IT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Jersey</display>
+                        <value>JE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Jamaica</display>
+                        <value>JM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Jordan</display>
+                        <value>JO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Japan</display>
+                        <value>JP</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Kenya</display>
+                        <value>KE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Kyrgyzstan</display>
+                        <value>KG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cambodia</display>
+                        <value>KH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Kiribati</display>
+                        <value>KI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Comoros</display>
+                        <value>KM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Saint Kitts and Nevis</display>
+                        <value>KN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Korea (Democratic Peoples Republic of)</display>
+                        <value>KP</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Korea, Republic of</display>
+                        <value>KR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Kuwait</display>
+                        <value>KW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cayman Islands</display>
+                        <value>KY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Kazakhstan</display>
+                        <value>KZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Lao Peoples Democratic Republic</display>
+                        <value>LA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Lebanon</display>
+                        <value>LB</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Saint Lucia</display>
+                        <value>LC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Liechtenstein</display>
+                        <value>LI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Sri Lanka</display>
+                        <value>LK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Liberia</display>
+                        <value>LR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Lesotho</display>
+                        <value>LS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Lithuania</display>
+                        <value>LT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Luxembourg</display>
+                        <value>LU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Latvia</display>
+                        <value>LV</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Libya</display>
+                        <value>LY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Morocco</display>
+                        <value>MA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Monaco</display>
+                        <value>MC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Moldova, Republic of</display>
+                        <value>MD</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Montenegro</display>
+                        <value>ME</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Saint Martin (French part)</display>
+                        <value>MF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Madagascar</display>
+                        <value>MG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Marshall Islands</display>
+                        <value>MH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">North Macedonia</display>
+                        <value>MK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Mali</display>
+                        <value>ML</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Myanmar</display>
+                        <value>MM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Mongolia</display>
+                        <value>MN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Macao</display>
+                        <value>MO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Northern Mariana Islands</display>
+                        <value>MP</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Martinique</display>
+                        <value>MQ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Mauritania</display>
+                        <value>MR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Montserrat</display>
+                        <value>MS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Malta</display>
+                        <value>MT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Mauritius</display>
+                        <value>MU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Maldives</display>
+                        <value>MV</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Malawi</display>
+                        <value>MW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Mexico</display>
+                        <value>MX</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Malaysia</display>
+                        <value>MY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Mozambique</display>
+                        <value>MZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Namibia</display>
+                        <value>NA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">New Caledonia</display>
+                        <value>NC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Niger</display>
+                        <value>NE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Norfolk Island</display>
+                        <value>NF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Nigeria</display>
+                        <value>NG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Nicaragua</display>
+                        <value>NI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Netherlands</display>
+                        <value>NL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Norway</display>
+                        <value>NO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Nepal</display>
+                        <value>NP</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Nauru</display>
+                        <value>NR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Niue</display>
+                        <value>NU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">New Zealand</display>
+                        <value>NZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Oman</display>
+                        <value>OM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Panama</display>
+                        <value>PA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Peru</display>
+                        <value>PE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">French Polynesia</display>
+                        <value>PF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Papua New Guinea</display>
+                        <value>PG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Philippines</display>
+                        <value>PH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Pakistan</display>
+                        <value>PK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Poland</display>
+                        <value>PL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Saint Pierre and Miquelon</display>
+                        <value>PM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Pitcairn</display>
+                        <value>PN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Puerto Rico</display>
+                        <value>PR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Palestine, State of</display>
+                        <value>PS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Portugal</display>
+                        <value>PT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Palau</display>
+                        <value>PW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Paraguay</display>
+                        <value>PY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Qatar</display>
+                        <value>QA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Réunion</display>
+                        <value>RE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Romania</display>
+                        <value>RO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Serbia</display>
+                        <value>RS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Russian Federation</display>
+                        <value>RU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Rwanda</display>
+                        <value>RW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Saudi Arabia</display>
+                        <value>SA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Solomon Islands</display>
+                        <value>SB</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Seychelles</display>
+                        <value>SC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Sudan</display>
+                        <value>SD</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Sweden</display>
+                        <value>SE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Singapore</display>
+                        <value>SG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Saint Helena, Ascension and Tristan da Cunha</display>
+                        <value>SH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Slovenia</display>
+                        <value>SI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Svalbard and Jan Mayen</display>
+                        <value>SJ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Slovakia</display>
+                        <value>SK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Sierra Leone</display>
+                        <value>SL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">San Marino</display>
+                        <value>SM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Senegal</display>
+                        <value>SN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Somalia</display>
+                        <value>SO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Suriname</display>
+                        <value>SR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">South Sudan</display>
+                        <value>SS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Sao Tome and Principe</display>
+                        <value>ST</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">El Salvador</display>
+                        <value>SV</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Sint Maarten (Dutch part)</display>
+                        <value>SX</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Syrian Arab Republic</display>
+                        <value>SY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Eswatini</display>
+                        <value>SZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Turks and Caicos Islands</display>
+                        <value>TC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Chad</display>
+                        <value>TD</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">French Southern Territories</display>
+                        <value>TF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Togo</display>
+                        <value>TG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Thailand</display>
+                        <value>TH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Tajikistan</display>
+                        <value>TJ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Tokelau</display>
+                        <value>TK</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Timor-Leste</display>
+                        <value>TL</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Turkmenistan</display>
+                        <value>TM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Tunisia</display>
+                        <value>TN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Tonga</display>
+                        <value>TO</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Türkiye</display>
+                        <value>TR</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Trinidad and Tobago</display>
+                        <value>TT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Tuvalu</display>
+                        <value>TV</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Taiwan, Province of China</display>
+                        <value>TW</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Tanzania, United Republic of</display>
+                        <value>TZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Ukraine</display>
+                        <value>UA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">United Arab Emirates</display>
+                        <value>UE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Uganda</display>
+                        <value>UG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">United States Minor Outlying Islands</display>
+                        <value>UM</value>
+                    </value-definition>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">United States of America</display>
+                        <value>US</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Uruguay</display>
+                        <value>UY</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Uzbekistan</display>
+                        <value>UZ</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Holy See</display>
+                        <value>VA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Saint Vincent and the Grenadines</display>
+                        <value>VC</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Venezuela (Bolivarian Republic of)</display>
+                        <value>VE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Virgin Islands (British)</display>
+                        <value>VG</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Virgin Islands (U.S.)</display>
+                        <value>VI</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Viet Nam</display>
+                        <value>VN</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Vanuatu</display>
+                        <value>VU</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Wallis and Futuna</display>
+                        <value>WF</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Samoa</display>
+                        <value>WS</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Yemen</display>
+                        <value>YE</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Mayotte</display>
+                        <value>YT</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">South Africa</display>
+                        <value>ZA</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Zambia</display>
+                        <value>ZM</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Zimbabwe</display>
+                        <value>ZW</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="creationDate"/>
+            <attribute-definition attribute-id="email">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fax">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="image"/>
+            <attribute-definition attribute-id="inventoryListID">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastModified"/>
+            <attribute-definition attribute-id="latitude">
+                <scale>6</scale>
+                <min-value>-90.0</min-value>
+                <max-value>90.0</max-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="longitude">
+                <scale>6</scale>
+                <min-value>-180.0</min-value>
+                <max-value>180.0</max-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="name">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="posEnabled"/>
+            <attribute-definition attribute-id="postalCode">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="stateCode">
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeEvents"/>
+            <attribute-definition attribute-id="storeHours"/>
+            <attribute-definition attribute-id="storeLocatorEnabled"/>
+        </system-attribute-definitions>
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="buyOnlineOptions">
+                <display-name xml:lang="x-default">Buy Online Options</display-name>
+                <description xml:lang="x-default">An array of BOOLEAN values that represent the availability options for ["pickup_in_store", "find_in_store", "ship_from_store"].</description>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <select-multiple-flag>true</select-multiple-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">Pickup in Store</display>
+                        <value>pickup_in_store</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Find in Store</display>
+                        <value>find_in_store</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Ship from Store</display>
+                        <value>ship_from_store</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="countryCodeValue">
+                <display-name xml:lang="x-default">Country Code Value</display-name>
+                <description xml:lang="x-default">Country Code Value - for the form values</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="inventoryListId">
+                <display-name xml:lang="x-default">Store Inventory List ID</display-name>
+                <description xml:lang="x-default">Store Inventory List ID</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="longName">
+                <display-name xml:lang="x-default">Store Long Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="mensBrands">
+                <display-name xml:lang="x-default">Mens Brands</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pickupAvailable">
+                <display-name xml:lang="x-default">Store Pickup Available</display-name>
+                <description xml:lang="x-default">Store is available for in store pickup</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pinType">
+                <display-name xml:lang="x-default">PinType</display-name>
+                <description xml:lang="x-default">PinType</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="specialHours">
+                <display-name xml:lang="x-default">Special Hours</display-name>
+                <description xml:lang="x-default">Special hours that override Store Hours on a speicific date</description>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeBrands">
+                <display-name xml:lang="x-default">Store Brands</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <field-length>0</field-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeHours">
+                <display-name xml:lang="x-default">Store Hours</display-name>
+                <description xml:lang="x-default">Store Hours</description>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeType">
+                <display-name xml:lang="x-default">Store Type</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseCountryDescription">
+                <display-name xml:lang="x-default">Country Description Override</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseCustomizationAccountId">
+                <display-name xml:lang="x-default">Customization Account ID</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">INTLCUSTOM</display>
+                        <value>INTLCUSTOM</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseDivision">
+                <display-name xml:lang="x-default">Division</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseFactoryDirect">
+                <display-name xml:lang="x-default">Factory Direct</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseMinQuantity">
+                <display-name xml:lang="x-default">Configuration for warehouse min quantity</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseOnlineFlag">
+                <display-name xml:lang="x-default">On Line Flag</display-name>
+                <description xml:lang="x-default">If true, the store will be evaluated</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseOrderType">
+                <display-name xml:lang="x-default">Order Type</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">DSH</display>
+                        <value>DSH</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">GSH</display>
+                        <value>GSH</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseStepQuantity">
+                <display-name xml:lang="x-default">Configuration for warehouse step quantity</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseSubType">
+                <display-name xml:lang="x-default">Sub Type</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Not Applicable</display>
+                        <value>-</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">International</display>
+                        <value>I</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="warehouseType">
+                <display-name xml:lang="x-default">Type</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Not Applicable</display>
+                        <value>-</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Manufacturing Warehouse</display>
+                        <value>10</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Distribution Warehouse</display>
+                        <value>20</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Factory Second Warehouse</display>
+                        <value>25</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="website">
+                <display-name xml:lang="x-default">Website</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="womensBrands">
+                <display-name xml:lang="x-default">Womens Brands</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="Basic">
+                <display-name xml:lang="x-default">Basic Attributes</display-name>
+                <attribute attribute-id="ID" system="true"/>
+                <attribute attribute-id="name" system="true"/>
+                <attribute attribute-id="longName"/>
+                <attribute attribute-id="storeLocatorEnabled" system="true"/>
+                <attribute attribute-id="pickupAvailable"/>
+                <attribute attribute-id="inventoryListId"/>
+            </attribute-group>
+            <attribute-group group-id="Address">
+                <display-name xml:lang="x-default">Address</display-name>
+                <attribute attribute-id="address1" system="true"/>
+                <attribute attribute-id="address2" system="true"/>
+                <attribute attribute-id="postalCode" system="true"/>
+                <attribute attribute-id="city" system="true"/>
+                <attribute attribute-id="stateCode" system="true"/>
+                <attribute attribute-id="countryCode" system="true"/>
+                <attribute attribute-id="longitude" system="true"/>
+                <attribute attribute-id="latitude" system="true"/>
+            </attribute-group>
+            <attribute-group group-id="Contact">
+                <display-name xml:lang="x-default">Contact Details</display-name>
+                <attribute attribute-id="phone" system="true"/>
+                <attribute attribute-id="fax" system="true"/>
+                <attribute attribute-id="email" system="true"/>
+            </attribute-group>
+            <attribute-group group-id="Details">
+                <display-name xml:lang="x-default">Store Details</display-name>
+                <attribute attribute-id="storeType"/>
+                <attribute attribute-id="storeBrands"/>
+                <attribute attribute-id="mensBrands"/>
+                <attribute attribute-id="womensBrands"/>
+                <attribute attribute-id="buyOnlineOptions"/>
+                <attribute attribute-id="pinType"/>
+                <attribute attribute-id="website"/>
+                <attribute attribute-id="storeHours"/>
+                <attribute attribute-id="specialHours"/>
+            </attribute-group>
+            <attribute-group group-id="Inventory">
+                <display-name xml:lang="x-default">Inventory</display-name>
+                <attribute attribute-id="inventoryListId"/>
+            </attribute-group>
+            <attribute-group group-id="warehouse">
+                <display-name xml:lang="x-default">Warehouse Details</display-name>
+                <attribute attribute-id="warehouseOnlineFlag"/>
+                <attribute attribute-id="warehouseDivision"/>
+                <attribute attribute-id="warehouseType"/>
+                <attribute attribute-id="warehouseSubType"/>
+                <attribute attribute-id="warehouseOrderType"/>
+                <attribute attribute-id="warehouseFactoryDirect"/>
+                <attribute attribute-id="warehouseCustomizationAccountId"/>
+                <attribute attribute-id="warehouseCountryDescription"/>
+                <attribute attribute-id="warehouseStepQuantity"/>
+                <attribute attribute-id="warehouseMinQuantity"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+</metadata>

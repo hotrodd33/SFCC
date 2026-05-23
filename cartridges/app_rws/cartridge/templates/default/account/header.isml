@@ -1,0 +1,21 @@
+<isif condition="${pdict.name === null}">
+    <div class="user hidden-md-down">
+        <a class="c-account-dropdown__header-link" href="${URLUtils.https('Login-Show')}" data-qa="header-signin-link" aria-label="${Resource.msg('label.header.signinbutton', 'account', null)}" title="${Resource.msg('label.header.signinbutton', 'account', null)}">
+            <span class="c-account-dropdown__header-link__text">${Resource.msg('link.text.signin', 'common', null)}</span>
+        </a>
+    </div>
+<iselse/>
+    <div class="c-account-dropdown user hidden-md-down nav-item position-relative">
+        <button class="c-account-dropdown__header-link" id="myaccount" aria-haspopup="true" data-qa="header-signin-link" aria-label="${Resource.msg('link.header.myaccount', 'account', null)}">
+            <span class="user-message dropdown-toggle">${Resource.msgf('label.header.hi', 'account', null, pdict.name)}</span>
+        </button>
+        <iscomment>Swapping order if svg and button since pdict.name gets reassigned with the SVG name</iscomment>
+        <div class="popover popover-bottom">
+            <ul class="nav d-block" role="menu" aria-label="${Resource.msg('label.profile.myaccountlink', 'account', null)}" aria-hidden="true">
+                <li class="c-account-dropdown__menu-item nav-item" role="presentation"><a class="c-account-dropdown__menu-item__link" href="${URLUtils.https('Account-Show')}" data-qa="header-account-dashboard-link" role="menuitem" tabindex="0">${Resource.msg('link.header.myaccount', 'account', null)}</a></li>
+                <li class="c-account-dropdown__menu-item nav-item" role="presentation"><a class="c-account-dropdown__menu-item__link" href="${URLUtils.url('Order-HistoryList')}" data-qa="header-account-orderhistory-link" role="menuitem" tabindex="0">${Resource.msg('label.myorders', 'account', null)}</a></li>
+                <li class="c-account-dropdown__menu-item nav-item" role="presentation"><a class="c-account-dropdown__menu-item__link" href="${URLUtils.url('Login-Logout')}" data-qa="header-account-logout-link" role="menuitem" tabindex="0">${Resource.msg('link.text.signout', 'common', null)}</a></li>
+            </ul>
+        </div>
+    </div>
+</isif>

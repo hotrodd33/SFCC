@@ -1,0 +1,27 @@
+<ul class="c-refinements__attribute__values values content">
+    <isloop items="${categories}" var="category">
+    <li class="c-refinements__attribute__value">
+        <a title="${category.title}" class="c-refinements__link category" href="${category.url}">
+            <!--- Label --->
+            <span class="${category.selected ? 'selected' : ''}">
+                ${category.displayValue}
+            </span>
+        </a>
+        <isif condition="${!empty(category.subCategories)}">
+            <!--- Process subcategories --->
+            <div class="c-refinements__attribute--category">
+                <isif condition="${pdict.productSearch.category && pdict.productSearch.category.parentID !== "root"}">
+                    <a title="${category.title}" class="c-refinements__link category" href="${category.url}">
+                        <!--- Label --->
+                        <span class="${category.selected ? 'selected' : ''}">
+                            ${Resource.msgf('label.refinement.shopall', 'search', null, category.displayValue)}
+                        </span>
+                    </a>
+                </isif>
+                <isset name="categories" value="${category.subCategories}" scope="page" />
+                <isinclude template="search/refinements/categories" />
+            </div>
+        </isif>
+    </li>
+    </isloop>
+</ul>

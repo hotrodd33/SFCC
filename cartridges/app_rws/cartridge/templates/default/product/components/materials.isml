@@ -1,0 +1,8 @@
+<isif condition="${!empty(product.materials)}">
+    <dl>
+        <dt class="d-inline"><b>${Resource.msg('heading.product.material', 'product', null)}</b></dt>
+        <dd class="d-inline">
+            <isprint value="${product.materials}" encoding="off">
+        </dd>
+    </dl>
+</isif>

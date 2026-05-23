@@ -1,0 +1,22 @@
+/* ============================================================================
+Red Wing Content Page
+============================================================================ */
+
+$ns: st-content-page;
+
+.#{$ns} {
+    padding-top: 20px;
+    padding-bottom: 50px;
+
+    @include media-breakpoint-up(xl) {
+        padding-bottom: 100px;
+    }
+
+    &__content {
+        margin-top: 34px;
+
+        @include media-breakpoint-up(xl) {
+            margin-top: 0;
+        }
+    }
+}

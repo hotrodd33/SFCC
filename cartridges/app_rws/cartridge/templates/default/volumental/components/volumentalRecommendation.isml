@@ -1,0 +1,14 @@
+<isif condition="${pdict.isScript}">
+    <isinclude template="volumental/components/script"/>
+</isif>
+<volumental-recommendation
+    id="volumental-recommendation"
+    size-locale="${pdict.sizeLocale}"
+    product-id="${pdict.productId}"
+    variant="${pdict.variant}"
+    product-brand-name="${pdict.brandName}"
+    product-gender-age="${pdict.gender}"
+    component-type="${pdict.componentType}"
+    scan-id="${pdict.scanId}"
+    >
+</volumental-recommendation>

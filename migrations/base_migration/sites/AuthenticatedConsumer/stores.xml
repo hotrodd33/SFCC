@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stores xmlns="http://www.demandware.com/xml/impex/store/2007-04-30">
+    <store store-id="0000000">
+        <name>NO STORE SELECTED</name>
+        <address1/>
+        <city/>
+        <postal-code/>
+        <state-code/>
+        <country-code>US</country-code>
+        <latitude>0.0</latitude>
+        <longitude>0.0</longitude>
+        <store-locator-enabled-flag>false</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+    </store>
+
+    <store store-id="RW1">
+        <name>Red Wing Distribution Center</name>
+        <address1>135 CANNON RIVER AVE</address1>
+        <address2/>
+        <city>RED WING</city>
+        <postal-code>55066</postal-code>
+        <state-code>MN</state-code>
+        <country-code>US</country-code>
+        <latitude>44.521909</latitude>
+        <longitude>-92.537774</longitude>
+        <store-locator-enabled-flag>false</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="inventoryListId">b2b2c-inventory</custom-attribute>
+            <custom-attribute attribute-id="storeType">Warehouse</custom-attribute>
+        </custom-attributes>
+    </store>
+
+    <store store-id="SL1">
+        <name>Salt Lake UT Distribution Center</name>
+        <address1>1841 SOUTH 5070 WEST</address1>
+        <address2/>
+        <city>Salt Lake City</city>
+        <postal-code>84104</postal-code>
+        <state-code>UT</state-code>
+        <country-code>US</country-code>
+        <latitude>40.747845</latitude>
+        <longitude>-111.9841</longitude>
+        <store-locator-enabled-flag>false</store-locator-enabled-flag>
+        <demandware-pos-enabled-flag>false</demandware-pos-enabled-flag>
+        <pos-enabled-flag>false</pos-enabled-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="inventoryListId">b2b2c-inventory</custom-attribute>
+            <custom-attribute attribute-id="storeType">Warehouse</custom-attribute>
+        </custom-attributes>
+    </store>
+
+</stores>

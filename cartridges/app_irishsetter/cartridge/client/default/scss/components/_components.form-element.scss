@@ -1,0 +1,64 @@
+/* ============================================================================
+    Irish Setter Radio Buttons and Checkboxes
+    ============================================================================ */
+
+$ns: c-form-element;
+
+.#{$ns} {
+
+    &__input {
+        &:focus {
+            outline-color: $black;
+        }
+
+        &:focus + .#{$ns}__label:before {
+            outline-color: $black;
+        }
+    }
+
+    &__label {
+        color: $black;
+        font-family: $font-family-primary;
+        text-transform: capitalize;
+    }
+
+    &:hover {
+        .#{$ns}__label {
+            color: $primary-brand-color;
+        }
+    }
+    &__radio:hover {
+        .#{$ns}__label {
+            color: $black;
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+// Selected
+.#{$ns} {
+    &--selected &__label,
+    &__input:checked + &__label {
+        &::after {
+            background-color: $primary-brand-color;
+            top: 4px;
+            left: 4px;
+        }
+    }
+
+    &__radio.#{$ns}--selected &__label::after {
+        top: 50%;
+    }
+}
+
+//Refinement Labels
+.#{$ns}--selected .c-refinements__attribute__value__link {
+    & .#{$ns}__label {
+        &::after {
+            top: 4px;
+            left: 4px;
+        }
+    }
+}

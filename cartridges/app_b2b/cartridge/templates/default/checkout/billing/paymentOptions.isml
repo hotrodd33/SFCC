@@ -1,0 +1,15 @@
+<div class="my-0 form-nav billing-nav payment-information"
+     data-payment-method-id="PURCHASE_ORDER"
+     data-is-new-payment="${pdict.customer.registeredUser && pdict.customer.customerPaymentInstruments.length ? false : true}"
+>
+    <h3 class="sr-only summary-section-label shipping-addr-label">${Resource.msg('label.order.payment.method', 'confirmation', null)}</h3>
+    <iscomment>Set this to d-none since we only have 1 payment option, but keep it here so it is selected</iscomment>
+    <ul class="d-none nav nav-tabs nav-fill payment-options" role="tablist" aria-orientation="vertical">
+        <isinclude template="checkout/billing/paymentOptions/paymentOptionsTabs" />
+    </ul>
+</div>
+
+<div class="tab-content" data-paymentmethod="${pdict.paymentMethod ? pdict.paymentMethod.value : 'PURCHASE_ORDER'}">
+    <isinclude template="checkout/billing/paymentOptions/paymentOptionsContent" />
+</div>
+

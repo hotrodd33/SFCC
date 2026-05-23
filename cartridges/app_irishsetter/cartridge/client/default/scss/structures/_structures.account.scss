@@ -1,0 +1,15 @@
+/* ============================================================================
+    Irish Setter Account
+   ============================================================================ */
+
+$ns: st-account;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 34px;
+    }
+    &__subheading {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,100 @@
+<isinclude template="components/modules"/>
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/order.js');
+        assets.addCss('/css/order/order.css');
+        assets.addCss('/css/content.css');
+        assets.addCss('/css/service.css');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isif condition="${isRedWing}">
+        <isinclude template="content/components/headingBanner"/>
+    <iselse/>
+        <div class="c-category-banner content-page-image">
+            <div class="c-category-banner__content">
+                <div class="c-category-banner__header">
+                    <h1 class="c-category-banner__heading">${pdict.content.name}</h1>
+                </div>
+            </div>
+        </div>
+    </isif>
+
+    <div class="st-customer-service container customer-service">
+        <div class="row">
+            <!--- Navigation bar --->
+            <div class="st-customer-service__navigation-bar navigation-bar ${isRedWing ? 'col-lg-2' : 'col-lg-3'}">
+                <isinclude url="${URLUtils.url('CustomerService-Navigation', 'cid', 'order-status')}" />
+            </div>
+
+            <!--- Customer Service Content --->
+            <div class="st-customer-service__content ${isRedWing ? 'col-lg-6 offset-lg-1' : 'col-lg-9'}">
+                <!-- dwMarker="content" dwContentID="${pdict.content.UUID}" -->
+                <isprint value="${pdict.content.body}" encoding="off" />
+                <!-- END_dwmarker -->
+                <form class="order-status-form" autocomplete="on" novalidate action="${URLUtils.https('Order-Status')}">
+                    <isinclude url="${URLUtils.url('Flash-Show')}" />
+                    <div class="order-status ${isRedWing ? 'col-12' : 'col-lg-6'}">
+                        <fieldset class="order-status-block">
+                            <div class="row">
+                                <div class="col-12${isRedWing ? ' px-0 px-lg-auto' : ''}">
+                                    <div class="form-group c-form-row required">
+                                        <label class="c-form-row__label form-control-label" for="orderNumber">${Resource.msg('order.form.order.number', 'order', null)}<span class="required-indicator">*</span></label>
+                                        <input autofocus
+                                            type="text"
+                                            class="form-control orderNumber"
+                                            id="orderNumber"
+                                            name="orderNumber"
+                                            oninvalid="${Resource.msg('error.message.required','forms',null)}"
+                                            aria-describedby="order-number-error"
+                                            required
+                                            value="${pdict.orderNumber||''}"
+                                        />
+                                        <div class="invalid-feedback" id="order-number-error"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12${isRedWing ? ' px-0 px-lg-auto' : ''}">
+                                    <div class="form-group c-form-row required">
+                                        <div class="${!isRedWing ? 'd-flex justify-content-between align-items-center' : ''}">
+                                            <label class="c-form-row__label form-control-label" for="lastName">${Resource.msg('order.form.lastName.code', 'order', null)}<span class="required-indicator">*</span></label>
+                                            <span tabindex="0" class="info-icon pb-1 ml-2">
+                                                <span class="sr-only">${Resource.msg('label.info.tooltip', 'forms', null)}</span>
+                                                <isif condition="${isRedWing}">
+                                                    <issvg classname="c-icon-info" name="svg-info" />
+                                                <iselse/>
+                                                    <issvg classname="c-icon-info c-icon-info--red" name="svg-info" />
+                                                </isif>
+                                                <div class="c-form-element__tooltip tooltip d-none" role="tooltip">
+                                                    ${Resource.msg('order.status.lastname.tooltip', 'forms', null)}
+                                                </div>
+                                            </span>
+                                        </div>
+
+                                        <input autofocus
+                                            type="text"
+                                            class="form-control lastName"
+                                            id="lastName"
+                                            name="lastName"
+                                            oninvalid="${Resource.msg('error.message.required','forms',null)}"
+                                            aria-describedby="last-name-error"
+                                            required
+                                            value="${pdict.lastName || ''}"
+                                        />
+                                        <div class="invalid-feedback" id="last-name-error"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-12${isRedWing ? ' px-0 px-lg-auto' : ' col-lg-6'} view-order-button">
+                        <button class="c-button btn btn-primary btn-block view-order" type="submit" name="submit" value="submit-order-status">${Resource.msg('order.form.submit', 'order', null)}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</isdecorate>

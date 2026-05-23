@@ -1,0 +1,9 @@
+@import "variables";
+
+.homepage-container {
+    margin-top: 34px;
+
+    &:first-child {
+        margin-top: 0;
+    }
+}

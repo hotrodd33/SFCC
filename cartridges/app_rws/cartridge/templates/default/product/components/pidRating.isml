@@ -1,0 +1,12 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="product-number-rating clearfix">
+    <!-- Product Rating -->
+    <div class="ratings">
+        <iscomment>Custom: Removed base template for rating and included bazaarvoice </iscomment>
+        <isif condition="${currentSite.getCustomPreferenceValue('bvEnableRR_C2013') || currentSite.getCustomPreferenceValue('bvEnableAA_C2013')}">
+            <div class="ratings-container">
+                <isinclude template="bv/display/pdpsummary" />
+            </div>
+        </isif>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+ /* ============================================================================
+    Red Wing DTI - Global Navigation
+    ============================================================================ */
+
+    $ns: c-navigation-global;
+
+    .#{$ns} {
+        &__navbar {
+            // Category Access to Nav Items
+            &.category-accessories {
+                .#{$ns}__item--accessories {
+                    display: block;
+                }
+            }
+            &.category-footwear {
+                .#{$ns}__item--footwear {
+                    display: block;
+                }
+            }
+            &.category-other-ppe {
+                .#{$ns}__item--other-ppe {
+                    display: block;
+                }
+            }
+            &.category-workwear {
+                .#{$ns}__item--workwear {
+                    display: block;
+                }
+            }
+        }
+        &__item {
+            display: none;
+
+            @include media-breakpoint-up(lg) {
+                margin-right: 37px;
+
+                + .#{$ns}__item {
+                    margin-left: 0
+                }
+            }
+        }
+    }

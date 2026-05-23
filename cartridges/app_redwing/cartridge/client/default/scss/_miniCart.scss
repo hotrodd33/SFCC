@@ -1,0 +1,128 @@
+.minicart {
+
+    .minicart-total {
+        position: relative;
+    }
+
+    .minicart-link, .minicart-link-no-items {
+        display: block;
+    }
+
+    .store-name {
+        font-size: 1rem;
+    }
+
+    .remove-btn {
+        font-size: 14px;
+    }
+
+    .product-line-item {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .unit-price-label,
+    .quantity-label,
+    .line-item-total-price-label {
+        font-size: .875rem;
+        text-transform: none;
+        color: $grey4;
+    }
+
+    .product-line-item-details {
+        margin-top: 0;
+    }
+
+    .card-body {
+        padding: 0;
+    }
+
+    .quantity-label {
+        font-family: $font-family-sans-serif-secondary;
+        margin-bottom: 2px;
+    }
+
+    .quantity {
+        height: 34px;
+        width: 68px;
+    }
+
+    .line-item-total-text {
+        font-family: $font-family-sans-serif-secondary;
+        padding-bottom: 11px;
+    }
+
+    .bonus-product-line-item .line-item-total-text {
+        padding-bottom: 0;
+    }
+
+    .price {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .line-item-total-price .price {
+        justify-content: flex-end;
+    }
+
+    .pricing,
+    .strike-through {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+
+    .estimated-total {
+        display: flex;
+        margin-top: 0;
+    }
+
+    .sub-total-label {
+        font-size: .875rem;
+        font-weight: normal;
+        margin-bottom: 0;
+    }
+
+    .sub-total {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+
+    .line-item-attributes {
+        font-size: .875rem;
+        line-height: 1.25;
+        margin-bottom: 0;
+
+        dd {
+            margin-bottom: 0;
+            margin-left: 3px;
+        }
+
+        dt, dd {
+            float: left;
+        }
+
+        dt {
+            clear: both;
+        }
+    }
+
+    .item-options {
+        clear: both;
+    }
+
+    .line-item-divider {
+        margin: 0.625em -0.625em 0.625em -1.325em;
+    }
+
+    .line-item-promo {
+        margin-top: 10px;
+    }
+
+    .custom-select {
+        padding-right: 30px;
+    }
+
+    .checkout-continue {
+        font-size: .875rem;
+    }
+}

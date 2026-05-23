@@ -1,0 +1,266 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!---[if gt IE 9]><--->
+            <isinclude sf-toolkit="off" template="/common/scripts" />
+        <!---<![endif]--->
+        <isinclude template="/common/htmlHead" />
+        <isactivedatahead/>
+    </head>
+
+    <body>
+        <div class="page" data-action="${pdict.action}" data-querystring="${pdict.queryString}" >
+            <isset name="order" value="${pdict.order}" scope="page"/>
+            <div class="container receipt-container">
+                <div class="row">
+                    <div class="col-lg-6 mx-auto my-5">
+
+                        <iscontentasset aid="receipt-header" />
+
+                        <hr />
+                        <div class="order-details">
+                            <h1 class="h3">${Resource.msg('receipt.heading.order.receipt', 'confirmation', null)}</h1>
+
+                            <div class="order-store">
+                                <span class="order-store-label">${Resource.msg('receipt.label.order.store', 'confirmation', null)}</span>
+                                <span class="order-store-value"><b>Ecommerce</b></span>
+                            </div>
+
+                            <div class="web-order">
+                                <span class="web-order-number-label">${Resource.msg('receipt.label.order.web.order.number', 'confirmation', null)}</span>
+                                <span class="web-order-number-value"><b>${order.orderNumber}</b></span>
+                                <isif condition="${!empty(pdict.return) && pdict.return}">
+                                    <span class="web-order__returned text-uppercase text-danger ml-2"><b>${Resource.msg('receipt.label.order.return', 'confirmation', null)}</b></span>
+                                </isif>
+                            </div>
+
+                            <div class="order-date">
+                                <span class="order-date-label">${Resource.msg('receipt.label.order.date', 'confirmation', null)}</span>
+                                <span class="order-date-value"><b>${order.creationDate}</b></span>
+                            </div>
+
+                            <div class="mt-3">
+                                <span class="order-fullname-label">${Resource.msg('receipt.label.order.name', 'confirmation', null)}</span>
+                                <span class="order-fullname-value"><b>${order.billing.billingAddress.address.firstName + ' ' + order.billing.billingAddress.address.lastName}</b></span>
+                            </div>
+
+                            <div class="order-company">
+                                <span class="order-company-label">${Resource.msg('receipt.label.order.company', 'confirmation', null)}</span>
+                                <span class="order-company-value"><b>${order.customAttributes.sfdcaccountname}</b></span>
+                            </div>
+
+                            <div class="account-number">
+                                <span class="account-number-label">${Resource.msg('receipt.label.order.account.number', 'confirmation', null)}</span>
+                                <span class="account-number-value"><b>${order.customAttributes.sfdcaccountnumber}</b></span>
+                            </div>
+
+                            <div class="voucher-number">
+                                <span class="voucher-number-label">${Resource.msg('receipt.label.order.voucher.number', 'confirmation', null)}</span>
+                                <span class="voucher-number-value"><b>${order.customAttributes.vouchercode}</b></span>
+                            </div>
+
+                            <hr />
+
+                            <iscomment>Line Item Details</iscomment>
+                            <div class="lineitem-details">
+                                <table>
+                                    <tr>
+                                        <th class="text-uppercase">${Resource.msg('receipt.label.order.item', 'confirmation', null)}</th>
+                                        <th class="text-uppercase">${Resource.msg('receipt.label.order.quantity', 'confirmation', null)}</th>
+                                        <th class="text-uppercase text-right">${Resource.msg('receipt.label.order.price', 'confirmation', null)}</th>
+                                    </tr>
+                                    <isloop items="${order.invoices.salesInvoices[0].items}" var="pli">
+                                        <tr>
+                                            <td>${pli.productName}<br>
+                                                ${pli.brand +' - Style ' + pli.style}<br>
+                                                ${'Size : ' + pli.customAttributes.size}<br>
+                                                ${'Width : ' + pli.customAttributes.width}<br>
+                                            </td>
+                                            <td> ${pli.quantity}</td>
+                                            <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && pli.price.sales.originalPrice !== 0.00}">-</isif><isprint value="${pli.price.sales.formattedOriginalPrice}"/></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>${Resource.msg('receipt.label.order.account.amount', 'confirmation', null)}</td>
+                                            <td></td>
+                                            <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && pdict.return && pli.price.sales.value !== 0.00}">-</isif><isprint value="${pli.price.sales.formatted}"/></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>${Resource.msg('receipt.label.order.discounted.industrial.account', 'confirmation', null)}</td>
+                                            <td></td>
+                                            <td class="text-right"><isif condition="${empty(pdict.return) || !pdict.return && pdict.return && pli.price.sales.priceDifference !== 0.00}">-</isif><isprint value="${pli.price.sales.priceDifferenceFormatted}"/></td>
+                                        </tr>
+                                    </isloop>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-right"><span class="mr-4">${Resource.msg('receipt.label.order.subtotal', 'confirmation', null)}</span><isif condition="${!empty(pdict.return) && pdict.return && order.invoices.salesInvoices[0].total.value !== 0.00}">-</isif><isprint value="${order.invoices.salesInvoices[0].total.formatted}"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-right"><span class="mr-5">${Resource.msg('receipt.label.order.tax', 'confirmation', null)}</span> <isif condition="${!empty(pdict.return) && pdict.return && order.invoices.salesInvoices[0].taxTotal.value !== 0.00}">-</isif><isprint value="${order.invoices.salesInvoices[0].taxTotal.formatted}"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>${Resource.msg('receipt.label.order.shipping', 'confirmation', null)}</td>
+                                        <td></td>
+                                        <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && order.totals.shippingTotal.value !== 0.00}">-</isif><isprint value="${order.totals.shippingTotal.formatted}"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pb-3">${Resource.msg('receipt.label.order.shipping.discount', 'confirmation', null)}</td>
+                                        <td class="pb-3"></td>
+                                        <td class="pb-3 text-right"><isif condition="${!empty(pdict.return) && pdict.return}"><isprint value="${order.totals.shippingDiscount.formatted.replace('-','')}" /><iselse><isprint value="${order.totals.shippingDiscount.formatted}" /></isif></td>
+                                    </tr>
+                                    <isloop items="${order.invoices.salesInvoices[0].payments}" var="payment">
+                                        <isif condition="${payment.paymentMethod === 'GIFT_CERTIFICATE'}">
+                                            <tr>
+                                                <td>${Resource.msg('receipt.label.order.account.subtotal', 'confirmation', null)}</td>
+                                                <td></td>
+                                                <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && payment.responseMessage.subsidizedTotal.value !== 0.00}">-</isif><isprint value="${payment.responseMessage.subsidizedTotal.formatted}" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td>${Resource.msg('receipt.label.order.account.tax', 'confirmation', null)}</td>
+                                                <td></td>
+                                                <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && payment.responseMessage.subsidizedTaxTotal.value !== 0.00}">-</isif><isprint value="${payment.responseMessage.subsidizedTaxTotal.formatted}"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="pb-3">${Resource.msg('receipt.label.order.account.total', 'confirmation', null)}</td>
+                                                <td class="pb-3"></td>
+                                                <td class="pb-3 text-right"><isif condition="${!empty(pdict.return) && pdict.return && order.totals.availableVoucherBalance.value !== 0.00}">-</isif><isprint value="${order.totals.availableVoucherBalance.formatted}" /></td>
+                                            </tr>
+                                            <isif condition="${!empty(payment.responseMessage.payrollDeductTotal) && payment.responseMessage.payrollDeductTotal.value > 0}">
+                                                <tr>
+                                                    <td>${Resource.msg('receipt.label.order.payroll.subtotal', 'confirmation', null)}</td>
+                                                    <td></td>
+                                                    <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && payment.responseMessage.payrollDeductTotal.value !== 0.00}">-</isif><isprint value="${payment.responseMessage.payrollDeductTotal.formatted}"/></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>${Resource.msg('receipt.label.order.payroll.tax', 'confirmation', null)}</td>
+                                                    <td></td>
+                                                    <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && payment.responseMessage.payrollDeductTaxTotal.value !== 0.00}">-</isif><isprint value="${payment.responseMessage.payrollDeductTaxTotal.formatted}"/></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="pb-3">${Resource.msg('receipt.label.order.payroll.total', 'confirmation', null)}</td>
+                                                    <td class="pb-3"></td>
+                                                    <td class="pb-3 text-right"><isif condition="${!empty(pdict.return) && pdict.return && payment.responseMessage.payrollDeductGrandTotal.value !== 0.00}">-</isif><isprint value="${payment.responseMessage.payrollDeductGrandTotal.formatted}"/></td>
+                                                </tr>
+                                            </isif>
+                                            <tr>
+                                                <td>${Resource.msg('receipt.label.order.customer.subtotal', 'confirmation', null)}</td>
+                                                <td></td>
+                                                <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && payment.responseMessage.consumerPaidTotal.value !== 0.00}">-</isif><isprint value="${payment.responseMessage.consumerPaidTotal.formatted}"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td>${Resource.msg('receipt.label.order.customer.tax', 'confirmation', null)}</td>
+                                                <td></td>
+                                                <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && payment.responseMessage.consumerPaidTaxTotal.value !== 0.00}">-</isif><isprint value="${payment.responseMessage.consumerPaidTaxTotal.formatted}"/></td>
+                                            </tr>
+                                        </isif>
+                                    </isloop>
+                                    <isset name="foundConsumerPayment" value="${false}" scope="page" />
+                                    <isloop items="${order.invoices.salesInvoices[0].payments}" var="payment">
+                                        <isif condition="${['GIFT_CERTIFICATE', 'PAYROLL'].indexOf(payment.paymentMethod) < 0 && !foundConsumerPayment}">
+                                            <isset name="foundConsumerPayment" value="${true}" scope="page" />
+                                            <tr>
+                                                <td>${Resource.msg('receipt.label.order.customer.total', 'confirmation', null)}</td>
+                                                <td></td>
+                                                <td class="text-right"><isif condition="${!empty(pdict.return) && pdict.return && payment.amount.value !== 0.00}">-</isif><isprint value="${payment.amount.formatted}"/></td>
+                                            </tr>
+                                        </isif>
+                                    </isloop>
+                                    <isif condition="${!foundConsumerPayment}">
+                                        <tr>
+                                            <td>${Resource.msg('receipt.label.order.customer.total', 'confirmation', null)}</td>
+                                            <td></td>
+                                            <td class="text-right"><isprint value="${'$0.00'}"/></td>
+                                        </tr>
+                                    </isif>
+                                    <isif condition="${!empty(order.customerRefund)}">
+                                        <tr>
+                                            <td>${Resource.msg('receipt.label.order.customer.refund', 'confirmation', null)}</td>
+                                            <td></td>
+                                            <td class="text-right"><isprint value="${order.customerRefund}"/></td>
+                                        </tr>
+                                    </isif>
+                                </table>
+                            </div>
+                            <hr />
+                            <iscomment>Shipping Details</iscomment>
+                            <div class="d-flex justify-content-between">
+                                <div class="receipt.label">
+                                    <h2 class="h3">${Resource.msg('receipt.label.order.shipping.address', 'confirmation', null)}</h2>
+                                    <div class="shipping-address">
+                                        ${order.shipping[0].shippingAddress.firstName + ' ' + order.shipping[0].shippingAddress.lastName} <br>
+                                        <iscomment> ${order.company} <br> </iscomment>
+                                        ${order.shipping[0].shippingAddress.address1}<br>
+                                        <isif condition="${!empty(order.shipping[0].shippingAddress.address2)}">
+                                            ${order.shipping[0].shippingAddress.address2} <br>
+                                        </isif>
+                                        ${order.shipping[0].shippingAddress.city + ' ' + order.shipping[0].shippingAddress.stateCode + ' ' + order.shipping[0].shippingAddress.postalCode} <br>
+                                        <isif condition="${!empty(order.shipping[0].shippingAddress.phone)}">
+                                            ${order.shipping[0].shippingAddress.phone}
+                                        </isif>
+                                    </div>
+                                </div>
+                                <div class="shipping-method-container">
+                                    <h2 class="h3 shipping-method-label">${Resource.msg('receipt.label.order.shipping.method', 'confirmation', null)}</h2>
+                                    <div class="shipping-method">
+                                        <div>${order.shipping[0].selectedShippingMethod.displayName}</div>
+                                        <isif condition="${!empty(order.shipping[0].selectedShippingMethod.estimatedArrivalTime)}">
+                                            <div>${order.shipping[0].selectedShippingMethod.estimatedArrivalTime}</div>
+                                        </isif>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                            <iscomment>Billing Details</iscomment>
+                            <div class="d-flex justify-content-between">
+                                <div class="billing-address-container">
+                                    <h2 class="h3">${Resource.msg('receipt.label.order.billing.address', 'confirmation', null)}</h2>
+                                    <div class="billing-address">
+                                        ${order.billing.billingAddress.address.firstName + ' ' + order.billing.billingAddress.address.lastName} <br>
+                                        <iscomment> ${order.company} <br> </iscomment>
+                                        ${order.billing.billingAddress.address.address1}<br>
+                                        <isif condition="${!empty(order.billing.billingAddress.address.address2)}">
+                                            ${order.billing.billingAddress.address.address2} <br>
+                                        </isif>
+                                        ${order.billing.billingAddress.address.city + ' ' + order.billing.billingAddress.address.stateCode + ' ' + order.billing.billingAddress.address.postalCode} <br>
+                                        ${order.billing.billingAddress.address.phone}
+                                    </div>
+                                </div>
+                                <div class="payment-method-container">
+                                    <h2 class="h3 payment-method-label">${Resource.msg('receipt.label.order.payment.method', 'confirmation', null)}</h2>
+                                    <div class="payment-method">
+                                        <isif condition="${order.invoices.salesInvoices[0].payments.length >= 2}" >
+                                            <isloop items="${order.invoices.salesInvoices[0].payments}" var="payment">
+                                                <isif condition="${payment.paymentMethod === 'CREDIT_CARD' || payment.paymentMethod === 'PayPal' || payment.paymentMethod === 'PAYPAL'}">
+                                                    <div class="card-type">${payment.type || payment.paymentMethod}</div>
+                                                    <isif condition="${!empty(payment.maskedCreditCardNumber)}" >
+                                                        <div class="card-num">${payment.maskedCreditCardNumber}</div>
+                                                    </isif>
+                                                    <div class="card-expiration">${payment.amount.formatted}</div>
+                                                </isif>
+                                                <isif condition="${payment.paymentMethod === 'PAYROLL'}">
+                                                    <isinclude template="checkout/billing/paymentOptions/payrollSummary" />
+                                                </isif>
+                                            </isloop>
+                                        <iselse/>
+                                            ${Resource.msg('receipt.label.order.no.payment.required', 'confirmation', null)}
+                                        </isif>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                            <iscontentasset aid="receipt-footer" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

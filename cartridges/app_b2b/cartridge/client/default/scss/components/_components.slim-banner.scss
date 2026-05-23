@@ -1,0 +1,27 @@
+/* ============================================================================
+Red Wing B2B - Slim Banner
+============================================================================ */
+
+$ns: c-slim-banner;
+
+
+.#{$ns} {
+    background-color: $secondary-brand-color;
+
+    &__eyebrow {
+        color: $tertiary-brand-color;
+    }
+
+    &__heading {
+        color: $tertiary-brand-color;
+        font-family: $font-family-secondary;
+        font-size: 40px;
+        letter-spacing: 1px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 60px;
+            letter-spacing: 4px;
+        }
+    }
+}
+

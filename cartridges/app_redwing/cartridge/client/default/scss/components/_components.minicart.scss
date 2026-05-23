@@ -1,0 +1,57 @@
+/*  ============================================================================
+    Red Wing - Mini-Cart Component
+    ============================================================================ */
+
+$ns: c-minicart;
+
+.#{$ns} {
+    @include media-breakpoint-up(lg) {
+        margin-left: 20px;
+    }
+    &__cart {
+         &__header {
+            background-color: $white;
+            border-bottom: 1px solid $border-color;
+            padding: 20px;
+            position: sticky;
+                top: 0;
+            z-index: $zindex-modal;
+        }
+        &__body.modal-body {
+            display: flex;
+                flex-direction: column;
+            padding: 0;
+        }
+        &__footer {
+            background-color: $white;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            margin-top: auto;
+            padding: 10px 20px;
+            position: sticky;
+                bottom: 0;
+            width: 100%;
+            z-index: $zindex-modal;
+        }
+        &__item-image {
+            margin-right: 20px;
+        }
+        &__product-summary {
+            @include media-breakpoint-up(md) {
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            &__fulfillment-method {
+                margin-left: 20px;
+                margin-right: 20px;
+
+                &:first-of-type {
+                    border-bottom: 1px solid $border-color;
+                }
+            }
+        }
+        &__product-line-item-price {
+            padding-top: 20px;
+        }
+    }
+}

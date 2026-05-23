@@ -1,0 +1,17 @@
+<script type="text/javascript">
+    window.liveagentObj = {
+        buttonId: '${pdict.liveagent.buttonId}',
+        deploymentId: '${pdict.liveagent.deploymentId}',
+        imageUrl: '${pdict.liveagent.imageUrl}',
+        orgId: '${pdict.liveagent.orgId}',
+        url: '${pdict.liveagent.url}',
+        scriptSrc: '${pdict.liveagent.scriptSrc}'
+    };
+</script>
+
+<script src="${pdict.liveagent.scriptSrc}"></script>
+
+<button class="c-liveagent c-button--transparent c-button--link chatbutton" id="liveagent_button_online_${pdict.liveagent.buttonId}">
+    <img alt="${Resource.msg('livechat.imagealt', 'common', null)}" src="${pdict.liveagent.imageUrl}" />
+    <div id="liveagent_button_offline_${pdict.liveagent.buttonId}" style="display: none;"><!-- Offline Chat Content --></div>
+</button>

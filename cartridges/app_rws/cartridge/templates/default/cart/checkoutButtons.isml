@@ -1,0 +1,12 @@
+<iscomment>Dear developer, do not remove the following <div> even though it seems superfluous, because SFRA has a style around it.</iscomment>
+<div>
+    <isif condition="${miniCart}">
+    <a href="${URLUtils.https('Cart-Show')}" class="c-button btn btn-primary btn-block checkout-btn ${pdict.valid.error ? 'disabled' : ''}" role="button">
+        ${Resource.msg('button.view.cart.checkout','cart',null)}
+    </a>
+    <iselse/>
+    <a href="${URLUtils.https('Checkout-Begin')}" class="c-button btn btn-primary btn-block checkout-btn js-checkout-btn ${pdict.valid.error ? 'disabled' : ''}" role="button">
+        ${Resource.msg('button.checkout','cart',null)}
+    </a>
+    </isif>
+</div>

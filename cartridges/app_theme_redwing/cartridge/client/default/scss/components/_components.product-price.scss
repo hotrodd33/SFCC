@@ -1,0 +1,60 @@
+/* ============================================================================
+    Red Wing Theme - Product Price
+    ============================================================================ */
+
+$ns: c-product-price;
+
+.#{$ns} {
+    font-family: $font-family-primary-bold;
+
+    &__strike-through + &__sales {
+        color: $secondary-brand-color;
+    }
+}
+
+.#{$ns} {
+
+    .st-product-quickview &,
+    .st-product-detail & {
+        font-size: 16px;
+
+        @include media-breakpoint-up(sm) {
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+        &__strike-through {
+            margin-right: 10px;
+
+            @include media-breakpoint-up(sm) {
+                margin-right: 20px;
+            }
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+// Program Pricing
+
+.#{$ns}--program {
+    &__label {
+        font-family: $font-family-primary;
+        font-size: 14px;
+        letter-spacing: .57px;
+
+        // Bump up font size on product card
+        .c-card-product-info & {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        // Bump up font size on checkout product card
+        .st-global-checkout & {
+            font-size: 16px;
+            padding-bottom: 12px;
+        }
+    }
+}
+

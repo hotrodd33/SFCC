@@ -1,0 +1,40 @@
+
+@import "~base/variables";
+@import "bootstrap/scss/variables";
+@import "~rws/checkout/checkout";
+@import '~rws/helpers/helpers.variables-global';
+@import '~theme_redwing/helpers/helpers.variables-global';
+@import '~theme_redwing/checkout/checkout';
+@import "checkoutComponents";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "~rws/components/formFields";
+
+.checkout-order-total-summary {
+    margin-top: 16px;
+}
+
+#checkout-main {
+    .hidden {
+        display: none;
+    }
+}
+
+.no-payment-required-label {
+    color: $primary-brand-color;
+    font-family: $font-family-secondary;
+    font-size: 24px;
+    letter-spacing: .88px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.data-checkout-stage {
+    .voucher-code {
+        display: none;
+    }
+    &[data-checkout-stage=submitted] {
+        .voucher-code {
+            display: block;
+        }
+    }
+}

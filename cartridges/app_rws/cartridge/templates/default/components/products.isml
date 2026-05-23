@@ -1,0 +1,7 @@
+<isloop items="${products}" var="apiproduct" begin="0" end="${end}" status="status">
+        <isobject object="${apiproduct}" view="recommendation">
+        <div class="c-recommendation__content__item st-product-grid__item col-6 col-md-3" data-gtm-current-position="${status.count}">
+            <isinclude url="${URLUtils.url('Tile-Show', 'pid', apiproduct.ID, 'swatches', true, 'ratings', true, 'compare', false, 'showQuickView', false)}" />
+        </div>
+    </isobject>
+</isloop>

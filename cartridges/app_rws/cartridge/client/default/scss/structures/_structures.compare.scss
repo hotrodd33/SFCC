@@ -1,0 +1,88 @@
+/* ============================================================================
+Core Compare Page
+============================================================================ */
+
+$ns: st-compare;
+
+.#{$ns} {
+    padding-top: 20px;
+
+    &__back-to-results {
+        margin-bottom: 15px;
+        margin-top: 16px;
+    }
+
+    &__table {
+        margin-bottom: 43px;
+
+        &__product-header {
+            padding: 25px 20px 52px;
+        }
+
+        &__column-name,
+        &__column-value {
+            padding-top: 14px;
+            padding-bottom: 14px;
+        }
+
+        &__column-name {
+            padding-left: 8px;
+        }
+
+        &__column-value {
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns} {
+    &--standalone {
+        .#{$ns}__heading {
+            @include media-breakpoint-up(lg) {
+                margin-bottom: 30px;
+            }
+        }
+
+        .#{$ns}__table {
+            border-top: none;
+
+            img {
+                max-width: 150px;
+
+                @include media-breakpoint-up(lg) {
+                    max-width: unset;
+                }
+            }
+
+            &__row {
+                border-bottom: 1px solid $silver-chalice;
+
+                &:nth-child(odd) {
+                    background-color: transparent;
+                }
+
+                th {
+                    text-align: left;
+
+                    @include media-breakpoint-up(lg) {
+                        white-space: nowrap;
+                    }
+                }
+            }
+
+            &__product-header {
+                padding: 25px 20px;
+                vertical-align: top;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 25px 20px 52px;
+                }
+
+            }
+        }
+    }
+}

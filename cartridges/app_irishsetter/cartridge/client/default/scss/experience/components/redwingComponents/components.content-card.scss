@@ -1,0 +1,96 @@
+/* ============================================================================
+Irish Setter Content Card Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.content-card';
+@import '~rws/helpers/helpers.svg-url';
+@import '~rws/helpers/helpers.svg-inline';
+
+$ns: c-content-card;
+
+.#{$ns} {
+
+    &__container-heading {
+        &--sans-serif,
+        &--serif,
+        &--sans-serif-alt {
+            font-size: 35px;
+        }
+    }
+
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+        font-size: 14px;
+    }
+
+    &__heading {
+        text-transform: none;
+    }
+
+    &__subheading {
+        font-family: $font-family-primary-bold;
+        margin-top: 10px;
+        text-transform: none;
+    }
+
+    &__text {
+        font-size: 18px;
+    }
+
+    &__link {
+        display: inline-block;
+        margin-top: 20px;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Font Theme (Using the same styles for each font theme since Setter only has one font option.
+    &--sans-serif,
+    &--sans-serif-alt {
+        .#{$ns}__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 24px;
+        }
+
+        .#{$ns}__heading .#{$ns}__heading-link {
+            @include media-breakpoint-up(lg) {
+                font-size: 24px;
+            }
+        }
+    }
+    // Heading Size
+    &--heading-small .#{$ns}__heading {
+        font-family: $font-family-primary;
+        font-size: 16px;
+    }
+    // Link Theme
+    &--link-underline .#{$ns}__link {
+        border-bottom: 3px solid $primary-brand-color;
+        font-family: $font-family-primary-bold;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            border-bottom: 3px solid $black;
+        }
+    }
+
+    &--link-muted .#{$ns}__link {
+        @include background-svg($svg-arrow-forward-dark);
+        background-position: 100%;
+        background-repeat: no-repeat;
+        display: block;
+        font-family: $font-family-primary-bold;
+        font-size: 24px;
+        margin-top: 0;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

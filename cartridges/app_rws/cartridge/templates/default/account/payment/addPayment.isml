@@ -1,0 +1,28 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/paymentInstruments.js');
+        assets.addCss('/css/account/payment.css');
+    </isscript>
+    <isinclude template="address/autocomplete"/>
+    <div class="container">
+        <div class="py-3 row">
+            <!---Breadcrumbs--->
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+        <div class="py-4 row justify-content-center">
+            <div class="col-12 col-md-8">
+                <isif condition="${pdict.UUID}">
+                    <h1 class="st-account__heading h2">${Resource.msg('label.payment.editpayment','payment',null)}</h1>
+                <iselse/>
+                    <h1 class="st-account__heading h2">${Resource.msg('label.payment.addnewpayment','payment',null)}</h1>
+                </isif>
+                <div class="c-card--background card">
+                    <div class="card-body p-4 p-lg-5">
+                        <isinclude template="account/payment/paymentForm"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

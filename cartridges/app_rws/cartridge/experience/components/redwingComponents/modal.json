@@ -1,0 +1,74 @@
+{
+    "name": "Modal",
+    "description": "This is the Modal Component, can be used for any modal",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "modalSettings",
+            "name": "Settings",
+            "description": "Settings for the Modal container",
+            "attribute_definitions": [
+                {
+                    "id": "colorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-background",
+                        "dark-background"
+                    ],
+                    "default_value": "light-background",
+                    "required": false
+                },
+                {
+                    "id": "modalPadding",
+                    "name": "Modal Padding",
+                    "type": "enum",
+                    "values": [
+                        "standard",
+                        "none"
+                    ],
+                    "default_value": "standard",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "text",
+            "name": "Text",
+            "description": "The content to show in this modal",
+            "attribute_definitions": [
+                {
+                    "id": "content",
+                    "name": "Content",
+                    "description": "This is the rich text content area",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "com.sfcc.customWysiwyg"
+                    }
+                },
+                {
+                    "id": "iframeContent",
+                    "name": "Iframe Content",
+                    "description": "The iFrame code.  Must contain a title and a src attribute.",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "headingSrOnly",
+                    "name": "Heading is screen-reader only?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

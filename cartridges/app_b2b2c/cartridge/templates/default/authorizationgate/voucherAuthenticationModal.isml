@@ -1,0 +1,24 @@
+<isinclude template="components/modules"/>
+
+<div class="modal fade" id="jsModalDialog" role="dialog" aria-labelledby="authorizationErrorModal">
+    <div class="modal-dialog">
+    <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authorizationErrorModal" class="modal-title">${Resource.msg('authgate.authentication.modal.header','forms',null)}</h2>
+                <button type="button" class="close pull-right" data-dismiss="modal" aria-label="Close">
+                    &times;
+                </button>
+            </div>
+            <div class="modal-body"></div>
+            <div class="modal-footer d-flex justify-content-between">
+                <div class="c-auth-login__error-code js-auth-error-code">
+                </div>
+                  <button type="button" class="btn btn-primary"
+                        data-dismiss="modal">
+                    ${Resource.msg('button.close','search',null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

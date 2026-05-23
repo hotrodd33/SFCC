@@ -1,0 +1,14 @@
+<div class="modal fade" tab-index="-1" id="ChangeThisModalId" role="dialog" aria-labelledby="ChangeThisModalTitleId">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="ChangeThisModalTitleId">${Resource.msg('','',null)}</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true"><img src="${URLUtils.staticURL('/images/small.svg')}" /></span>
+                </button>
+            </div>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>

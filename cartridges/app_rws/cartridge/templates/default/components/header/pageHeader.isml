@@ -1,0 +1,29 @@
+<isinclude template="components/modules" />
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="js-global-header">
+    <isinclude template="/components/header/skipNav" />
+
+    <header class="st-global-header st-global-header-fixed js-global-header-wrapper">
+        <div class="header container">
+            <div class="row">
+                <div class="col-12 d-sm-flex justify-content-center ${currentSite.getCustomPreferenceValue('enableBrandNavigation') ? 'justify-content-sm-between' : 'justify-content-lg-end'} align-items-center">
+                    <div class="s-brand-navigation ${!currentSite.getCustomPreferenceValue('enableBrandNavigation') ? 'invisible' : ''}">
+                        <iscontentasset aid="brand-navigation" />
+                    </div>
+                    <isinclude template="components/header/secondaryNavigation" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="st-global-header__inner col-12">
+                    <isinclude template="components/header/mainNavigation" />
+                    <isinclude template="components/header/headerLogo" />
+                    <div class="st-global-header__right">
+                        <isinclude template="components/header/utilityNavigation" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <isinclude url="${URLUtils.url('Page-IncludeHeaderBanner')}" />
+</div>

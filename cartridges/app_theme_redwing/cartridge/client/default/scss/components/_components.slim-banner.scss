@@ -1,0 +1,78 @@
+/* ============================================================================
+Red Wing Theme Slim Banner
+============================================================================ */
+
+$ns: c-slim-banner;
+$ns-work: redwing-work;
+$ns-heritage: redwing-heritage;
+
+.#{$ns} {
+    background-color: $tertiary-brand-color;
+
+    @include media-breakpoint-up(lg) {
+        min-height: 217px;
+        height: 217px; // for ie11
+    }
+
+    // Change BG color if this is a Work page
+    .#{$ns-work} & {
+        background-color: $secondary-brand-color;
+    }
+
+    &__content-section {
+
+        @include media-breakpoint-up(lg) {
+            min-height: 217px;
+            height: 217px; // for ie11
+        }
+    }
+
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+        font-size: 14px;
+        letter-spacing: 4px;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 16px;
+        }
+
+        // Change text color if this is a Work page
+        .#{$ns-work} & {
+            color: $tertiary-brand-color;
+        }
+
+        // Change text color if this is a Heritage component
+         .#{$ns-heritage} & {
+            color: $secondary-brand-color;
+        }
+    }
+
+    &__heading {
+        max-width: 100%;
+        padding-top: 11px;
+        text-transform: uppercase;
+
+        // Change text color if this is a Work page
+        .#{$ns-work} & {
+            color: $tertiary-brand-color;
+        }
+    }
+}
+
+/* Red Wing Work Specific Styles
+
++============================================================================ */
+
+.#{$ns-work} {
+    .#{$ns}__heading {
+        font-family: $font-family-secondary;
+        font-size: 40px;
+        letter-spacing: 1px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 60px;
+        }
+    }
+}

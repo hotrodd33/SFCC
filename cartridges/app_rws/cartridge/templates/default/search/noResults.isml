@@ -1,0 +1,8 @@
+<div class="c-search-results__search-tips search-tips text-center">
+    <h2 class="c-search-results__search-tips__title">${Resource.msg('label.searchtips', 'search', null)}</h2>
+    <ul class="c-search-results__search-tips__list">
+        <li class="c-search-results__search-tips__list__item">${Resource.msg('label.searchtip1', 'search', null)}</li>
+        <li class="c-search-results__search-tips__list__item">${Resource.msg('label.searchtip2', 'search', null)}</li>
+        <li class="c-search-results__search-tips__list__item">${Resource.msg('label.searchtip3', 'search', null)}</li>
+    </ul>
+</div>

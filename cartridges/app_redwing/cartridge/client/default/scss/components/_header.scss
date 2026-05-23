@@ -1,0 +1,196 @@
+@import "menu";
+
+$banner-padding: 0.3125em;
+$menu-padding: 0.5em;
+$menu-item-margin: 0.625em;
+
+.header {
+
+    @include media-breakpoint-up(sm) {
+        position: relative;
+    }
+}
+
+.navbar-toggler {
+    align-items: center;
+    border-radius: 0;
+    font-size: 1.6em;
+    margin-right: 15px;
+    padding: 0;
+    width: auto;
+}
+
+.brand {
+    display: block;
+    text-align: center;
+}
+
+.main-menu {
+    background-color: $white;
+}
+
+.header-banner {
+    text-align: center;
+
+    .content {
+        margin-right: 1.5em;
+        margin-left: 1.5em;
+        padding-top: $banner-padding;
+        padding-bottom: $banner-padding;
+    }
+}
+
+.minicart {
+    margin-top: 0;
+    position: relative;
+    vertical-align: top;
+
+    &--has-items::after {
+        background-color: $primary;
+        border-radius: 50%;
+        content: '';
+        position: absolute;
+        top: -3px;
+        right: -7px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .minicart-icon {
+        font-size: 1.5em;
+    }
+
+    a.minicart-link {
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+
+    .minicart-quantity {
+        @include sr-only;
+    }
+}
+
+a.normal {
+    text-decoration: underline;
+}
+
+.slide-up {
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in;
+    max-height: 100px;
+    overflow: hidden;
+
+    &.hide {
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+        transition-timing-function: cubic-bezier(0, 1, 0.5, 1);
+    }
+}
+
+.dropdown-country-selector {
+    margin-top: -0.0625em;
+}
+
+.cookie-warning-messaging.cookie-warning {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    text-align: center;
+    display: none;
+}
+
+.valid-cookie-warning {
+    background-color: $blue;
+    color: $white;
+    white-space: nowrap;
+
+    p {
+        margin-top: 0;
+        margin-bottom: 0.2em;
+        padding-right: 2em;
+    }
+}
+
+.is-sticky,
+.is-menu-active {
+    & .st-global-header-fixed {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1040;
+        width: 100%;
+    }
+}
+
+// Add from SFRA base for user account
+
+.navbar-header {
+
+    .navbar-toggler {
+        font-size: 1.6em;
+        width: auto;
+    }
+
+    .user {
+        display: flex;
+        position: relative;
+
+        &:hover {
+            .dropdown-toggle::after {
+                @include background-svg($svg-caret-sm-white-up);
+            }
+        }
+
+        .dropdown-toggle {
+            padding-bottom: 16px;
+
+            &::after {
+                @include background-svg($svg-caret-sm-white-down);
+                background-position: 1px 2px;
+                background-repeat: no-repeat;
+                background-size: 100%;
+                border: none;
+                height: 9px;
+                transition: background-image .25s ease-in-out;
+                width: 9px;
+            }
+        }
+
+        .popover {
+            border: none;
+            border-radius: 0;
+            font-size: 16px;
+            position: absolute;
+            display: none;
+            padding: 20px;
+            top: 31px;
+            left: auto;
+            right: 0;
+
+            @include media-breakpoint-up(sm) {
+                background-color: $black;
+                min-width: 140px;
+            }
+
+            @include media-breakpoint-up(xl) {
+                right: -20px;
+            }
+
+            .nav a, .nav button {
+                white-space: nowrap;
+                margin-bottom: 0.5em;
+            }
+
+            &.show {
+                display: block;
+            }
+        }
+    }
+}

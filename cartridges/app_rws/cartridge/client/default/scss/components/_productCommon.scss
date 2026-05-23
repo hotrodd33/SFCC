@@ -1,0 +1,135 @@
+.attribute {
+    margin-top: 0.938em;
+    margin-right: 25%;
+    padding-right: 0;
+}
+
+.swatch a {
+    text-decoration: none;
+}
+
+.primary-images {
+
+    @include media-breakpoint-down(xs) {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.prices-add-to-cart-actions {
+    width: 100%;
+    position: static;
+    bottom: 0;
+    z-index: 50;
+    padding-right: 0;
+    padding-left: 0;
+    left: 0;
+
+    @include media-breakpoint-down(xs) {
+        background-color: transparent;
+        box-shadow: none;
+
+        &.sticky {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: fixed;
+        }
+
+        &:not(.sticky) {
+            margin-top: 20px;
+        }
+    }
+
+    @include media-breakpoint-up(sm) {
+        padding: 0 0.9375em;
+    }
+
+    .price {
+        text-align: left;
+    }
+}
+
+.prices {
+    padding-bottom: 0.5em;
+    padding-top: 0.5em;
+    text-align: left;
+}
+
+div.quantity {
+    float: right;
+    padding: 0;
+    width: 25%;
+}
+
+.cart-and-ipay {
+    text-align: center;
+
+    @include media-breakpoint-only(xs) {
+        padding-bottom: 0;
+
+        .btn {
+            width: 98%;
+            margin: 1%;
+            display: block;
+        }
+    }
+
+    @include media-breakpoint-up(sm) {
+        text-align: left;
+    }
+}
+
+.add-to-cart-messages {
+    @include toast-message();
+    z-index: 400;
+
+    .alert-success {
+        display: none;
+    }
+}
+
+.add-to-basket-alert {
+    @include toast-alert();
+}
+
+.simple-quantity {
+    margin-top: 1em;
+}
+
+.main-attributes {
+    margin-top: 1em;
+}
+
+.size-chart {
+    margin-top: 1.071em;
+}
+
+div.availability {
+    margin-top: 9px;
+
+    @include media-breakpoint-up(sm) {
+        margin-top: 22px;
+    }
+}
+
+.bundle-item {
+    padding-bottom: 1em;
+    border-bottom: 1px solid $hr-border-color;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.container.product-detail {
+    margin-top: 2em;
+    margin-bottom: 2em;
+
+    @include media-breakpoint-only(xs) {
+        margin-top: 7px;
+    }
+}
+
+.product-option:not(:first-child) {
+    margin-top: 1.071em;
+}

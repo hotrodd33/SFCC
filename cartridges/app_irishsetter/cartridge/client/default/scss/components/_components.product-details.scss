@@ -1,0 +1,55 @@
+/* ============================================================================
+    Irish Setter Product Details
+    ============================================================================ */
+
+$ns: c-product-details;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 28px;
+        text-align: center;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 36px;
+        }
+    }
+
+    &__tab__link.nav-link.active {
+        border-bottom: 4px solid $primary-brand-color;
+    }
+
+    &__card {
+        &__header {
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+    }
+
+    &__content {
+        & + & {
+            margin-top: 30px;
+        }
+
+        &__tech-specs__list {
+            color: $black;
+            font-size: 18px;
+        }
+
+        &__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 36px;
+            }
+        }
+
+        &__subheading {
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+        }
+    }
+}

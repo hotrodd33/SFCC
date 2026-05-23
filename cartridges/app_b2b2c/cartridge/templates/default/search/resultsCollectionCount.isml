@@ -1,0 +1,39 @@
+<isif condition="${firstObj.isCategorySearch}">
+    <span class="c-search-header__results-count__category">
+        <div role="alert">
+            ${Resource.msgf('label.results', 'search', null, pdict.productSearch.count)}
+        </div>
+    </span>
+<iselse/>
+    <h1 class="c-search-header__results-count">
+        <isif condition="${totalCount > 0}">
+            <span class="c-search-header__results-count-number">
+                ${Resource.msgf('label.resultsforcount', 'search', null, totalCount)}
+            </span>
+        <iselse/>
+            ${Resource.msg('label.noresultsfor', 'search', null)}
+        </isif>
+        <span class="search-keywords">
+            "${firstObj.productSearch.searchKeywords ? firstObj.productSearch.searchKeywords : ''}"
+        </span>
+    </h1>
+
+    <isif condition="${firstObj.productSearch.isSearchSuggestionsAvailable}">
+        <isloop items="${firstObj.productSearch.suggestionPhrases}" alias="phrase" status="loopState" >
+            <isif condition="${loopState.first}">
+                <p class="c-search-header__results-mean">
+                    <span>${Resource.msg('label.didyoumean', 'search', null)}</span>
+                    <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                </p>
+            <isif condition="${!loopState.last}">
+                <p class="c-search-header__results-mean">
+                    <span>${Resource.msg('label.ormaybe', 'search', null)}</span>
+            </isif>
+            <iselse/>
+                <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                <isif condition="${loopState.last}">
+                </p><iselse>,&nbsp;</isif>
+            </isif>
+        </isloop>
+    </isif>
+</isif>

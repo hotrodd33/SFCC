@@ -1,0 +1,23 @@
+<isdecorate template="testHarness/layout">
+    <div class="ariba-order-export__container container">
+        <h1>Ariba Order Export Test Harness</h1>
+        <isif condition="${pdict.submitted}">
+            <h2>Order Export Form</h2>
+            <form action="${pdict.orderExportPostURL}" method="post">
+                <input type="hidden" name="cxml-urlencoded" value="${pdict.orderForExport}" />
+                <input type="submit" value="Send Order" />
+            </form>
+            <div class="alert alert-success">
+                <div class="service-response">
+                    <pre><isprint value="${pdict.order}" /></pre>
+                </div>
+            </div>
+        <iselse/>
+            <form action="${URLUtils.https('TestHarness-AribaOrderExport')}" method="get">
+                    <label for="orderNumber">Order Number</label>
+                    <input type="text" name="orderNumber" id="orderNumber" value="${pdict.orderNumber ? pdict.orderNumber : ''}" />
+                    <button>Build Request Object</button>
+            </form>
+        </isif>
+    </div>
+</isdecorate>

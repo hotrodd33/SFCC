@@ -1,0 +1,74 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<iscomment>
+    Customization: Hide the shipping form for punch out users and show alternate content below
+</iscomment>
+<div class="shipping-content<isif condition="${isPunchOut}"> d-none</isif>">
+    <form class="shipping-form" autocomplete="on" novalidate
+          action="${shipmentLoopState
+          ? URLUtils.url('CheckoutAddressServices-AddNewAddress')
+          : URLUtils.url('CheckoutShippingServices-ValidateAddress')}"
+          data-submit-shipping="${URLUtils.url('CheckoutShippingServices-SubmitShipping')}"
+          data-address-mode="${shippingModel.matchingAddressId ? 'edit' : 'new'}"
+          <isprint value=${pdict.forms.shippingForm.attributes} encoding="off"/>
+    >
+        <isif condition="${lineItem}">
+            <input name="productLineItemUUID" type="hidden" value="${lineItem.UUID}" />
+        </isif>
+
+        <input name="originalShipmentUUID" type="hidden" value="${shippingModel.UUID}" />
+        <input name="shipmentUUID" type="hidden" value="${shippingModel.UUID}" />
+
+        <div class="shipping-address">
+            <fieldset class="shipment-selector-block pb-3 ${pdict.hideShipmentSelector ? 'd-none' : ''} ">
+                <isinclude template="checkout/shipping/shipmentSelector" />
+            </fieldset>
+
+            <fieldset class="pickup-in-store" data-url="${shippingModel.pickupInstoreUrl}">
+                <isif condition="${!empty(shippingModel) && !empty(shippingModel.productLineItems) && !empty(shippingModel.productLineItems.items) && shippingModel.productLineItems.items[0].fromStoreId}">
+                    <isinclude url="${URLUtils.url('Stores-GetStoreById', 'storeId', shippingModel.productLineItems.items[0].fromStoreId)}"/>
+                </isif>
+            </fieldset>
+
+            <fieldset class="shipping-address-block">
+                <isif condition="${pdict.order.isBopisOnlyOrder}">
+                    <isinclude template="checkout/shipping/pickupAddress" />
+                <iselse/>
+                    <isinclude template="checkout/shipping/shippingAddress" />
+                </isif>
+            </fieldset>
+            <isif condition="${!pdict.order.isBopisOnlyOrder}">
+                <fieldset class="shipping-method-block">
+                    <legend class="mb-2">
+                        <h3 class="st-global-checkout__legend${isRedWing ? ' mb-0' : ''}">${Resource.msg('heading.shipping.method', 'checkout', null)}</h3>
+                    </legend>
+                    <iscontentasset aid="shipping-method-modal-link" />
+                    <isinclude template="checkout/shipping/shippingMethod" />
+                </fieldset>
+            </isif>
+            <isif condition="${currentSite.getCustomPreferenceValue('enableShippingSpecialInstructions') && pdict.isInternational}">
+                <fieldset class="my-3">
+                    <isinclude template="checkout/shipping/specialInstructions" />
+                </fieldset>
+            </isif>
+
+            <isif condition="${currentSite.getCustomPreferenceValue('enableRequestedShipping') && !pdict.isInternational}">
+                <fieldset class="shipping-date-block my-3">
+                    <isinclude template="checkout/shipping/shippingDate" />
+                </fieldset>
+            </isif>
+
+        </div>
+
+        <div class="view-address-block ${shippingModel.shippingAddress ? '' : 'd-none' }">
+            <isinclude template="checkout/shipping/shippingCard" />
+        </div>
+
+        <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+    </form>
+</div>
+
+<iscomment>Show alternate content for the punchout user</iscomment>
+<isif condition="${isPunchOut}">
+    <isinclude template="checkout/shipping/punchoutShipping" />
+</isif>

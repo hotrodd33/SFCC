@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shipping xmlns="http://www.demandware.com/xml/impex/shipping/2007-03-31">
+    <shipping-method method-id="URG" default="true">
+        <display-name xml:lang="x-default">Standard</display-name>
+        <description xml:lang="x-default">Standard</description>
+        <tax-class-id>404600</tax-class-id>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="any">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.stateCode</attribute-path>
+                        <operator>is-equal</operator>
+                        <string>AK</string>
+                        <string>HI</string>
+                    </condition>
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.isStore</attribute-path>
+                        <operator>is-true</operator>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="estimatedArrivalTime" xml:lang="x-default">2-7 Business Days</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+        </custom-attributes>
+    </shipping-method>
+
+    <shipping-method method-id="ISPU" default="false">
+        <display-name xml:lang="x-default">In Store Pickup</display-name>
+        <description xml:lang="x-default">In Store Pickup</description>
+        <online-flag>true</online-flag>
+        <tax-class-id>404610</tax-class-id>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="any">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.isStore</attribute-path>
+                        <operator>does-not-exist</operator>
+                    </condition>
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.isStore</attribute-path>
+                        <operator>is-false</operator>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="storePickupEnabled">true</custom-attribute>
+        </custom-attributes>
+    </shipping-method>
+
+    <shipping-method method-id="UR2" default="false">
+        <display-name xml:lang="x-default">Express</display-name>
+        <description xml:lang="x-default">Order received within 2-3 business days</description>
+        <tax-class-id>404600</tax-class-id>
+        <excluded-addresses>
+            <included-addresses>
+                <condition-group match-mode="any">
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.stateCode</attribute-path>
+                        <operator>does-not-exist</operator>
+                    </condition>
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.stateCode</attribute-path>
+                        <operator>is-not-equal</operator>
+                        <string>AK</string>
+                        <string>HI</string>
+                    </condition>
+                    <condition>
+                        <attribute-path>shipment.shippingAddress.custom.isStore</attribute-path>
+                        <operator>is-true</operator>
+                    </condition>
+                </condition-group>
+            </included-addresses>
+        </excluded-addresses>
+        <custom-attributes>
+            <custom-attribute attribute-id="estimatedArrivalTime" xml:lang="x-default">2-3 Business Days</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+        </custom-attributes>
+    </shipping-method>
+
+</shipping>

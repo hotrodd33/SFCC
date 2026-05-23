@@ -1,0 +1,26 @@
+{
+    "name": "Care Guide Form",
+    "description": "Renders a form for looking up care guides",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "careGuideFormContainerSettings",
+            "name": "Container Settings",
+            "description": "Settings for the care guide form container and universal settings",
+            "attribute_definitions": [
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

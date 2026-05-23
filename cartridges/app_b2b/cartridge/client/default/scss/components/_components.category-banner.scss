@@ -1,0 +1,21 @@
+/* ============================================================================
+Red Wing B2B - Category Banner
+============================================================================ */
+
+$ns: c-category-banner;
+
+.#{$ns} {
+    background-color: $secondary-brand-color;
+
+    &__heading {
+        color: $tertiary-brand-color;
+        font-family: $font-family-secondary;
+        font-size: 40px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 60px;
+        }
+    }
+}

@@ -1,0 +1,127 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="c-order-status__product-summary__product c-minicart__cart__product-line-item product-line-item" data-product-line-item="${lineItem.UUID}">
+    <isif condition="${lineItem.productType === 'bundle'}">
+        <div class="bundle-includes">${Resource.msg('msg.bundle.includes','cart',null)}</div>
+        <!--- individual bundled line items --->
+        <isinclude template="cart/productCard/cartProductCardBundledItems" />
+    <iselse/>
+        <div class="row">
+            <div class="c-order-status__product-details product-line-item-details d-flex col-lg-4">
+                <div class="c-minicart__cart__item-image item-image">
+                    <isif condition="${lineItem.images && lineItem.images.small && lineItem.images.small.length > 0 && !empty(lineItem.images.small[0].url)}">
+                        <img class="c-minicart__cart__item-image__product-image product-image"
+                             src="${lineItem.images.small[0].url}"
+                             alt="${lineItem.images.small[0].alt}"
+                             title="${lineItem.images.small[0].title}">
+                    <iselse>
+                        <img class="c-minicart__cart__item-image__product-image product-image" src=" ${URLUtils.staticURL('images/missing_image.png')}">
+                    </isif>
+                </div>
+
+                <div class="item-attributes">
+                    <div class="mb-1">
+                        <span class="line-item-name">${lineItem.productName}</span>
+                    </div>
+                    <isif condition="${!empty(lineItem.productCategoryLogo)}">
+                        <img class="c-minicart__cart__product-line-item__logo" src="${lineItem.productCategoryLogo.getURL()}" alt="${!empty(lineItem.productTagline) ? lineItem.productTagline : Resource.msg('product.logo.alt', 'product', null)}" />
+                    </isif>
+                    <isif condition="${!empty(lineItem.style)}">
+                        <dl class="line-item-attributes">
+                            <dt><isif condition="${!empty(lineItem.productTagline)}">
+                                ${lineItem.productTagline} -
+                            </isif>
+                                ${Resource.msg('info.style', 'product', null)}:</dt> <dd>${lineItem.style}</dd>
+                        </dl>
+                    </isif>
+                    <isif condition="${!isIrishSetter && !empty(lineItem.color) && !empty(lineItem.colorways)}">
+                        <dl class="line-item-attributes">
+                            <dt>${Resource.msg('product.colorways.colorlabel', 'product', null)}</dt><dd>${lineItem.color}</dd>
+                        </dl>
+                    </isif>
+                    <isloop items="${lineItem.variationAttributes}" var="attribute" status="loopstatus">
+                        <isif condition="${loopstatus.first}">
+                            <dl>
+                        </isif>
+                        <isif condition="${!attribute.hideVariation && attribute.displayName && !empty(attribute.displayValue)}">
+                            <span class="line-item-attributes"><dt>${attribute.displayName}:</dt><dd>${attribute.displayValue}</dd></span>
+                        </isif>
+                        <isif condition="${loopstatus.last}">
+                            </dl>
+                        </isif>
+                    </isloop>
+                    <isif condition="${!empty(lineItem.options)}">
+                        <div class="item-options">
+                            <div class="line-item-attributes pt-2 mb-2">
+                                <b>${Resource.msg('product.heading.options', 'product', null)}</b>
+                            </div>
+
+                            <isloop items="${lineItem.options}" var="option">
+                                <div class="c-card-product-info__line-item-attributes line-item-attributes" data-option-id="${option.optionId}" data-value-id="${option.selectedValueId}">
+                                    <span class="font-weight-bold">${option.displayLocation}:</span>&nbsp;${option.displayOption}
+                                    <isif condition="${option.price.value !== 0}">
+                                        &nbsp;&plus; ${option.price.formatted}
+                                    </isif>
+                                    <isif condition="${!empty(option.stringValue)}">
+                                        <div>
+                                            <i>${Resource.msg('label.product.option.namepatch', 'product', null)}</i> ${option.stringValue}
+                                        </div>
+                                    </isif>
+                                </div>
+                            </isloop>
+
+                        </div>
+                    </isif>
+                </div>
+            </div>
+            <div class="col align-items-start">
+                <div class="row">
+                    <!--- item price --->
+                    <div class="col-sm-4 line-item-unit-price">
+                        <isif condition="${lineItem.price}">
+                            <div class="c-minicart__cart__line-item-pricing-info line-item-pricing-info">
+                                <div class="line-item-total-text unit-price-label">
+                                    ${Resource.msg('label.each.item.price','cart',null)}
+                                </div>
+                                <isset name="price" value="${lineItem.price}" scope="page"/>
+                                <div class="c-checkout-product-summary__price">
+                                    <isinclude template="/product/components/pricing/main" />
+                                </div>
+                            </div>
+                        </isif>
+                    </div>
+                    <!--- quantity --->
+                    <div class="col-sm-5 w-auto justify-content-left">
+                        <isinclude template="checkout/productCard/productCardQuantityDisplay" />
+                        <isinclude template="order/productCard/productCardQuantityField" />
+                        <isinclude template="order/productCard/productCardReturnReasonField" />
+                    </div>
+                    <!--- line item total price --->
+                    <div class="col-sm-3 line-item-total-price justify-content-end">
+                        <div class="c-minicart__cart__line-item-pricing-info line-item-pricing-info">
+                            <div class="line-item-total-text line-item-total-price-label">
+                                ${Resource.msg('label.total.price','cart',null)}
+                            </div>
+                            <div class="item-total-${lineItem.UUID} price">
+                                <isinclude template="checkout/productCard/productCardProductTotalPrice" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </isif>
+
+    <iscomment>Prevents SFCC fall back order lookup from showing bad data</iscomment>
+    <isif condition="${!empty(lineItem.quantities)}">
+        <isinclude template="order/orderProductStatus" />
+    </isif>
+
+    <isif condition="${pdict.returnSuccess && !empty(lineItem.adjustmentReason)}">
+        <div class="return-reason-form mt-2 col-12">
+            <label class="adjustment-reason-label" for="${lineItem.id}-adjustmentReason">${Resource.msg('adjustment.reason.label', 'returns', null)}</label>
+            <div class="line-item-adjustment-reason">
+                ${lineItem.adjustmentReason}
+            </div>
+        </div>
+    </isif>
+</div>

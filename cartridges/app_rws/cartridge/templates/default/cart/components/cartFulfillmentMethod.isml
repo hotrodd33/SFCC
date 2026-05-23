@@ -1,0 +1,81 @@
+<iscomment>Shipping</iscomment>
+<isset name="sourcingLocation" value="${lineItem.sourcingLocations.shipping}" scope="page"/>
+<div class="mb-4">
+    <div class="c-form-element c-form-element__radio mb-1">
+        <input
+            type="radio"
+            class="c-form-element__input sr-only js-fulfillment-method js-fulfillment-method-ship"
+            id="fulfillmentMethod-shipping-${shipment.UUID}-${lineItem.UUID}"
+            name="fulfillmentMethod-${shipment.UUID}-${lineItem.UUID}"
+            data-action="${URLUtils.https('Cart-UpdateSourcingLocation')}"
+            data-value-id=${sourcingLocation.ID}
+            data-pid="${lineItem.id}"
+            data-uuid="${lineItem.UUID}"
+            data-isodordertype="STD"
+            data-href="${URLUtils.url('Cart-UpdateSourcingLocation', 'pid', lineItem.id, 'uuid', lineItem.UUID, 'storeID', sourcingLocation.ID).toString()}"
+            ${sourcingLocation.isSelectable ? '' : 'disabled'}
+            aria-describedby="shippingStatusAvailability"
+            <isprint value="${sourcingLocation.isSelected ? 'checked' : ''}" encoding="off" /> />
+        <label
+            for="fulfillmentMethod-shipping-${shipment.UUID}-${lineItem.UUID}"
+            class="c-form-element__label text-uppercase">
+            <span class="ml-2">
+                <b>${sourcingLocation.fulfillmentLabel}</b>
+            </span>
+        </label>
+    </div>
+
+    <div class="c-product-fulfillment-method__inventory-status" id="shippingStatusAvailability">
+        <span class="js-product-availability ${sourcingLocation.productAvailabilityClasses}">
+            <isprint value="${sourcingLocation.productAvailabilityMessage}" encoding="off" />
+        </span>
+    </div>
+
+</div>
+
+<iscomment>Store Pickup</iscomment>
+<isset name="sourcingLocation" value="${lineItem.sourcingLocations.pickup}" scope="page"/>
+<div class="c-form-element c-form-element__radio mb-1">
+    <input
+        type="radio"
+        class="c-form-element__input sr-only js-fulfillment-method js-fulfillment-method-store"
+        id="fulfillmentMethod-pickup-${shipment.UUID}-${lineItem.UUID}"
+        name="fulfillmentMethod-${shipment.UUID}-${lineItem.UUID}"
+        data-action="${URLUtils.https('Cart-UpdateSourcingLocation')}"
+        data-value-id="${sourcingLocation.ID}"
+        data-pid="${lineItem.id}"
+        data-uuid="${lineItem.UUID}"
+        data-isodordertype="PIS"
+        data-store="${sourcingLocation.fulfillmentLabel}"
+        data-href="${URLUtils.url('Cart-UpdateSourcingLocation', 'pid', lineItem.id, 'uuid', lineItem.UUID, 'storeID', sourcingLocation.ID).toString()}"
+        ${sourcingLocation.isSelectable ? '' : 'disabled'}
+        aria-describedby="pickupStatusAvailability"
+        <isprint value="${sourcingLocation.isSelected ? 'checked' : ''}" encoding="off" />>
+    <label
+        for="fulfillmentMethod-pickup-${shipment.UUID}-${lineItem.UUID}"
+        class="c-form-element__label text-uppercase">
+        <span class="ml-2">
+            <b>${sourcingLocation.fulfillmentLabel}</b>
+        </span>
+    </label>
+
+    <div class="c-product-fulfillment-method__inventory-status">
+        <span class="js-product-availability ${sourcingLocation.productAvailabilityClasses}"
+              id="pickupStatusAvailability"
+        >
+            <isprint value="${sourcingLocation.productAvailabilityMessage}" encoding="off" />
+        </span>
+        <div class="mt-1 d-sm-flex">
+            <p class="text-uppercase mb-1" data-store-id="${sourcingLocation.ID}" data-postal-code="${sourcingLocation.postalCode}">
+                <b>${sourcingLocation.fulfillmentDescription}</b>
+            </p>
+            <button
+                class="c-store-card__check-other-stores-link c-button--link js-store-drawer-open js-cart-store-drawer-open ml-sm-2"
+                data-href="${URLUtils.url('Cart-UpdateSourcingLocation', 'pid', lineItem.id, 'uuid', lineItem.UUID, 'storeID', sourcingLocation.ID).toString()}"
+                type="submit"
+            >
+                ${sourcingLocation.fulfillmentChange}
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+// A simple mixin for a button style
+@mixin btn($padding-x, $padding-y) {
+    border: 2px solid transparent;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: $padding-x $padding-y;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+// A simple mixin for a button theme
+@mixin btn-theme($background, $color, $hover-bg, $hover-color, $font) {
+    background-color: $background;
+    color: $color;
+    font-family: $font;
+
+    &:hover {
+        background-color: $hover-bg,;
+        border-color: $background;
+        color: $hover-color;
+    }
+}
+

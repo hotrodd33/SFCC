@@ -1,0 +1,73 @@
+/* ============================================================================
+Core 2UP Overlay
+============================================================================ */
+
+$ns: c-2UP-overlay;
+
+.#{$ns} {
+    display: flex;
+        align-items: center;
+        justify-content: center;
+    position: relative;
+
+  &:not(:nth-of-type(1)) {
+    margin-top: 20px;
+
+    @include media-breakpoint-up(md) {
+      margin-top: 0;
+      margin-left: 30px;
+    }
+  }
+
+  &__content-wrapper {
+    position: absolute;
+
+    width: 100%;
+
+    .#{$ns}--vertical-bottom & {
+        top: auto;
+        bottom: 45px;
+    }
+
+    .#{$ns}--vertical-top & {
+        top: 100px;
+        bottom: auto;
+    }
+
+  }
+
+  &__links {
+    margin-top: 22px;
+
+    a + a {
+      margin-left: 8px;
+    }
+  }
+}
+
+/* ============================================================================
+Modifiers
+============================================================================ */
+
+$ns-large: c-2UP-overlay--large;
+
+.#{$ns-large} {
+  &:not(:nth-of-type(1)) {
+    margin-top: 10px;
+
+    @include media-breakpoint-up(md) {
+      margin-top: 0;
+      margin-left: 0;
+    }
+  }
+
+    &.#{$ns}--vertical-top .#{$ns}__content-wrapper  {
+        top: 100px;
+        bottom: auto;
+    }
+
+    &.#{$ns}--vertical-bottom .#{$ns}__content-wrapper {
+        bottom: 100px;
+        top: auto;
+    }
+}

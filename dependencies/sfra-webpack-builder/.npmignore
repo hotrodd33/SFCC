@@ -1,0 +1,6 @@
+test/
+.github/
+buildHandling/fixture_sfraBuilderConfig.js
+.editorconfig
+.release-it.json
+eslint.config.js

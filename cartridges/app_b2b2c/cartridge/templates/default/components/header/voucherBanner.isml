@@ -1,0 +1,72 @@
+<isif condition="${!empty(pdict.programConfig)}">
+    <isinclude template="components/modules"/>
+
+    <div class="c-voucher-banner js-top-bar">
+        <div class="container collapsible-md active">
+            <div class="row d-lg-none">
+                <div class="col-12">
+                    <button class="title c-voucher-banner__heading">${Resource.msg('heading.voucher.information', 'common', null)}</button>
+                </div>
+            </div>
+            <div class="row content mt-3 mt-md-2 mt-lg-0">
+                <div class="col-12 d-lg-flex justify-content-lg-between align-items-center">
+                    <div class="d-md-flex d-lg-block">
+                        <div class="d-flex mb-1 mr-md-5 mr-lg-0 mb-lg-0">
+                            <div class="c-voucher-banner__label">
+                                ${Resource.msg('label.voucher.name', 'common', null)}
+                            </div>
+                            <div class="c-voucher-banner__value">
+                                <isprint value="${pdict.programConfig.firstName + ' ' + pdict.programConfig.lastName}"/>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-1 mb-lg-0">
+                            <div class="c-voucher-banner__label">
+                                ${Resource.msg('label.voucher.company', 'common', null)}
+                            </div>
+                            <div class="c-voucher-banner__value">
+                                <isprint value="${pdict.programConfig.companyName}"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-md-flex mt-3 mt-lg-0">
+                        <div class="d-flex justify-content-center align-items-center mb-1 mb-md-0 mr-md-4 mr-lg-5">
+                            <div class="c-voucher-banner__label">
+                                ${Resource.msg('label.voucher.code', 'checkout', null)}
+                            </div>
+                            <div class="c-voucher-banner__value c-voucher-banner__value--voucher">
+                                <isprint value="${pdict.programConfig.voucherCode}"/>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center mb-1 mb-md-0 mr-md-4 mr-lg-5">
+                            <div class="c-voucher-banner__label">
+                                ${Resource.msg('label.voucher.expdate', 'common', null)}
+                            </div>
+                            <div class="c-voucher-banner__value c-voucher-banner__value--voucher">
+                                <isprint value="${pdict.programConfig.expirationDate}"/>
+                            </div>
+                            <span tabindex="0" class="info-icon">
+                                <span class="icon" aria-hidden="true">i</span>
+                                <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
+                                <span class="tooltip--wide tooltip d-none">
+                                    <iscontentasset aid="tooltip-expiration-date" />
+                                </span>
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center mb-2 mb-md-0">
+                            <div class="c-voucher-banner__label">
+                                ${Resource.msg('label.voucher.value', 'common', null)}
+                            </div>
+                            <div class="c-voucher-banner__value c-voucher-banner__value--voucher">
+                                <isif condition="${pdict.programConfig.subsidyType === 'percentage'}">
+                                    ${Resource.msgf('label.voucher.percent.off.up.to','common', null, pdict.programConfig.subsidyPercentage, pdict.programConfig.trimmedAvailableBalance)}
+                                <iselse/>
+                                    ${pdict.programConfig.formattedAvailableBalance}
+                                </isif>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>

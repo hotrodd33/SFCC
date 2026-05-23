@@ -1,0 +1,50 @@
+/* ============================================================================
+Core Slim Banner
+============================================================================ */
+
+$ns: c-slim-banner;
+
+.#{$ns} {
+    background-position: center;
+    margin-right: auto;
+    margin-left: auto;
+    min-height: 160px;
+
+    // This is to satisfy the ie11 need to have a height defined w/ flexbox, but not allowing that defined height to negatively impact mobile.
+    @include media-breakpoint-up(md) {
+        height: 160px;
+    }
+
+    &__content-section {
+        display: flex;
+            align-items: center;
+            justify-content: center;
+        min-height: 160px;
+        height: 160px; // for ie11
+        
+            /* Modifiers
+            ============================================================================ */
+            @include media-breakpoint-up(md) {
+            &--horizontal {
+
+                &__left {
+                    justify-content: flex-start;
+                }
+                &__center {
+                    justify-content: center;
+                }
+                &__right {
+                    justify-content: flex-end;
+                }
+            }
+        }
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    &__heading {
+        margin-bottom: 0;
+    }
+}

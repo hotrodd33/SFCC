@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customer-list xmlns="http://www.demandware.com/xml/impex/customer/2006-10-31" list-id="B2B">
+    <header>
+        <customerno-sequence-enabled>false</customerno-sequence-enabled>
+        <customer-lockout-enabled>true</customer-lockout-enabled>
+        <max-failed-logins>5</max-failed-logins>
+        <lockout-effective-period>30</lockout-effective-period>
+        <customer-login-attempt-reset-time>30</customer-login-attempt-reset-time>
+        <min-password-length>8</min-password-length>
+        <min-password-special-chars>1</min-password-special-chars>
+        <force-password-contains-alpha>true</force-password-contains-alpha>
+        <force-password-contains-numeric>true</force-password-contains-numeric>
+        <force-password-mixed-case>true</force-password-mixed-case>
+        <max-password-age>365000</max-password-age>
+        <max-password-reset-token-age>30</max-password-reset-token-age>
+    </header>
+
+    <customer customer-no="RWDEV00001">
+        <credentials>
+            <login>john.cena@youcantseeme.com</login>
+            <password encrypted="true" encryptionScheme="scrypt">$s0$b0401$Omrhq7BtZ8HiB/or/kUhwA==$yp2k7asjU9BOgHtzLcu2kVm3dXYacdGmBIPB/lBhURU=</password>
+            <enabled-flag>true</enabled-flag>
+            <password-question/>
+            <password-answer/>
+        </credentials>
+        <profile>
+            <salutation/>
+            <title/>
+            <first-name>dev</first-name>
+            <second-name>Ecom2023!</second-name>
+            <last-name>account</last-name>
+            <suffix/>
+            <company-name/>
+            <job-title/>
+            <email>john.cena@youcantseeme.com</email>
+            <phone-home/>
+            <phone-business/>
+            <phone-mobile/>
+            <fax/>
+            <gender>0</gender>
+            <creation-date>2024-02-27T19:24:31.000Z</creation-date>
+            <last-login-time>2024-06-28T18:10:05.000Z</last-login-time>
+            <last-visit-time>2024-06-28T18:10:05.000Z</last-visit-time>
+            <preferred-locale/>
+        </profile>
+        <addresses/>
+        <note/>
+    </customer>
+
+</customer-list>

@@ -1,0 +1,55 @@
+/* ============================================================================
+Core Global Checkout
+============================================================================ */
+
+$ns: st-global-checkout;
+
+.#{$ns} {
+    padding-bottom: 25px;
+
+    @include media-breakpoint-up(md) {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    @include media-breakpoint-up(lg) {
+        max-width: 1440px;
+        padding-bottom: 60px;
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+
+    &__step {
+        color: $dove-gray;
+        font-size: 18px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 28px;
+        }
+    }
+
+    &__heading {
+        margin-bottom: 0;
+    }
+
+    &__subheading {
+        margin-bottom: 23px;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 20px;
+        }
+    }
+
+    &--equal-y-padding {
+        padding-top: 20px;
+        padding-bottom: 20px;
+
+        @include media-breakpoint-up(md) {
+            padding-top: 27px;
+            padding-bottom: 27px;
+        }
+    }
+    &__legend {
+        margin-bottom: 15px;
+    }
+}

@@ -1,0 +1,20 @@
+/*  ============================================================================
+    Red Wing B2B - Product Details
+    ============================================================================ */
+
+$ns: c-product-details;
+
+.#{$ns} {
+
+    // Since there is only ever one tab, we hide the tabs
+    &__tabs {
+        display: none;
+    }
+
+    &__content {
+        // Since there's not much content here, we hide the heading
+        &__heading {
+            display: none;
+        }
+    }
+}

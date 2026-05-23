@@ -1,0 +1,54 @@
+/* ============================================================================
+    Red Wing Email Signup
+============================================================================ */
+
+$ns: c-email-signup;
+
+.#{$ns} {
+    border-top: 1px solid $grey4;
+    margin-top: 48px;
+    padding-top: 10px;
+
+    &__label {
+        color: $grey3;
+        text-transform: uppercase;
+    }
+
+    &__form {
+        margin-top: 20px;
+    }
+
+    &__input {
+        background-color: transparent;
+        border-color: $grey3;
+        color: $grey3;
+
+        &:focus {
+            background-color: transparent;
+            border: none;
+            color: $white;
+            outline: 2px solid $white;
+        }
+    }
+
+    &__button {
+        font-size: .875rem;
+        margin-left: 20px;
+        max-height: 44px;
+        @include btn-outline-light-with-arrow;
+        @include btn-outline-light-with-arrow-hover-light;
+    }
+
+    &__validation-error-message {
+        background-color: $alert-bg;
+        color: $black;
+        padding: 10px;
+    }
+
+    &__successmessage {
+        color: $white;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+        margin-top: 0;
+    }
+}

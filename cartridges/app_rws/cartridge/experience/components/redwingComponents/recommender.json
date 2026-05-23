@@ -1,0 +1,78 @@
+{
+    "name": "Recommender",
+    "description": "Recommender component",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "recommenderContainerSettings",
+            "name": "Container Settings",
+            "description": "Settings for the recommender container and universal settings",
+            "attribute_definitions": [
+                {
+                    "id": "scrollable",
+                    "name": "Scrollable?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "headingText",
+                    "name": "Container Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "headingType",
+                    "name": "Heading HTML Element",
+                    "description": "The tag type of the headline.",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h2",
+                    "required": false
+                },
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "recommenderSelection",
+            "name": "Recommender Selection",
+            "description": "General Controls for the first recommender",
+            "attribute_definitions": [
+                {
+                    "id": "productIDList",
+                    "name": "Product ID List",
+                    "description": "Enter a comma delimited list of product ids",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "recommenderNumberofTiles",
+                    "name": "Number of tiles to display",
+                    "description": "Number of tiles to display",
+                    "type": "enum",
+                    "values": [1,2,3,4,5,6,7,8,9,10],
+                    "default_value": 10,
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

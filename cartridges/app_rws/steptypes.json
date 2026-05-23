@@ -1,0 +1,273 @@
+{
+    "step-types": {
+        "chunk-script-module-step": [
+            {
+                "@type-id": "custom.rwsc.GenerateGoogleMerchantFeed",
+                "module": "app_rws/cartridge/scripts/google/googleMerchantFeed",
+                "@supports-organization-context": false,
+                "chunk-size": 100,
+                "description": "Exports Products from configured catalogs to a Google Merchant Feed",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-chunk-function": "afterChunk",
+                "after-step-function": "afterStep",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "brandToMatch",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Comma-separated list of brands to match"
+                        },
+                        {
+                            "@name": "feedBrand",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Brand name to create file with"
+                        },
+                        {
+                            "@name": "storeTitle",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "String for the title element of the XML"
+                        },
+                        {
+                            "@name": "storeDescription",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "String for the description element of the XML"
+                        },
+                        {
+                            "@name": "mode",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Either (daily, incremental, sinceLastRun)",
+                            "enum-values": {
+                                "value": [
+                                    "daily",
+                                    "incremental",
+                                    "sinceLastRun"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.rwsc.GenerateIncrementalGoogleMerchantFeed",
+                "module": "app_rws/cartridge/scripts/google/googleMerchantFeed",
+                "@supports-organization-context": false,
+                "chunk-size": 100,
+                "description": "Exports Products incrementally from configured CSV generated during GenerateGoogleMerchantFeed job",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-chunk-function": "afterChunk",
+                "after-step-function": "afterStep",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "brandToMatch",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Comma-separated list of brands to match"
+                        },
+                        {
+                            "@name": "feedBrand",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Brand name to create file with"
+                        },
+                        {
+                            "@name": "storeTitle",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "String for the title element of the XML"
+                        },
+                        {
+                            "@name": "storeDescription",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "String for the description element of the XML"
+                        },
+                        {
+                            "@name": "mode",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Either (daily, incremental, sinceLastRun)",
+                            "enum-values": {
+                                "value": [
+                                    "daily",
+                                    "incremental",
+                                    "sinceLastRun"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.rwsc.GenerateIncrementalCreatedSinceGoogleMerchantFeed",
+                "module": "app_rws/cartridge/scripts/google/googleMerchant",
+                "@supports-organization-context": false,
+                "chunk-size": 100,
+                "description": "Exports Products created since last run of GenerateGoogleMerchantFeed or GenerateGoogleMerchantFeedIncremental job",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-chunk-function": "afterChunk",
+                "after-step-function": "afterStep",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "brandToMatch",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Comma-separated list of brands to match"
+                        },
+                        {
+                            "@name": "feedBrand",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Brand name to create file with"
+                        },
+                        {
+                            "@name": "storeTitle",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "String for the title element of the XML"
+                        },
+                        {
+                            "@name": "storeDescription",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "String for the description element of the XML"
+                        },
+                        {
+                            "@name": "mode",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Either (daily, incremental, sinceLastRun)",
+                            "enum-values": {
+                                "value": [
+                                    "daily",
+                                    "incremental",
+                                    "sinceLastRun"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            }
+        ],
+        "script-module-step": [
+            {
+                "@type-id": "custom.google.GenerateStoreInventory",
+                "module": "app_rws/cartridge/scripts/google/googleMerchantFeedStoreInventory",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Exports Store Inventory Lists",
+                "function": "process",
+                "transactional": "false",
+                "timeout-in-seconds": "1800",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "storeTypes",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Store Types to Export (comma separated Corporate,Dealer,Branded)",
+                            "default-value": "Corporate"
+                        },
+                        {
+                            "@name": "buyOnlineOptions",
+                            "@type": "string",
+                            "@required": true,
+                            "description": "Buy Online Options to Export (comma separated pickup_in_store,find_in_store,ship_from_store)",
+                            "default-value": "pickup_in_store,find_in_store,ship_from_store"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.google.GenerateStoreInventoryTextFile",
+                "module": "app_rws/cartridge/scripts/google/googleMerchantFeedStoreInventory",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Converts Store Inventory Lists to Text File for Google",
+                "function": "processText",
+                "transactional": "false",
+                "timeout-in-seconds": "1800",
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

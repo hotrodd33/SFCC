@@ -1,0 +1,28 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<isif condition="${pdict.enableBreadcrumbs}">
+    <div class="container">
+        <div class="row pt-4">
+            <div class="col-12">
+                <nav aria-label="breadcrumbs">
+                    <ol class="c-breadcrumbs">
+                        <isloop items="${pdict.breadcrumbs}" var="breadcrumb" status="loopStatus">
+                            <li class="c-breadcrumbs__item">
+                                <a class="c-breadcrumbs__link" href="${breadcrumb.url}">
+                                    ${breadcrumb.htmlValue}
+                                </a>
+                            </li>
+                            <isif condition="${!loopStatus.last}">
+                                <isif condition="${isRedWing}">
+                                    <span class="c-breadcrumbs__separator" aria-hidden="true">&#124;</span>
+                                <iselse/>
+                                    <span class="c-breadcrumbs__separator" aria-hidden="true">&#47;</span>
+                                </isif>
+                            </isif>
+                        </isloop>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</isif>

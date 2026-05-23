@@ -1,0 +1,74 @@
+@mixin btn {
+    padding: .375rem .75rem;
+}
+
+
+@mixin btn-primary {
+    background-color: $primary-brand-color;
+    border: 2px solid transparent;
+    border-radius: 0;
+    color: $white;
+    display: flex;
+        align-items: center;
+    font-family: $font-family-primary-bold;
+    justify-content: center;
+    font-size: 16px;
+    min-height: 44px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-sizing: border-box;
+
+    &:hover,
+    &:not(:disabled):not(.disabled):active,
+    &:not(:disabled):not(.disabled).active {
+        background-color: $senary-brand-color;
+        border: 2px solid transparent;
+        box-shadow: none;
+        color: $white;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    &:disabled, &:disabled:hover, &.disabled, &.disabled:hover {
+        background-color: $silver-sand;
+        border: 2px solid transparent;
+        color: $abbey;
+        cursor: not-allowed;
+    }
+
+    &:focus {
+        background-color: $senary-brand-color;
+        border: 2px solid transparent;
+        box-shadow: none;
+        color: $white;
+        cursor: pointer;
+        outline: 2px solid $black;
+        outline-offset: 3px;
+        text-decoration: none;
+
+        &.disabled, &.disabled:hover {
+            background-color: $silver-sand;
+            color: $abbey;
+            cursor: not-allowed;
+        }
+    }
+
+}
+
+@mixin btn-secondary {
+    background-color: $tertiary-brand-color;
+    border: 2px solid transparent;
+    color: $black;
+
+    &:hover,
+    &:focus,
+    &:not(:disabled):not(.disabled):active,
+    &:not(:disabled):not(.disabled).active {
+        background-color: $white;
+        color: $black;
+    }
+}
+
+
+

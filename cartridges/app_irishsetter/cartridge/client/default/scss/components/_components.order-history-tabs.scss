@@ -1,0 +1,24 @@
+/* ============================================================================
+    Irish Setter Order History Tabs
+    ============================================================================ */
+
+$ns: c-order-history-tabs;
+
+.#{$ns} {
+
+    &__tab__link.nav-link {
+        color: $secondary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 1.125rem;
+
+        &.active {
+            span {
+                border-bottom: 4px solid $primary-brand-color;
+            }
+        }
+    }
+
+    &__card__header {
+        font-family: $font-family-primary-bold;
+    }
+}

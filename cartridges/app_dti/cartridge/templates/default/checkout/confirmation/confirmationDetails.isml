@@ -1,0 +1,54 @@
+<isinclude template="components/modules"/>
+
+<div class="col-md-8">
+    <div class="order-thank-you d-flex flex-column flex-md-row align-items-center">
+        <issvg classname="c-icon-checkmark-green" name="svg-checkmark-green" />
+        <div class="ml-3 mt-2 mt-md-0">
+            <h2 class="order-thank-you-msg mb-0">${Resource.msg('msg.placed.order.thank.you.submitted','confirmation',null)}</h2>
+        </div>
+    </div>
+
+    <div class="card confirm-details pt-5 mt-4">
+        <div class="card-body">
+            <div class="d-flex">
+                <div class="mr-5">
+                    <h3 class="summary-section-label order-number-label">${Resource.msg('label.order.number', 'confirmation', null)}</h3>
+                    <div class="summary-details order-number">
+                        <isloop items="${pdict.order.shipping}" var="shippingModel">
+                            <div>${shippingModel.orderNumber}</div>
+                        </isloop>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="summary-section-label order-date-label">${Resource.msg('label.order.date', 'confirmation', null)}</h3>
+                    <div class="summary-details order-date"><isprint value="${pdict.order.creationDate}" style="DATE_SHORT"/></div>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="d-flex pt-2">
+                <div class="st-global-checkout__confirmation__shipping-summary mr-5">
+                    <isinclude template="checkout/shipping/shippingSummary" />
+                </div>
+                <div class="st-global-checkout__confirmation__billing-summary">
+                    <isinclude template="checkout/billing/billingSummary" />
+                    <isinclude template="checkout/billing/paymentSummary" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="col-md-4">
+    <h2 class="st-global-checkout__subheading">${Resource.msg('heading.order.summary', 'checkout', null)}</h2>
+
+    <div class="checkout-order-total-summary">
+        <div class="order-total-summary">
+            <isinclude template="checkout/orderTotalSummary" />
+        </div>
+    </div>
+
+    <isinclude template="checkout/orderProductSummary" />
+</div>

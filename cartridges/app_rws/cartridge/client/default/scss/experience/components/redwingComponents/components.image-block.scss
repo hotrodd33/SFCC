@@ -1,0 +1,17 @@
+/* ============================================================================
+Core Image Block Component
+============================================================================ */
+
+@import '../../variables';
+@import '../../../helpers/helpers.variables-global';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-image-block;
+
+.#{$ns} {
+  &__caption {
+    margin-top: 4px;
+  }
+}
+

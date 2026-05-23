@@ -1,0 +1,164 @@
+{
+    "name": "Grid Layout",
+    "description": "Contains one container, row, and X number of columns",
+    "group": "redwing_layouts",
+    "attribute_definition_groups": [
+        {
+            "id": "layout",
+            "name": "Layout Options",
+            "description": "",
+            "attribute_definitions": [
+                {
+                    "id": "suppressGridDefault",
+                    "name": "Suppress Grid Default",
+                    "description": "Disables the container, row, and col-12 layout",
+                    "type": "boolean",
+                    "required": false,
+                    "default_value": false
+                },
+                {
+                    "id": "mobileColumnWidth",
+                    "name": "Mobile Column Width",
+                    "description": "1-12",
+                    "type": "enum",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "tabletColumnWidth",
+                    "name": "Tablet Column Width",
+                    "description": "1-12",
+                    "type": "enum",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "smallDesktopColumnWidth",
+                    "name": "Small Desktop Column Width",
+                    "description": "1-12",
+                    "type": "enum",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "largeDesktopColumnWidth",
+                    "name": "Large Desktop Column Width",
+                    "description": "1-12",
+                    "type": "enum",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "border",
+                    "name": "Border",
+                    "type": "enum",
+                    "values": [
+                        "none",
+                        "before",
+                        "after"
+                    ],
+                    "default_value": "none",
+                    "required": false
+                },
+                {
+                    "id": "applyBackground",
+                    "name": "Apply Background",
+                    "description": "Applies a background color to the page.",
+                    "type": "boolean",
+                    "required": false,
+                    "default_value": false
+                },
+                {
+                    "id": "displayFlexRow",
+                    "name": "Display Flex?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "columnAlignment",
+                    "name": "Column Alignment",
+                    "description": "",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "center",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": [
+        {
+            "id": "main",
+            "name": "main",
+            "component_type_exclusions": []
+        }
+    ]
+}

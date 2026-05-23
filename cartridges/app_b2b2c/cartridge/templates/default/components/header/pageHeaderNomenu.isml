@@ -1,0 +1,14 @@
+<header class="st-global-header st-global-header--minimal">
+    <isinclude template="/components/header/skipNav" />
+    <div class="header container">
+        <div class="col-12">
+            <div class="navbar-header row justify-content-center">
+                <a href="${URLUtils.url('Home-Show')}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg('global.home', 'common', null)) }">
+                    <img class="st-global-header__logo" src="${URLUtils.staticURL('/images/redwing-logo.svg')}" alt="${Resource.msg('global.storename', 'common', null)}" />
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+ <isinclude url="${URLUtils.url('Page-IncludeVoucherBanner')}" />

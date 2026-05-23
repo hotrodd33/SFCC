@@ -1,0 +1,29 @@
+ /* ============================================================================
+Red Wing Theme - Klarna
+============================================================================ */
+
+$ns: s-klarna;
+
+.#{$ns} {
+
+    &::part(osm-container) {
+        border-color: $boulder;
+        color: $secondary-brand-color;
+        font-family: $font-family-primary;
+        line-height: 1.5;
+        margin-top: 24px;
+    }
+    &::part(osm-message) {
+        font-size: 16px;
+        font-weight: normal;
+    }
+    &::part(osm-cta) {
+        color: $secondary-brand-color;
+        font-family: $font-family-primary;
+        font-size: 16px;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}

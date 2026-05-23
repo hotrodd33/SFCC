@@ -1,0 +1,10 @@
+<isif condition="${product.promotions && currentSite.getCustomPreferenceValue('enablePlpTilePromo')}">
+    <isloop items="${product.promotions}" var="promotion" status="loopstate">
+        <isif condition="${promotion.promotionClass === 'PRODUCT' && !empty(promotion.calloutMsg)}">
+            <div class="c-product-tile__promotion">
+                ${promotion.calloutMsg}
+            </div>
+            <isbreak/>
+        </isif>
+    </isloop>
+</isif>

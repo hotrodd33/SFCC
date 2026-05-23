@@ -1,0 +1,33 @@
+@media print {
+
+    // Hide Edit links and Buttons
+    .edit-button,
+    .button,
+    .btn,
+    .c-button,
+    .btn-primary,
+    .btn-secondary,
+    .btn-block,
+    .next-step-button,
+    .place-order {
+        display: none;
+    }
+
+    // Hide global header, header promo and footer for print
+    .st-global-header,
+    .header-promotion,
+    .st-global-footer {
+        display: none;
+    }
+
+    // Hide recommendations for print
+    .c-recommendation {
+        display: none;
+    }
+
+    // Hide Secondary Content
+    #secondary {
+        display: none;
+    }
+
+}

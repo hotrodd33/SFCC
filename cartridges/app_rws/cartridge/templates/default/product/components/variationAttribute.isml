@@ -1,0 +1,92 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<iscomment>
+
+    Template Notes:
+
+    - This template is intended to be referenced from an <isinclude> tag within an <isloop> in another
+            source template. The <isloop> is expected to have a "status" attribute, named "attributeStatus".
+                - ${attributeStatus.last} is checked to see whether a particular attribute row should include the
+                Quantity drop-down menu
+
+</iscomment>
+    <div class="c-product-attribute attribute<isif condition="${!empty(attr.hideVariation) && attr.hideVariation}"> d-none</isif>">
+        <!-- Select <Attribute> Label -->
+        <div class="c-product-attribute__header js-product-attribute-header">
+            <div>
+                <h3 class="c-product-attribute__name ${attr.id}">
+                    ${attr.displayName} <span
+                        class="c-product-attribute__error js-add-to-cart-validation${!isRedWing ? ' text-danger' : ''} d-none"
+                        id="variation-selection-error-${attr.id}">
+                        ${Resource.msgf('product.select.error', 'product', null, attr.displayName.toLowerCase())}
+                    </span>
+                </h3>
+                <iscomment>Volumental Widget which shows below the Size attribute</iscomment>
+                <isif condition="${!dw.campaign.ABTestMgr.isParticipant('pdp-volumental', 'segmentA') && currentSite.getCustomPreferenceValue('showVolumentalWidget') && product.productClassification === 'footwear' && attr.id === 'Size' && !isQuickView}">
+                    <div class="c-volumental__container my-3">
+                        <isinclude url="${URLUtils.url('Volumental-Recommendation','location', 'pdp', 'productId', product.id, 'variant', 'link')}" />
+                    </div>
+                </isif>
+            </div>
+            <!-- Size Chart -->
+            <isif condition="${attr.id === 'Size' && product.sizeChartId && !isQuickView}">
+                <div class="c-product-attribute__size-chart size-chart">
+                    <isinclude template="product/components/sizeChart" />
+                </div>
+            </isif>
+        </div>
+    </div>
+    <div class="c-product-attribute__values js-product-attribute-values">
+        <isif condition="${attr.swatchable}">
+            <!-- Color Swatch Image Attribute Values -->
+            <div class="c-product-attribute__values" role="radiogroup" aria-label="Select a ${attr.id}">
+                <isloop items="${attr.values}" var="attrValue">
+                    <isif condition="${!(isBundle && product.productType === 'variant' && !attrValue.selected)}">
+                        <button type="button" role="radio" aria-checked="false"
+                            aria-label="Select the ${attrValue.displayValue} ${attr.id}" data-href="${attrValue.url}"
+                            ${product.productType === "variant" && isBundle ? "disabled" : ""}>
+                            <span data-attr-value="${attrValue.value}" class="${attr.id.toLowerCase().replace(/ /g, '-')}-value swatch-circle swatch-value ${attrValue.selected ? 'selected' : ''} ${attrValue.selectable ? 'selectable' : 'unselectable'}"
+                            style="background-image: url(${attrValue.images['swatch'][0].url})"
+                            ${attrValue.selectable ? 'tabindex=0' : 'tabindex=-1 aria-disabled=true'}>
+                            </span>
+                        </button>
+                    </isif>
+                </isloop>
+            </div>
+        <iselse>
+            <!-- Attribute Values Rectangular Swatches -->
+            <div class="c-product-attribute__values" role="radiogroup" aria-label="Select a ${attr.id}" aria-describedby="variation-selection-error-${attr.id}">
+                <isloop items="${attr.values}" var="attrValue">
+                    <isif condition="${!(isBundle && product.productType === 'variant' && !attrValue.selected)}">
+                        <button type="button" role="radio"
+                            data-attr-value="${attrValue.value}" data-href="${attrValue.url}"
+                            class="js-attribute-value c-product-attribute__value c-button-attr ${attr.id.toLowerCase().replace(/ /g, '-')}-value swatch-value ${attrValue.selectable && attrValue.selected ? 'selected' : ''} ${attrValue.selectable ? 'selectable' : 'unselectable'}"
+                            ${attrValue.selectable ? '' : 'tabindex=-1'} ${attrValue.selectable && attrValue.selected ? 'tabindex=0 aria-checked=true' : 'tabindex=-1 aria-checked=false'}>
+                            <span>
+                                <isif condition="${attr.id === 'Width'}">
+                                    ${attrValue.description}
+                                    (${attrValue.displayValue})
+                                    <iselse/>
+                                        ${attrValue.displayValue}
+                                </isif>
+                            </span>
+                        </button>
+                    </isif>
+                </isloop>
+            </div>
+        </isif>
+
+    </div>
+
+    <!-- Recommendation link -->
+    <isif condition="${attr.id === 'Size' && !empty(product.alternativeRecommendations) && product.alternativeRecommendations.length > 0}">
+        <div class="c-product-attribute__recommendations">
+            <isloop items="${product.alternativeRecommendations}" var="recommendation" status="loopstate">
+                <isif condition="${!empty(recommendation.name)}">
+                    <div class="c-product-attribute__recommendation">
+                        <isinclude template="product/components/alternativeRecommendation" />
+                    </div>
+                </isif>
+            </isloop>
+        </div>
+    </isif>

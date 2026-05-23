@@ -1,0 +1,36 @@
+/* ============================================================================
+    Core Order History Tabs
+    ============================================================================ */
+
+$ns: c-order-history-tabs;
+
+.#{$ns} {
+
+    &__tabs {
+        justify-content: left;
+        margin-bottom: 40px;
+        margin-top: 20px;
+        list-style: none;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 50px;
+        }
+    }
+
+    &__tab {
+        margin-right: 20px;
+
+        &__link.nav-link {
+            span {
+                padding-bottom: 10px;
+                &:hover {
+                    border-bottom: 4px solid $body-color;
+                }
+            }
+            &.active {
+                color: inherit;
+                border-bottom: 4px solid transparent;
+            }
+        }
+    }
+}

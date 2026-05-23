@@ -1,0 +1,91 @@
+/* ============================================================================
+    Red Wing Theme Call to Action Block Component
+    ============================================================================ */
+
+$ns: c-call-to-action-block;
+
+.#{$ns} {
+
+    flex-basis: auto;
+
+    &__image-wrapper {
+        margin-bottom: 20px;
+    }
+
+    &__eyebrow {
+        border: 1px solid $primary-brand-color;
+        color: $primary-brand-color;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        padding: 5px 10.5px 3px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 14px;
+        }
+    }
+
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 28px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 14px;
+        }
+
+         a {
+            text-decoration: none;
+         }
+    }
+
+    &__text {
+        @include media-breakpoint-up(lg) {
+            font-size: 18px;
+        }
+    }
+
+    &__link a {
+        border-bottom: 3px solid $primary-brand-color;
+        color: $secondary-brand-color;
+        font-family: $font-family-primary-bold;
+        letter-spacing: 1.5px;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            border-bottom: 3px solid $secondary-brand-color;
+        }
+    }
+}
+
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--tile-grid {
+
+    + .#{$ns}--tile-grid {
+        margin-top: 20px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 0;
+        }
+
+    }
+    .#{$ns}__heading {
+        letter-spacing: 2px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 30px;
+        }
+
+    }
+
+    .#{$ns}__link {
+        a + a {
+            margin-left: 30px;
+        }
+    }
+}

@@ -1,0 +1,27 @@
+<isif condition="${!empty(product.color) && !empty(product.colorways)}">
+    <div class="st-product-detail__attribute">
+        <div class="c-product-attribute attribute">
+            <div class="c-product-attribute__header c-product-attribute__header--inline">
+                <h3 class="c-product-attribute__name">${Resource.msg('product.colorways.colorlabel', 'product', null)}</h3>
+                <span class="c-product-attribute__swatch-name">${product.color}</span>
+            </div>
+            <isif condition="${product.colorways}">
+                <div class="c-product-attribute__values${product.colorways ? ' c-product-attribute__values--color-swatch' : ''}" aria-label="${Resource.msg('label.select.color','product',null)}" id="colorways">
+                    <isloop items="${product.colorways}" var="colorway">
+                        <a class="c-product-attribute__value--color-swatch ${colorway.selected ? 'c-product-attribute__value--color-swatch--selected' : ''}"
+                            href="${colorway.selected ? '#' : URLUtils.url('Product-Show', 'pid', colorway.ID)}"
+                            title="${Resource.msg('product.colorways.select', 'product', null)} ${colorway.color}"
+                            <isif condition="${colorway.selected}">
+                            onclick="return false;"
+                            </isif>
+                            aria-current="${colorway.selected ? 'true' : 'false'}"
+                            tabindex="${colorway.selected ? '-1' : '0'}"
+                            >
+                            <img class="c-product-attribute__value--color-swatch__image" src="${colorway.colorSwatch}" alt="${colorway.color}" />
+                        </a>
+                    </isloop>
+                </div>
+            </isif>
+        </div>
+    </div>
+</isif>

@@ -1,0 +1,87 @@
+/* ============================================================================
+Core Marketing Tile Component
+============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-marketing-tile;
+
+.#{$ns} {
+    display: flex;
+        flex-direction: column;
+    padding: 30px 10px;
+    text-align: center;
+
+    @include media-breakpoint-up(xl) {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+
+    &__eyebrow {
+        margin-bottom: 3px;
+    }
+
+    &__heading {
+        margin-bottom: 3px;
+    }
+
+    &__subheading {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    &__link {
+        text-decoration: none;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    // Tile Alignment
+    &--text-top-cta-bottom {
+        justify-content: space-between;
+    }
+    &--text-center-cta-bottom  .#{$ns}__text {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+    &--center {
+        justify-content: center;
+    }
+    &--top {
+        justify-content: flex-start;
+    }
+    &--bottom {
+        justify-content: flex-end;
+    }
+    // Has Image
+    &--has-image {
+        background-color: transparent;
+        position: relative;
+
+        .#{$ns}__text,
+        .#{$ns}__cta {
+            z-index: 2;
+        }
+
+        .#{$ns}__background-container {
+            height: 100%;
+            overflow: hidden;
+            position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+            z-index: 1;
+        }
+
+        .#{$ns}__image {
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+        }
+    }
+}

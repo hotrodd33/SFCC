@@ -1,0 +1,52 @@
+<isinclude template="rendering/content/heroBanner/graphicalAssetHeroBanner_UI" />
+<!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+<isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+</isif>
+    <div class="c-hero-banner ${assetID}">
+        <isif condition="${!empty(graphicalAsset.imageLink)}">
+            <isprint value="${graphicalAsset.imageLink}" encoding="off" />
+        </isif>
+        <isif condition="${!empty(assetID) && (!empty(graphicalAsset.heading) || !empty(graphicalAsset.body) || !empty(graphicalAsset.links))}">
+            <div class="c-hero-banner__content-section container
+                        ${!empty(graphicalAsset.contentXPosition) ? 'c-hero-banner__content-section--horizontal__' + graphicalAsset.contentXPosition : ''}
+                        ${!empty(graphicalAsset.contentYPosition) ? 'c-hero-banner__content-section--vertical__' + graphicalAsset.contentYPosition : ''}">
+                <div>
+                    <div class="c-hero-banner__content-section__header">
+                        <div class="c-hero-banner__content-section__header__wrapper">
+
+                            <isif condition="${!empty(graphicalAsset.heading)}">
+                                <h1 class="c-hero-banner__content-section__header__wrapper__heading">
+                                    <isprint value="${graphicalAsset.heading}" encoding="off" />
+                                </h1>
+                            </isif>
+
+                            <isif condition="${!empty(graphicalAsset.subheading)}">
+                                <div class="c-hero-banner__content-section__header__wrapper__subheading">
+                                    <isprint value="${graphicalAsset.subheading}" encoding="off" />
+                                </div>
+                            </isif>
+
+                        </div>
+                    </div>
+
+                    <isif condition="${!empty(graphicalAsset.links)}">
+                        <div class="c-hero-banner__content-section__links s-graphical-asset__links">
+                            <isprint value="${graphicalAsset.links}" encoding="off" />
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </isif>
+        <isif condition="${!empty(graphicalAsset.imageLink)}">
+            </a>
+        </isif>
+    </div>
+<isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            </div>
+        </div>
+    </div>
+</isif>
+<!-- END_dwmarker -->

@@ -1,0 +1,14 @@
+@import "../variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "account";
+@import "~base/utilities/deleteCardButton";
+
+.card-body-positioning {
+    position: relative;
+}
+
+.remove-btn {
+    @include delete-card-button();
+    width: 3rem;
+}

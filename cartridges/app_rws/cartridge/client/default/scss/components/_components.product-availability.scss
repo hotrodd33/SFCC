@@ -1,0 +1,27 @@
+/* ============================================================================
+    Core Product Availability
+    ============================================================================ */
+
+$ns: c-product-availability;
+
+.#{$ns} {
+    display: flex;
+    line-height: 1;
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    @include media-breakpoint-up(sm) {
+        margin-top: 0;
+    }
+
+    &__label {
+        height: 16px;
+        line-height: 1;
+        margin-bottom: 0;
+        padding-right: 5px;
+    }
+
+    &__availability-msg {
+        margin-bottom: 0;
+    }
+}

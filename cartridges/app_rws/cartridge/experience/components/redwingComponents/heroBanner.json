@@ -1,0 +1,479 @@
+{
+    "name": "Hero Banner",
+    "description": "A banner to be used at the top of a page, with image and text overlay",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "heroBannerSettings",
+            "name": "Component Settings",
+            "description": "Settings for the Hero Banner",
+            "attribute_definitions": [
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "default_value": "medium",
+                    "required": false
+                },
+                {
+                    "id": "overlayOpacity",
+                    "name": "Overlay Opacity",
+                    "type": "enum",
+                    "values": [
+                        "0",
+                        "10",
+                        "20",
+                        "30",
+                        "40",
+                        "50",
+                        "60",
+                        "70",
+                        "80",
+                        "90",
+                        "100"
+                    ],
+                    "default_value": "0",
+                    "required": false
+                },
+                {
+                    "id": "overlayPosition",
+                    "name": "Overlay Position",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "overlayWidth",
+                    "name": "Overlay Width",
+                    "type": "enum",
+                    "values": [
+                        "one-third",
+                        "near-half",
+                        "half",
+                        "full"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "colorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-text",
+                        "dark-text",
+                        "dark-heading-light-body",
+                        "light-heading-dark-body",
+                        "light-text-grey-subheading",
+                        "dark-text-grey-subheading"
+                    ],
+                    "default_value": "dark-text",
+                    "required": false
+                },
+                {
+                    "id": "fontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "sans-serif",
+                        "sans-serif-alt"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                },
+                {
+                    "id": "linkStyle",
+                    "name": "Link Style",
+                    "type": "enum",
+                    "values": [
+                        "link",
+                        "button"
+                    ],
+                    "default_value": "link",
+                    "required": false
+                },
+                {
+                    "id": "buttonTheme",
+                    "name": "Desktop Button Theme",
+                    "type": "enum",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "tertiary",
+                        "quaternary",
+                        "quinary"
+                    ],
+                    "default_value": "primary",
+                    "required": false
+                },
+                {
+                    "id": "mobileButtonTheme",
+                    "name": "Mobile Button Theme",
+                    "description": "The button theme to be used up to 768px screen width",
+                    "type": "enum",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "tertiary",
+                        "quaternary",
+                        "quinary"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "heroPositioning",
+            "name": "Hero Banner Positioning",
+            "description": "The position and width of the content on the hero banner",
+            "attribute_definitions": [
+                {
+                    "id": "splitLayout",
+                    "name": "Split Layout",
+                    "description": "Splits the heading and body text into two columns on desktop",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "insetPadding",
+                    "name": "Inset Padding",
+                    "description": "Applies padding to the top of the banner",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "contentPositionVertical",
+                    "name": "Content Postion Vertical",
+                    "type": "enum",
+                    "values": [
+                        "top",
+                        "middle",
+                        "bottom"
+                    ],
+                    "default_value": "middle",
+                    "required": false
+                },
+                {
+                    "id": "contentPositionHorizontal",
+                    "name": "Content Postion Horizontal",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "center",
+                    "required": false
+                },
+                {
+                    "id": "contentWidthTablet",
+                    "name": "Content Width Tablet",
+                    "type": "enum",
+                    "values": [
+                        "col-tablet-1",
+                        "col-tablet-2",
+                        "col-tablet-3",
+                        "col-tablet-4",
+                        "col-tablet-5",
+                        "col-tablet-6",
+                        "col-tablet-7",
+                        "col-tablet-8",
+                        "col-tablet-9",
+                        "col-tablet-10",
+                        "col-tablet-11",
+                        "col-tablet-12"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentWidthSmallDesktop",
+                    "name": "Content Width Small Desktop",
+                    "type": "enum",
+                    "values": [
+                        "col-lg-1",
+                        "col-lg-2",
+                        "col-lg-3",
+                        "col-lg-4",
+                        "col-lg-5",
+                        "col-lg-6",
+                        "col-lg-7",
+                        "col-lg-8",
+                        "col-lg-9",
+                        "col-lg-10",
+                        "col-lg-11",
+                        "col-lg-12"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentWidthDesktop",
+                    "name": "Content Width Desktop",
+                    "type": "enum",
+                    "values": [
+                        "col-xl-1",
+                        "col-xl-2",
+                        "col-xl-3",
+                        "col-xl-4",
+                        "col-xl-5",
+                        "col-xl-6",
+                        "col-xl-7",
+                        "col-xl-8",
+                        "col-xl-9",
+                        "col-xl-10",
+                        "col-xl-11",
+                        "col-xl-12"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentWidthLargeDesktop",
+                    "name": "Content Width Large Desktop",
+                    "type": "enum",
+                    "values": [
+                        "col-xxl-1",
+                        "col-xxl-2",
+                        "col-xxl-3",
+                        "col-xxl-4",
+                        "col-xxl-5",
+                        "col-xxl-6",
+                        "col-xxl-7",
+                        "col-xxl-8",
+                        "col-xxl-9",
+                        "col-xxl-10",
+                        "col-xxl-11",
+                        "col-xxl-12"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "heroBannerMobileSettings",
+            "name": "Component Mobile Settings",
+            "description": "Mobile Settings for the Hero Banner",
+            "attribute_definitions": [
+                  {
+                    "id": "contentPositionMobile",
+                    "name": "Content Postion Mobile",
+                    "type": "enum",
+                    "values": [
+                        "overlay",
+                        "below",
+                        "above"
+                    ],
+                    "default_value": "overlay",
+                    "required": false
+                },
+                {
+                    "id": "contentPositionVerticalMobile",
+                    "name": "Mobile Content Postion Vertical",
+                    "type": "enum",
+                    "values": [
+                        "top",
+                        "middle",
+                        "bottom"
+                    ],
+                    "default_value": "top",
+                    "required": false
+                },
+                {
+                    "id": "mobileBackgroundTheme",
+                    "name": "Mobile Background Theme",
+                    "description": "The background color on mobile when the text is not overlayed",
+                    "type": "enum",
+                    "values": [
+                        "transparent",
+                        "light",
+                        "dark"
+                    ],
+                    "default_value": "light",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "heroImage",
+            "name": "Hero Image",
+            "description": "The images used for the hero banner",
+            "attribute_definitions": [
+                {
+                    "id": "image",
+                    "name": "Desktop Image URL",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "mobileImage",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageOverlay",
+                    "name": "Image Overlay URL",
+                    "description": "Image that appears above the text content",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "heroText",
+            "name": "Hero Text",
+            "description": "The text that appears over the hero banner",
+            "attribute_definitions": [
+                {
+                    "id": "textAlignment",
+                    "name": "Text Alignment",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "left",
+                    "required": false
+                },
+                {
+                    "id": "eyebrow",
+                    "name": "Eyebrow",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "headingSize",
+                    "name": "Heading Size",
+                    "type": "enum",
+                    "values": [
+                        "normal",
+                        "large",
+                        "xlarge"
+                    ],
+                    "default_value": "normal",
+                    "required": false
+                },
+                {
+                    "id": "headingType",
+                    "name": "Heading Type",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h1",
+                    "required": false
+                },
+                {
+                    "id": "headingCase",
+                    "name": "Heading Case",
+                    "type": "enum",
+                    "values": [
+                        "uppercase",
+                        "none"
+                    ],
+                    "default_value": "none",
+                    "required": false
+                },
+                {
+                    "id": "headingSrOnly",
+                    "name": "Heading is screen-reader only?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "subheading",
+                    "name": "Subheading",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "subheadingType",
+                    "name": "Subheading Type",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h2",
+                    "required": false
+                },
+                {
+                    "id": "body",
+                    "name": "Body",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "ctaTextOne",
+                    "name": "CTA Text One",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkOne",
+                    "name": "CTA Link One",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkOneExternalOption",
+                    "name": "Link One External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "ctaTextTwo",
+                    "name": "CTA Text Two",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkTwo",
+                    "name": "CTA Link Two",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkTwoExternalOption",
+                    "name": "Link Two External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

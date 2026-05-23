@@ -1,0 +1,2 @@
+# Enforce Unix new lines to match eslint rules
+*.js text eol=lf

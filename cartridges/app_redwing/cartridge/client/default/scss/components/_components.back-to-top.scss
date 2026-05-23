@@ -1,0 +1,27 @@
+/* ============================================================================
+Red Wing Back to Top
+============================================================================ */
+
+$ns: c-back-to-top;
+
+.#{$ns} {
+    background-color: $white;
+    border: none;
+    bottom: 110px;
+    box-shadow: 0 5px 5px -2px $black-3;
+    height: 40px;
+    width: 40px;
+
+    @include media-breakpoint-up(md) {
+        bottom: 20px;
+    }
+
+    &:hover svg {
+        opacity: 1;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+    }
+}

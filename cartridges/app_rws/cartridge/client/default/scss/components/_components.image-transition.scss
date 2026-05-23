@@ -1,0 +1,15 @@
+/* ============================================================================
+    Core Image Transition Styles
+    ============================================================================ */
+
+$ns: c-image-transition;
+
+.#{$ns} {
+    filter: blur(2px);
+    transition: filter 0.15s ease;
+
+    &.fade-in {
+        filter: blur(0);
+    }
+}
+

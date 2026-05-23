@@ -1,0 +1,64 @@
+/* ============================================================================
+Irish Setter Header Promo Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.header-promo';
+
+$ns: c-header-promo;
+
+.#{$ns} {
+    &__link {
+        font-family: $font-family-primary-bold;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    &--theme-primary {
+        background-color: $secondary-brand-color;
+        color: $white;
+
+        .#{$ns}__link {
+            color: $white;
+
+            &:hover {
+                color: $white;
+            }
+            &:focus-visible {
+                outline-color: $white;
+            }
+        }
+
+        .#{$ns}__close {
+            color: $white;
+
+            &:focus-visible {
+                outline-color: $white;
+            }
+        }
+    }
+    &--theme-secondary {
+        background-color: $quinary-brand-color;
+        color: $black;
+
+        .#{$ns}__link {
+            color: $black;
+
+            &:hover {
+                color: $black;
+            }
+        }
+
+        .#{$ns}__close {
+            color: $black;
+        }
+    }
+}

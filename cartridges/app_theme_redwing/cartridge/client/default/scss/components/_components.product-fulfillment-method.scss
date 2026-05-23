@@ -1,0 +1,14 @@
+/* ============================================================================
+    Red Wing Theme Product Fulfillment Method
+    ============================================================================ */
+
+$ns: c-product-fulfillment-method;
+
+.#{$ns} {
+    &__inventory-status {
+        margin-left: 28px;
+    }
+    &__description:not(:empty) {
+        margin-right: 10px;
+    }
+}

@@ -1,0 +1,59 @@
+/* ============================================================================
+    Irish Setter Content Navigation
+    ============================================================================ */
+
+$ns: c-content-navigation;
+
+.#{$ns} {
+    &__heading {
+        font-size: 24px;
+        font-family: $font-family-primary-bold;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 18px;
+        }
+    }
+
+    &__folder {
+
+        &__header {
+            font-family: $font-family-primary;
+
+            &::after {
+                background-image: url('../images/plus.svg');
+                background-size: contain;
+                content: '';
+                display: block;
+                height: 24px;
+                width: 24px;
+            }
+
+        }
+
+        &.active .#{$ns}__folder__header {
+            &::after {
+                background-image: url('../images/minus.svg');
+                background-size: contain;
+                content: '';
+                display: block;
+                height: 24px;
+                width: 24px;
+            }
+        }
+
+        &__content {
+            &-item.active {
+                font-family: $font-family-primary-bold;
+            }
+
+            &-link {
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+<isif condition="${pdict.contentSearch && pdict.contentSearch.hasMessage}">
+    <isif condition="${pdict.contentSearch.contentCount === 0}">
+        <div class="result-count col">
+            ${Resource.msg('label.noresultsfor', 'search', null)}
+            <span class="search-keywords">
+                ${pdict.contentSearch.queryPhrase}
+            </span>
+            <isinclude template="search/noResultsContent" />
+    <iselse>
+        <div class="result-count col-sm-8 col-md-6">
+            ${Resource.msgf('label.resultsfor', 'search', null, pdict.contentSearch.contentCount)}
+            <span class="search-keywords">
+                ${pdict.contentSearch.queryPhrase}
+            </span>
+    </isif>
+</isif>
+
+<isif condition="${pdict.contentSearch && pdict.contentSearch.contents}">
+    <ul class="list-unstyled col-12${!isRedWing ? ' col-lg-8' : ''}">
+        <isloop items="${pdict.contentSearch.contents}" var="contentAsset">
+            <li class="c-search-results__content-card card">
+                <div class="c-search-results__content-card-header card-header clearfix">
+                    <a class="c-search-results__results-link" href="${contentAsset.url}">${contentAsset.name}</a>
+                </div>
+                <isif condition="${contentAsset.description !== null}">
+                    <div class="card-body card-info-group">
+                        ${contentAsset.description}
+                    </div>
+                </isif>
+            </li>
+        </isloop>
+    </ul>
+</isif>
+
+<isif condition="${pdict.contentSearch && pdict.contentSearch.moreContentUrl}">
+    <div class="col show-more-content">
+        <div class="text-center">
+            <button class="btn btn-outline-primary col-12 col-sm-4" data-url="${pdict.contentSearch.moreContentUrl}">
+                ${Resource.msg('button.more', 'search', null)}
+            </button>
+        </div>
+    </div>
+</isif>

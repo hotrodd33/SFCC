@@ -1,0 +1,5 @@
+<div>
+    <span data-qa="payment-method-klarna">
+        ${Resource.msg('label.klarna', 'checkout', null)}
+    </span>
+</div>

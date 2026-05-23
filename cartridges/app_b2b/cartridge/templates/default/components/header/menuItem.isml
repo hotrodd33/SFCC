@@ -1,0 +1,35 @@
+<div id="${category.id}-megamenu" role="region" class="c-megamenu dropdown-menu" aria-labelledby="${category.id}-label"
+    aria-hidden="true">
+    <div class="container d-block px-0">
+        <div class="c-megamenu__inner row">
+            <div class="c-megamenu__sublevel-navigation">
+                <button class="c-megamenu__sublevel-close-button d-none d-lg-block">X
+                    <span class="sr-only">Close ${category.id} menu</span>
+                </button>
+                <div class="c-megamenu__sublevel-navigation__tabs-wrapper col-lg px-0">
+                    <div class="p-0 col-lg">
+                        <ul class="pl-0<isif condition="${menuItem.subCategories.length > 5}"> c-megamenu__list-even-columns</isif>">
+                            <isloop items="${menuItem.subCategories}" var="category">
+                                <isif condition="${category.subCategories}">
+                                    <li class="js-nav-item">
+                                        <a href="${category.url}" id="${category.id}"
+                                            class="c-navigation-global__link--level-3 c-navigation-global__link--level-3-single"
+                                            role="button" data-toggle="dropdown" aria-haspopup="true"
+                                            aria-expanded="false" tabindex="0">${category.name}</a>
+                                        <isset name="menuItem" value="${category}" scope="page" />
+                                        <isinclude template="components/header/menuItem" />
+                                    </li>
+                                <iselse/>
+                                    <li class="js-nav-item">
+                                        <a class="c-navigation-global__link--level-2 c-navigation-global__link--level-2-single"
+                                            href="${category.url}">${category.name}</a>
+                                    </li>
+                                </isif>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

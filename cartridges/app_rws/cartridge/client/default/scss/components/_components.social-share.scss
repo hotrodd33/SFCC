@@ -1,0 +1,85 @@
+/* ============================================================================
+   Core Social Share
+   ============================================================================ */
+
+$ns: c-social-share;
+
+.#{$ns} {
+    margin-right: 20px;
+    position: relative;
+
+    &__button {
+        background-image: url('../../images/share-this.svg');
+        background-position: 0;
+        background-repeat: no-repeat;
+        background-size: 24px;
+        display: flex;
+            align-items: center;
+        overflow: hidden;
+        padding-left: 30px;
+    }
+
+    &__panel {
+        display: none;
+
+        &__content{
+            align-items: center;
+            display: inline-flex;
+                justify-content: space-between;
+            height: 64px;
+            min-width: 130px;
+            padding-right: 30px;
+            padding-left: 30px;
+            position: absolute;
+                top: 50px;
+                left: 0;
+                z-index: 200;
+
+            @include media-breakpoint-up(lg) {
+                left: -40px;
+            }
+
+            &::before {
+                border-left: 5px solid transparent;
+                border-right: 5px solid transparent;
+                border-bottom: 5px solid $white;
+                content: "";
+                display: block;
+                height: 0; 
+                position: absolute;
+                    top: -5px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                width: 0;
+            }
+        }
+    }
+}
+
+.#{$ns} {
+    .st-product-quickview & {
+        &__panel {
+            &__content {
+                top: -55px;
+
+                &::before {
+                    display: none;
+                }
+
+                &::after {
+                    border-left: 5px solid transparent;
+                    border-right: 5px solid transparent;
+                    border-top: 5px solid $white;
+                    content: "";
+                    display: block;
+                    height: 0;
+                    position: absolute;
+                        bottom: -5px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                    width: 0;
+                }
+            }
+        }
+    }
+}

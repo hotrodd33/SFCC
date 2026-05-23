@@ -1,0 +1,95 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<hr />
+<div class="store-locator__filters card collapsible">
+    <h2 class="store-locator__filters__header h3 mb-0">
+        <button class="store-locator__filters__header__heading filters-header card-header title w-100" data-toggle="collapse" data-target="#store-locator-filters" type="button" aria-controls="store-locator-filters" aria-expanded="true">
+            ${Resource.msg('label.refineby','storeLocator',null)}
+        </button>
+    </h2>
+    <div class="store-locator__filters__body card-body collapse show mt-3" id="store-locator-filters" aria-label="Store locator filters">
+        <fieldset class="store-finder-filters__store-type-fieldset js-filters-store" id="store">
+            <legend class="sr-only">${Resource.msg('legend.refine.by.store.type', 'storeLocator', null)}</legend>
+            <div class="form-group mb-0">
+                <div class="c-form-element${!isRedWing ? ' mt-2' : ''}">
+                    <input type="checkbox" class="c-form-element__input form-check-input ml-0"
+                           name="corporate" id="corporate" value=".js-store-type-corporate-none" />
+                    <label class="c-form-element__label form-check-label" role="checkbox" for="corporate">
+                        ${Resource.msg('label.filter.store.type.redwing', 'storeLocator', null)}
+                    </label>
+                </div>
+                <div class="c-form-element${!isRedWing ? ' mt-2' : ''}">
+                    <input type="checkbox" class="c-form-element__input form-check-input ml-0"
+                           name="other" id="other" value=".js-store-type-other-none" />
+                    <label class="c-form-element__label form-check-label" role="checkbox" for="other">
+                        ${Resource.msg('label.icons.branded', 'storeLocator', null)}
+                    </label>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="store-finder-filters__store-type-fieldset js-filters-brands" id="brand">
+            <legend class="sr-only">${Resource.msg('legend.refine.by.product.type', 'storeLocator', null)}</legend>
+            <hr />
+            <div class="form-group mb-0">
+                <isif condition="${isRedWing}">
+                    <div class="c-form-element">
+                        <input type="checkbox" class="c-form-element__input form-check-input ml-0"
+                               name="work" id="work" value=".js-brands-store-work-none" />
+                        <label class="c-form-element__label form-check-label" role="checkbox" for="work">
+                            ${Resource.msg('label.storeBrand.RWBR.short', 'storeLocator', null)}
+                        </label>
+                    </div>
+                    <div class="c-form-element">
+                        <input type="checkbox" class="c-form-element__input form-check-input ml-0"
+                               name="heritage" id="heritage" value=".js-brands-store-heritage-none" />
+                        <label class="c-form-element__label form-check-label" role="checkbox" for="heritage">
+                            ${Resource.msg('label.storeBrand.Heritage.short', 'storeLocator', null)}
+                        </label>
+                    </div>
+                <iselse/>
+                    <div class="c-form-element mt-2">
+                        <input type="checkbox" class="c-form-element__input form-check-input form-control ml-0"
+                               name="iriw" id="iriw" value=".js-brands-store-iriw-none" />
+                        <label class="c-form-element__label form-check-label" role="checkbox" for="iriw">
+                            ${Resource.msg('label.storeBrand.IRIW.short', 'storeLocator', null)}
+                        </label>
+                    </div>
+                    <div class="c-form-element mt-2">
+                        <input type="checkbox" class="c-form-element__input form-check-input form-control ml-0"
+                               name="iris" id="iris" value=".js-brands-store-iris-none" />
+                        <label class="c-form-element__label form-check-label" role="checkbox" for="iris">
+                            ${Resource.msg('label.storeBrand.IRIS.short', 'storeLocator', null)}
+                        </label>
+                    </div>
+                </isif>
+            </div>
+        </fieldset>
+        <isif condition="${isRedWing}">
+            <fieldset class="store-finder-filters__store-type-fieldset js-filters-gender" id="gender">
+                <legend class="sr-only">${Resource.msg('legend.refine.by.gender', 'storeLocator', null)}</legend>
+                <hr />
+                <div class="form-group mb-0">
+                    <div class="c-form-element">
+                        <input type="checkbox" class="c-form-element__input form-check-input ml-0"
+                            name="men" id="men" value=".js-brands-men-none" />
+                        <label class="c-form-element__label form-check-label" role="checkbox" for="men">
+                            ${Resource.msg('label.gender.men', 'storeLocator', null)}
+                        </label>
+                    </div>
+                    <div class="c-form-element">
+                        <input type="checkbox" class="c-form-element__input form-check-input ml-0"
+                            name="women" id="women" value=".js-brands-women-none" />
+                        <label class="c-form-element__label form-check-label" role="checkbox" for="women">
+                            ${Resource.msg('label.gender.women', 'storeLocator', null)}
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+        </isif>
+        <div class="d-flex justify-content-end mt-3">
+            <button class="js-clear-all-filters clear-filters btn btn-link" type="button" tabindex="0" >
+                ${Resource.msg('label.clearallfilters','storeLocator',null)}
+            </button>
+        </div>
+    </div>
+    <hr />
+</div>

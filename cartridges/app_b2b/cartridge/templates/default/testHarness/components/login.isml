@@ -1,0 +1,80 @@
+<isdecorate template="testHarness/layout">
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/login.css');
+    assets.addJs('/js/login.js');
+</isscript>
+    <container>
+        <h1>Dev Login</h1>
+        <table>
+            <tr>
+                <td style="width:50%">
+                    <p>Account:</p>
+                    <p>${pdict.devAccount.login}</p>
+                    <p>Using Email:</p>
+                    <p>${pdict.devAccount.email}</p>
+                </td>
+                <td>
+                    <form name="testHarnessForm" id="testHarnessForm" action="${pdict.customerSubmitUrl}" method="post">
+                        <label class="form-control-label" for="scenarioId">
+                            <span>Mock Mode only!! Select Scenario</span>
+                        </label>
+                        <select id="scenarioId" name="scenarioId" class="js-button-click">
+                            <isloop items="${pdict.scenarios}" var="scenario">
+                                <option id="${scenario.value}" ${scenario.value === pdict.devAccount.email ? 'selected' : ''} value="${scenario.value}">
+                                    ${scenario.key}</option>
+                            </isloop>
+                        </select>
+                        <iscomment> <button type="submit" class="btn">set account</button> </iscomment>
+                    </form>
+                </td>
+            </tr>
+        </table>
+
+        <isinclude template="testHarness/components/loginForm" />
+
+        <div class="pt-4 c-form-row form-group">
+            <label class="form-control-label" for="account-filter">
+                ${Resource.msg('label.account.selection.filter', 'account', null)}
+            </label>
+            <input id="account-filter" class="js-account-filter form-control"
+                placeholder="${Resource.msg('accountlist.filter.placeholder', 'account', null)}" type="text"
+                name="query" value="" />
+        </div>
+
+        <table
+            data-search="true"
+            data-toggle="table"
+            data-search-selector=".js-account-filter"
+            data-action="${pdict.customerSubmitUrl}"
+            data-sort-reset="true"
+            data-search-highlight="true"
+                data-sort-priority='[{"sortName": "name","sortOrder":"desc"}]'
+            class="table c-account-list-table js-account-table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th data-field="name" data-sortable="true">First Name</th>
+                    <th data-field="lastName" data-sortable="true">Last Name</th>
+                    <th data-field="accountid" data-sortable="true">Email</th>
+                    <th data-field="lastLoginTime" data-sortable="true">Last Login time</th>
+                    <th class="c-account-list-table__toggle-cell--inactive d-none">
+                        ${Resource.msg('table.accountlist.checkbox.label.selectaccount', 'account', null)}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <isloop items="${pdict.customers}" var="customer" status="loopstatus">
+                    <tr class="c-account-list-table__customer-row" data-customer-number="${customer.email}">
+                        <td>${customer.firstName}</td>
+                        <td>${customer.lastName}</td>
+                        <td class="c-account-list-table__customer-number">${customer.email}</td>
+                        <td>${customer.lastLoginTime.getTime()}</td>
+                        <td class="c-account-list-table__toggle-cell--inactive">
+                            <label class="sr-only">${Resource.msg('table.accountlist.checkbox.label.selectaccount', 'account', null)}</label>
+                            <input class="c-account-list-table__toggle-checkbox js-select-account-checkbox" type="checkbox" name="selectAccount"/>
+                        </td>
+                    </tr>
+                </isloop>
+            </tbody>
+        </table>
+    </container>
+</isdecorate>

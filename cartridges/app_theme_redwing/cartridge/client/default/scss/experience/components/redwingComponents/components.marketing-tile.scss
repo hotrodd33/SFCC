@@ -1,0 +1,71 @@
+/* ============================================================================
+Red Wing Theme Marketing Tile Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.marketing-tile';
+
+$ns: c-marketing-tile;
+
+.#{$ns} {
+
+    &__heading {
+        text-transform: uppercase;
+    }
+
+    &__subheading,
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Theme
+    &--light-background {
+        background-color: $tertiary-brand-color;
+
+        .#{$ns}__heading,
+        .#{$ns}__subheading,
+        .#{$ns}__eyebrow {
+            color: $secondary-brand-color;
+        }
+    }
+    &--dark-background {
+        background-color: $secondary-brand-color;
+
+        .#{$ns}__heading,
+        .#{$ns}__subheading,
+        .#{$ns}__eyebrow {
+            color: $white;
+        }
+    }
+    // Font Theme
+    &--serif {
+        .#{$ns}__heading {
+            font-family: $font-family-tertiary;
+            font-size: 20px;
+            letter-spacing: 1.5px;
+            line-height: 1.36;
+
+            @include media-breakpoint-up(xl) {
+                font-size: 38px;
+            }
+        }
+    }
+    &--sans-serif {
+        .#{$ns}__heading {
+            font-family: $font-family-secondary;
+            font-size: 34px;
+            letter-spacing: 1px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 40px;
+            }
+        }
+    }
+}

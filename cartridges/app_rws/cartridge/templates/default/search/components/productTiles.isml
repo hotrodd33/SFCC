@@ -1,0 +1,41 @@
+<isif condition="${pdict.productSearch.isCategorySearch}">
+    <isset name="category" value="${dw.catalog.CatalogMgr.getCategory(pdict.productSearch.category.id)}" scope="page"/>
+</isif>
+
+<isset name="isFamily" value="${typeof isFamily !== 'undefined' && isFamily === true}" scope="page"/>
+<isset name="marketingTiles" value="${pdict.productSearch.marketingTiles || []}" scope="page" />
+
+<isloop items="${pdict.productSearch.productIds}" var="product" status="loopState">
+    <isif condition="${pdict.productSearch.isCategorySearch}">
+        <isif condition="${pdict.productSearch.pageNumber === 0}">
+            <isloop items="${marketingTiles}" var="marketingTile" status="marketingTileStatus">
+                <isif condition="${marketingTile.position === loopState.count && marketingTile.id === 'marketing-tile-a'}">
+                    <li class="js-product-grid-item st-product-grid__item ${isFamily ? 'col-12' : 'col-6'} col-sm-4">
+                        <isslot id="marketing-tile-a" description="Marketing Tile A" context="category" context-object="${category}" />
+                    </li>
+                </isif>
+                <isif condition="${marketingTile.position === loopState.count && marketingTile.id === 'marketing-tile-b'}">
+                    <li class="js-product-grid-item st-product-grid__item ${isFamily ? 'col-12' : 'col-6'} col-sm-4">
+                        <isslot id="marketing-tile-b" description="Marketing Tile B" context="category" context-object="${category}" />
+                    </li>
+                </isif>
+                <isif condition="${marketingTile.position === loopState.count && marketingTile.id === 'marketing-tile-c'}">
+                    <li class="js-product-grid-item st-product-grid__item ${isFamily ? 'col-12' : 'col-6'} col-sm-4">
+                        <isslot id="marketing-tile-c" description="Marketing Tile C" context="category" context-object="${category}" />
+                    </li>
+                </isif>
+            </isloop>
+        </isif>
+        <isobject object="${product.productSearchHit}" view="searchhit">
+            <li class="js-product-grid-item st-product-grid__item ${isFamily ? 'col-12' : 'col-6'} col-sm-4" data-gtm-current-position="${loopState.count}" role="group" aria-label="product">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true)}" />
+            </li>
+        </isobject>
+    <iselse/>
+        <isobject object="${product.productSearchHit}" view="searchhit">
+            <li class="js-product-grid-item st-product-grid__item ${isFamily ? 'col-12' : 'col-6'} col-sm-4" data-gtm-current-position="${loopState.count}" role="group" aria-label="product">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'compare', pdict.compareEnabled, 'isFamily', isFamily)}" />
+            </li>
+        </isobject>
+    </isif>
+</isloop>

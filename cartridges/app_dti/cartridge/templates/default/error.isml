@@ -1,0 +1,19 @@
+<isdecorate template="common/layout/page">
+    <div class="st-error container">
+        <h1 class="st-error__heading text-center">${Resource.msg('heading.error.general','error',null)}</h1>
+        <h2 class='st-error__message text-center error-message'>${pdict.message}</h2>
+        <div class="row">
+            <isif condition="${empty(pdict.code)}">
+                <div class="col-10 offset-1 col-sm-6 offset-sm-3 col-md-4 offset-md-4">
+                    <a href="${URLUtils.url('Home-Show')}" class="button btn btn-primary btn-block error continue-shopping" role="button" aria-pressed="true">
+                        ${Resource.msg('button.continue.shopping','confirmation',null)}
+                    </a>
+                </div>
+            <iselse>
+                <div class="col-10 offset-1 col-sm-6 offset-sm-3 col-md-4 offset-md-4 c-auth-login__error-code js-auth-error-code">
+                    ${pdict.code}
+                </div>
+            </isif>
+        </div>
+    </div>
+</isdecorate>

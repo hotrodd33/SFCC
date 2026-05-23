@@ -1,0 +1,55 @@
+<footer class="st-global-footer s-footer" id="footercontent" tabindex="-1">
+    <div class="container">
+        <div class="c-email-signup js-email-signup-form s-email-signup d-flex">
+            <iscontentasset aid="newsletter-form-copy" />
+            <form class="c-email-signup__form" role="form" action="${URLUtils.url('FooterOptin-EmailSignup')}">
+                <div class="c-email-signup__form-wrapper input-group">
+                    <label class="text-uppercase" for="hpEmailSignUp">${Resource.msg('labeltext.form.emailsignup', 'footer', null)}</label>
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <input required type="email" class="c-email-signup__input form-control" id="hpEmailSignUp" name="hpEmailSignUp" aria-describedby="emailValidationErrorMessage" autocomplete="email" />
+                            <div class="js-email-signup__validation-error-message c-email-signup__validation-error-message invalid-feedback" id="emailValidationErrorMessage">
+                                ${Resource.msg('optin.email.error', 'footer', null)}
+                            </div>
+                        </div>
+                        <button type="submit" class="c-email-signup__button c-button btn ml-2">${Resource.msg('button.form.emailsignup', 'footer', null)}</button>
+                    </div>
+                    <iscontentasset aid="newsletter-form-disclosure" />
+                </div>
+            </form>
+        </div>
+        <div class="row c-email-signup c-email-signup__successmessage js-email-signup-success-message d-none" role="status">
+        </div>
+        <div class="st-global-footer__nav footer-container d-lg-flex">
+            <div class="st-global-footer__helper-links s-footer">
+                <iscontentasset aid="footer-left-column" />
+            </div>
+            <div class="st-global-footer__section footer-item collapsible-md">
+                <iscontentasset aid="footer-column-1" />
+            </div>
+            <div class="st-global-footer__section footer-item collapsible-md">
+                <iscontentasset aid="footer-column-2" />
+            </div>
+            <div class="st-global-footer__section footer-item collapsible-md">
+                <iscontentasset aid="footer-column-3" />
+            </div>
+            <div class="st-global-footer__section footer-item collapsible-md">
+                <iscontentasset aid="footer-column-4" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <isslot id="footer-column-m" description="Content in column 1 of the Footer" context="global" />
+            </div>
+            <div class="st-global-footer__copyright col-12 col-lg-6 order-lg-1 copyright-notice">
+                <iscontentasset aid="footer-logo" />
+                <iscontentasset aid="footer-copy" />
+            </div>
+            <div class="st-global-footer__badge col-12 col-lg-6 order-lg-2">
+                <iscontentasset aid="footer-badge" />
+            </div>
+        </div>
+    </div>
+    <isinclude url="${URLUtils.url('Page-AfterFooter')}"/>
+    <isinclude template="/components/footer/backToTop" />
+</footer>

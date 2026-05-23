@@ -1,0 +1,85 @@
+/* ============================================================================
+    Irish Setter Megamenu Component
+    ============================================================================ */
+
+$ns: c-megamenu;
+
+.#{$ns} {
+    background-color: $white;
+    border-bottom: 1px solid $silver-sand;
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 20px;
+        padding-bottom: 30px;
+        top: 130px;
+    }
+
+    &__inner {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    &__link {
+        display: none;
+
+        @include media-breakpoint-up(lg) {
+            color: #FFF;
+            display: inline;
+            font-family: $font-family-primary;
+            font-weight: normal;
+            text-transform: none;
+
+            &:hover {
+                color: #FFF;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__column {
+        border-top: 1px solid $silver-sand;
+        flex-grow: 1;
+        padding: 25px 15px;
+
+        @include media-breakpoint-up(lg) {
+            border-top: none;
+            min-width: 185px;
+            max-width: 185px;
+            margin-left: 0;
+            padding: 0;
+        }
+
+        @include media-breakpoint-up(xl) {
+            min-width: 200px;
+            max-width: 200px;
+        }
+    }
+
+         /**
+    * Targeting specific HTML within content assets and class within
+    * general content asset rendering template.
+    */
+
+    .content-asset {
+        padding-right: 0;
+        padding-left: 0;
+
+        @include media-breakpoint-up(lg) {
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding-left: 60px;
+            padding-right: 60px;
+        }
+
+        ul {
+            padding-left: 0;
+        }
+
+        li {
+            margin-top: 16px;
+        }
+    }
+}

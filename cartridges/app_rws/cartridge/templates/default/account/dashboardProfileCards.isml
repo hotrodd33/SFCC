@@ -1,0 +1,51 @@
+<isset name="order" value="${pdict.account.orderHistory}" scope="page"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<div class="row pt-3 pb-4">
+    <isif condition="${isRedWing}">
+         <isinclude template="account/accountNavigation"/>
+    </isif>
+
+    <div class="${isRedWing ? 'col-lg-4 mb-lg-5' : 'col-md-6'}">
+        <!---Profile--->
+        <isinclude template="account/profileCard"/>
+
+        <isif condition="${!pdict.account.isExternallyAuthenticated}">
+            <!---Password--->
+            <isinclude template="account/passwordCard"/>
+        </isif>
+
+        <!-- Volumental Recommendation Widget-->
+        <isif condition="${currentSite.getCustomPreferenceValue('showVolumentalWidget')}">
+            <isinclude template="account/volumentalCard"/>
+        </isif>
+    </div>
+    <div class="${isRedWing ? 'col-lg-4 mb-lg-5' : 'col-md-6'}">
+        <!---Payment--->
+        <isinclude template="account/paymentCard"/>
+
+        <!---Address Book--->
+        <isinclude template="account/addressBookCard"/>
+
+        <!---Order History--->
+        <isif condition="${isRedWing && pdict.account.orderHistory}">
+            <isinclude template="account/order/orderHistoryCard"/>
+             <a class="link-dark-with-arrow" href="${URLUtils.url('Order-HistoryList')}" aria-label="${Resource.msg('label.orderhistory.vieworderhistory','account',null)}">
+                ${Resource.msg('label.orderhistory.viewallorders','account',null)}
+            </a>
+        </isif>
+    </div>
+    <!---Order History--->
+    <isif condition="${pdict.account.orderHistory && !isRedWing}">
+        <div class="col-12">
+            <isinclude template="account/order/orderHistoryCard"/>
+            <div class="row">
+                <div class="col-12 mb-5">
+                    <a class="c-button btn btn-primary pull-right" href="${URLUtils.url('Order-HistoryList')}" aria-label="${Resource.msg('label.orderhistory.vieworderhistory','account',null)}">
+                        ${Resource.msg('label.orderhistory.vieworderhistory','account',null)}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </isif>
+</div>

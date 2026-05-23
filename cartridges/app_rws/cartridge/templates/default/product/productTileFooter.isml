@@ -1,0 +1,41 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="tile-body-footer">
+    <isif condition="${product.isWorkAuthConClassification}">
+        <div class="d-flex align-items-center justify-content-between">
+    </isif>
+    <isif condition="${!product.isWorkClassification}">
+        <isset name="price" value="${product.price}" scope="page" />
+        <isif condition="${product.productType === 'set'}">
+            <div class="c-product-tile__price">
+                <isinclude template="product/components/pricing/setPrice" />
+            </div>
+        <iselse/>
+            <div class="c-product-tile__price">
+                <isinclude template="product/components/pricing/main" />
+
+            </div>
+        </isif>
+        <isif condition="${!empty(price) && !empty(price.currency) && isIrishSetter}">
+            <span class="c-product-tile__currency value" itemprop="currency" content="${price.currency}">
+                ${price.currency}
+            </span>
+        </isif>
+    </isif>
+    <isif condition="${product.isWorkAuthConClassification}">
+        <div class="compare hidden-lg-down mt-4">
+            <isinclude template="product/components/compare" />
+        </div>
+        </div> <iscomment> end </.d-flex> </iscomment>
+    </isif>
+    <isif condition="${pdict.display && pdict.display.ratings && !product.isWorkAuthConClassification}">
+        <div class="ratings mt-1">
+            <isinclude template="product/components/ratings" />
+        </div>
+    </isif>
+    <isinclude template="product/components/productTilePromotion" />
+    <isif condition="${!product.isWorkAuthConClassification}">
+        <div class="compare hidden-lg-down">
+            <isinclude template="product/components/compare" />
+        </div>
+    </isif>
+</div>

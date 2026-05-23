@@ -1,0 +1,45 @@
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Process IDs
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Dependency directories
+node_modules/
+.npm
+coverage/
+
+# IDE and editor files
+.idea/
+.vscode/
+.history
+.DS_Store
+
+# Build and test output
+build/
+test-reports/
+
+# Environment files
+.env
+
+# Miscellaneous
+dw.json
+test/appium/webdriver/config.json
+styleguide/
+*.map
+*.sh
+
+# Static assets
+cartridges/**/static/default/css/**/*.css
+cartridges/**/static/default/css/**/*.js
+cartridges/**/static/default/js/**/*.js
+cartridges/**/static/default/svg/**/*.svg
+
+# IDE metadata
+/.metadata/
+tools/notebooks/ENV/

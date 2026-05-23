@@ -1,0 +1,45 @@
+<isinclude template="components/modules"/>
+
+<isinclude template="rendering/content/videoBanner/graphicalAssetVideoBanner_UI" />
+    <isif condition="${!empty(assetID)}">
+        <!-- dwMarker="content" dwContentID="${graphicalAsset.UUID}" -->
+        <isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            <div class="container">
+        </isif>
+
+        <div class="c-video-banner ${!empty(graphicalAsset.contentXPosition) ? 'c-video-banner--' + graphicalAsset.contentXPosition : ''} ${assetID} s-graphical-asset row">
+
+        <isif condition="${!empty(graphicalAsset.videoID)}">
+
+            <div class="c-video-banner__content">
+
+                <div class="c-video-banner__content__header">
+                    <isif condition="${!empty(graphicalAsset.timeStamp)}">
+                        <div class="c-video-banner__content__time-stamp">
+                            <isprint value="${graphicalAsset.timeStamp}" encoding="off" />
+                        </div>
+                    </isif>
+                    <isif condition="${!empty(graphicalAsset.heading)}">
+                        <h3 class="c-video-banner__content__heading">
+                            <isprint value="${graphicalAsset.heading}" encoding="off" />
+                        </h3>
+                    </isif>
+                </div>
+                <isif condition="${!empty(graphicalAsset.videoID)}">
+                    <div class="c-video-banner__content__video-link">
+                        <a class="video-link js-full-video-link" href="${'#'}" data-featured-banner-video-id="${graphicalAsset.videoID}">
+                            <issvg classname="c-icon-video-play" name="svg-play" />
+                            <span>${Resource.msg('link.playvideo', 'common', null)}</span>
+                        </a>
+                    </div>
+                </isif>
+            </div>
+
+        </isif>
+
+        <isif condition="${!empty(graphicalAsset.wrapper) && graphicalAsset.wrapper.value === "contained"}">
+            </div>
+        </isif>
+    </isif>
+</div>
+<!-- END_dwmarker -->

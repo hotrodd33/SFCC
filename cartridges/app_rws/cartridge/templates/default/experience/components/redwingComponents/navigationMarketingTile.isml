@@ -1,0 +1,24 @@
+<div class="c-navigation-marketing-tile">
+    <isif condition="${pdict.navigationMarketingTileData.heading}">
+        <h2 class="c-navigation-marketing-tile__heading">
+           ${pdict.navigationMarketingTileData.heading}
+        </h2>
+    </isif>
+    <isif condition="${pdict.navigationMarketingTileData.subheading}">
+        <h3 class="c-navigation-marketing-tile__subheading">
+            ${pdict.navigationMarketingTileData.subheading}
+        </h3>
+    </isif>
+    <isif condition="${!empty(pdict.navigationMarketingTileData.ctaLink) && !empty(pdict.navigationMarketingTileData.ctaText)}">
+        <a class="c-navigation-marketing-tile__cta" href="<isprint value="${pdict.navigationMarketingTileData.ctaLink}" encoding="off"/>"
+           <isif condition="${(pdict.navigationMarketingTileData.ctaLinkExternalOption)}"> target="_blank"</isif>>
+            ${pdict.navigationMarketingTileData.ctaText}
+        </a>
+    </isif>
+    <isif condition="${pdict.navigationMarketingTileData.retinaImage}">
+        <img srcset="<isprint value="${pdict.navigationMarketingTileData.retinaImage}" encoding="off"/> 2x"
+            src="<isprint value="${pdict.navigationMarketingTileData.image}" encoding="off"/>"
+            alt=""
+            class="c-navigation-marketing-tile__image" />
+    </isif>
+</div>

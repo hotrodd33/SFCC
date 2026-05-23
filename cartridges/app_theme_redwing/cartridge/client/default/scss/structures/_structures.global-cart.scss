@@ -1,0 +1,219 @@
+/* ============================================================================
+    Red Wing Theme Global Cart
+   ============================================================================ */
+
+$ns: st-global-cart;
+
+.#{$ns} {
+    &__page-title {
+        background-color: transparent;
+        font-family: $font-family-secondary;
+        font-size: 30px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 50px;
+        }
+    }
+
+    &__cart-header {
+        border-bottom: 2px solid $alto;
+        justify-content: space-between;
+
+        &__continue-shopping-link {
+            font-size: 14px;
+        }
+
+        &__help {
+            font-size: 14px;
+            line-height: 26px;
+        }
+    }
+
+    &__cart-empty {
+        .#{$ns}__container {
+            padding-top: 100px;
+
+            @include media-breakpoint-up(lg) {
+                padding-top: 162px;
+            }
+        }
+        .#{$ns}__container-inner {
+            padding-bottom: 82px;
+
+            @include media-breakpoint-up(lg) {
+                padding-bottom: 181px;
+            }
+        }
+
+        &__title {
+            font-family: $font-family-secondary;
+            font-size: 50px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    }
+
+    &__totals {
+        &__promo-label {
+            font-family: $font-family-secondary;
+            font-size: 18px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        &__coupon-code-field {
+            // border: 1px solid $secondary-brand-color !important;
+            height: 44px !important;
+
+            &.is-invalid {
+                border-color: $crimson !important;
+            }
+        }
+
+        &__title-totals {
+            font-family: $font-family-secondary;
+            font-size: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        &__shipping-wrapper {
+            background-color: $senary-brand-color;
+        }
+
+
+        &__shipping {
+            color: $secondary-brand-color;
+            font-size: 16px;
+            line-height: 24px;
+
+            &__total {
+                font-family: $font-family-primary-bold;
+                font-size: 18px;
+                letter-spacing: 1.5px;
+            }
+        }
+
+        &__shipping-estimate {
+            border-top: 2px solid $alto;
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            letter-spacing: 1px;
+            line-height: 24px;
+            text-transform: uppercase;
+        }
+
+        &__shipping-methods-label {
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        &__shipping-methods-wrapper {
+            &::after {
+                border-bottom: 1px solid $secondary-brand-color;
+                border-right: 1px solid $secondary-brand-color;
+            }
+        }
+
+        &__optional-promo {
+            &::after {
+                border-bottom: 2px solid $secondary-brand-color;
+                border-right: 2px solid $secondary-brand-color;
+            }
+        }
+
+        &__shipping-methods-select {
+            background: none;
+            background-color: $white;
+            border: 1px solid $secondary-brand-color;
+            border-radius: 0;
+        }
+
+        &__coupon-missing-error {
+            font-size: 14px;
+        }
+
+        &__coupon-price-adjustment {
+            background-color: $alabaster;
+            border-radius: 0;
+            border: none;
+        }
+
+        &__coupon-code {
+            font-size: 16px;
+
+            &__title {
+                font-family: $font-family-secondary;
+                letter-spacing: 2px;
+                line-height: 1.63;
+                text-transform: uppercase;
+            }
+
+            &__coupon-applied {
+                &::after {
+                    background-color: $salad-green;
+                    border-radius: 50%;
+                }
+
+                &::before {
+                    border-left: 1px solid $white;
+                    border-bottom: 1px solid $white;
+                }
+            }
+        }
+
+        &__coupon-promotion-relationship {
+            line-height: 16px;
+            list-style-type: none;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+// Alternate Layout for B2B showing full variation range
+.#{$ns}--grid {
+     // Full width version on B2B
+     .#{$ns} {
+        &__order-summary {
+            background-color: $senary-brand-color;
+            position: fixed;
+                bottom: 0;
+                z-index: $z-index-dialog;
+            width: 100%;
+
+            @include media-breakpoint-up(sm) {
+                position: unset;
+            }
+
+            .#{$ns}__totals {
+                &__coupon-price-adjustment {
+                    background-color: transparent;
+                    padding: 0;
+                }
+                &__coupon-promotion-relationship__item,
+                &__coupon-code__remove-coupon {
+                    display: none;
+                }
+            }
+
+        }
+
+        &__summary-header {
+            border-bottom: 1px solid $boulder;
+            margin-bottom: 15px;
+            padding-bottom: 0;
+        }
+
+        &__totals__checkout-continue.checkout-continue {
+            background-color: transparent;
+            box-shadow: none;
+            position: static;
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+}

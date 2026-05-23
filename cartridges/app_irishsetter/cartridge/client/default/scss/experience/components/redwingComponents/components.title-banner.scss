@@ -1,0 +1,107 @@
+/* ============================================================================
+Irish Setter Title Banner Component
+============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '~rws/experience/components/redwingComponents/components.title-banner';
+
+$ns: c-title-banner;
+
+.#{$ns} {
+    padding: 24px 0;
+
+    @include media-breakpoint-up(lg) {
+        padding: 36px 0;
+    }
+
+    &__heading {
+        font-family: $arges-normal-extra-bold;
+        font-size: 48px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 96px;
+        }
+    }
+
+    &__eyebrow,
+    &__subheading {
+        color: $secondary-brand-color;
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: uppercase;
+    }
+    &__subheading {
+        margin-top: 10px;
+        text-transform: none;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Font Theme
+    &--serif,
+    &--sans-serif {
+        .#{$ns}__heading {
+            font-size: 60px;
+
+            @include media-breakpoint-up(md) {
+                font-size: 96px;
+            }
+        }
+    }
+    // Color Theme
+    &--light-background {
+
+        .#{$ns}__content__inner {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        .#{$ns}__heading {
+            color: $secondary-brand-color;
+        }
+    }
+    &--dark-background {
+        background-color: $secondary-brand-color;
+
+        .#{$ns}__heading {
+            color: $white;
+        }
+    }
+    // Has Image
+    &--has-image {
+        .#{$ns}__content__inner {
+            background-color: $black;
+            padding: 16px;
+
+            @include media-breakpoint-up(md) {
+                padding: 20px 30px;
+            }
+        }
+
+        // Always use the black background with red border when an image is used
+        .#{$ns}__heading {
+            border-bottom: 4px solid $primary-brand-color;
+            border-top: 4px solid $primary-brand-color;
+            color: $white;
+            font-family: $font-family-primary-bold;
+            font-size: 28px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(sm) {
+                font-size: 40px;
+            }
+
+            @include media-breakpoint-up(md) {
+                border-bottom-width: 7px;
+                border-top-width: 7px;
+            }
+
+            @include media-breakpoint-up(lg) {
+                font-size: 64px;
+            }
+        }
+    }
+}

@@ -1,0 +1,213 @@
+/*  ============================================================================
+    Red Wing Authenticated Consumer - Featured Banner
+    ============================================================================ */
+
+$ns: c-featured-banner;
+
+.#{$ns} {
+    background-size: 100%;
+
+    &__cover {
+        display: block;
+        height: 100%;
+
+        @include media-breakpoint-up(md) {
+            display: flex;
+                flex-direction: column;
+            margin-left: 0;
+            margin-right: 0;
+            max-width: 1320px;
+            width: 100%;
+        }
+
+        &-wrapper {
+            background-color: transparent;
+            height: auto;
+            position: absolute;
+                top: 0;
+
+            @include media-breakpoint-up(md) {
+                min-height: 725px;
+                height: 725px;
+                position: relative;
+            }
+        }
+    }
+
+    &__content {
+        &__header {
+            margin: 0;
+            padding: 0;
+
+            &-wrapper {
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        &__heading {
+            color: $white;
+            font-family: $font-family-secondary;
+            font-size: 40px;
+            letter-spacing: 1px;
+            line-height: 1;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 100px;
+                line-height: 1.1;
+            }
+        }
+
+        &__subheading {
+            color: $white;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: 4px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 28px;
+            }
+        }
+
+        &__links {
+            justify-content: space-between;
+            letter-spacing: 1.5px;
+            margin-top: 35px;
+            padding: 0;
+
+            @include media-breakpoint-up(xs) {
+                display: block;
+            }
+
+            a {
+                border-bottom: 4px solid $primary-brand-color;
+                color: $white;
+                font-family: $font-family-primary-bold;
+                letter-spacing: 1.5px;
+                padding-bottom: 4px;
+                text-decoration: none;
+                text-transform: uppercase;
+
+                &:hover {
+                    border-color: $tertiary-brand-color;
+                }
+
+                + a {
+                    margin-left: 10px;
+                    margin-top: 0;
+
+                    @include media-breakpoint-up(sm) {
+                        margin-left: 20px;
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        margin-left: 36px;
+                    }
+                }
+            }
+        }
+
+        &__video-link {
+            margin-top: 60px;
+
+            .video-link,
+            .video-pause-link {
+                color: $white;
+                display: inline-flex;
+                        align-items: center;
+                font-family: $font-family-primary-bold;
+                font-size: 12px;
+                letter-spacing: 1.5px;
+                letter-spacing: 1.5px;
+                text-decoration: none;
+                text-transform: uppercase;
+            }
+
+            .video-pause-link {
+                display: none;
+
+                @include media-breakpoint-up(md) {
+                    display: inline-flex;
+                }
+            }
+        }
+    }
+}
+
+/* ============================================================================
+Modifiers
+============================================================================ */
+
+.#{$ns}--left {
+    .#{$ns} {
+        &__cover {
+            @include media-breakpoint-up(md) {
+                align-items: flex-start;
+            }
+        }
+    }
+}
+
+.#{$ns}--center {
+    .#{$ns} {
+        &__cover {
+            @include media-breakpoint-up(md) {
+                justify-content: flex-end;
+                align-items: center;
+            }
+        }
+    }
+}
+
+.#{$ns}--right {
+    .#{$ns} {
+        &__cover {
+            @include media-breakpoint-up(md) {
+                justify-content: flex-end;
+            }
+        }
+    }
+
+    &.#{$ns}--vertical-middle,
+    &.#{$ns}--vertical-top {
+        .#{$ns} {
+            &__cover {
+                @include media-breakpoint-up(md) {
+                    flex-direction: row;
+                    justify-content: flex-end;
+                }
+            }
+        }
+    }
+}
+
+.#{$ns}--vertical-top {
+    .#{$ns} {
+        @include media-breakpoint-up(md) {
+            &__cover {
+                justify-content: flex-start;
+            }
+        }
+    }
+}
+
+.#{$ns}--vertical-middle {
+    .#{$ns} {
+        @include media-breakpoint-up(md) {
+            &__cover {
+                justify-content: center;
+            }
+        }
+    }
+}
+
+.#{$ns}--vertical-bottom {
+    .#{$ns} {
+        @include media-breakpoint-up(md) {
+            &__cover {
+                justify-content: flex-end;
+            }
+        }
+    }
+}

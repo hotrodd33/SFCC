@@ -1,0 +1,17 @@
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/ariba.js');
+        assets.addCss('/css/checkout/checkout.css');
+    </isscript>
+
+    <div class="container">
+        <h2>Placing Order ...</h2>
+        <form action="${pdict.url}" method="post" class="d-none js-place-order">
+            <input type="hidden" name="cxml-urlencoded" value="${pdict.order}" />
+            <input type="submit" value="Send Order" />
+        </form>
+    </div>
+
+</isdecorate>

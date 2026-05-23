@@ -1,0 +1,15 @@
+
+<isif condition="${empty(pdict.GTMDataLayer)}">
+    <isinclude url="${URLUtils.url('Google', 'isDataLayerEmpty', empty(pdict.GTMDataLayer))}"/>
+</isif>
+
+<script>
+    (function() {
+        window.dataLayer = window.dataLayer || [];
+        <isif condition="${!empty(pdict.GTMDataLayer) && pdict.GTMDataLayer.length > 0}">
+            <isloop items="${pdict.GTMDataLayer}" var="dl">
+                window.dataLayer.push(<isprint value="${JSON.stringify(dl)}" encoding="off">);
+            </isloop>
+        </isif>
+    }());
+</script>

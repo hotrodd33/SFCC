@@ -1,0 +1,6 @@
+<isif condition="${pdict.showMap}">
+    <div class="jumbotron map-canvas"
+         data-locations="${pdict.stores.locations}"
+         data-details="${URLUtils.url('Stores-Store')}">
+    </div>
+</isif>

@@ -1,0 +1,4 @@
+<span>
+    ${Resource.msg('label.recommendations.alternative', 'product', null)}
+    <a class="c-product-attribute__recommendation__link" href="${recommendation.link}">${recommendation.name}</a>
+</span>

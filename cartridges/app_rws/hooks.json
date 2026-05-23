@@ -1,0 +1,40 @@
+{
+    "hooks": [
+        {
+            "name": "app.template.htmlHead",
+            "script": "./cartridge/scripts/header.js"
+        },
+        {
+            "name": "app.validate.order",
+            "script": "./cartridge/scripts/hooks/validateOrder"
+        },
+        {
+            "name": "app.payment.processor.purchase_order",
+            "script": "./cartridge/scripts/hooks/payment/processor/purchase_order"
+        },
+        {
+            "name": "app.payment.form.processor.purchase_order",
+            "script": "./cartridge/scripts/hooks/payment/processor/purchase_order_form_processor"
+        },
+        {
+            "name": "app.payment.processor.payroll",
+            "script": "./cartridge/scripts/hooks/payment/processor/payroll"
+        },
+        {
+            "name": "app.payment.form.processor.payroll",
+            "script": "./cartridge/scripts/hooks/payment/processor/payroll_form_processor"
+        },
+        {
+            "name": "app.template.afterFooter",
+            "script": "./cartridge/scripts/footer.js"
+        },
+        {
+            "name": "dw.system.request.onSession",
+            "script": "./cartridge/scripts/hooks/request/onSession"
+        },
+        {
+            "name": "dw.order.calculate",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        }
+    ]
+}

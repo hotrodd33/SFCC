@@ -1,0 +1,8 @@
+<isif condition="${lineItem.priceTotal.nonAdjustedPrice}">
+    <div class="c-order-status__price-strike-through strike-through" data-qa="order-product-total-adjusted-price">
+        ${lineItem.priceTotal.nonAdjustedPrice}
+    </div>
+</isif>
+<div class="c-order-status__total-price pricing js-line-item-total-price-amount line-item-total-price-amount item-total-${lineItem.UUID}" data-qa="order-product-total-price">
+    ${lineItem.priceTotal.price}
+</div>

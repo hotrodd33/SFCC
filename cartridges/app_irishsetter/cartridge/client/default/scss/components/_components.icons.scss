@@ -1,0 +1,33 @@
+/* ============================================================================
+    Irish Setter Icons
+    ============================================================================ */
+
+  $ns: c-icon;
+
+  .#{$ns} {
+        fill: $black;
+
+        &-truck,
+        &-store-product-card,
+        &-credit {
+            color: $primary-brand-color
+        }
+
+        &-search {
+            color: $black;
+            display: block;
+
+            &-mobile {
+                color: $black;
+            }
+        }
+        &-cart-toggle {
+            fill: $black;
+        }
+        &-account {
+            color: $black;
+        }
+        &-backtotop {
+            fill: $white;
+        }
+    }

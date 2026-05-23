@@ -1,0 +1,12 @@
+<div class="purchase-order-number">
+    <isif condition="${!empty(pdict.order) && !empty(pdict.order.billing.payment.selectedPaymentInstruments)}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="selectedPaymentInstrument" status="loopState">
+            <isset name="poNumber" value="${selectedPaymentInstrument.poNumber}" scope="page" />
+        </isloop>
+    <iselse>
+        <isset name="poNumber" value="${renderedPaymentInstruments.poNumber.value}" scope="page" />
+    </isif>
+    <isif condition="${!empty(poNumber)}">
+        <isprint value="${Resource.msgf('label.payment.ponumber', 'confirmation', null, poNumber)}" />
+    </isif>
+</div>

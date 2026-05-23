@@ -1,0 +1,14 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+    </isscript>
+
+    <div class="main">
+        <isloop items="${pdict.results}" var="order" status="loopstatus">
+            <div class="result">
+                Grand Total: ${order.totals.grandTotal}
+            </div>
+        </isloop>
+    </div>
+
+</isdecorate>

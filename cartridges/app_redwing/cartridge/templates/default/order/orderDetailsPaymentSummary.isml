@@ -1,0 +1,22 @@
+<isset name="isPaypal" value="${!empty(pdict.paymentClass) && (pdict.paymentClass === 'paypal' || pdict.paymentClass === 'place-order')}" scope="page" />
+
+<isif condition="${!empty(pdict.order) && !empty(pdict.order.billing) && !empty(pdict.order.billing.payment)}">
+    <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="paymentInstrument">
+        <isif condition="${paymentInstrument.paymentMethod === 'PayPal'}" >
+            <isset name="isPaypal" value="${paymentInstrument.paymentMethod === 'PayPal'}" scope="page" />
+            <isset name="payment" value="${paymentInstrument}" scope="page" />
+        </isif>
+    </isloop>
+</isif>
+
+<!--- Payment information --->
+<isif condition="${!(pdict.order.billing.payment.selectedPaymentInstruments.length === 1 &&
+        pdict.order.billing.payment.selectedPaymentInstruments[0].paymentMethod === 'GIFT_CERTIFICATE')}"
+>
+    <div class="pb-5">
+        <h2 class="c-order-status__card__subheading">
+            ${Resource.msg('label.order.payment.info', 'confirmation', null)}
+        </h2>
+        <isinclude template="order/paymentOptionsSummary" />
+    </div>
+</isif>

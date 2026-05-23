@@ -1,0 +1,73 @@
+
+<div class="order-product-summary mt-3">
+    <div class="mb-1">
+        <h2 class="summary-section-label">${Resource.msg('order.lineitem.status.heading','returns',null)}</h2>
+    </div>
+
+    <isif condition="${lineItem.quantities.processing}">
+        <div class="mb-1">
+            <span>${Resource.msg('label.product.processing', 'product', lineItem.quantities.processing)}</span>
+            <span class="product-processing-total">${lineItem.quantities.processing.formatted}</span>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.quantities.shipped}">
+        <div class="mb-1">
+            <span>${Resource.msg('label.product.shipped', 'product', null)}</span>
+            <span class="product-shipped-total">${lineItem.quantities.shipped.formatted}</span>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.quantities.readyForPickup}">
+        <div class="mb-1">
+            <span>${Resource.msg('label.product.readyForPickup', 'product', null)}</span>
+            <span class="product-returned-total">${lineItem.quantities.readyForPickup.formatted}</span>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.quantities.pickedUp}">
+        <div class="mb-1">
+            <span>${Resource.msg('label.product.pickedUp', 'product', null)}</span>
+            <span class="product-returned-total">${lineItem.quantities.pickedUp.formatted}</span>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.quantities.backordered}">
+        <div class="line-item-adjustment mb-1">
+            <span>${Resource.msg('label.product.backorderd', 'product', null)}</span>
+            <span class="product-backordered-total">${lineItem.quantities.backordered.formatted}</span>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.quantities.cancelled}">
+        <div class="line-item-adjustment mb-1">
+            <span>${Resource.msg('label.product.cancelled', 'product', null)}</span>
+            <span class="product-cancelled-total">${lineItem.quantities.cancelled.formatted}</span>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.quantities.openReturn}">
+        <div class="line-item-adjustment mb-1">
+            <span>${Resource.msg('label.product.openreturn', 'product', null)}</span>
+            <span class="product-openreturn-total">${lineItem.quantities.openReturn.formatted}</span>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.quantities.returned}">
+        <div class="line-item-adjustment mb-1">
+            <span>${Resource.msg('label.product.returned', 'product', null)}</span>
+            <span class="product-returned-total">${lineItem.quantities.returned.formatted}</span>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.quantities.purchaseType}">
+        <div class="mb-1">
+            <span>
+               ${lineItem.quantities.purchaseType}:
+            </span>
+            <span class="product-shipped-total">
+                <isprint value="${lineItem.quantity}" formatter="##" />
+            </span>
+        </div>
+    </isif>
+</div>

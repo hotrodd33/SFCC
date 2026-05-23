@@ -1,0 +1,16 @@
+<table class="js-order-history-table table table-striped table-hover table-bordered">
+    <thead>
+        <th data-field="number" data-sortable="true">${Resource.msg('order.form.order.number','order',null)}</th>
+        <th data-field="poNumber" data-sortable="true">${Resource.msg('order.form.order.poNumber','order',null)}</th>
+        <th data-field="date" data-sortable="true">${Resource.msg('order.form.order.date','order',null)}</th>
+        <th data-field="total" data-sortable="true">${Resource.msg('order.form.order.total','order',null)}</th>
+    </thead>
+    <tbody>
+        <isloop items="${pdict.orders}" var="order">
+            <tr>
+                <isinclude template="account/order/orderHistoryItem"/>
+            </tr>
+        </isloop>
+    </tbody>
+</table>
+

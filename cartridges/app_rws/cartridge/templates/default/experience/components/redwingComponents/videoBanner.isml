@@ -1,0 +1,158 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="hx1" value="${pdict.videoBannerData.headingType}" scope="page" />
+<isset name="hx2" value="${pdict.videoBannerData.subheadingType}" scope="page" />
+<isset name="isModal" value="${false}" scope="page" />
+
+<div class="js-video-banner
+    c-video-banner
+    c-video-banner--${pdict.videoBannerData.colorTheme}
+    c-video-banner--${pdict.videoBannerData.fontTheme}
+    c-video-banner--position-x-${pdict.videoBannerData.contentPositionHorizontal}
+    c-video-banner--position-y-${pdict.videoBannerData.contentPositionVertical}
+    c-video-banner--position-y-mobile-${pdict.videoBannerData.contentPositionVerticalMobile}
+    c-video-banner--mobile-position-${pdict.videoBannerData.contentPositionMobile}
+    c-video-banner--desktop-position-${pdict.videoBannerData.contentPositionDesktop}
+    c-video-banner--text-${pdict.videoBannerData.textAlignment}
+    ${pdict.videoBannerData.containerClasses}"
+    >
+    <div class="c-video-banner__wrapper">
+        <div class="c-video-banner__background-container">
+            <div class="c-video-banner__background-container-inner">
+                <iscomment>Desktop/Mobile Video</iscomment>
+
+                    <isinclude template="experience/components/redwingComponents/components/video" />
+
+
+
+                <iscomment>Image for video banner for a video that plays within a modal</iscomment>
+                <isif condition="${!empty(pdict.videoBannerData.desktopImageUrl) && !empty(pdict.videoBannerData.mobileImageUrl) && pdict.videoBannerData.showVideoInModal}">
+                        <picture>
+                            <source srcset="<isprint value="${pdict.videoBannerData.desktopImageUrl}" encoding="off"/> 1x,
+                                <isprint value="${pdict.videoBannerData.retinaImage}" encoding="off"/> 2x"
+                                media="(min-width: 768px)"
+                            />
+
+                            <source srcset="<isprint value="${pdict.videoBannerData.mobileImageUrl}" encoding="off"/> 1x,
+                                <isprint value="${pdict.videoBannerData.retinaMobileImage}" encoding="off"/> 2x"
+                            />
+
+                            <img src="<isprint value="${pdict.videoBannerData.desktopImageUrl}">"
+                                alt="${pdict.videoBannerData.imageAlt ? pdict.videoBannerData.imageAlt : ''}"
+                                loading="lazy"
+                            />
+                        </picture>
+                <iselseif condition="${!empty(pdict.videoBannerData.desktopImageUrl) && pdict.videoBannerData.showVideoInModal}">
+                    <picture>
+                            <source srcset="<isprint value="${pdict.videoBannerData.desktopImageUrl}" encoding="off"/> 1x,
+                                <isprint value="${pdict.videoBannerData.retinaImage}" encoding="off"/> 2x"
+                            />
+
+                            <img src="<isprint value="${pdict.videoBannerData.desktopImageUrl}">"
+                                alt="${pdict.videoBannerData.imageAlt ? pdict.videoBannerData.imageAlt : ''}"
+                                loading="lazy"
+                            />
+                    </picture>
+                </isif>
+                <isif condition="${pdict.videoBannerData.showCustomControls && !pdict.videoBannerData.controls}">
+                    <div class="${pdict.videoBannerData.autoplay ? 'js-pause c-video-custom-control c-video-custom-control--pause' : 'c-video-custom-control--play'}">
+                        <isinclude template="experience/components/redwingComponents/components/videoCustomControls" />
+                    </div>
+                </isif>
+            </div>
+        </div>
+        <isif condition="${pdict.videoBannerData.showForegroundContainer}">
+            <div class="c-video-banner__foreground-container">
+                <div class="c-video-banner__content js-video-banner-content container">
+                    <div class="${(!empty(pdict.videoBannerData.colclasses) ? 'row' : '')} c-video-banner__content-inner">
+                        <div ${(!empty(pdict.videoBannerData.colclasses) ? 'class=' + pdict.videoBannerData.colclasses + '' : '')}>
+                            <div class="c-video-banner__text-wrapper">
+                                <isif condition="${!empty(pdict.videoBannerData.imageOverlay)}">
+                                    <img class="c-video-banner__foreground-image" src="${pdict.videoBannerData.imageOverlay}" alt="" />
+                                </isif>
+                                <isif condition="${!empty(pdict.videoBannerData.eyebrow)}">
+                                    <div class="c-video-banner__eyebrow">
+                                        ${pdict.videoBannerData.eyebrow}
+                                    </div>
+                                </isif>
+                                <isif condition="${!empty(pdict.videoBannerData.heading)}">
+                                    <${hx1} class="c-video-banner__heading<isif condition="${pdict.videoBannerData.headingSrOnly}"> sr-only</isif>">
+                                        ${pdict.videoBannerData.heading}
+                                    </${hx1}>
+                                </isif>
+                                <isif condition="${!empty(pdict.videoBannerData.subheading)}">
+                                    <${hx2} class="c-video-banner__subheading">
+                                        ${pdict.videoBannerData.subheading}
+                                    </${hx2}>
+                                </isif>
+                            </div>
+
+                            <isif condition="${!empty(pdict.videoBannerData.ctaTextOne) || !empty(pdict.videoBannerData.ctaTextTwo) || !empty(pdict.videoBannerData.fullLengthVideoUrl)}">
+                                <div class="c-video-banner__links">
+                                    <isif condition="${!empty(pdict.videoBannerData.ctaTextOne) && !empty(pdict.videoBannerData.ctaLinkOne)}">
+                                        <a class="c-video-banner__cta${(pdict.videoBannerData.buttonClasses)}" href="<isprint value="${pdict.videoBannerData.ctaLinkOne}" encoding="off"/>"<isif condition="${(pdict.videoBannerData.ctaLinkOneExternalOption)}"> target="_blank"</isif>>
+                                        ${pdict.videoBannerData.ctaTextOne}
+                                        </a>
+                                    </isif>
+                                    <isif condition="${!empty(pdict.videoBannerData.ctaTextTwo) && !empty(pdict.videoBannerData.ctaLinkTwo)}">
+                                        <a class="c-video-banner__cta${(pdict.videoBannerData.buttonClasses)}" href="<isprint value="${pdict.videoBannerData.ctaLinkTwo}" encoding="off"/>"<isif condition="${(pdict.videoBannerData.ctaLinkTwoExternalOption)}"> target="_blank"</isif>>
+                                        ${pdict.videoBannerData.ctaTextTwo}
+                                        </a>
+                                    </isif>
+                                    <isif condition="${!empty(pdict.videoBannerData.fullLengthVideoUrl) && !pdict.videoBannerData.showVideoInModal}">
+                                        <button class="c-video-banner__cta${(pdict.videoBannerData.buttonClasses)}">
+                                            ${Resource.msg('video.watch.video', 'experience', null)}
+                                        </button>
+                                    </isif>
+                                </div>
+                            </isif>
+                            <iscomment>Watch Video button for the Red Wing site</iscomment>
+                            <isif condition="${pdict.videoBannerData.showVideoInModal && pdict.videoBannerData.showPlayButton && empty(pdict.videoBannerData.ctaLinkOne) && empty(pdict.videoBannerData.ctaLinkTwo)}">
+                                <div class="c-video-banner__links">
+                                    <button class="c-video-banner__cta${(pdict.videoBannerData.buttonClasses)}" data-toggle="modal" data-target="${"#"}${pdict.videoBannerData.modalID}">
+                                        ${Resource.msg('video.watch.video', 'experience', null)}
+                                    </button>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </isif>
+        <iscomment>Video Modal Content</iscomment>
+        <isif condition="${pdict.videoBannerData.showVideoInModal}">
+        <isset name="isModal" value="${true}" scope="page" />
+            <div class="js-video-modal modal modal--fullscreen" id="${pdict.videoBannerData.modalID}" role="dialog" tabindex="-1" aria-labelledby="video-modal-title" aria-modal="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title sr-only" id="video-modal-title">${pdict.videoBannerData.videoTitle}</h2>
+                             <button type="button" class="js-close-video-modal close" data-dismiss="modal" aria-label="Close">
+                                <span class="sr-only">${Resource.msg('button.close', 'experience', null)}</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <isinclude template="experience/components/redwingComponents/components/video" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </isif>
+        <iscomment>Transcription Content</iscomment>
+        <isif condition="${!empty(pdict.videoBannerData.videoTranscriptText)}">
+            <div class="c-video-banner__transcript container">
+                <div class="row justify-content-end">
+                    <div class="col-12 d-flex align-items-end flex-column">
+                        <button data-target="#transcript" class="c-video-banner__transcript__button btn btn-link" data-toggle="collapse" aria-expanded="false" aria-controls="transcript">
+                            ${Resource.msg('video.transcript.button', 'experience', null)}
+                        </button>
+                        <div class="collapse" id="transcript">
+                            <p>
+                                <isprint value="${pdict.videoBannerData.videoTranscriptText}" encoding="off"/>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </isif>
+    </div>
+</div>

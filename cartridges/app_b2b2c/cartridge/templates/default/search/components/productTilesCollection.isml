@@ -1,0 +1,29 @@
+<isif condition="${pdict.productSearch.isCategorySearch}">
+    <isset name="category" value="${dw.catalog.CatalogMgr.getCategory(pdict.productSearch.category.id)}" scope="page"/>
+</isif>
+
+<isset name="isFamily" value="${typeof isFamily !== 'undefined' && isFamily === true}" scope="page">
+
+<isloop items="${pdict.productSearch.productIds}" var="product" status="loopState">
+    <isif condition="${Number(loopState.index) < 6}">
+        <div class="st-product-grid__item ${isFamily ? 'col-12' : 'col-6'} col-sm-4" data-gtm-current-position="${loopState.count}">
+            <isif condition="${pdict.productSearch.isCategorySearch}">
+                <isif condition="${product.productID === 'marketing-tile-a' && category}">
+                    <isslot id="marketing-tile-a" description="Marketing Tile A" context="category" context-object="${category}"/>
+                <iselseif condition="${product.productID === 'marketing-tile-b' && category}">
+                    <isslot id="marketing-tile-b" description="Marketing Tile B" context="category" context-object="${category}"/>
+                <iselseif condition="${product.productID === 'marketing-tile-c' && category}">
+                    <isslot id="marketing-tile-c" description="Marketing Tile C" context="category" context-object="${category}"/>
+                <iselse>
+                    <isobject object="${product.productSearchHit}" view="searchhit">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.productSearch.category.id, 'compare', pdict.compareEnabled, 'isFamily', isFamily, 'gtmList', pdict.gtmListValue)}" />
+                    </isobject>
+                </isif>
+            <iselse>
+                <isobject object="${product.productSearchHit}" view="searchhit">
+                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'compare', false, 'isFamily', isFamily, 'gtmList', pdict.gtmListValue)}" />
+                </isobject>
+            </isif>
+        </div>
+    </isif>
+</isloop>

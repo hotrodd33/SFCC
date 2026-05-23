@@ -1,0 +1,160 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="c-minicart__cart__product-line-item product-line-item pb-3" data-product-line-item="${lineItem.UUID}" role="group" aria-label="${Resource.msg('label.product.card.aria', 'checkout', null)}">
+    <isif condition="${lineItem.productType === 'bundle'}">
+        <div class="bundle-includes">${Resource.msg('msg.bundle.includes','cart',null)}</div>
+        <!--- individual bundled line items --->
+        <isinclude template="cart/productCard/cartProductCardBundledItems" />
+    <iselse/>
+        <div class="product-line-item-details d-flex">
+            <div class="c-minicart__cart__item-image item-image">
+                <isif condition="${miniCart}">
+                    <a class="text-decoration-none" href="${URLUtils.https('Product-Show','pid',lineItem.id,'uuid',lineItem.UUID)}">
+                </isif>
+                <img class="c-minicart__cart__item-image__product-image product-image"
+                     src="${lineItem.images.small[0].url}"
+                     alt="${lineItem.images.small[0].alt}"
+                     title="${lineItem.images.small[0].title}">
+                <isif condition="${miniCart}">
+                    </a>
+                </isif>
+            </div>
+            <div class="item-attributes flex-grow-1">
+                <isif condition="${!empty(lineItem.productCategoryLogo) && !isRedWing}">
+                    <img class="c-minicart__cart__product-line-item__logo" src="${lineItem.productCategoryLogo.getURL()}" alt="<isif condition="${!empty(lineItem.productTagline)}">${lineItem.productTagline} ${Resource.msg('product.logo.alt', 'product', null)}</isif>" />
+                </isif>
+
+                <h4 class="line-item-name" data-qa="minicart-product-name">
+                    <isif condition="${miniCart}">
+                        <a class="text-decoration-none" href="${URLUtils.https('Product-Show','pid',lineItem.id,'uuid',lineItem.UUID)}">
+                    </isif>
+                        ${lineItem.productName}
+                    <isif condition="${miniCart}">
+                        </a>
+                    </isif>
+                </h4>
+
+                <isif condition="${!empty(lineItem.style)}">
+                    <dl class="line-item-attributes line-item-style clearfix mb-1" data-qa="minicart-product-style">
+                        <dt>
+                            <isif condition="${!empty(lineItem.productTagline)}">
+                                ${lineItem.productTagline}
+                                <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(lineItem.brandLabel)}" />
+                                ${lineItem.brandLabel}
+                            </isif>
+                        </dt>
+                        <dd>${Resource.msgf('product.label.hash', 'product', null, lineItem.style)}</dd>
+                    </dl>
+                </isif>
+                <isif condition="${!empty(lineItem.color) && !empty(lineItem.colorways)}">
+                    <dl class="line-item-attributes clearfix">
+                        <dt>${Resource.msg('product.colorways.colorlabel', 'product', null)}</dt><dd>${lineItem.color}</dd>
+                    </dl>
+                </isif>
+                <isloop items="${lineItem.variationAttributes}" var="attribute" status="loopstatus">
+                    <isif condition="${loopstatus.first}">
+                        <dl class="clearfix mb-2">
+                    </isif>
+                    <isif condition="${attribute.id !== 'Color' || empty(lineItem.color)}">
+                        <span class="line-item-attributes ${attribute.displayName.toLowerCase().replace(/ /g, '-')}" data-qa="minicart-product-${attribute.displayName.toLowerCase().replace(/ /g, '-')}"><dt>${attribute.displayName}:</dt><dd>${attribute.displayValue}</dd></span>
+                    </isif>
+                    <isif condition="${loopstatus.last}">
+                        </dl>
+                    </isif>
+                </isloop>
+
+                <isif condition="${!empty(lineItem.options)}">
+                    <div class="line-item-attributes clearfix">
+                        <div class="line-item-attributes pt-2 mb-2">
+                            <b>${Resource.msg('product.heading.options', 'product', null)}</b>
+                        </div>
+                        <dl>
+                            <isloop items="${lineItem.options}" var="option">
+                                <isif condition="${(!!option) && option.selectedValueId !== "00000"}">
+                                    <div class="c-card-product-info__line-item-attributes line-item-attributes" data-option-id="${option.optionId}" data-value-id="${option.selectedValueId}">
+                                        <span class="font-weight-bold">${option.displayLocation}:</span>&nbsp;${option.displayOption}
+                                        <isif condition="${option.price.value !== 0}">
+                                            &nbsp;&plus; ${option.price.formatted}
+                                        </isif>
+
+                                        <isif condition="${!empty(option.stringValue)}">
+                                            <div>
+                                                <i>${Resource.msg('label.product.option.namepatch', 'product', null)}</i> ${option.stringValue}
+                                            </div>
+                                        </isif>
+                                    </div>
+                                </isif>
+                            </isloop>
+                        </dl>
+                    </div>
+                </isif>
+
+                <isif condition="${lineItem.shippingRestrictions}">
+                    <div class="line-item-attributes clearfix">
+                        ${Resource.msg('shipping.restriction','product',null)}
+                        <button class="js-modal-dialog c-button--link remove-btn d-inline ml-2" data-href="${URLUtils.url('Page-Show', 'cid', 'shipping-restrictions-pdp')}">
+                            ${Resource.msg('shipping.restriction.link','product',null)}
+                        </button>
+                    </div>
+                </isif>
+
+                <isif condition="${!lineItem.isBonusProductLineItem && miniCart}"/>
+                    <div class="remove-line-item">
+                        <button type="button" class="btn p-0 btn-link remove-btn js-remove-product"
+                            data-pid="${lineItem.id}"
+                            data-name="${lineItem.productName}"
+                            data-action="${pdict.actionUrls.removeProductLineItemUrl}"
+                            data-uuid="${lineItem.UUID}"
+                            aria-label="remove"
+                            data-qa="minicart-remove-product-button">
+                                ${Resource.msg('button.remove', 'cart',null)}
+                        </button>
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </isif>
+
+    <isif condition="${lineItem.productType === 'bundle' && ((pdict.order && !pdict.order.orderStatus) || miniCart)}">
+        <isinclude template="cart/productCard/cartProductCardAvailability" />
+    </isif>
+
+    <div class="c-minicart__cart__product-line-item-price row justify-content-between">
+        <!--- item price --->
+        <div class="col-4 line-item-unit-price">
+            <isif condition="${lineItem.price}">
+                <div class="c-minicart__cart__line-item-pricing-info line-item-pricing-info">
+                    <div class="line-item-total-text unit-price-label">
+                        ${Resource.msg('label.each.item.price','cart',null)}
+                    </div>
+                    <isset name="price" value="${lineItem.price}" scope="page"/>
+                    <isinclude template="/product/components/pricing/main" />
+                </div>
+            </isif>
+        </div>
+        <!--- quantity --->
+        <div class="col-4 line-item-quantity">
+            <isif condition=${miniCart}>
+                <isinclude template="checkout/productCard/productCardQuantitySelector" />
+            <iselse/>
+                <isinclude template="checkout/productCard/productCardQuantityDisplay" />
+            </isif>
+        </div>
+        <!--- line item total price --->
+        <div class="col-4 line-item-total-price">
+            <div class="c-minicart__cart__line-item-pricing-info line-item-pricing-info">
+                <div class="line-item-total-text line-item-total-price-label d-flex justify-content-end">
+                    ${Resource.msg('label.total.price','cart',null)}
+                </div>
+                <div class="item-total-${lineItem.UUID} price">
+                    <isinclude template="checkout/productCard/productCardProductTotalPrice" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <isif condition=${miniCart}>
+        <div class="line-item-promo item-${lineItem.UUID}">
+            <isinclude template="checkout/productCard/productCardProductPromotions" />
+        </div>
+    </isif>
+</div>

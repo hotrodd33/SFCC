@@ -1,0 +1,6 @@
+<svg class="${pdict.classname}" aria-hidden="true">
+    <use class="${pdict.useclass ? pdict.useclass : ''}" xlink:href="${URLUtils.staticURL('svg/symbols.svg')}${'#'}${pdict.name}"></use>
+    <isif condition="${!empty(pdict.label)}">
+    <text x="50%" y="50%">${pdict.label}</text>
+    </isif>
+</svg>

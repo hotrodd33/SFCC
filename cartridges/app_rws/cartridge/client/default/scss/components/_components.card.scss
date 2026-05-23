@@ -1,0 +1,102 @@
+/* ============================================================================
+Core Card
+============================================================================ */
+
+$ns: c-card;
+
+.#{$ns} {
+    background-color: transparent;
+    flex-basis: 565px;
+    flex-shrink: 0;
+    justify-content: center;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 565px;
+
+    @include media-breakpoint-up(lg) {
+        margin-right: 0;
+        margin-left: 0;
+        margin-bottom: 20px;
+    }
+
+    & + & {
+        margin-top: 30px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 0;
+            margin-left: 30px;
+        }
+    }
+
+    &__container {
+        border-top: 1px solid $alto;
+        padding-top: 30px;
+
+        @include media-breakpoint-up(lg) {
+            padding-top: 50px;
+        }
+
+        &__heading {
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: 60px;
+            }
+        }
+    }
+
+   &__body {
+        flex-basis: 565px;
+        margin-top: 40px;
+   }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--account {
+    border: 1px solid $alto;
+    border-radius: 0;
+
+    .#{$ns}__header {
+        background-color: $wild-sand;
+        display: flex;
+            align-items: center;
+            justify-content: space-between;
+    }
+
+    .#{$ns}__footer {
+       border-top: 1px solid $alto;
+    }
+
+    .#{$ns}__heading {
+        flex-grow: 1;
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .#{$ns}__subheading {
+        color: $boulder;
+        font-size: 14px;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns} {
+    &--background {
+        background-color: $grey-accent;
+        border: 1px solid $alto;
+        border-radius: 0;
+    }
+    &--checkout-confirmation {
+        .#{$ns}__heading {
+            font-size: 24px;
+        }
+    }
+}

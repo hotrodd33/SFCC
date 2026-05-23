@@ -1,0 +1,123 @@
+/* ============================================================================
+    Core Global Navigation
+    ============================================================================ */
+
+$ns: c-navigation-global;
+
+.#{$ns} {
+    &__megamenu-toggle {
+        background-color: transparent;
+        border: none;
+        height: auto;
+        padding: 0;
+        text-align: left;
+        text-decoration: none;
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            opacity: 0;
+            position: absolute;
+            top: 18px;
+            right: -18px;
+            width: auto;
+        }
+
+        &:focus {
+            opacity: 1;
+        }
+    }
+    &__navbar {
+
+        &__nav {
+            flex-wrap: nowrap;
+        }
+    }
+
+    &__item {
+        &:hover {
+            .c-megamenu {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        // Setting focus on the li on mobile since we don't use links or buttons on mobile
+        &:focus {
+            outline-offset: -3px;
+        }
+
+        & .navigation-header {
+            font-size: 18px;
+        }
+
+        & .mobile-nav button {
+            color: $black;
+            font-size: 16px;
+            height: 27px;
+            padding: 0;
+        }
+
+        @include media-breakpoint-up(lg) {
+            border-bottom: none;
+
+            &:first-child {
+                border-top: none;
+            }
+        }
+    }
+
+    &__triggers {
+        position: relative;
+    }
+
+    &__heading {
+        font-size: 16px;
+    }
+
+    &__tab-link {
+        display: flex;
+            align-items: center;
+            justify-content: center;
+        min-height: 80px;
+        padding: 0 25px;
+    }
+
+    &__link {
+        display: flex;
+            justify-content: space-between;
+
+        position: relative;
+        text-decoration: none;
+        transition: none;
+
+        @include media-breakpoint-up(lg) {
+            &::after {
+                content: "";
+                display: block;
+                position: absolute;
+                    bottom: -5px;
+                width: 100%;
+            }
+
+            &:hover {
+                background-color: transparent;
+            }
+        }
+        &--level-1 {
+            font-size: 18px;
+        }
+        &--level-2 {
+            @include media-breakpoint-up(lg) {
+                white-space: nowrap;
+            }
+        }
+
+        .is-active & {
+            justify-content: center;
+        }
+    }
+
+    &__level-3 {
+        display: block;
+    }
+}

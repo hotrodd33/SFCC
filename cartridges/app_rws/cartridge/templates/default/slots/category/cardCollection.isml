@@ -1,0 +1,31 @@
+<iscache type="relative" hour="24" varyby="price_promotion"/>
+
+<isif condition="${!empty(slotcontent)}">
+<div class="c-card__container row">
+    <div class="col-12">
+        <isif condition="${!empty(slotcontent.calloutMsg)}">
+        <h2 class="c-card__container__heading text-center">${slotcontent.calloutMsg}</h2>
+        </isif>
+
+        <div class="d-lg-flex justify-content-center">
+        <isloop items="${slotcontent.content}" var="item" status="loopStatus">
+            <isscript>
+                var WidenImage = require('*/cartridge/scripts/widen/WidenImage');
+                var card = {};
+                if (item.class === dw.catalog.Category) {
+                    card.url = URLUtils.url('Search-Show', 'cgid', item.ID);
+                } else {
+                    card.url = URLUtils.url('Page-Show', 'cid', item.ID);
+                }
+                card.heading = item.custom.cardHeading;
+                card.description = item.custom.cardDescription;
+                card.linkText = item.custom.cardLinkText;
+                var widenImage = new WidenImage(item.custom.cardImage);
+                card.image = widenImage;
+            </isscript>
+            <isinclude template="content/components/card">
+        </isloop>
+        </div>
+    </div>
+</div>
+</isif>

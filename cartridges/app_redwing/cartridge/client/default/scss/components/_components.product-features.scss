@@ -1,0 +1,112 @@
+/* ============================================================================
+    Red Wing Product Features
+    ============================================================================ */
+
+$ns: c-product-features;
+
+.#{$ns} {
+
+    &__first-col {
+        display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        height: 100%;
+        padding-bottom: 18px;
+
+        @include media-breakpoint-up(xl) {
+            padding-bottom: 0;
+        }
+    }
+
+    &__middle-col {
+        min-height: 100%;
+        line-height: 1.1;
+        padding-bottom: 18px;
+
+        @include media-breakpoint-up(lg) {
+            border-right: 1px solid $border-color;
+            border-left: 1px solid $border-color;
+            padding: 0 60px 0 20px;
+        }
+    }
+
+    &__container {
+        border-top: 1px solid $border-color;
+        border-bottom: 1px solid $border-color;
+        padding-top: 18px;
+
+        @include media-breakpoint-up(lg) {
+            border-top: none;
+            border-bottom: none;
+        }
+    }
+
+    &__product-name {
+        @include pxl-heading(h4);
+        margin-bottom: 0;
+
+        &--heritage {
+            font-family: $font-family-sans-serif-tertiary;
+        }
+    }
+
+    &__product-style {
+        @include pxl-heading(h4);
+        color: $grey4;
+        display: block;
+    }
+
+    &__definition {
+        color: $grey4;
+    }
+
+    &__description {
+        font-family: $font-family-sans-serif-secondary;
+        padding-bottom: 3rem;
+    }
+
+    &__item {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    &__technologies {
+        max-width: 425px;
+
+        &__list {
+            margin-bottom: 0;
+        }
+
+        &__item {
+            border-top: 1px solid $border-color;
+            display: flex;
+            font-size: .875rem;
+            padding-top: 20px;
+            padding-bottom: 20px;
+
+            &:nth-of-type(1) {
+                border-top: none;
+            }
+
+            &:last-child {
+                padding-bottom: 0;
+            }
+
+            &__name {
+                font-family: $font-family-sans-serif-secondary;
+                text-transform: uppercase;
+            }
+
+            &__description {
+                color: $grey4;
+            }
+
+            &__image-wrapper {
+                margin-right: 38px;
+                max-width: 63px;
+                min-width: 63px;
+                text-align: center;
+                width: 100%;
+            }
+        }
+    }
+}

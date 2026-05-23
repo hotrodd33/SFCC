@@ -1,0 +1,18 @@
+<div class="js-return-form u-visually-hidden form-group required">
+    <label class="line-item-pricing-info quantity-label form-control-label" for="${lineItem.id}-quantity">${Resource.msg('field.selectquantity','cart',null)}<span class="required-indicator">*</span></label>
+    <select class="form-control js-return-quantity custom-select"
+            id="${lineItem.id}-quantity"
+            name="${lineItem.id}-quantity">
+        <isif condition="${!empty(lineItem.quantities) && lineItem.quantities.allowReturn}">
+            <isloop begin="${0}"
+                    end="${lineItem.quantities.allowReturn.value || 0}"
+                    status="status">
+                <isif condition="${status.index === 0}">
+                    <option selected>${status.index}</option>
+                <iselse/>
+                    <option>${status.index}</option>
+                </isif>
+            </isloop>
+        </isif>
+    </select>
+</div>

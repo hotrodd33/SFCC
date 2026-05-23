@@ -1,0 +1,13 @@
+<div class="summary-details">
+    <div class="billing-paypal-summary">
+        <img src="${URLUtils.absStatic('images/paypal_mini_logo.png')}" alt="">
+        <isif condition="${!empty(pdict.order.shipping)}">
+            <isif condition="${pdict.order.shipping.length > 0 && !empty(pdict.order.shipping[0].shippingAddress)}">
+                <span>${pdict.order.shipping[0].shippingAddress.firstName + ' ' + pdict.order.shipping[0].shippingAddress.lastName}</span>
+            </isif>
+            <isif condition="${!empty(pdict.order.billing.payment.selectedPaymentInstruments) && pdict.order.billing.payment.selectedPaymentInstruments.length > 0 && !empty(pdict.order.billing.payment.selectedPaymentInstruments[0].paypalEmail)}">
+                | <span>${pdict.order.billing.payment.selectedPaymentInstruments[0].paypalEmail}</span>
+            </isif>
+        </isif>
+    </div>
+</div>

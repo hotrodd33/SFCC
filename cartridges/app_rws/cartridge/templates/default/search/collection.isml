@@ -1,0 +1,44 @@
+<isdecorate template="common/layout/page">
+<isscript>
+    var assets = require('*/cartridge/scripts/assets');
+    var WidenImage = require('*/cartridge/scripts/widen/WidenImage');
+    assets.addJs('/js/search.js');
+    assets.addCss('/css/search.css');
+</isscript>
+<isslot
+    id="collection-top-banner"
+    context="category"
+    description="Banner at top of Category Collection Pages"
+    context-object="${pdict.category}"
+/>
+<div class="c-search-results container search-results">
+    <div class="c-search-results__breadcrumbs row">
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+    </div>
+    <isif condition="${!empty(pdict.productSearch.category.seoDescription)}">
+        <div class="c-search-results__category-description row mt-3">
+            <div class="col-12 col-md-8 text-center">
+                <p>${pdict.productSearch.category.seoDescription}</p>
+            </div>
+        </div>
+    </isif>
+    <div class="c-search-results__results">
+        <div class="st-product-grid row product-grid">
+            <isloop items="${pdict.productSearch.productSearch.category.onlineSubCategories}" var="category">
+            <div class="st-product-grid__item col-12 col-md-4">
+                <isscript>
+                    var card = {};
+                    card.url = URLUtils.url('Search-Show', 'cgid', category.ID);
+                    card.heading = category.custom.cardHeading;
+                    card.description = category.custom.cardDescription;
+                    card.linkText = category.custom.cardLinkText || "Learn More";
+                    var widenImage = new WidenImage(category.custom.cardImage);
+                    card.image = widenImage;
+                </isscript>
+                <isinclude template="content/components/card">
+            </div>
+            </isloop>
+        </div>
+    </div>
+</div>
+</isdecorate>

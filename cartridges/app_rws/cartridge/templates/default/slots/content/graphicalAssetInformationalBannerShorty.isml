@@ -1,0 +1,25 @@
+<iscache type="relative" hour="24" varyby="price_promotion"/>
+<isscript>
+    var GraphicalAssetUtils = require("~/cartridge/scripts/util/graphicalAssetUtils");
+</isscript>
+
+<isif condition="${!empty(slotcontent)}">
+    <div class="container s-slick ${slotcontent.slotID}">
+        <isif condition="${slotcontent.content.length > 1}" >
+            <div class="js-info-banner-carousel">
+        </isif>
+            <isloop items="${slotcontent.content}" var="contentAsset" status="loopState">
+                <isif condition="${!empty(contentAsset)}">
+                    <isset name="graphicalAsset" value="${GraphicalAssetUtils.GetGraphicalAssetFieldValues(contentAsset)}" scope="page" />
+                    <isset name="assetID" value="${graphicalAsset.id}" scope="page" />
+                    <isset name="upBannerModification" value="${'shorty'}" scope="page" />
+                    <isif condition="${!empty(graphicalAsset)}">
+                        <isinclude template="rendering/content/informationalBanner/graphicalAssetInformationalBanner" />
+                    </isif>
+                </isif>
+            </isloop>
+        <isif condition="${slotcontent.content.length > 1}" >
+            </div>
+        </isif>
+    </div>
+</isif>

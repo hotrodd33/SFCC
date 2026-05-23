@@ -1,0 +1,154 @@
+/*  ============================================================================
+    Red Wing B2B - Order Entry
+    ============================================================================ */
+
+$ns: c-order-entry;
+
+.#{$ns} {
+
+    &__container {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    &__header {
+        & .price {
+            font-size: 1rem;
+        }
+    }
+
+    &__add-to-cart {
+        @include media-breakpoint-up(sm) {
+            max-width: 307px;
+        }
+    }
+
+    &__toast {
+        @include toast-message();
+        margin-top: 100px;
+        position: fixed;
+        z-index: 400;
+    }
+
+    &__search {
+        background-color: $grey1;
+        border: 1px solid $alto;
+        margin-bottom: 40px;
+        padding: 50px 20px;
+
+        &__form {
+            @include media-breakpoint-up(lg) {
+                margin: 0 auto;
+                max-width: 350px;
+            }
+        }
+
+        &__submit {
+            max-height: 50px;
+        }
+    }
+
+    &__search-result {
+        display: flex;
+        margin-top: 20px;
+        margin-bottom: 20px;
+
+        &__product-image {
+            max-width: 125px;
+        }
+
+        &__product-name {
+            font-family: $font-family-primary-bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        &__details {
+            margin-left: 15px;
+        }
+    }
+
+    &__totals {
+        font-family: $font-family-primary-bold;
+    }
+
+    &__table-wrapper {
+        background-color: $white;
+        border: 1px solid $grey3;
+        display: flex;
+            flex-direction: column;
+        padding: 20px;
+    }
+
+    &__warehouse-name {
+        font-family: $font-family-primary-bold;
+        font-size: 20px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    &__table-info {
+        @include background-svg($svg-info-icon);
+        background-position: 0;
+        background-repeat: no-repeat;
+        color: $secondary-brand-color;
+        font-size: 14px;
+        height: 30px;
+        padding-left: 25px;
+
+        &--button {
+            font-size: 14px;
+            margin-left: 4px;
+            text-decoration: underline;
+        }
+    }
+
+    &__display-toggle__label {
+        font-size: 14px;
+
+        &::before {
+            margin-right: 4px;
+        }
+    }
+    &__toggle {
+        background-color: $grey1;
+        border: 1px solid $alto;
+        display: flex;
+        margin-top: 20px;
+        padding: 10px 30px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 50px;
+            padding: 30px 60px;
+        }
+
+        &__button {
+            @include background-svg($svg-arrow-down-small);
+            background-position: 100%;
+            background-repeat: no-repeat;
+            color: $secondary-brand-color;
+            font-size: 18px;
+            height: 34px;
+            justify-content: flex-start;
+            padding-right: 25px;
+
+            &--active {
+                @include background-svg($svg-arrow-up-small);
+            }
+        }
+
+        @include media-breakpoint-up(lg) {
+            font-size: 30px;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns}--pdp {
+    .#{$ns}__container {
+        padding-top: 40px;
+        padding-bottom: 30px;
+    }
+}

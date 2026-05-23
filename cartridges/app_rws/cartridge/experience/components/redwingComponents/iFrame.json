@@ -1,0 +1,58 @@
+{
+    "name": "iFrame",
+    "description": "Renders content from an iFrame",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "iFrame",
+            "name": "iFrame",
+            "attribute_definitions": [
+                  {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "iFrameSnippet",
+                    "name": "iFrame Snippet",
+                    "description": "The iFrame code.  Must contain a title and a src attribute.",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "id": "minHeightMobile",
+                    "name": "Min-height Mobile",
+                    "description": "The height of the iFrame on mobile devices (less than 768px)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "minHeightDesktop",
+                    "name": "Min-height Desktop",
+                    "description": "The height of the iFrame on desktop devices (768px and above)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "text",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

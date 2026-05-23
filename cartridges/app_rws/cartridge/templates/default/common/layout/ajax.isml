@@ -1,0 +1,11 @@
+
+<isloop items="${require('*/cartridge/scripts/assets.js').styles}" var="style">
+    <link rel="stylesheet" href="${style.src}" />
+</isloop>
+
+<isloop items="${require('*/cartridge/scripts/assets.js').scripts}" var="script">
+    <script defer src="${script.src}"></script>
+</isloop>
+
+<isreplace/>
+

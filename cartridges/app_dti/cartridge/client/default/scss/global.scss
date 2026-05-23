@@ -1,0 +1,152 @@
+/* ============================================================================
+   Red Wing Shoes DTI
+   ============================================================================ */
+
+/**
+ * Red Wing DTI, by Red Wing Shoe, Co.
+ */
+
+ /**
+ * CONTENTS
+ * ============================================================================
+ *
+ * COMPONENTS
+ * Breadcrumbs.........................Breadcrumb Component
+ * Search Results......................Search Results Component
+ * Product Tile........................Product Tile Component
+ * Product Price.......................Product Price Component
+ * Product Details.....................Product Details Component
+ * Product Features....................Product Features Component
+ * Navigation Global...................Navigation Global Component
+ * Checkout Order Summary..............Checkout Order Summary Component
+ * Checkout Product Summary............Checkout Product Summary Component
+ * Minicart............................Minicart Component
+ * Slim Banner.........................Slim Banner Component
+ * Category Banner.....................Category Banner Component
+ * Order Status........................Order Status Component
+ * Account List Table..................Account List Table Component
+ * Order Entry Table...................Order Entry Table Component
+ * Account Banner......................Account Banner Component
+ * Quick Order Entry...................Quick Order Entry Component
+ * Order Details.......................Order Details Component
+ * Product Customizations..............Product Customizations Component
+ * Account Dropdown....................Account Dropdown Component
+ *
+ * RED WING CORE THEME
+ * Global..............................Imports Core Red Wing styles
+ *
+ * STRUCTURES
+ * Global Footer.......................Global Footer Structure
+ * Global Header.......................Global Header Structure
+ * Product Detail......................Product Detail Structure
+ * Global Checkout.....................Global Checkout Structure
+ *
+ * SCOPES
+ * Content.............................Content Scope
+ */
+
+// RED WING CORE THEME
+// ============================================================================
+
+// This includes the base RWS theme styles in order that we may share variables and only output 1
+// stylesheet for production
+
+@import '~theme_redwing/global';
+
+
+ // COMPONENTS
+// ============================================================================
+
+// Please Note: All partials inside the components directory should be namespaced with components.
+
+/**
+ * Components are concrete, implementation-specific pieces of UI. All of the changes you make to
+ * its styles should be detectable in the context you're currently looking at. Modifying these
+ * styles should be safe and have no side effects.
+ *
+ * Please namespace all component classes with c-.
+ *
+ * Do not remove the {{COMPONENTS}} Sass comment below as it is needed to scaffold
+ * out components.
+ */
+
+@import '~b2b/components/components.category-banner';
+@import 'components/components.navigation-global';
+@import '~b2b/components/components.product-tile';
+@import '~b2b/components/components.minicart';
+@import '~b2b/components/components.checkout-order-summary';
+@import '~b2b/components/components.checkout-product-summary';
+@import '~b2b/components/components.search-results';
+@import '~theme_redwing/components/components.product-price';
+@import '~b2b/components/components.product-details';
+@import '~b2b/components/components.product-features';
+@import '~b2b/components/components.slim-banner';
+@import '~b2b/components/components.breadcrumbs';
+// @import 'components/components.order-status'
+@import '~b2b/components/components.list-table';
+@import '~b2b/components/components.account-banner';
+@import '~b2b/components/components.order-details';
+@import '~b2b/components/components.product-customizations';
+@import 'components/components.product-attribute';
+@import '~b2b/components/components.account-dropdown';
+
+ // Structures
+// ============================================================================
+
+// Please Note: All partials inside the components directory should be namespaced with structures.
+
+/**
+ * Like components, structures are concrete, implementation-specific pieces of UI. All of the changes you make to
+ * its styles should be detectable in the context you're currently looking at. Modifying these
+ * styles should be safe and have no side effects. The difference between structures and components
+ * is that structures are made up of multiple components.
+ *
+ * Please namespace all component classes with st-.
+ */
+
+@import 'structures/structures.global-header';
+@import 'structures/structures.global-footer';
+@import 'structures/structures.product-detail';
+@import '~b2b/structures/structures.global-cart';
+// @import 'structures/structures.global-checkout';
+
+// SCOPES
+// ============================================================================
+
+// Please Note: All partial filenames inside this directory should be namespaced with scopes.
+
+/**
+ * Scopes create a new styling context. These should be used sparingly. they can be open to abuse
+  * and lead to poor CSS if not used wisely. The primary use case for scopes within an SFCC standup
+  * is to provide styles within a content asset or content slot. The secondary use case is when
+  * styling an SG component in order to easily style the SG classes that are in place.
+  *
+  * Please namespace all scope classes with s-
+  */
+
+@import 'scopes/scopes.content';
+
+
+.summary-details {
+    padding-bottom: 10px;
+}
+
+// Hiding the shipping method pricing in checkout because it's all free
+.shipping-method-pricing {
+    display: none;
+}
+
+// Enabling the Add to Cart toast since we want it on DTI
+.add-to-cart-messages {
+    @include toast-message();
+    z-index: 400;
+
+    .alert-success {
+        display: block;
+    }
+}
+
+// Do not show the PLP Sort dropdown
+.sort-order-dropdown {
+    display: none;
+}

@@ -1,0 +1,24 @@
+/* ============================================================================
+   Irish Setter Account Dropdown
+    ============================================================================ */
+
+    $ns: c-account-dropdown;
+
+    .#{$ns} {
+        &__header-link {
+            color: initial;
+            font-family: $font-family-primary;
+            margin-right: 18px;
+
+            @include media-breakpoint-up(lg) {
+              margin-right: 0;
+            }
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+        &__menu-item__link {
+            font-family: $font-family-primary;
+        }
+    }

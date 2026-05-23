@@ -1,0 +1,5 @@
+<isinclude template="gtm/dataLayer" />
+<script defer="defer" src="${URLUtils.staticURL('/js/main.js')}"></script>
+<isloop items="${ require('*/cartridge/scripts/assets.js').scripts }" var="script">
+    <script defer="defer" src="${script}"></script>
+</isloop>

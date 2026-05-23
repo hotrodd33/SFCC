@@ -1,0 +1,42 @@
+/* ============================================================================
+    Irish Setter Dealers Landing
+    ============================================================================ */
+
+$ns: c-dealers-landing;
+
+.#{$ns} {
+    &__column {
+        background-color: $white;
+
+        &-wrapper {
+            background-color: $silver-sand;
+        }
+
+        &__header{
+            text-transform: uppercase;
+        }
+
+        &__link {
+            color: $primary-brand-color;
+            font-family: $font-family-primary-bold;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+    }
+
+    &__request {
+        &__description {
+            font-family: $font-family-primary-bold;
+        }
+
+        &__cta {
+            text-decoration: none;
+        }
+    }
+
+    &__questions {
+        &__link {
+            color: $primary-brand-color;
+        }
+    }
+}

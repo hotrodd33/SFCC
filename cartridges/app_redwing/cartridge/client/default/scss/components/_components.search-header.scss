@@ -1,0 +1,71 @@
+/*  ============================================================================
+    Red Wing - Search Header
+    ============================================================================ */
+
+    $ns: c-search-header;
+
+    .#{$ns} {
+        &__results-count {
+            @include pxl-heading(h2);
+
+            &__category {
+               @include pxl-heading(h2);
+
+                .c-search-results--is-heritage-footwear & {
+                    font-family: $font-family-sans-serif-tertiary;
+                }
+            }
+            &__number {
+                color: $grey4;
+                font-family: $font-family-sans-serif-secondary;
+                font-size: 1.125rem;
+                margin-top: 10px;
+
+                @include media-breakpoint-up(lg) {
+                    margin-top: 20px;
+                }
+            }
+        }
+        &__refinement-wrapper {
+            @include media-breakpoint-up(md) {
+                max-width: 0;
+                width: 0;
+                opacity: 0;
+                padding: 0;
+                transition: $transition-base;
+                visibility: hidden;
+            }
+
+            &.show {
+                @include media-breakpoint-up(md) {
+                    max-width: 25%;
+                    opacity: 1;
+                    padding: 0 1.25rem;
+                    visibility: visible;
+                    width: auto;
+                }
+            }
+        }
+        &__open-refinement-button {
+            display: none;
+            margin-right: 10px;
+
+            &--mobile {
+                margin-right: 10px;
+                width: 50%;
+
+                @include media-breakpoint-up(sm) {
+                    width: auto;
+                }
+            }
+        }
+
+        &__close-refinement-button {
+            display: none;
+            margin-right: 10px;
+
+            @include media-breakpoint-up(md) {
+                display: inline-flex;
+            }
+        }
+    }

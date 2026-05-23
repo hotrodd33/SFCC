@@ -1,0 +1,341 @@
+{
+    "name": "Feature Card",
+    "description": "Renders a card with optional eyebrow, heading and CTA overlayed on an image",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "featureCardContainerSettings",
+            "name": "Container Settings",
+            "description": "Settings for the feature card container and universal settings",
+            "attribute_definitions": [
+                {
+                    "id": "headingText",
+                    "name": "Container Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "featureCardSettings",
+            "name": "Settings",
+            "description": "Settings for the feature card",
+            "attribute_definitions": [
+                {
+                    "id": "componentOrientation",
+                    "name": "Component Orientation",
+                    "type": "enum",
+                    "values": [
+                        "text-center",
+                        "text-bottom-left"
+                    ],
+                    "default_value": "text-bottom-left",
+                    "required": false
+                },
+                {
+                    "id": "hoverEffect",
+                    "name": "Apply Hover Effect?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "textUnderlay",
+                    "name": "Apply Text Underlay",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "cardHeadingSize",
+                    "name": "Card Heading Size",
+                    "type": "enum",
+                    "values": [
+                        "normal",
+                        "large"
+                    ],
+                    "default_value": "normal",
+                    "required": false
+                },
+                {
+                    "id": "cardHeadingType",
+                    "name": "Card Heading Type",
+                    "type": "enum",
+                    "values": [
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h3",
+                    "required": false
+                },
+                {
+                    "id": "linkStyle",
+                    "name": "Link Style",
+                    "type": "enum",
+                    "values": [
+                        "link",
+                        "button"
+                    ],
+                    "default_value": "link",
+                    "required": false
+                },
+                {
+                    "id": "buttonTheme",
+                    "name": "Button Theme",
+                    "type": "enum",
+                    "values": [
+                        "primary",
+                        "white"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "featureCard1",
+            "name": "Feature Card One",
+            "attribute_definitions": [
+                {
+                    "id": "featureCard1ColorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-text",
+                        "dark-text"
+                    ],
+                    "default_value": "light-text",
+                    "required": false
+                },
+                {
+                    "id": "featureCard1FontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "sans-serif",
+                        "sans-serif-alt"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                },
+                {
+                    "id": "featureCard1DesktopImageURL",
+                    "name": "Desktop Image URL",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "featureCard1MobileImageURL",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard1ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard1Eyebrow",
+                    "name": "Eyebrow",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard1Heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard1Link",
+                    "name": "Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "featureCard1LinkText",
+                    "name": "Link Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard1LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "featureCard2",
+            "name": "Feature Card Two",
+            "attribute_definitions": [
+                {
+                    "id": "featureCard2ColorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-text",
+                        "dark-text"
+                    ],
+                    "default_value": "light-text",
+                    "required": false
+                },
+                {
+                    "id": "featureCard2FontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "sans-serif",
+                        "sans-serif-alt"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                },
+                {
+                    "id": "featureCard2DesktopImageURL",
+                    "name": "Desktop Image URL",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "featureCard2MobileImageURL",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard2ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard2Eyebrow",
+                    "name": "Eyebrow",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard2Heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard2Link",
+                    "name": "Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "featureCard2LinkText",
+                    "name": "Link Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard2LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "featureCard3",
+            "name": "Feature Card Three",
+            "attribute_definitions": [
+                {
+                    "id": "featureCard3ColorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-text",
+                        "dark-text"
+                    ],
+                    "default_value": "light-text",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3FontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "sans-serif",
+                        "sans-serif-alt"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3DesktopImageURL",
+                    "name": "Desktop Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3MobileImageURL",
+                    "name": "Mobile Image URL",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3ImageAlt",
+                    "name": "Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3Eyebrow",
+                    "name": "Eyebrow",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3Heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3Link",
+                    "name": "Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3LinkText",
+                    "name": "Link Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "featureCard3LinkExternalOption",
+                    "name": "External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

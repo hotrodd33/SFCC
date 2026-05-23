@@ -1,0 +1,24 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isif condition="${product.technologySnapshot}">
+    <div class="st-product-detail__technology-snapshot ${product.technologySnapshot.technologies.length > 3 && isDTI ? 'st-product-detail__technology-snapshot--two-column' : ''}">
+        <isloop items="${product.technologySnapshot.technologies}" var="attribute" status="level2LoopState">
+            <isif condition="${attribute.name}">
+                <isif condition="${attribute.description !== 'Non-Insulated'}" >
+                    <!-- dwMarker="content" dwContentID="${attribute.assetUUID}" -->
+                    <div class="st-product-detail__technology-snapshot__value attribute-values">
+                        <isif condition="${attribute.icon}">
+                            <div class="st-product-detail__technology-snapshot__value__image">
+                                <img src="${attribute.icon}" alt=""/>
+                            </div>
+                        </isif>
+                        <div class="st-product-detail__technology-snapshot__value__details">
+                            <h2 class="st-product-detail__technology-snapshot__value__name mb-0">${attribute.name}</h2>
+                            <div class="st-product-detail__technology-snapshot__value__description">${attribute.description}</div>
+                        </div>
+                    </div>
+                    <!-- END_dwmarker -->
+                </isif>
+            </isif>
+        </isloop>
+    </div>
+</isif>

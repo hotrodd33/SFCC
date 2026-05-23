@@ -1,0 +1,15 @@
+/* ============================================================================
+   Red Wing Theme - Cart Product Card Header
+    ============================================================================ */
+
+$ns: c-line-item-header;
+
+.#{$ns} {
+    font-family: $font-family-secondary;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    @include media-breakpoint-up(md) {
+        font-size: 20px;
+    }
+}

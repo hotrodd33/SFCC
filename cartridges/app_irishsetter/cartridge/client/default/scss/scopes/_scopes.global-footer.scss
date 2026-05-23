@@ -1,0 +1,96 @@
+ /* ============================================================================
+Irish Setter - Scope Global Footer
+============================================================================ */
+
+
+$ns: s-footer;
+
+.#{$ns} {
+
+    a {
+        &:focus {
+            outline-color: $black;
+        }
+    }
+
+    h2 {
+        cursor: pointer;
+        display: block;
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        padding-top: 14px;
+        padding-bottom: 13px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            cursor: initial;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        a {
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+
+            &:focus {
+                outline-color: $black;
+            }
+        }
+    }
+
+    .footer-head, .footer-item .title {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-decoration: none;
+
+        &:focus {
+            outline-color: $black;
+        }
+    }
+
+    .footer-link {
+
+        &--store {
+            @include background-svg($svg-locate-store-black);
+        }
+
+        &--call {
+            @include background-svg($svg-phone-black);
+        }
+
+        &--contact-us {
+            @include background-svg($svg-envelope-black);
+        }
+
+        &--text {
+            @include background-svg($svg-text-black);
+        }
+
+
+    }
+
+    .menu-footer {
+
+        a {
+            color: $abbey;
+            text-decoration: none;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 14px;
+            }
+
+            &:hover {
+                text-decoration: underline;
+            }
+
+            &:focus {
+                outline-color: $black;
+            }
+        }
+    }
+}
+

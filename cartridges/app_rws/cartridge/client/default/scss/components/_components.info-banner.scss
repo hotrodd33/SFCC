@@ -1,0 +1,256 @@
+/* ============================================================================
+    Core Info Banner
+    ============================================================================ */
+
+$ns: c-info-banner;
+
+.#{$ns} {
+    min-height: 500px;
+
+    @include media-breakpoint-up(md) {
+        min-height: 600px;
+    }
+
+    &__image {
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 100%;
+        position: absolute;
+            left: 0;
+            top: 0;
+        width: 100%;
+        z-index: -1;
+
+        &-wrapper {
+            position: relative;
+        }
+    }
+
+    &__content {
+        margin-left: 15px;
+        margin-right: 15px;
+        padding: 20px 15px;
+
+        @include media-breakpoint-up(md) {
+            display: flex;
+                justify-content: space-between;
+            flex: 0 0 50%;
+            flex-direction: column;
+            max-width: 50%;
+            margin-left: 7%;
+            margin-right: 7%;
+            min-height: 100%;
+            padding: 40px;
+        }
+
+        &__wrapper {
+            display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+            height: 100%;
+            margin-right: auto;
+            margin-left: auto;
+            max-width: 2000px;
+            min-height: inherit;
+            position: relative;
+            width: 100%;
+
+            @include media-breakpoint-up(md) {
+                flex-direction: row;
+            }
+        }
+
+        &__heading {
+            margin-top: 15px;
+        }
+
+        &__subheading {
+            margin-top: 15px;
+        }
+
+        &__body {
+            margin-top: 15px;
+        }
+
+        &__links {
+            margin-bottom: 10px;
+            margin-top: 30px;
+
+            @include media-breakpoint-up(md) {
+                display: flex;
+                    justify-content: space-around;
+            }
+
+            a {
+                @include media-breakpoint-up(md) {
+                    width: 50%;
+                }
+            }
+        }
+    }
+
+    // Suppress heading hover style when full component link is implemented
+    > a,
+    > a:hover,
+    > a:active,
+    > a:focus {
+        text-decoration: none;
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--2UP {
+.#{$ns} {
+    &__image {
+        height: auto;
+        min-height: 385px;
+        position: static;
+
+        @include media-breakpoint-up(md) {
+            min-height: inherit;
+        }
+    }
+
+    &__content {
+        margin: 0;
+
+        &__wrapper {
+            align-items: stretch;
+        }
+    }
+
+    &__controls {
+        cursor: pointer;
+        display: flex;
+        text-align: center;
+    }
+
+    &__control-prev,
+    &__control-next {
+        height: 24px;
+        width: 24px;
+    }
+}
+}
+
+.#{$ns}--shorty {
+    min-height: 302px;
+    overflow: hidden;
+
+    @include media-breakpoint-up(md) {
+        min-height: 240px;
+    }
+
+    .#{$ns} {
+
+        &__content {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+
+            @include media-breakpoint-up(md) {
+                padding: 36px 20px;
+            }
+
+            &__header {
+                align-self: flex-start;
+                border: none;
+                margin: 0;
+            }
+
+            &__heading {
+                border: none;
+            }
+
+            &__body {
+                flex-grow: 1;
+                margin-top: 0;
+            }
+
+            &__links {
+                display: block;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+        }
+
+        &__image {
+            min-height: 133px;
+
+            @include media-breakpoint-up(md) {
+                min-height: inherit;
+            }
+        }
+
+    }
+}
+
+.#{$ns}--one-third {
+.#{$ns} {
+    &__content {
+        @include media-breakpoint-up(md) {
+            flex: 0 0 33.33333%;
+            max-width: 33.33333%;
+        }
+    }
+}
+}
+
+.#{$ns}--two-thirds {
+.#{$ns} {
+    &__content {
+        @include media-breakpoint-up(md) {
+            flex: 0 0 66.6666%;
+            max-width: 66.6666%;
+        }
+    }
+}
+}
+
+.#{$ns}--half {
+.#{$ns} {
+    &__content {
+        @include media-breakpoint-up(md) {
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+    }
+}
+}
+
+.#{$ns}--horizontal-left {
+.#{$ns} {
+    &__content__wrapper {
+        justify-content: flex-start;
+    }
+}
+
+&.#{$ns}--2UP {
+    .#{$ns} {
+        &__content__wrapper {
+            @include media-breakpoint-up(md) {
+                flex-direction: row-reverse;
+            }
+        }
+    }
+}
+}
+
+.#{$ns}--horizontal-right {
+.#{$ns} {
+    &__content__wrapper {
+        justify-content: flex-end;
+    }
+}
+}
+
+.#{$ns}--horizontal-center {
+.#{$ns} {
+    &__content__wrapper {
+        justify-content: center;
+    }
+}
+}

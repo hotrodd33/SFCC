@@ -1,0 +1,532 @@
+@import '~rws/helpers/helpers.svg-inline';
+@import '~rws/helpers/helpers.svg-url';
+
+@mixin btn {
+    border: 1px solid;
+    color: $body-color;
+    font-family: $font-family-sans-serif-secondary;
+    padding: $btn-padding-y $btn-padding-x;
+    font-size: $btn-font-size;
+    text-align: center;
+    text-decoration: none;
+    transition: $btn-transition;
+    vertical-align: middle;
+    white-space: nowrap;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &.disabled,
+    &:disabled {
+        background-color: $grey3;
+        border: none;
+        cursor: not-allowed;
+    }
+}
+
+@mixin btn-primary {
+    @include btn;
+    background-color: $primary;
+    border: 1px solid $primary;
+    color: $white;
+
+    &:hover {
+        background-color: darken($primary, 10%);
+        border-color: darken($primary, 10%);
+        color: $white;
+    }
+
+    &:focus-visible {
+       box-shadow: 0 0 0 .2rem rgba(241,38,67,.5);
+    }
+}
+
+@mixin btn-outline-dark {
+    @include btn;
+    background-color: transparent;
+    border: 1px solid $grey3;
+    color: $body-color;
+
+    &:hover {
+        background-color: transparent;
+        border-color: $black;
+        color: $body-color;
+    }
+
+    &:focus {
+        border: 1px solid $black;
+        box-shadow: none;
+        outline: 0;
+    }
+}
+
+// Knockout dark with arrow
+@mixin btn-outline-dark-with-arrow {
+    border-color: $grey3;
+    display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+
+    &::after {
+        @include background-svg($svg-arrow-dark-right);
+        background-position: 16px center;
+        background-repeat: no-repeat;
+        border-left: 1px solid $grey3;
+        content: '';
+        display: flex;
+            justify-content: space-between;
+        height: 42px;
+        margin-left: 15px;
+        transition: $transition-base;
+        width: 26px;
+    }
+
+    &:hover,
+    &:hover::after {
+        border-color: $black;
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .1rem ($grey-transparent-1);
+        outline: 0;
+    }
+}
+
+// Knockout dark with arrow desktop only (for small mobile real estate)
+@mixin btn-outline-dark-with-arrow-desktop {
+    border-color: $grey3;
+    display: flex;
+        align-items: center;
+        justify-content: center;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+
+    @include media-breakpoint-up(lg) {
+        display: inline-flex;
+            justify-content: space-between;
+
+        &::after {
+            @include background-svg($svg-arrow-dark-right);
+            background-position: 16px center;
+            background-repeat: no-repeat;
+            border-left: 1px solid $grey3;
+            content: '';
+            display: block;
+            height: 42px;
+            margin-left: 15px;
+            transition: $transition-base;
+            width: 26px;
+        }
+    }
+
+    &:hover,
+    &:hover::after {
+        border-color: $black;
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .1rem ($grey-transparent-1);
+        outline: 0;
+    }
+}
+
+// Knockout white with arrow
+@mixin btn-outline-light-with-arrow {
+    background-color: transparent;
+    border-color: $white;
+    color: $white;
+    display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+
+    &::after {
+        @include background-svg($svg-arrow-white-right);
+        background-color: transparent;
+        background-position: 16px center;
+        background-repeat: no-repeat;
+        border-left: 1px solid $white;
+        content: '';
+        display: block;
+        height: 42px;
+        margin-left: 15px;
+        transition: $transition-base;
+        width: 26px;
+    }
+
+    &:hover {
+        background-color: $white;
+        color: $body-color;
+
+        &::after {
+            border-color: $grey7;
+            @include background-svg($svg-arrow-dark-right);
+        }
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .1rem rgba(255,255,255,0.7);
+        outline: 0;
+    }
+}
+
+// Knockout light with arrow desktop only (for small mobile real estate)
+@mixin btn-outline-light-with-arrow-desktop {
+    border-color: $white;
+    color: $white;
+    display: flex;
+        align-items: center;
+        justify-content: center;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+
+    @include media-breakpoint-up(lg) {
+        display: inline-flex;
+            justify-content: space-between;
+
+        &::after {
+            @include background-svg($svg-arrow-white-right);
+            background-position: 16px center;
+            background-repeat: no-repeat;
+            border-left: 1px solid $white;
+            content: '';
+            display: block;
+            height: 42px;
+            margin-left: 15px;
+            transition: $transition-base;
+            width: 26px;
+        }
+    }
+
+    &:hover {
+        background-color: $white;
+        color: $body-color;
+
+        &::after {
+            border-color: $grey7;
+            @include background-svg($svg-arrow-dark-right);
+        }
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .1rem rgba(255,255,255,0.7);
+        outline: 0;
+    }
+}
+
+// Knockout light with arrow light hover (variation for the footer email signup button)
+@mixin btn-outline-light-with-arrow-hover-light {
+    &:hover {
+        background-color: $white;
+        border: none;
+        color: $body-color;
+
+        &::after {
+            border-left: 1px solid $grey7;
+        }
+    }
+}
+
+// Light background with dark arrow
+@mixin btn-light-with-arrow-dark {
+    background-color: $white;
+    border-color: $grey3;
+    display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+    min-height: 42px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+    transition: border-color .25s ease-in-out, box-shadow .25s ease-in-out;
+
+    &::after {
+        @include background-svg($svg-arrow-dark-right);
+        background-position: 16px center;
+        background-repeat: no-repeat;
+        border-left: 1px solid $grey3;
+        content: '';
+        display: block;
+        height: 42px;
+        margin-left: 15px;
+        width: 26px;
+    }
+
+    &:hover {
+        background-color: transparent;
+        border-color: $white;
+        color: $white;
+
+        &::after {
+            @include background-svg($svg-arrow-white-right);
+            border-color: $white;
+        }
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .1rem rgba(255,255,255,0.7);
+        outline: 0;
+    }
+}
+
+// Light background with dark arrow on desktop only (for small mobile real estate)
+@mixin btn-light-with-arrow-dark-desktop {
+    background-color: $white;
+    border-color: $grey3;
+    display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+    min-height: 42px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+    transition: border-color .25s ease-in-out, box-shadow .25s ease-in-out;
+
+    @include media-breakpoint-up(lg) {
+        &::after {
+            @include background-svg($svg-arrow-dark-right);
+            background-position: 16px center;
+            background-repeat: no-repeat;
+            border-left: 1px solid $grey3;
+            content: '';
+            display: block;
+            height: 42px;
+            margin-left: 15px;
+            width: 26px;
+        }
+        &:hover {
+            background-color: transparent;
+            border-color: $white;
+            color: $white;
+
+            &::after {
+                @include background-svg($svg-arrow-white-right);
+                border-color: $white;
+            }
+        }
+    }
+
+    &:hover {
+        background-color: transparent;
+        border-color: $white;
+        color: $white;
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .1rem rgba(255,255,255,0.7);
+        outline: 0;
+    }
+}
+
+// Light button with dark arrow and dark hover (variation for the store drawer - against a grey background)
+@mixin btn-light-with-arrow-dark-hover-dark {
+    &:hover {
+        background-color: transparent;
+        border-color: $grey3;
+        color: $body-color;
+
+        &::after {
+            @include background-svg($svg-arrow-dark-right);
+            border-color: $grey3;
+        }
+    }
+}
+
+// Light button with dark arrow and dark hover BG (variation for the hero banner - against a light background)
+@mixin btn-light-with-arrow-dark-hover-dark-bg {
+    &:hover {
+        background-color: $body-color;
+        border-color: $white;
+        color: $white;
+
+        &::after {
+            @include background-svg($svg-arrow-white-right);
+            border-color: $white;
+        }
+    }
+    &.btn:focus-visible {
+        outline: 2px solid $body-color;
+    }
+}
+
+// Knockout dark with plus sign
+@mixin btn-outline-dark-with-plus {
+    border-color: $grey3;
+    display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &::after {
+        @include background-svg($svg-plus-button);
+        background-position: 16px center;
+        background-repeat: no-repeat;
+        border-left: 1px solid $grey3;
+        content: '';
+        display: block;
+        height: 42px;
+        margin-left: 15px;
+        transition: $transition-base;
+        width: 26px;
+    }
+
+    &:hover,
+    &:hover::after {
+        border-color: $black;
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .1rem ($grey-transparent-1);
+        outline: 0;
+    }
+}
+
+// Knockout dark with close icon
+@mixin btn-outline-dark-with-close {
+    border-color: $grey3;
+    display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &::after {
+        @include background-svg($svg-button-close-dark);
+        background-position: 16px center;
+        background-repeat: no-repeat;
+        border-left: 1px solid $grey3;
+        content: '';
+        display: block;
+        height: 42px;
+        margin-left: 15px;
+        transition: $transition-base;
+        width: 26px;
+    }
+
+    &:hover,
+    &:hover::after {
+        border-color: $black;
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .1rem ($grey-transparent-1);
+        outline: 0;
+    }
+}
+
+// Button light with play icon
+@mixin btn-light-with-play-dark {
+    background-color: $white;
+    border-color: $grey3;
+    color: $body-color;
+    display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+
+    &::after {
+        @include background-svg($svg-video-banner-play-dark);
+        background-position: 16px center;
+        background-repeat: no-repeat;
+        border-left: 1px solid $grey3;
+        content: '';
+        display: block;
+        height: 42px;
+        margin-left: 15px;
+        width: 26px;
+    }
+
+    &:hover {
+        background-color: $body-color;
+        border-color: $white;
+        color: $white;
+
+        &::after {
+            @include background-svg($svg-video-banner-play-light);
+            border-color: $white;
+        }
+    }
+
+    &.btn:focus-visible {
+        box-shadow: none;
+        outline: 2px solid $body-color;
+    }
+}
+
+// Button light with search icon
+@mixin btn-light-with-search {
+    background-color: $white;
+    border-color: $grey3;
+    color: $body-color;
+    display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-decoration: none;
+
+    &::after {
+        @include background-svg($svg-search-btn);
+        background-position: 16px center;
+        background-repeat: no-repeat;
+        border-left: 1px solid $grey3;
+        content: '';
+        display: block;
+        height: 42px;
+        margin-left: 15px;
+        width: 30px;
+    }
+
+    &:hover {
+        background-color: transparent;
+    }
+
+    &:focus {
+        border: 1px solid $body-color;
+    }
+}
+
+
+// Button styled like an underlined link
+@mixin btn-link {
+    font-family: $font-family-sans-serif;
+    padding: 0;
+    text-decoration: underline $body-color;
+    transition: $transition-base;
+
+    &:hover {
+        text-decoration-color: transparent;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $body-color;
+        outline-offset: 1px;
+    }
+}
+
+
+
+

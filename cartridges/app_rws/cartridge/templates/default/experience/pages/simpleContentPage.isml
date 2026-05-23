@@ -1,0 +1,26 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isinclude template="components/modules" />
+
+<isdecorate template="common/layout/page">
+    <div class="simple-content-page ${pdict.simpleContentPageData.containerClasses}" id="${pdict.page.ID}">
+        <isprint value="${pdict.regions.headerbanner.render()}" encoding="off" />
+
+        <iscomment>Breadcrumbs</iscomment>
+        <isinclude template="experience/components/redwingComponents/components/breadcrumbs" />
+
+        <iscomment>Main Content and Optional Navigation</iscomment>
+        <div class="st-customer-service container">
+            <div class="row">
+                <isif condition="${pdict.enablePageNav && !empty(pdict.cid)}">
+                    <div class="st-customer-service__navigation-bar navigation-bar col-md-3">
+                        <iscontentasset aid="${pdict.cid}" />
+                    </div>
+                </isif>
+
+                <div class="st-customer-service__content ${pdict.enablePageNav ? 'col-sm-12 col-md-9' : 'col-12'}">
+                    <isprint value="${pdict.regions.main.render()}" encoding="off" />
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

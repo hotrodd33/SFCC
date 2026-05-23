@@ -1,0 +1,20 @@
+{
+    "status": 200,
+    "data": {
+        "attributes": {
+            "available-balance": "100.0",
+            "client-customer-id": "0010U000013Hfa5QAC",
+            "employee-id": null,
+            "first-name": "RandomName",
+            "last-name": "Johnson",
+            "program-expiration": null,
+            "program-id": "sfccMockPriceListA",
+            "response-code": "000",
+            "response-message": "APPROVED",
+            "support-phone-number": "800-239-1064",
+            "user-defined-fields": [],
+            "voucher-code": "81dc7c31",
+            "voucher-expiration": "2022-06-30T23:59:59.999-05:00"
+        }
+    }
+}

@@ -1,0 +1,88 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="c-product-details">
+    <div class="js-details-tabs js-tabs flex-grow-1">
+        <isscript>
+            var ContentMgr = require('dw/content/ContentMgr');
+            var careOptionsContent = ContentMgr.getContent('pdp-care-options');
+            var shippingAndReturnsContent = ContentMgr.getContent('pdp-shipping-and-returns');
+        </isscript>
+        <div class="d-lg-flex">
+            <div class="c-product-details__product-info">
+                <div>
+                    <h2 class="c-product-details__product-name${product.isHeritageFootwear ? ' c-product-details__product-name--heritage' : ''}">
+                        ${product.productName}
+                        <span class="c-product-details__product-style">
+                            <isif condition="${!empty(product.productTagline)}">
+                                ${product.productTagline}
+                            <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(product.brandLabel)}" />
+                                ${product.brandLabel}
+                            <iselse/>
+                                ${Resource.msg('product.label.style', 'product', null)}
+                            </isif>
+                            ${Resource.msgf('product.label.hash.details', 'product', null, product.style)}
+                        </span>
+                    </h2>
+                </div>
+            </div>
+            <div class="c-product-details__navigation">
+                <ul class="c-product-details__tabs list-unstyled nav-tabs border-0" role="tablist" aria-orientation="vertical">
+                    <isif condition="${!empty(product.technicalSpecifications.attributes)}">
+                        <li class="c-product-details__tab js-tab-item nav-item">
+                            <button class="c-product-details__tab__link js-tab-link nav-link active" id="pdp-tech-specs-tab" data-target="${'#pdp-tech-specs'}" data-toggle="tab" aria-controls="pdp-tech-specs">
+                                ${Resource.msg('product.techspecs.card.title', 'product', null)}
+                            </button>
+                        </li>
+                    </isif>
+                    <isif condition="${!empty(product.careContentPdp)}">
+                        <li class="c-product-details__tab js-tab-item nav-item">
+                            <button class="c-product-details__tab__link js-tab-link nav-link ${empty(product.technicalSpecifications.attributes) ? 'active' : ''}" id="pdp-care-tab" data-target="${'#pdp-care'}" data-toggle="tab" aris-controls="pdp-care">
+                                ${Resource.msg('product.care.card.title', 'product', null)}
+                            </button>
+                        </li>
+                    </isif>
+                    <isif condition="${product.showRepairInstructions}">
+                        <li class="c-product-details__tab js-tab-item nav-item">
+                            <button class="c-product-details__tab__link js-tab-link nav-link ${empty(product.technicalSpecifications.attributes) && empty(product.careContentPdp) ? 'active' : ''}" id="pdp-repair-tab" data-target="${'#pdp-repair'}" data-toggle="tab">
+                                ${Resource.msg('product.repair.card.title', 'product', null)}
+                            </button>
+                        </li>
+                    </isif>
+                    <isif condition="${!empty(shippingAndReturnsContent) && !empty(shippingAndReturnsContent.name)}">
+                        <li class="c-product-details__tab js-tab-item nav-item">
+                            <button class="c-product-details__tab__link js-tab-link nav-link ${empty(product.technicalSpecifications.attributes) && empty(product.careContentPdp) && (!product.showRepairInstructions) ? 'active' : ''}" data-target="${'#pdp-shipping-and-returns'}" id="pdp-shipping-and-returns-tab" data-toggle="tab">
+                                <isprint value="${shippingAndReturnsContent.name}" encoding="off"/>
+                            </button>
+                        </li>
+                    </isif>
+                </ul>
+            </div>
+            <div class="c-product-details__tab-content s-product-details tab-content flex-grow-1">
+                <isif condition="${!empty(product.technicalSpecifications.attributes)}">
+                    <div id="pdp-tech-specs" class="js-product-details-tab c-product-details__card tab-pane collapsible-md" role="tabpanel" aria-labelledby="pdp-tech-specs-tab" tabindex="0">
+                        <div class="c-product-details__card__body c-product-details__card__body--content content">
+                            <div class="c-product-details__content">
+                                <isinclude template="product/components/technicalSpecifications" />
+                            </div>
+                        </div>
+                    </div>
+                </isif>
+
+                <isif condition="${!empty(product.careContentPdp)}">
+                    <div id="pdp-care" class="js-product-details-tab c-product-details__card tab-pane collapsible-md ${empty(product.technicalSpecifications) ? 'active' : ''}" role="tabpanel" aria-labelledby="pdp-care-tab" tabindex="0">
+                        <div class="s-product-details">
+                            <iscontentasset aid="${product.careContentPdp}" />
+                        </div>
+                    </div>
+                </isif>
+
+                <isif condition="${product.showRepairInstructions}">
+                    <iscontentasset aid="pdp-repair" />
+                </isif>
+
+                <isif condition="${!empty(shippingAndReturnsContent) && !empty(shippingAndReturnsContent.name)}">
+                    <iscontentasset aid="pdp-shipping-and-returns" />
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

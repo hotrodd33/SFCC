@@ -1,0 +1,103 @@
+/* ============================================================================
+Red Wing Title Banner Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/square-accents';
+@import '~rws/experience/components/redwingComponents/components.title-banner';
+
+$ns: c-title-banner;
+
+.#{$ns} {
+
+    &__subheading {
+        color: $grey5;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 3.25rem;
+        line-height: 1;
+    }
+
+    &__eyebrow {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        text-transform: uppercase;
+    }
+
+}
+
+/* Modifiers
+  ============================================================================ */
+  .#{$ns} {
+    // Show the square doodads
+    &--show-the-doodads {
+        .#{$ns}__container {
+            @include square-accents-top-grey;
+            padding-top: 20px;
+
+                @include media-breakpoint-up(xl) {
+                    padding-top: 50px;
+                }
+            }
+
+        .#{$ns}__container-inner {
+            @include square-accents-bottom-grey;
+            padding-bottom: 20px;
+
+            @include media-breakpoint-up(xl) {
+                padding-bottom: 50px;
+            }
+        }
+        &.#{$ns}--short {
+            .#{$ns}__container {
+                @include square-accents-top-short;
+            }
+
+            .#{$ns}__container-inner {
+                @include square-accents-bottom-short;
+            }
+        }
+    }
+    // Short Banner
+    &--short {
+        .#{$ns}__container {
+            padding-top: 20px;
+        }
+
+        .#{$ns}__container-inner {
+            padding-bottom: 20px;
+        }
+    }
+
+    // Heading Size
+    &--heading-normal .#{$ns}__heading {
+        font-size: 3.25rem;
+    }
+    &--heading-large .#{$ns}__heading {
+        @include pxl-heading(h1);
+    }
+    // Font Theme
+    &--sans-serif-alt {
+        .#{$ns}__heading {
+            font-family: $font-family-sans-serif-tertiary;
+        }
+    }
+    // Dark Background
+    &--dark-background {
+
+        .#{$ns}__container {
+            @include square-accents-offset-x;
+            background-color: $grey7;
+        }
+
+        .#{$ns}__container-inner {
+            @include square-accents-offset-x;
+        }
+
+        .#{$ns}__heading,
+        .#{$ns}__eyebrow,
+        .#{$ns}__subheading {
+            color: $white;
+        }
+    }
+}

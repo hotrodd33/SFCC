@@ -1,0 +1,39 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<isset name="hX" value="${pdict.headingType}" scope="page" />
+
+<div class="experience-recommender">
+    <div class="js-scroll-carousel c-recommender${pdict.containerClasses}" role="region" <isif condition="${pdict.scrollable}">aria-label="${Resource.msg('recommender.product.carousel', 'experience', null)}"</isif>>
+        <isif condition="${pdict.scrollable && isRedWing}">
+            <p class="sr-only">${Resource.msg('recommender.scroll.instructions', 'experience', null)}</p>
+        </isif>
+        <isif condition="${!empty(pdict.headingText)}">
+            <${hX} class="c-recommender__container-heading mb-3 mb-lg-4">
+                <isprint value="${pdict.headingText}" encoding="off"/>
+            </${hX}>
+        </isif>
+        <div class="c-recommender__wrapper">
+             <div class="js-scroll-carousel-row c-recommender__row">
+                <isloop items="${pdict.tiles}" var="tile" status="loopStatus">
+                    <isscript>
+                        var product = tile.product;
+                    </isscript>
+                        <div class="c-recommender__product-tile" role="group" aria-label="${pdict.scrollable ? 'Slide ' + loopStatus.count + ' of ' + loopStatus.length : Resource.msg('recommender.product.tile.aria.label', 'experience', null)}">
+                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.id, 'swatches', true, 'ratings', true)}" />
+                        </div>
+                </isloop>
+                <isif condition="${pdict.scrollable && isRedWing}">
+                    <button class="js-scroll-carousel-button js-scroll-carousel-button-back c-recommender__scroll-button c-recommender__scroll-button--back" style="display: none;" aria-label="${Resource.msg('button.back', 'experience', null)}">
+                        <span class="sr-only">${Resource.msg('recommender.scroll.forward', 'experience', null)}</span>
+                        <issvg classname="c-icon-arrow" name="svg-arrow-dark-left" />
+                    </button>
+                    <button class="js-scroll-carousel-button js-scroll-carousel-button-forward c-recommender__scroll-button c-recommender__scroll-button--forward" aria-label="${Resource.msg('button.forward', 'experience', null)}">
+                        <span class="sr-only">${Resource.msg('recommender.scroll.back', 'experience', null)}</span>
+                         <issvg classname="c-icon-arrow" name="svg-arrow-dark-right" />
+                    </button>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

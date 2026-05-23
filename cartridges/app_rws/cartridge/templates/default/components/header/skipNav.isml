@@ -1,0 +1,13 @@
+<div id="skipNav">
+    <a href="#maincontent" class="skip" aria-label="${Resource.msg('global.skiptomain', 'common', null)}">
+        ${Resource.msg('global.skiptomain', 'common', null)}
+    </a>
+    <a id="skiptoFooter" href="#footercontent" class="skip" aria-label="${Resource.msg('global.skiptofooter', 'common', null)}">
+        ${Resource.msg('global.skiptofooter', 'common', null)}
+    </a>
+    <isif condition="${isRedWing || isIrishSetter}">
+        <a href="${URLUtils.url('Page-Show', 'cid', 'accessibility-policy')}" class="skip" aria-label="${Resource.msg('global.skiptoaccessibility', 'common', null)}">
+            ${Resource.msg('global.skiptoaccessibility', 'common', null)}
+        </a>
+    </isif>
+</div>

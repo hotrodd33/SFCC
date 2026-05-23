@@ -1,0 +1,81 @@
+/* ============================================================================
+Red Wing Global Footer
+============================================================================ */
+
+$ns: st-global-footer;
+
+.#{$ns} {
+    background-color: $grey7;
+    color: $grey3;
+    padding-top: 50px;
+    padding-bottom: 50px;
+
+    @include media-breakpoint-up(xl) {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    &__section {
+        border-top: 1px solid $grey4;
+        padding-top: 10px;
+    }
+
+    &__top {
+        background-color: $grey7;
+        box-shadow:  8px 10px 33px $grey-transparent-1;
+        padding-bottom: 25px;
+        position: relative;
+        z-index:2;
+    }
+
+    &__bottom {
+        background-color: $grey7;
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+    }
+
+    &__logo-container {
+        margin-top: 40px;
+        margin-bottom: 30px;
+        order: 2;
+
+        @include media-breakpoint-up(xl) {
+           order: unset
+        }
+
+    }
+
+    &__logo {
+        height: 98px;
+
+        @include media-breakpoint-up(xl) {
+            height: auto;
+         }
+    }
+
+    &__basement {
+        order: 1;
+
+        @include media-breakpoint-up(xl) {
+            order: unset
+        }
+    }
+
+    &__copyright {
+        color: $grey1;
+        font-size: .75rem;
+        margin-bottom: 10px;
+    }
+
+    &__badge {
+        order: 3;
+
+        @include media-breakpoint-up(xl) {
+            order: unset
+        }
+    }
+}
+

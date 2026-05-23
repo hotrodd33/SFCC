@@ -1,0 +1,61 @@
+/* ============================================================================
+Core Store Card
+============================================================================ */
+
+$ns: c-store-card;
+
+.#{$ns} {
+    margin-top: 40px;
+    padding: 20px;
+
+    &__check-other-stores-link {
+        white-space: nowrap;
+    }
+
+    &__availability {
+        margin-bottom: 15px;
+
+        .c-drawer--store-drawer & {
+            &__status__message {
+                display: block;
+                margin-top: 8px;
+                @include media-breakpoint-up(sm) {
+                    display: inline;
+                    margin-top: 0;
+                }
+            }
+        }
+
+        &__status--green {
+            color: $green;
+        }
+    }
+
+    &__details {
+        padding-top: 15px;
+    }
+
+    &__details-link {
+        align-items: flex-end;
+        background-color: transparent;
+        border: none;
+        height: auto;
+        letter-spacing: normal;
+        padding: 0;
+        text-decoration: none;
+        text-transform: none;
+        text-wrap: nowrap;
+
+        @include media-breakpoint-up(sm) {
+            font-size: 16px;
+        }
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__hours-table__day {
+        min-width: 120px;
+    }
+}

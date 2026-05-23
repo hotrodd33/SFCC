@@ -1,0 +1,15 @@
+<isscript>
+    var ImageUtils = require('*/cartridge/scripts/util/imageUtils');
+    var BuildGraphicalAssetClassString = require('~/cartridge/scripts/util/responsiveImageUtils').BuildGraphicalAssetClassString;
+</isscript>
+<isif condition="${!empty(assetID)}">
+    <isif condition="${!empty(graphicalAsset.image)}">
+        <isset name="defaultImage" value="${ImageUtils.transformImage(graphicalAsset.image, 1000)}" scope="page" />
+        <isset name="largeImage" value="${ImageUtils.transformImage(graphicalAsset.image, 2000)}" scope="page" />
+       <img class="${assetID}" src="${defaultImage}"
+                srcset="${defaultImage},
+                        ${largeImage} 2x"
+                alt="${graphicalAsset.imageAlt ? graphicalAsset.imageAlt : ''}"
+                title="${graphicalAsset.heading ? graphicalAsset.heading : ''}" />
+    </isif>
+</isif>

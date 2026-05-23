@@ -1,0 +1,225 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/mixins";
+@import "mixins/buttons";
+@import "mixins/links";
+
+// font-awesome font file locations in relation to target location of the css file.
+$fa-font-path: "../fonts" !default;
+
+// flag icons location in relation to target location of the css file.
+$flag-icon-css-path: "../fonts/flags/" !default;
+
+$white: #fff !default;
+$black: #000 !default;
+$blue: #0070d2 !default;
+$green: #008827 !default;
+$ada-green: #008126 !default;
+// primary is replaced by css variable --skin-primary-color-1
+$primary: #EE0022 !default;
+$red: #BA0126 !default;
+$ada-red: #DF0013 !default;
+$success: $green !default;
+$danger: #E8BAC3 !default;
+$light-blue: #7ed0ee !default;
+
+
+// Consolidated values
+$grey1: #F2F2F2 !default;  // Red Wing Grey 01
+$grey2: #eee !default;
+$grey3: #C2C9CF !default; // Red Wing Grey 02
+$grey4: #656E76 !default; // Red Wing ADA Grey This used to be #6F7783
+$grey5: #757C87 !default;  // Red Wing Grey 03
+$grey6: #444 !default;
+$grey7: #211E25 !default;  // Red Wing Grey 04, Default Body Color
+$grey8: #333 !default;
+$grey-transparent-1: rgba(33, 30, 37, 0.65) !default;
+$grey-transparent-2: rgba(0, 0, 0, 0.25) !default;
+
+$light: $grey1 !default;
+$light-gray: $grey1 !default;
+$slightly-darker-gray: $grey4 !default;
+$dark-gray: $grey6 !default;
+$darker-gray: $grey7 !default;
+$horizontal-rule-grey: $grey3 !default;
+$product-number-grey: $grey3 !default;
+$horizontal-border-grey: $grey4 !default;
+$menu-link: $grey6 !default;
+$close-menu-bg: $grey2 !default;
+$link-color: $grey7 !default;
+$link-decoration: none !default;
+$hr-border-color: $grey3 !default;
+$text-muted: $grey4 !default;
+
+$grid-breakpoints: (
+    xs: 0,
+    sm: 544px,
+    tablet: 768px,
+    md: 769px,
+    lg: 1025px,
+    xl: 1200px,
+    xxl: 1440px,
+    xxxl: 1920px
+) !default;
+
+$container-max-widths: (
+    xl: 1920px
+) !default;
+
+$grid-gutter-width: 2.5rem !default;
+
+$border-radius: 0.1875rem !default;
+$border-radius-lg: $border-radius !default;
+$border-radius-sm: $border-radius !default;
+
+$state-danger-text: #fff !default;
+
+// Font sizes
+$base16-14px: 0.875em !default;
+
+// Bootstrap overrides
+$body-color: $grey7 !default;
+$body-bg: $white !default;
+
+//Cards
+$card-cap-bg: $white !default;
+$card-border-width:  0 !default;
+$card-spacer-x: 0 !default;
+$card-spacer-y: 20px !default;
+$card-bg: transparent !default;
+
+// Tabs
+$nav-tabs-border-width: 0 !default;
+$nav-tabs-border-radius: 0 !default;
+$nav-tabs-active-link-hover-bg: transparent !default;
+
+// breadcrumb
+$breadcrumb-bg: transparent !default;
+
+// table border
+$table-border-color: $grey3 !default;
+$table-th-font-weight: normal !default;
+
+$svg-check: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26 2.974 7.25 8 2.193z'/%3E%3C/svg%3E") !default;
+
+// Fonts
+$font-family-sans-serif: 'Arkitekt-Regular', Arial, sans-serif !default;
+$font-family-sans-serif-secondary: 'Arkitekt-Medium', Arial, sans-serif !default;
+$font-family-sans-serif-tertiary: 'GT-Ultra-Regular', Arial, sans-serif !default;
+$headings-font-family: 'Arkitekt-Medium' !default;
+$headings-line-height: 1 !default;
+$font-weight-bold: normal !default;
+
+// Transitons
+$enable-transitions: true !default;
+$transition-base: all .25s ease-in-out !default;
+
+$enable-responsive-font-sizes: false !default;
+$enable-shadows: false !default;
+
+$font-size-base: 1rem !default;
+
+// Mobile Heading Sizes
+$h1-font-size: $font-size-base * 3.25 !default; // 52px
+$h2-font-size: $font-size-base * 2.875 !default; // 46px
+$h3-font-size: $font-size-base * 2.625 !default; // 42px
+$h4-font-size: $font-size-base * 1.5 !default; // 24px
+$h5-font-size: $font-size-base * 1.75 !default; // 28px
+$h6-font-size: $font-size-base * 1.125 !default; // 18px
+
+// scss-docs-start font-sizes
+$font-sizes: (
+  1: $h1-font-size,
+  2: $h2-font-size,
+  3: $h3-font-size,
+  4: $h4-font-size,
+  5: $h5-font-size,
+  6: $h6-font-size
+) !default;
+
+// scss-docs-end font-sizes
+$display1-size: 6rem !default; // 96px
+$display2-size: 1.125rem !default;  // 18px
+$display3-size: .875rem !default; // 14px
+$display4-size: .75rem !default;   // 12px
+
+$display-line-height: 1.1 !default;
+
+$spacer: 1rem !default;
+$headings-margin-bottom: $spacer * .625 !default;
+
+// Characters which are escaped by the escape-svg function
+$escaped-characters: (
+  ("<", "%3c"),
+  (">", "%3e"),
+  ("#", "%23"),
+  ("(", "%28"),
+  (")", "%29"),
+) !default;
+
+// Form Fields
+$input-border-radius: .0625rem !default;
+$input-padding-y:  .375rem !default;
+$input-padding-x: .625rem !default;
+$input-height:  44px !default;
+$input-color: $grey7 !default;
+$input-font-family: $font-family-sans-serif !default;
+$input-border-color: $grey4 !default;
+$input-focus-border-color: $grey7 !default;
+$input-focus-box-shadow: none !default;
+
+$form-feedback-invalid-color: $red !default;
+$form-group-margin-bottom: 20px !default;
+
+$custom-select-focus-box-shadow: none;
+$custom-select-padding-y: $input-padding-y !default;
+$custom-select-padding-x: $input-padding-x !default;
+$custom-select-border-color: $grey4 !default;
+$custom-select-bg-size: 9px !default;
+$custom-select-indicator: url("data:image/svg+xml;charset=utf8,%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.5 3.00079L4.5016 5.99919L1.5 3.00079' stroke='black' stroke-miterlimit='10'/%3E%3C/svg%3E") !default;
+$custom-select-background: escape-svg($custom-select-indicator) right $custom-select-padding-x center / $custom-select-bg-size no-repeat !default; // Used so we can have multiple background elements (e.g., arrow and feedback icon)
+$custom-select-border-radius:  0 !default;
+$custom-select-font-family: $font-family-sans-serif !default;
+
+// Buttons
+$btn-border-radius: 0 !default;
+$btn-border-width: 1px !default;
+$input-btn-font-family: 'Arkitekt-Medium' !default;
+$btn-font-size: 1rem !default;
+$btn-padding-y:  .5835rem !default;
+$btn-padding-x:  1rem !default;
+$btn-transition:  color .25s ease-in-out, background-color .25s ease-in-out, border-color .25s ease-in-out, box-shadow .25s ease-in-out !default;
+$btn-close-opacity: 1 !default;
+$yiq-text-dark: $grey7 !default;
+$yiq-text-light: $white !default;
+$yiq-contrasted-threshold: 150 !default;
+$btn-focus-box-shadow: none !default;
+$btn-color: $white !default;
+
+$border-color: $grey3 !default;
+
+// Modals
+$modal-xl:                          1140px !default;
+$modal-lg:                          800px !default;
+$modal-md:                          733px !default;  // Default Modal Size
+$modal-sm:                          300px !default;
+$modal-header-border-color: $border-color !default;
+$modal-header-border-width: 1px !default;
+$modal-content-border-radius: 6px !default;
+$modal-footer-border-width:  0 !default;
+
+// Alerts
+$alert-border-radius: 0 !default;
+$alert-bg: #E8BAC3 !default;
+$info: #e0e3e6 !default;
+$warning: #f1ff80 !default;
+$alert-border-width: 0 !default;
+$alert-bg-level: 0 !default;
+$alert-border-level: 0 !default;
+$alert-color-level:  10 !default;
+$alert-padding-y: .3rem !default;
+$alert-padding-x: .625rem !default;
+$alert-success-text: #fff !default;
+
+// Definition List
+$dt-font-weight: normal !default;
+

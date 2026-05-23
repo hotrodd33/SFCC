@@ -1,0 +1,5 @@
+<isif condition="${!empty(slotcontent) && !empty(slotcontent.content)}">
+    <isloop items="${slotcontent.content}" var="contentAsset">
+        <isprint value="${!empty(contentAsset) ? contentAsset.custom.body : ''}" encoding="off"/>
+    </isloop>
+</isif>

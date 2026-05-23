@@ -1,0 +1,68 @@
+
+// Modal window overrides (specific styles for Red Wing Authenticated Consumer)
+
+.modal-content,
+.modal-header {
+    border: none;
+}
+
+.modal-header .close:hover,
+.modal-header .close:focus {
+    opacity: .5;
+}
+
+// Minicart
+
+.minicart {
+
+    .line-item-total-text,
+    .line-item-pricing-info {
+        display: block;
+        line-height: 1.2;
+    }
+
+    .line-item-total-text.unit-price-label,
+    .line-item-quantity,
+    .c-minicart__cart__product-line-item__logo {
+        display: none;
+    }
+
+
+}
+
+.order-product-summary {
+    .line-item-unit-price,
+    .line-item-quantity,
+    .line-item-total-price {
+        flex-basis: 0;
+        max-width: unset;
+    }
+}
+
+
+// Tooltip
+
+.info-icon {
+    height: auto;
+
+    &:focus {
+        outline: none;
+    }
+
+    .icon {
+        background-color: $primary-brand-color;
+        border-radius: 50%;
+        color: #fff;
+        display: inline-block;
+        font-family: $font-family-primary-bold;
+        font-size: 12px;
+        height: 16px;
+        line-height: 1.2;
+        margin-left: 5px;
+        padding-left: 1px;
+        text-align: center;
+        text-transform: none;
+        vertical-align: top;
+        width: 16px;
+    }
+}

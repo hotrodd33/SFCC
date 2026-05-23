@@ -1,0 +1,31 @@
+<div class="st-product-grid--finder row" itemtype="https://schema.org/SomeProducts" itemid="#product" aria-label="Products">
+    <isif condition="${pdict.productSearch.length > 0}">
+        <div class="col-12">
+            <h3 class="h4 recommend-title">
+                ${Resource.msg('results.header.recommendation.title', 'footwear', null)}
+            </h3>
+            <h4 class="suggested-products-title">
+                ${Resource.msg('results.header.suggest.products.title', 'footwear', null)}
+            </h4>
+        </div>
+        <div class="col-12 st-product-grid--finder__results">
+            <div class="st-product-grid--finder__tiles row">
+                <isloop items="${products}" var="product" status="loopState">
+                    <isset name="currentFamily" value="${product.familyID}" scope="page"/>
+                    <div class="st-product-grid__item col-6 col-md-4 mb-md-3" data-ff-product-tile="${currentFamily}" data-gtm-current-position="${loopState.count}">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'swatches', true, 'ratings', true, 'compare', false)}" />
+                    </div>
+                </isloop>
+            </div>
+        </div>
+    <iselse/>
+        <div class="col-12 st-product-grid--finder__results mb-5 pb-5">
+            <div class="h4 mb-3">
+                ${Resource.msg('results.empty.msg', 'footwear', null)}
+            </div>
+            <a href="${URLUtils.url('Footwear-Start')}" class="no-result-retry-link btn-link">
+                ${Resource.msg('results.empty.modify-selection-link', 'footwear', null)}
+            </a>
+        </div>
+    </isif>
+</div>

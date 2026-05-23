@@ -1,0 +1,5 @@
+<div class="${pdict.suppressGridDefault ? '' : 'container'}">
+    <div class="row ${pdict.columnAlignment}${pdict.gridLayoutData.classes}">
+        <isprint value="${pdict.regions.main.setClassName('c-grid-layout__row ' + pdict.gridLayoutData.colclasses).render()}" encoding="off"/>
+    </div>
+</div>

@@ -1,0 +1,113 @@
+/* ============================================================================
+    Irish Setter Video Banner
+    ============================================================================ */
+
+@import '../../../helpers/helpers.variables-global';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/buttons';
+@import '~rws/experience/components/redwingComponents/components.video-banner';
+
+$ns: c-video-banner;
+
+.#{$ns} {
+
+    &__content {
+        max-width: 1440px;
+    }
+
+    &__eyebrow {
+        font-family: $font-family-primary-bold;
+        font-size: 18px;
+        text-transform: uppercase;
+    }
+
+    &__heading {
+        margin-bottom: 0;
+    }
+
+    &__subheading {
+        font-size: 25px;
+        margin-top: 0;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 35px;
+        }
+    }
+
+    &__transcript__button {
+        font-family: $font-family-primary-bold;
+        text-transform: uppercase;
+    }
+
+    &__links {
+        margin-top: 40px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 50px;
+        }
+    }
+
+    .#{$ns}__button {
+        @include btn();
+        @include btn-primary();
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+.#{$ns} {
+    // Color Theme
+    &--light-text  {
+        .#{$ns}__content,
+        .#{$ns}__link {
+            color: $white;
+        }
+        .#{$ns}__link:hover {
+            border-color: $white;
+        }
+    }
+    &--dark-text {
+        .#{$ns}__content,
+        .#{$ns}__link {
+            color: $black;
+
+            .#{$ns}__link:hover {
+                border-color: $black;
+            }
+        }
+    }
+    // Font Theme
+    &--sans-serif {
+        .#{$ns}__heading {
+            font-size: 48px;
+
+            @include media-breakpoint-up(sm) {
+                font-size: 65px;
+            }
+
+            @include media-breakpoint-up(lg) {
+                font-size: 75px;
+            }
+        }
+    }
+
+    &--sans-serif-alt {
+        .#{$ns}__heading {
+            font-family: $arges-normal-extra-bold;
+            font-size: 64px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 96px;
+            }
+        }
+    }
+    // On Setter we will always center the text on mobile
+    &--text-left.#{$ns}--mobile-position-overlay .#{$ns}__content {
+        text-align: center;
+
+        @include media-breakpoint-up(md) {
+            text-align: left;
+        }
+    }
+}

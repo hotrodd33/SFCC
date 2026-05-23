@@ -1,0 +1,35 @@
+ <div class="navbar-header">
+    <isif condition="${pdict.name === null}">
+        <div class="c-account-dropdown user hidden-md-down">
+            <a class="st-global-header__utility-navigation__item c-account-dropdown__header-link" href="${URLUtils.https('Login-Show')}" aria-label="${Resource.msg('label.header.loginbutton', 'account', null)}">
+                <span>${Resource.msg('link.header.login', 'account', null)}</span>
+            </a>
+        </div>
+    <iselse/>
+        <div class="c-account-dropdown user hidden-md-down nav-item">
+            <button class="st-global-header__utility-navigation__item c-account-dropdown__header-link border-0" id="myaccount" aria-haspopup="true" aria-label="${Resource.msg('label.account', 'account', null)}">
+                <span class="dropdown-toggle">${Resource.msg('label.account', 'account', null)}</span>
+            </button>
+
+            <div class="popover popover-bottom js-user-dropdown-menu">
+                <ul class="nav mt-0" role="menu" aria-label="${Resource.msg('label.profile.myaccountlink', 'account', null)}" aria-hidden="true">
+                    <li class="c-account-dropdown__menu-item nav-item" role="presentation"><a class="c-account-dropdown__menu-item__link" href="${URLUtils.https('OrderEntry-Show')}" role="menuitem" tabindex="0">${Resource.msg('link.header.quick.order.entry', 'account', null)}</a></li>
+                    <li class="c-account-dropdown__menu-item nav-item" role="presentation"><a class="c-account-dropdown__menu-item__link" href="${URLUtils.url('Order-History', 'orderFilter', '6')}" role="menuitem" tabindex="0">${Resource.msg('link.header.yourorders', 'account', null)}</a></li>
+                    <isif condition="${!empty(session.custom.multipleAccounts) && session.custom.multipleAccounts}">
+                        <li class="c-account-dropdown__menu-item nav-item" role="presentation"><a class="c-account-dropdown__menu-item__link" href="${URLUtils.https('Login-Interstitial')}" role="menuitem" tabindex="0">${Resource.msg('link.header.switch.account', 'account', null)}</a></li>
+                    </isif>
+                    <isif condition="${session.custom.requireWarehouseSelect}">
+                        <li class="c-account-dropdown__menu-item nav-item" role="presentation"><button class="c-account-dropdown__menu-item__link text-left c-button--link mb-0 js-switch-warehouse-button" data-action="${URLUtils.https('Login-CheckWarehouse')}" role="menuitem" tabindex="0">${Resource.msg('link.header.select.warehouse', 'account', null)}</button></li>
+                    </isif>
+                    <li class="c-account-dropdown__menu-item nav-item" role="presentation"><a class="c-account-dropdown__menu-item__link" href="${URLUtils.https('Account-Show')}" role="menuitem" tabindex="0">${Resource.msg('link.header.account.dashboard', 'account', null)}</a></li>
+                </ul>
+            </div>
+        </div>
+    </isif>
+</div>
+
+<isif condition="${pdict.name !== null}">
+    <a class="d-none d-lg-block st-global-header__utility-navigation__item c-account-dropdown__header-link" href="${URLUtils.https('Login-Logout')}">${Resource.msg('link.text.signout', 'common', null)}</a>
+</isif>
+
+

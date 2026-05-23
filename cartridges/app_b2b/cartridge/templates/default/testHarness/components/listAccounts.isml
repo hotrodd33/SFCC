@@ -1,0 +1,21 @@
+<isdecorate template="testHarness/layout">
+    <div class="list-accounts-container container">
+        <h1>List Accounts Web Service</h1>
+        <isif condition="${pdict.submitted}">
+            <h2>Accounts</h2>
+            <div class="alert alert-success">
+                <div class="service-response">
+                    <pre><isprint value="${JSON.stringify(pdict.accounts, null, 2)}" /></pre>
+                </div>
+            </div>
+        <iselse/>
+            <form action="${URLUtils.https('TestHarness-ListAccountsSubmit')}" method="get">
+                <p>
+                    <label for="email">Email Address</label>
+                    <input type="text" name="email" id="email" value="${pdict.email ? pdict.email : ''}" />
+                </p>
+                    <button>Submit</button>
+            </form>
+        </isif>
+    </div>
+</isdecorate>

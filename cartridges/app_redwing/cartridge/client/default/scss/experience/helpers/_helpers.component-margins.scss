@@ -1,0 +1,15 @@
+@import "../../variables";
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+.component-bottom-margin--small {
+    margin-bottom: 20px;
+}
+
+.component-bottom-margin--medium {
+    margin-bottom: 40px;
+}
+
+.component-bottom-margin--large {
+    margin-bottom: 80px;
+}

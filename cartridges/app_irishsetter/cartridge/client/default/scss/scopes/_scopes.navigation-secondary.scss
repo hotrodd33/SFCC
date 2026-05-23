@@ -1,0 +1,17 @@
+ /* ============================================================================
+Irish Setter - Scope Navigation Secondary
+============================================================================ */
+
+$ns: s-navigation-secondary;
+
+.#{$ns} {
+
+    ul a {
+        text-decoration: none;
+
+        &:focus {
+            outline-color: $black;
+        }
+    }
+}
+

@@ -1,0 +1,46 @@
+{
+    "name": "Product Tile",
+    "description": "This is product tile component.",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "productTileSpec",
+            "name": "Product Tile Specifications",
+            "description": "Specification of the product to be displayed in the product tile.",
+            "attribute_definitions": [
+                {
+                    "id": "product",
+                    "name": "Product ID",
+                    "description": "The ID of the product to be displayed.",
+                    "type": "product",
+                    "required": true
+                },
+                {
+                    "id": "tileStyle",
+                    "name": "Tile Style",
+                    "description": "The style of the product tile (regular or vanilla)",
+                    "type": "enum",
+                        "values": [
+                            "regular",
+                            "vanilla"
+                        ],
+                    "default_value": "regular",
+                    "required": false
+                },
+                {
+                    "id": "alternateProductImage",
+                    "name": "Alternate Product Image",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "alternateLinkText",
+                    "name": "Alternate Link Text",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

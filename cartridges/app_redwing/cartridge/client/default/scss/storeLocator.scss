@@ -1,0 +1,104 @@
+@charset "UTF-8";
+@import "variables";
+@import "~rws/storeLocator";
+
+
+.store-locator-container {
+
+    @include media-breakpoint-up(md) {
+        padding-top: 40px;
+    }
+
+    .store-name {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    .filters-header {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+    }
+}
+
+.store-map-container {
+    @include media-breakpoint-up(md) {
+        border-left: 1px solid $border-color;
+    }
+}
+
+$ns: store-locator;
+
+.#{$ns} {
+    &__heading {
+        font-size: 1.75rem;
+
+        @include media-breakpoint-up(xl) {
+            font-size: 2.625rem;
+        }
+    }
+
+    &__map-marker {
+        background-color: $grey1;
+        border: 1px solid $grey3;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 15px;
+    }
+
+    &__pin-key__name {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    .clear-filters {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+
+
+    &__detect-location-button {
+        @include background-svg($svg-locate-stores);
+        background-position: 0 50%;
+        background-repeat: no-repeat;
+        color: initial;
+        font-size: 0.875rem;
+        text-align: left;
+        background-color: $btn-color;
+        border: none;
+
+        &--green {
+            @include background-svg($svg-location-green);
+        }
+
+        &--red {
+            @include background-svg($svg-location-red);
+        }
+    }
+
+    &__card-header__heading {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    &__filter-label {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+    }
+
+    &__links {
+        display: flex;
+    }
+
+    &__link {
+        display: inline-block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        margin-right: 16px;
+
+        &:last-of-type {
+            margin-right: 0;
+        }
+    }
+
+    &__brand-header {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        text-transform: none;
+    }
+}

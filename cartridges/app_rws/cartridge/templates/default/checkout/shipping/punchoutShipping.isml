@@ -1,0 +1,7 @@
+<p>${Resource.msg('shipping.punchout.noselectionneeded', 'checkout', null)}</p>
+
+<h3 class="st-global-checkout__legend mt-5 mb-2">
+    ${Resource.msg('heading.shipping.method', 'checkout', null)}
+</h3>
+
+<p class="mb-5">${Resource.msg('shipping.punchout.shipping.method.contract', 'checkout', null)}</p>

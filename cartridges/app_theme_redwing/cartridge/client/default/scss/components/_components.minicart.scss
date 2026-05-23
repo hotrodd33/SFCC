@@ -1,0 +1,60 @@
+/*  ============================================================================
+    Red Wing Theme - Mini-Cart Component
+    ============================================================================ */
+
+$ns: c-minicart;
+
+.#{$ns} {
+
+    &__quantity {
+        background-color: $primary-brand-color;
+        top: -12px;
+        right: -10px;
+    }
+
+    &__fulfillment-method {
+        font-family: $font-family-secondary;
+        font-size: 24px;
+    }
+
+    &__cart {
+
+        &__header {
+            border-bottom: 1px solid $alto;
+            padding-bottom: 26px;
+        }
+
+        &__product-line-item {
+
+            &__line-item-header {
+                font-family: $font-family-primary-bold;
+                font-size: 14px;
+                letter-spacing: 1.5px;
+            }
+
+            &__logo {
+                margin-bottom: 5px;
+                max-width: 65px;
+            }
+
+
+        }
+
+        &__item-image {
+            background-color: transparent;
+        }
+
+        &__line-item-pricing-info {
+            font-size: 16px;
+        }
+
+        &__product-summary__fulfillment-method + .#{$ns}__cart__product-summary__fulfillment-method {
+            border-top: 1px solid $alto;
+        }
+
+        &__footer__voucher-label {
+            font-family: $font-family-primary;
+            font-size: 16px;
+        }
+    }
+}

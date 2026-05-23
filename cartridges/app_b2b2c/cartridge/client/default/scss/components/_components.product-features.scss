@@ -1,0 +1,54 @@
+/* ============================================================================
+    Red Wing Authenticated Consumer - Product Features
+    ============================================================================ */
+
+$ns: c-product-features;
+
+.#{$ns} {
+
+    &__heading {
+        font-family: $font-family-secondary;
+        font-size: 30px;
+        letter-spacing: 1px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 50px;
+        }
+    }
+    &__technologies {
+
+        &__list {
+            margin-bottom: 0;
+        }
+
+        &__item {
+
+            &__image-wrapper {
+                max-width: 90px;
+                min-width: 90px;
+            }
+
+            &__name {
+                color: $secondary-brand-color;
+                font-family: $font-family-primary-bold;
+                font-size: 18px;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+            }
+
+            &__description {
+                color: $secondary-brand-color;
+                font-size: 14px;
+                line-height: 1.375;
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+    /* Modifiers
+============================================================================ */
+
+.#{$ns}--family {
+    background-color: $white;
+}

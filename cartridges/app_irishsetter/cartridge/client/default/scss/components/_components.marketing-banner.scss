@@ -1,0 +1,85 @@
+/* ============================================================================
+    Irish Setter Marketing Banner
+   ============================================================================ */
+
+$ns: c-marketing-banner;
+
+.#{$ns} {
+    &__content-wrapper {
+        background-color: $black;
+    }
+
+    &__content {
+
+        @include media-breakpoint-up(sm) {
+            width: auto;
+        }
+
+        &__header {
+            border-bottom: 7px solid $primary-brand-color;
+            border-top: 7px solid $primary-brand-color;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: 15px;
+                margin-top: 15px;
+            }
+        }
+
+        &__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 36px;
+            line-height: 1;
+            margin-bottom: 0;
+        }
+
+        &__eyebrow,
+        &__subheading {
+            font-family: $font-family-primary-bold;
+            font-size: 24px;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+    }
+}
+
+/* Modifiers
+============================================================================ */
+
+.#{$ns}--half-width {
+    .#{$ns} {
+        &__content {
+            @include media-breakpoint-up(lg) {
+                &__header {
+                    padding-bottom: 30px;
+                    padding-top: 30px;
+                }
+
+                &__heading {
+                    font-size: 64px;
+                    line-height: 0.84;
+                }
+            }
+        }
+    }
+}
+
+.#{$ns}--one-third-width {
+    .#{$ns} {
+        &__content {
+            @include media-breakpoint-up(lg) {
+                &__header {
+                    padding-bottom: 15px;
+                    padding-top: 15px;
+                }
+
+                &__heading{
+                    font-size: 48px;
+                }
+            }
+        }
+    }
+}

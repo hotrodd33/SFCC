@@ -1,0 +1,18 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/footwear.js');
+        assets.addCss('/css/search.css');
+        assets.addCss('/css/footwear-finder.css');
+    </isscript>
+    <isset name="products" value="${pdict.productSearch}" scope="page" />
+    <isset name="currentFamily" value="" scope="page"/>
+    <isslot id="footwear-finder" description="Content on the top of the Footwear Finder Results Page" context="global" />
+
+    <div class="c-search-results container search-results finder-results">
+        <div class="c-search-results__results">
+            <isinclude template="footwear/resultChoices">
+            <isinclude template="footwear/productTiles">
+        </div>
+    </div>
+</isdecorate>

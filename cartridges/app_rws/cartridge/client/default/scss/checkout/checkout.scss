@@ -1,0 +1,454 @@
+@import "~base/variables";
+@import "bootstrap/scss/variables";
+@import "~rws/helpers/helpers.variables-global";
+@import "checkoutComponents";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "~rws/components/formFields";
+
+$checkout-font-weight: normal;
+
+.arrival-time,
+.leading-lines .start-lines .shipping-method-arrival-time {
+    display: inline-block;
+    font-weight: normal;
+}
+
+.leading-lines .start-lines .shipping-method-title {
+    font-weight: normal;
+}
+
+.billing-address {
+    display: block;
+    padding-top: 8px;
+}
+
+.billing-paypal-summary {
+    img {
+        height: 34px;
+        border: 1px solid $grey3;
+    }
+}
+
+.checkout-checkbox {
+    font-weight: normal;
+}
+
+.customer-information-block .btn-link {
+    color: #{var(--skin-link-color-2)};
+    padding: 0;
+    vertical-align: baseline;
+}
+
+.edit-button,
+a:not([href]):not([tabindex]).btn-show-details,
+a:not([href]):not([tabindex]).btn-add-new {
+    float: right;
+    cursor: pointer;
+    line-height: normal;
+    text-decoration: underline;
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+.btn-show-details,
+.btn-add-new {
+    float: none;
+}
+
+.error-message {
+    display: none;
+}
+
+.next-step-button,
+.btn-place-order-container {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    padding-right: 0;
+    padding-left: 0;
+    width: 100vw;
+
+    @include media-breakpoint-down(xs) {
+        background-color: rgba(255, 255, 255, 0.95);
+    }
+
+    @include media-breakpoint-up(md) {
+        box-shadow: none;
+        position: static;
+    }
+
+    .secure-acceptance-iframe {
+        border: none;
+        margin: 0;
+    }
+}
+
+.btn-place-order-container {
+    display: none;
+    position: static;
+
+    @include media-breakpoint-up(md) {
+        display: block;
+        width: 100%;
+    }
+}
+
+.shipping-phone-number-caption {
+    padding-bottom: 5px;
+}
+
+.shipping-methods {
+    font-weight: $checkout-font-weight;
+}
+
+.shipping-method-option {
+    font-size: 14px;
+    font-weight: normal;
+    padding-left: 28px;
+    position: relative;
+
+    .display-name {
+        font-weight: normal;
+    }
+}
+
+.shipping-method-list-option {
+    padding-right: 0;
+}
+
+.shipping-method-pricing {
+    line-height: 22px;
+    padding-left: 0;
+
+    .shipping-cost {
+        display: inline-block;
+    }
+}
+
+.c-form-element__input:checked + .c-form-element__label.is-gift::after {
+    left: 4px;
+}
+
+.is-gift::before {
+    margin-right: 5px;
+}
+
+.gift-message-field {
+    border-color: $silver-chalice;
+    border-radius: 0;
+    height: 140px;
+    margin-top: -4px;
+}
+
+
+.multi-ship .multi-shipping {
+    display: block;
+}
+
+span.ship-to-name,
+span.ship-to-address1,
+span.ship-to-address2,
+span.ship-to-phone,
+span.ship-to-city-st-zip {
+    display: block;
+}
+
+.review-order-stage-label {
+    display: none;
+}
+
+.data-checkout-stage {
+    // Initial states ------------------------
+    &[data-checkout-stage] {
+        .card.payment-summary,
+        .shipping-summary,
+        .paypal-button-shipping-stage {
+            display: none;
+        }
+
+        .pickup-summary {
+            display: block;
+        }
+
+        button.place-order {
+            display: none;
+        }
+
+        button.submit-payment {
+            display: none;
+        }
+
+        button.submit-shipping {
+            display: none;
+        }
+    }
+
+    // Customer ------------------------------
+    &[data-checkout-stage=customer] {
+        .card.ghost.customer {
+            display: none;
+        }
+
+        .card.customer-summary {
+            display: none;
+        }
+
+        .card.shipping-section {
+            display: none;
+        }
+
+        .card.payment-form {
+            display: none;
+        }
+
+        button.submit-customer {
+            display: block;
+        }
+    }
+
+    // Shipping ------------------------------
+    &[data-checkout-stage=shipping] {
+        .card.customer-section {
+            display: none;
+        }
+
+        button.submit-customer {
+            display: none;
+        }
+
+        .card.ghost.customer {
+            display: none;
+        }
+
+        .card.payment-form {
+            display: none;
+        }
+
+        button.submit-shipping {
+            display: block;
+            margin: 16px 19px;
+            width: calc(100% - 38px);
+
+            @include media-breakpoint-up(md) {
+                margin: 0;
+                width: 100%;
+            }
+        }
+
+        [data-address-mode=customer] {
+            .shipping-address-block {
+                display: none;
+            }
+        }
+
+        [data-address-mode=shipment] {
+            .shipping-address-form {
+                display: none;
+            }
+        }
+
+        [data-address-mode=edit] {
+        .shipping-address-block {
+                display: none;
+            }
+        }
+
+        [data-address-mode=new] {
+            .btn-show-details,
+            .btn-add-new {
+                display: none;
+            }
+        }
+
+        .paypal-button-shipping-stage {
+            display: block;
+            max-width: 300px; // Hides the spinner behind the button
+            margin-left: auto;
+            margin-right: auto;
+
+            @include media-breakpoint-up(md) {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+    }
+
+    // Payment -------------------------------
+    &[data-checkout-stage=payment] {
+        button.submit-customer {
+            display: none;
+        }
+
+        .customer-section,
+        .shipping-section  {
+            display: none;
+        }
+        .card.ghost,
+        .st-global-checkout__section {
+            display: none;
+        }
+
+        .card.payment-form,
+        .shipping-summary,
+        .c-checkout-order-summary {
+            display: block;
+        }
+
+        button.submit-payment {
+            display: block;
+            margin: 16px 19px;
+            width: calc(100% - 38px);
+
+            @include media-breakpoint-up(md) {
+                margin: 0;
+                width: 100%;
+            }
+        }
+
+        [data-address-mode=customer] {
+            .billing-address {
+                display: none;
+            }
+        }
+
+        [data-address-mode=shipment] {
+            .billing-address {
+                display: none;
+            }
+        }
+
+        [data-address-mode=edit] {
+            .billing-address {
+                display: none;
+            }
+        }
+
+        [data-address-mode=new] {
+            .btn-show-details,
+            .btn-add-new {
+                display: none;
+            }
+        }
+
+        [data-address-mode=details] {
+            .btn-show-details,
+            .btn-add-new {
+                display: none;
+            }
+        }
+    }
+
+    // Place Order -----------------------------
+    &[data-checkout-stage=placeOrder] {
+        button.submit-customer,
+        .customer-section,
+        .shipping-section  {
+            display: none;
+        }
+        .card.payment-form,
+        .card.ghost,
+        .st-global-checkout__section {
+            display: none;
+        }
+
+        .card.payment-summary,
+        .shipping-summary,
+        .c-checkout-order-summary{
+            display: block;
+        }
+
+        button.place-order {
+            display: none;
+        }
+
+        .before-review-order-stage-label {
+            display: none;
+        }
+
+        .review-order-stage-label {
+            display: block
+        }
+
+        .btn-place-order-container {
+            display: block;
+            position: fixed;
+
+            @include media-breakpoint-up(md) {
+                margin: 0;
+                position: static;
+            }
+
+            .btn-place-order {
+                display: block;
+                margin: 16px 19px;
+                width: calc(100% - 38px);
+
+                @include media-breakpoint-up(md) {
+                    margin: 0;
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    &[data-checkout-stage=submitted] {
+        .shipping-section  {
+            display: none;
+        }
+        .card.payment-form,
+        button.submit-customer,
+        .card.ghost,
+        .error-group {
+            display: none;
+        }
+
+        .card.payment-summary,
+        .shipping-summary {
+            display: block;
+        }
+
+        button.place-order {
+            display: none;
+        }
+
+        .before-review-order-stage-label {
+            display: none;
+        }
+
+        .review-order-stage-label {
+            display: block
+        }
+    }
+
+    option[value=new] {
+        display: none;
+    }
+
+    h5 > span {
+        font-size: 0.8em;
+    }
+}
+
+[data-customer-type=guest] .single-shipping .shipment-selector-block {
+    display: none;
+}
+
+.single-shipping .multi-ship-action-buttons {
+    display: none;
+}
+
+.single-shipping .view-address-block {
+    display: none;
+}
+
+.btn-show-details {
+    padding-top: 0;
+}
+
+.multi-ship-address-actions .btn-save-multi-ship {
+    margin-left: 10px;
+}

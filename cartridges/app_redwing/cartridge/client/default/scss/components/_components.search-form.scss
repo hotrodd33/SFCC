@@ -1,0 +1,38 @@
+/* ============================================================================
+    Red Wing Search Form
+    ============================================================================ */
+
+    $ns: c-search-form;
+
+    .#{$ns} {
+        background: $white;
+        padding-left: calc($grid-gutter-width / 2);
+        padding-right: calc($grid-gutter-width / 2);
+
+        input[type="search"] {
+            @include background-svg($svg-search-input-icon-rw);
+            background-position: 0;
+            background-repeat: no-repeat;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid $border-color;
+            border-left: none;
+            border-radius: 0;
+            font-family: $font-family-sans-serif-secondary;
+            font-size: 1.75rem;
+            height: auto;
+            line-height: 1;
+            padding: 10px 0 10px 40px;
+
+            &::placeholder {
+                color: $grey4;
+            }
+            &::-webkit-search-cancel-button {
+                appearance: none;
+            }
+        }
+
+        & &__submit {
+           display: none;
+        }
+    }

@@ -1,0 +1,24 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+
+<div class="col-12 btn-place-order-container">
+    <button
+        class="js-place-order-button js-show-terms js-show-modal c-button btn btn-block btn-primary btn-place-order"
+        ${pdict.currentStage === 'placeOrder' ? '' : 'disabled'}
+        type="submit" name="submit" value="place-order"
+    >
+        ${Resource.msg('button.place.order', 'checkout', null)}
+    </button>
+</div>
+
+<div class="col-12 next-step-button place-order-box js-place-order-container m-0">
+    <button
+        class="c-button btn btn-primary btn-block place-order"
+        data-base-action="${URLUtils.url('CheckoutServices-PlaceOrder')}"
+        type="submit" name="submit" value="place-order"
+    >
+        ${Resource.msg('button.place.order', 'checkout', null)}
+    </button>
+</div>
+
+<isinclude template="checkout/review/termsAndConditions" />

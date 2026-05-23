@@ -1,0 +1,284 @@
+/* ============================================================================
+    Core Hero Banner
+    ============================================================================ */
+
+@import '../../variables';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-hero-banner;
+
+.#{$ns} {
+    display: flex;
+        flex-direction: column;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 2560px;
+    position: relative;
+
+    @include media-breakpoint-up(tablet) {
+        flex-direction: row;
+    }
+
+    @include media-breakpoint-up(xl) {
+        min-height: unset;
+    }
+
+    &__link-cover,
+    &__link-cover:hover {
+        text-decoration: none;
+    }
+
+    &__link-cover:focus-visible .#{$ns}__cta {
+        outline: 2px solid $black;
+    }
+
+    &__foreground-image {
+        margin-bottom: 16px;
+        max-width: 300px;
+
+        @include media-breakpoint-up(sm) {
+            max-height: 150px;
+            max-width: 350px;
+         }
+
+         @include media-breakpoint-up(lg) {
+             max-height: unset;
+         }
+
+         @include media-breakpoint-up(xl) {
+             max-width: 900px;
+         }
+    }
+
+    &__foreground-container {
+        position: relative;
+        z-index: 2;
+    }
+
+    &__content-container {
+        word-wrap: break-word;
+    }
+
+    &__image {
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    &__heading,
+    &__subheading {
+        margin-bottom: 0;
+    }
+
+    &__subheading {
+        margin-top: 12px;
+    }
+
+    &__eyebrow {
+        margin-bottom: 24px;
+        text-transform: uppercase;
+    }
+
+    &__links {
+        margin-top: 16px;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 48px;
+        }
+    }
+
+    &__cta {
+        & + & {
+            margin-left: 28px;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+    // Content Alignment Y Axis
+
+    // In the Middle
+    &--position-y-middle {
+      align-items: center;
+    }
+
+    &--position-y-mobile-middle {
+        @include media-breakpoint-down(sm) {
+            justify-content: center;
+        }
+    }
+
+    // Bottom and Top
+    &--position-y-bottom,
+    &--position-y-top {
+        .#{$ns}__content {
+            padding-top: 2rem;
+
+            @include media-breakpoint-up(tablet) {
+                padding-top: 2.5rem;
+            }
+
+            @include media-breakpoint-up(lg) {
+                padding-top: 5rem;
+                padding-bottom: 5rem;
+            }
+        }
+    }
+
+    // Bottom
+    &--position-y-bottom {
+        align-items: flex-end;
+    }
+
+    // Content Alignment X Axis
+    &--position-x-center .#{$ns}__content-container {
+        @include media-breakpoint-up(tablet) {
+            justify-content: center;
+        }
+    }
+
+    &--position-x-right .#{$ns}__content-container {
+        @include media-breakpoint-up(tablet) {
+            justify-content: flex-end;
+        }
+    }
+
+    // Mobile Text Position
+    &--mobile-position-above {
+        flex-direction: column;
+    }
+    &--mobile-position-below {
+        flex-direction: column-reverse;
+    }
+    &--mobile-position-below,
+    &--mobile-position-above {
+        @include media-breakpoint-up(tablet) {
+            flex-direction: row;
+        }
+
+        .#{$ns}__background-container {
+            width: 100%;
+
+            @include media-breakpoint-up(tablet) {
+                height: 100%;
+                overflow: hidden;
+                position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 1;
+            }
+        }
+
+        // Center Align on Mobile
+        .#{$ns}__content-container {
+            justify-content: center;
+        }
+
+        &.#{$ns}--position-x-right .#{$ns}__content-container {
+            @include media-breakpoint-up(tablet) {
+                justify-content: flex-end;
+            }
+        }
+
+        &.#{$ns}--position-x-left .#{$ns}__content-container {
+            @include media-breakpoint-up(tablet) {
+                justify-content: flex-start;
+            }
+        }
+
+        &.#{$ns}--position-y-top .#{$ns}__content,
+        &.#{$ns}--position-y-bottom .#{$ns}__content {
+            @include media-breakpoint-up(tablet) {
+                padding-top: 2rem;
+
+                @include media-breakpoint-up(md) {
+                    padding-top: 2.5rem;
+                }
+
+                @include media-breakpoint-up(lg) {
+                    padding-top: 5rem;
+                    padding-bottom: 5rem;
+                }
+            }
+        }
+
+
+        .#{$ns}__content {
+            padding-top: 32px;
+            padding-bottom: 40px;
+
+            @include media-breakpoint-up(tablet) {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+        }
+    }
+
+    &--mobile-position-overlay {
+        padding-top: 2rem;
+
+        @include media-breakpoint-up(tablet) {
+            padding-top: unset;
+        }
+
+        .#{$ns}__background-container {
+            height: 100%;
+            overflow: hidden;
+            position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 1;
+            width: 100%;
+        }
+
+        &.#{$ns}--mobile-position-vertical-middle {
+            @include media-breakpoint-down(sm) {
+                justify-content: center;
+            }
+        }
+
+        &.#{$ns}--mobile-position-vertical-bottom {
+            @include media-breakpoint-down(sm) {
+                justify-content: flex-end;
+                padding-bottom: 2rem;
+            }
+        }
+    }
+
+    // Text Alignment
+    &--text-left .#{$ns}__content {
+        @include media-breakpoint-up(tablet) {
+            text-align: left;
+        }
+    }
+    &--text-right .#{$ns}__content {
+        @include media-breakpoint-up(tablet) {
+            text-align: right;
+        }
+    }
+    &--text-center {
+        .#{$ns}__links {
+            justify-content: center;
+        }
+    }
+
+    // Enable the overlay at tablet
+    &.#{$ns}.overlay-wrapper::before {
+        @include media-breakpoint-up(tablet) {
+            content: '';
+        }
+    }
+
+    // Has overflow from user override styles
+    &--has-overflow {
+        height: auto;
+    }
+
+    &--heading-uppercase .#{$ns}__heading {
+      text-transform: uppercase;
+    }
+}

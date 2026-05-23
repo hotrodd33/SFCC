@@ -1,0 +1,48 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/account/profile.css');
+        assets.addJs('/js/addressBook.js');
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isinclude template="address/autocomplete"/>
+    <div class="container">
+        <div class="row py-3">
+            <!---Breadcrumbs--->
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+        <isif condition="${isRedWing && !empty(pdict.firstName)}">
+            <div class="row">
+                <div class="col-12 pt-3">
+                    <h1 class="st-account__heading">${Resource.msg('heading.dashboard.hello','account',null)} ${pdict.firstName}</h1>
+                    <h2 class="st-account__heading--grey">
+                         <isif condition="${pdict.addressId}">
+                            ${Resource.msg('label.addressbook.editaddress','account',null)}
+                        <iselse/>
+                            ${Resource.msg('label.addressbook.addnewaddress','account',null)}
+                        </isif>
+                    </h2>
+                </div>
+            </div>
+        </isif>
+        <div class="row justify-content-center pt-4 pb-5">
+             <isif condition="${isRedWing}">
+                <isinclude template="account/accountNavigation"/>
+            </isif>
+            <div class="col-12 ${isRedWing ? 'col-lg-8' : 'col-md-8'}">
+                 <isif condition="${!isRedWing}">
+                    <isif condition="${pdict.addressId}">
+                        <h1 class="st-account__heading h2">${Resource.msg('label.addressbook.editaddress','account',null)}</h1>
+                    <iselse/>
+                        <h1 class="st-account__heading h2">${Resource.msg('label.addressbook.addnewaddress','account',null)}</h1>
+                    </isif>
+                </isif>
+                <div class="card${!isRedWing ? ' c-card--background' : ''}">
+                    <div class="card-body ${isRedWing ? '' : 'p-4'}">
+                        <isinclude template="account/addressForm"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

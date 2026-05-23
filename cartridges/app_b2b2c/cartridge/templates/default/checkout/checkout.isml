@@ -1,0 +1,136 @@
+<isdecorate template="common/layout/checkout">
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isinclude template="components/recaptcha" sf-toolkit="off" />
+
+    <!----------------------------------------------------------------------------------->
+    <!-- Load Static Assets -->
+    <!----------------------------------------------------------------------------------->
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/checkout.js');
+        assets.addCss('/css/checkout/checkout.css');
+    </isscript>
+    <isinclude template="address/autocomplete"/>
+
+    <isset name="isPunchOut" value="${Boolean(!empty(session.custom.isPunchOut) && session.custom.isPunchOut)}" scope="page" />
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+    <div id="checkout-main" class="data-checkout-stage <isif condition="${pdict.order.usingMultiShipping && pdict.order.shipping.length > 1}">multi-ship</isif>" data-customer-type="${pdict.customer.registeredUser ? 'registered' : 'guest'}" data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https('CheckoutServices-Get')}" data-processing-order-msg="${pdict.processingOrderMsg}">
+        <div class="st-global-checkout container" id="main">
+            <isinclude url="${URLUtils.url('Flash-Show')}" />
+            <div class="st-global-checkout__top">
+                <div class="row">
+                    <div class="col-12">
+                          <h1 class="st-global-checkout__heading">
+                            ${Resource.msg('title.checkout','checkout',null)}
+                            <span class="st-global-checkout__step">${Resource.msg('label.step', 'checkout', null)}
+                                <span class="js-checkout-step">
+                                    <isif condition="${pdict.currentStage === "shipping"}">
+                                        1
+                                    <iselseif condition="${pdict.currentStage === "payment"}" />
+                                        2
+                                    <iselse/>
+                                        3
+                                    </isif>
+                                </span>
+                                /3
+                            </span>
+                        </h1>
+                    </div>
+                </div>
+
+                <div class="row hidden-lg-down">
+                    <div class="col-12 col-sm-5 offset-sm-7 col-md-5 offset-md-7">
+                        <div class="st-global-checkout__help text-right">
+                            <span>${Resource.msg('info.need.help','cart',null)}</span>
+                            <span><a href="tel:${Resource.msg('info.phone.number','common',null)}">${Resource.msg('info.phone.number','common',null)}</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="js-checkout-spinner row">
+                <div class="col-md-8">
+
+                    <!----------------------------------------------------------------------------------->
+                    <!-- Checkout Forms: Shipping, Payment, Coupons, Billing, etc -->
+                    <!----------------------------------------------------------------------------------->
+
+                    <div class="alert alert-danger error-message js-form-error" role="alert">
+                        <p class="error-message-text"></p>
+                    </div>
+
+                    <!-- Step 1: Shipping -->
+                    <isinclude template="checkout/shipping/shipping" />
+                    <isset name="isPaypal" value="${!empty(pdict.order.billing.payment.selectedPaymentInstruments)
+                                && ((pdict.order.billing.payment.selectedPaymentInstruments.length > 0 && pdict.order.billing.payment.selectedPaymentInstruments[0].paymentMethod === 'PayPal') ||
+                                (pdict.order.billing.payment.selectedPaymentInstruments.length > 1 && pdict.order.billing.payment.selectedPaymentInstruments[1].paymentMethod === 'PayPal'))}" scope="page" />
+                    <div class="card shipping-summary mt-0">
+                        <isif condition="${!pdict.order.isBopisOnlyOrder}">
+                            <div class="card-header clearfix">
+                                <issvg classname="pull-left c-icon-truck" name="svg-truck-cargo-container" />
+                                <h2 class="st-global-checkout__subheading mb-0 pull-left">${Resource.msg('heading.checkout.shipping', 'checkout', null)}</h2>
+                                <button class="edit-button pull-right${isPaypal ? ' d-none' : ''}" aria-label="${Resource.msg('action.edit.step.msg.shipping', 'checkout', null)}">${Resource.msg('action.edit.step', 'checkout', null)}</button>
+                            </div>
+                            <div class="card-body">
+                                    <isinclude template="checkout/shipping/shippingSummary" />
+                            </div>
+                        <iselse>
+                            <div class="card-header clearfix">
+                                <issvg classname="pull-left c-icon-store-product-card" name="svg-store" />
+                                <h2 class="st-global-checkout__subheading mb-0 pull-left">${Resource.msg('heading.checkout.order.pickup', 'checkout', null)}</h2>
+                                <button class="edit-button pull-right${isPaypal ? ' d-none' : ''}" aria-label="${Resource.msg('action.edit.step.msg.shipping', 'checkout', null)}">${Resource.msg('action.edit.step', 'checkout', null)}</button>
+                            </div>
+                            <div class="card-body">
+                                    <isinclude template="checkout/shipping/pickupSummary" />
+                            </div>
+                        </isif>
+                    </div>
+
+                    <!-- Step 2: Payment and Billing-->
+                    <isinclude template="checkout/billing/billing" />
+                    <div class="card payment-summary js-payment-summary">
+                        <div class="card-header clearfix">
+                            <issvg classname="pull-left c-icon-credit" name="svg-credit-card" />
+                            <h2 class="st-global-checkout__subheading mb-0 pull-left">${Resource.msg('heading.payment', 'checkout', null)}</h2>
+                            <button class="edit-button pull-right${isPaypal ? ' d-none' : ''}" aria-label="${Resource.msg('action.edit.step.msg.payment', 'checkout', null)}">${Resource.msg('action.edit.step', 'checkout', null)}</button>
+                        </div>
+
+                        <div class="card-body">
+                            <isinclude template="checkout/billing/billingSummary" />
+                            <isinclude template="checkout/billing/paymentSummary" />
+                        </div>
+                    </div>
+                </div>
+
+                <!----------------------------------------------------------------------------------->
+                <!-- Order Totals, Details and Summary -->
+                <!----------------------------------------------------------------------------------->
+                <div class="col-md-4 mt-3 mt-md-0">
+
+                    <h2 class="st-global-checkout__subheading">${Resource.msg('heading.order.summary', 'checkout', null)}</h2>
+
+                    <iscontentasset aid="checkout-order-text" />
+
+                    <div class="st-global-checkout__section c-checkout-order-summary order-total-summary">
+                        <isinclude template="checkout/orderTotalSummary" />
+                    </div>
+
+                    <div class="st-global-checkout__section--equal-y-padding c-checkout-order-summary mt-3">
+                        <isinclude template="checkout/review/placeOrderButton" />
+                    </div>
+
+                    <isinclude template="checkout/orderProductSummary" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <isinclude template="checkout/shipping/shippingAddressTemplate" />
+
+    <iscomment> Include Cybersource Device Fingerprint </iscomment>
+    <isinclude template="common/deviceFingerprint" />
+
+</isdecorate>

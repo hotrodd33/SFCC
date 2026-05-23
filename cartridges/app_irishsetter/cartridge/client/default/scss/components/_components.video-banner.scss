@@ -1,0 +1,23 @@
+/* ============================================================================
+    Irish Setter Video Banner
+    ============================================================================ */
+
+$ns: c-video-banner;
+
+.#{$ns} {
+    &__content {
+        &__heading {
+            font-size: 24px;
+            
+            @include media-breakpoint-up(md) {
+                font-size: 36px;
+            }
+        }
+
+        &__video-link .video-link {
+            font-family: $font-family-primary-bold;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+    }
+}

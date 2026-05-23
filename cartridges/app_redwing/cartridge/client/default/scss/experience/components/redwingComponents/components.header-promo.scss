@@ -1,0 +1,83 @@
+/* ============================================================================
+Red Wing Header Promo Component
+============================================================================ */
+
+@import '../../../variables';
+@import '~rws/experience/components/redwingComponents/components.header-promo';
+@import '../../../scopes/scopes.header-promo';
+
+$ns: c-header-promo;
+
+.#{$ns} {
+    font-size: .875rem;
+    padding-top: 8px;
+    padding-bottom: 8px;
+
+
+    @include media-breakpoint-up(lg) {
+        position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        width: 100%;
+    }
+
+    &__link {
+        margin-left: 3px;
+    }
+
+    &__close {
+        display: flex;
+        align-items: center;
+        opacity: 1;
+        padding: 8px 0 8px 10px !important;
+
+        &:hover {
+            opacity: 1;
+        }
+
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+.#{$ns} {
+    &--theme-primary {
+        background-color: $body-color;
+        color: $white;
+    }
+    &--theme-secondary {
+        background-color: $red;
+        color: $white;
+    }
+
+    // Handle visibility on Red Wing Work/Heritage pages
+    &--hide-rw-work-only {
+        .redwing-work & {
+            display: none;
+        }
+    }
+    &--display-rw-work-only {
+        display: none;
+
+        .redwing-work & {
+            display: block;
+        }
+    }
+    &--hide-rw-heritage-only {
+        .redwing-heritage & {
+            display: none;
+        }
+    }
+    &--display-rw-heritage-only {
+        display: none;
+
+        .redwing-heritage & {
+            display: block;
+        }
+    }
+}

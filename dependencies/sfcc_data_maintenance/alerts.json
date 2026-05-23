@@ -1,0 +1,143 @@
+{
+    "alerts": [
+        {
+            "alert-id": "CampaignExpired",
+            "menu-action": "marketing_campaigns",
+            "context-object-type": "dw.campaign.Campaign",
+            "message-resource-id": "campaign.in_the_past",
+            "priority": "WARN",
+            "remediation": {
+                "pipeline": "Campaign",
+                "start-node": "Start",
+                "parameter": "",
+                "context-object-parameter": "CampaignID"
+            }
+        },
+        {
+            "alert-id": "CampaignDisabled",
+            "menu-action": "marketing_campaigns",
+            "context-object-type": "dw.campaign.Campaign",
+            "message-resource-id": "campaign.disabled",
+            "priority": "INFO",
+            "remediation": {
+                "pipeline": "Campaign",
+                "start-node": "Start",
+                "parameter": "",
+                "context-object-parameter": "CampaignID"
+            }
+        },
+        {
+            "alert-id": "CampaignNoActiveAssignments",
+            "menu-action": "marketing_campaigns",
+            "context-object-type": "dw.campaign.Campaign",
+            "message-resource-id": "campaign.no_active_assignments",
+            "priority": "INFO",
+            "remediation": {
+                "pipeline": "Campaign",
+                "start-node": "Start",
+                "parameter": "",
+                "context-object-parameter": "CampaignID"
+            }
+        },
+        {
+            "alert-id": "PromotionDisabled",
+            "menu-action": "marketing_promotions",
+            "context-object-type": "dw.campaign.Promotion",
+            "message-resource-id": "promotion.disabled",
+            "priority": "INFO",
+            "remediation": {
+                "pipeline": "BMPromotion",
+                "start-node": "Edit",
+                "parameter": "",
+                "context-object-parameter": "PromotionID"
+            }
+        },
+        {
+            "alert-id": "PromotionExpired",
+            "menu-action": "marketing_promotions",
+            "context-object-type": "dw.campaign.Promotion",
+            "message-resource-id": "promotion.in_the_past",
+            "priority": "WARN",
+            "remediation": {
+                "pipeline": "BMPromotion",
+                "start-node": "Edit",
+                "parameter": "",
+                "context-object-parameter": "PromotionID"
+            }
+        },
+        {
+            "alert-id": "PromotionNoActiveAssignments",
+            "menu-action": "marketing_promotions",
+            "context-object-type": "dw.campaign.Promotion",
+            "message-resource-id": "promotion.no_active_assignments",
+            "priority": "INFO",
+            "remediation": {
+                "pipeline": "BMPromotion",
+                "start-node": "Edit",
+                "parameter": "",
+                "context-object-parameter": "PromotionID"
+            }
+        },
+        {
+            "alert-id": "CouponDisabled",
+            "menu-action": "marketing_coupons",
+            "context-object-type": "dw.campaign.Coupon",
+            "message-resource-id": "coupon.disabled",
+            "priority": "INFO",
+            "remediation": {
+                "pipeline": "ViewApplication",
+                "start-node": "BM",
+                "parameter": "screen=coupons"
+            }
+        },
+        {
+            "alert-id": "CouponNoActivePromotions",
+            "menu-action": "marketing_coupons",
+            "context-object-type": "dw.campaign.Coupon",
+            "message-resource-id": "coupon.no_active_promotions",
+            "priority": "WARN",
+            "remediation": {
+                "pipeline": "ViewApplication",
+                "start-node": "BM",
+                "parameter": "screen=coupons"
+            }
+        },
+        {
+            "alert-id": "PricebookObsolete",
+            "menu-action": "sites_manage",
+            "context-object-type": "dw.catalog.PriceBook",
+            "message-resource-id": "pricebook.obsolete",
+            "priority": "INFO"
+        },
+        {
+            "alert-id": "PricebookExpired",
+            "menu-action": "prod-cat_pricebooks",
+            "context-object-type": "dw.catalog.PriceBook",
+            "message-resource-id": "pricebook.expired",
+            "priority": "INFO",
+            "remediation": {
+                "pipeline": "ViewPriceBook_52",
+                "start-node": "Edit",
+                "context-object-parameter": "PriceBookID"
+            }
+        },
+        {
+            "alert-id": "PricebookDisabled",
+            "menu-action": "prod-cat_pricebooks",
+            "context-object-type": "dw.catalog.PriceBook",
+            "message-resource-id": "pricebook.disabled",
+            "priority": "INFO",
+            "remediation": {
+                "pipeline": "ViewPriceBook_52",
+                "start-node": "Edit",
+                "context-object-parameter": "PriceBookID"
+            }
+        },
+        {
+            "alert-id": "OutdatedCompatibilityMode",
+            "menu-action": "studio_code_deployment",
+            "message-resource-id": "compatabilitymode.outdated",
+            "priority": "INFO"
+        }
+    ]
+}

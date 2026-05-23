@@ -1,0 +1,32 @@
+/* ============================================================================
+    Red Wing Checkout Order Summary
+    ============================================================================ */
+
+$ns: c-checkout-order-summary;
+
+.#{$ns} {
+    &__pricing {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+    }
+    &__total-price-row {
+        padding-right: 20px;
+        padding-left: 20px;
+
+        &::before {
+            border-top: 1px solid $border-color;
+            content: '';
+            display: block;
+            height: 1px;
+            width: 100%;
+        }
+    }
+    &__total-price-label,
+    &__total-price {
+        display: block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+        margin-top: 15px;
+        margin-bottom: 0;
+    }
+}

@@ -1,0 +1,43 @@
+<isdecorate template="testHarness/layout">
+    <h1>Test Harness Websites</h1>
+    <ul>
+        <isloop items="${pdict.websites}" var="website" status="loopstatus">
+            <li>
+                <a href="${website.url}">${website.id}</a>
+            </li>
+        </isloop>
+    </ul>
+
+    <table>
+        <tr>
+            <th>
+                <h3>App controller routes</h3>
+            </th>
+            <th>
+                <h3>Int controller routes</h3>
+            </th>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">
+                <table>
+                    <isloop items="${pdict.appRoutes}" var="route" status="loopstatus">
+                        <tr>
+                            <td>${route.cartridge}</td>
+                            <td><a href="${URLUtils.https(pdict.controller + '-' + route.id)}">${route.description}</a></td>
+                        </tr>
+                    </isloop>
+                </table>
+            </td>
+            <td style="vertical-align: top;">
+                <table>
+                    <isloop items="${pdict.intRoutes}" var="route" status="loopstatus">
+                        <tr>
+                            <td>${route.cartridge}</td>
+                            <td><a href="${URLUtils.https(pdict.controller + '-' + route.id)}">${route.description}</a></td>
+                        </tr>
+                    </isloop>
+                </table>
+            </td>
+        </tr>
+    </table>
+</isdecorate>

@@ -1,0 +1,163 @@
+<isif condition="${!empty(product.family.familyPositioningStatement)}">
+    <div class="c-heading-banner mt-5">
+        <div class="container">
+            <div class="c-heading-banner__container">
+                <div class="c-heading-banner__container-inner">
+                    <div class="c-heading-banner__row row">
+                        <div class="col-12 col-md-8">
+                            <div class="c-heading-banner__content">
+                                <div class="c-heading-banner__eyebrow">
+                                    <isif condition="${!empty(product.family.familyPositioningStatementEyebrow)}">
+                                        <isprint value="${product.family.familyPositioningStatementEyebrow}" encoding="off"/>
+                                    </isif>
+                                </div>
+                                <h2 class="c-heading-banner__heading h1${product.isHeritageFootwear ? ' c-product-features__product-name--heritage' : ''}">
+                                    <isprint value="${product.family.familyPositioningStatement}" encoding="off"/>
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>
+<isif condition="${(product.family.isPartOfFamily)}">
+    <div class="c-product-features mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-4 col-xl-5">
+                    <div class="c-product-features__first-col d-flex flex-column">
+                        <h2 class="c-product-features__product-name${product.isHeritageFootwear ? ' c-product-features__product-name--heritage' : ''}">
+                            ${product.productName}
+                            <span class="c-product-features__product-style">
+                                <isif condition="${!empty(product.productTagline)}">
+                                    ${product.productTagline}
+                                <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(product.brandLabel)}" />
+                                    ${product.brandLabel}
+                                </isif>
+                                ${Resource.msgf('product.label.hash', 'product', null, product.style)}
+                            </span>
+                        </h2>
+                        <isif condition="${!empty(product.family.images) && !empty(product.family.images.family_features)}">
+                            <div class="c-product-features__image mt-5">
+                                <picture>
+                                    <img srcset="${product.family.images.family_features[0].url.nonRetinaUrl} 1x, ${product.family.images.family_features[0].url.retinaUrl} 2x"
+                                        alt=""
+                                        src="${product.family.images.family_features[0].url.nonRetinaUrl}"/>
+                                </picture>
+                            </div>
+                        <iselse/>
+                            <div class="c-product-features__image__alt">
+                                <img alt="" src="${product.family.images.family_toe_tip[0].url}"/>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+                <isif condition="${!empty(product.family) && (!empty(product.family.familyDescription) || !empty(product.longDescription) || (product.family.featuresList && product.family.featuresList.length > 0))}">
+                    <div class="c-product-features__middle-col col-12 col-lg-4 d-flex">
+                        <div class="s-product-features c-product-features__container d-flex flex-column align-content-between">
+                            <!-- Product Description -->
+                            <isif condition="${!empty(product.family.familyDescription) || !empty(product.longDescription)}">
+                                <div class="c-product-features__description d-flex flex-column">
+                                    <isprint value="${product.family.familyDescription || product.longDescription}" encoding="off" />
+                                </div>
+                            </isif>
+
+                            <!-- Features List -->
+                            <isif condition="${product.family.featuresList.length > 0}">
+                                <div class="c-product-features__list">
+                                    <dl class="c-product-features__dl">
+                                        <isloop items="${product.family.featuresList}" var="feature" status="loop">
+                                            <!-- Only render valid feature items -->
+                                            <isif condition="${!empty(feature.heading) || !empty(feature.content)}">
+                                                <div class="c-product-features__item">
+                                                    <isif condition="${!empty(feature.heading)}">
+                                                        <dt class="c-product-features__term">
+                                                            ${feature.heading}
+                                                        </dt>
+                                                    </isif>
+                                                    <isif condition="${!empty(feature.content)}">
+                                                        <dd class="c-product-features__definition">
+                                                            ${feature.content}
+                                                        </dd>
+                                                    </isif>
+                                                </div>
+                                            </isif>
+                                        </isloop>
+                                    </dl>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </isif>
+                <div class="col-12 col-lg-4 col-xl-3 mt-lg-auto">
+                    <isif condition="${!empty(product.technologyFeatures.technologies) && !product.isHeritageFootwear}">
+                        <div class="c-product-features__technologies">
+                            <isloop items="${product.technologyFeatures.technologies}" var="attribute" status="level2LoopState">
+                                <!-- dwMarker="content" dwContentID="${attribute.assetUUID}" -->
+                                <isif condition="${attribute.name}">
+                                    <div class="c-product-features__technologies__item">
+                                        <isif condition="${attribute.image}">
+                                            <div class="c-product-features__technologies__item__image-wrapper">
+                                                <img src="${attribute.image}" alt=""/>
+                                            </div>
+                                        </isif>
+                                        <dl class="c-product-features__technologies__list">
+                                            <dt class="c-product-features__technologies__item__name">
+                                                ${attribute.name}
+                                            </dt>
+                                            <dd class="c-product-features__technologies__item__description">
+                                                <isprint value="${attribute.description}" encoding="off">
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </isif>
+                                <!-- END_dwmarker -->
+                            </isloop>
+                        </div>
+                    <iselseif condition="${product.isHeritageFootwear}" />
+                        <div>
+                            <div class="s-product-features">
+                                <iscontentasset aid="pdp-leather-description" />
+                            </div>
+                            <isif condition="${!empty(product.leatherTypeContentAssets)}">
+                                <isloop items="${product.leatherTypeContentAssets}" var="leatherType">
+                                    <div class="c-pdp-leather-type">
+                                        <isif condition="${(!empty(leatherType.image))}">
+                                            <div class="c-pdp-leather-type__image-wrapper">
+                                                <img src="${leatherType.image}" alt=""/>
+                                            </div>
+                                        </isif>
+                                        <isif condition="${(!empty(leatherType.heading)) || (!empty(leatherType.description))}">
+                                            <div>
+                                                <isif condition="${(!empty(leatherType.heading))}">
+                                                    <h4 class="c-pdp-leather-type__heading">
+                                                        ${leatherType.heading}
+                                                    </h4>
+                                                </isif>
+                                                <isif condition="${(!empty(leatherType.description))}">
+                                                    <p class="c-pdp-leather-type__description">
+                                                        ${leatherType.description}
+                                                    </p>
+                                                </isif>
+                                            </div>
+                                        </isif>
+                                    </div>
+                                </isloop>
+                            </isif>
+                        </div>
+                    <iselseif condition="${product.isApparel}" />
+                        <div class="s-product-features">
+                            <iscontentasset aid="pdp-apparel-description" />
+                        </div>
+                    <iselse/>
+                        <div class="s-product-features">
+                            <iscontentasset aid="pdp-accessories-description" />
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>

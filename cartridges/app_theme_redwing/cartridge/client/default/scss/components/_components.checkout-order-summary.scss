@@ -1,0 +1,43 @@
+/* ============================================================================
+    Red Wing Theme Checkout Order Summary
+    ============================================================================ */
+
+    $ns: c-checkout-order-summary;
+
+    .#{$ns} {
+        &__product-name {
+            font-family: $font-family-secondary;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        &__pricing {
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        &__total-price-row {
+            border-top: 2px solid $alto;
+            margin-right: 15px;
+            margin-left: 15px;
+            padding-top: 5px;
+            padding-bottom: 15px;
+        }
+
+        &__total-price-label {
+            font-family: $font-family-secondary;
+            font-size: 18px;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+            text-transform: uppercase;
+        }
+
+        &__total-price {
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+        &__add-promo-code-link {
+            color: $primary-brand-color-alt;
+            font-weight: 700;
+        }
+    }

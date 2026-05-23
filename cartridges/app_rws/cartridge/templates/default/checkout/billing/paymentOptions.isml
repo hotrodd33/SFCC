@@ -1,0 +1,20 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="isCartridgeEnabled" value="${currentSite.getCustomPreferenceValue('Cybersource_CartridgeEnabled')}" scope="page" />
+<isset name="isTokenizationEnabled" value="${currentSite.getCustomPreferenceValue('Cybersource_TokenizationEnabled')}" scope="page" />
+<iscomment> RWS Customization for cybersource API bug unable to save payments with flexMicroform. </iscomment>
+<isset name="isSaveCardEnabled" value="${false}" scope="page" />
+
+<div class="form-nav billing-nav payment-information"
+     data-payment-method-id="CREDIT_CARD"
+     data-is-new-payment="${isSaveCardEnabled && isCartridgeEnabled && isTokenizationEnabled && pdict.customer.registeredUser && pdict.customer.customerPaymentInstruments.length ? false : true}"
+>
+    <h3 class="summary-section-label shipping-addr-label">${Resource.msg('label.order.payment.method', 'confirmation', null)}</h3>
+    <ul class="nav nav-tabs nav-fill payment-options" role="tablist" aria-orientation="vertical">
+        <isinclude template="checkout/billing/paymentOptions/paymentOptionsTabs" />
+    </ul>
+</div>
+<div class="credit-card-selection-new" >
+    <div class="tab-content" data-paymentmethod="${pdict.paymentMethod ? pdict.paymentMethod.value : ''}">
+        <isinclude template="checkout/billing/paymentOptions/paymentOptionsContent" />
+    </div>
+</div>

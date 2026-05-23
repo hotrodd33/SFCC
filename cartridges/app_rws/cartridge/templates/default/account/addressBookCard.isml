@@ -1,0 +1,23 @@
+<div class="c-card--account card">
+    <div class="c-card__header card-header">
+        <h2 class="c-card__heading pull-left">${Resource.msg('label.addressbook','account',null)}</h2>
+        <isif condition="${pdict.account.preferredAddress}">
+            <a href="${URLUtils.url('Address-List')}" class="c-card__header__right pull-right" aria-label="${Resource.msg('label.addressbook.viewaddress','account',null)}" data-qa="my-account-view-address-link">${Resource.msg('link.view.all','account',null)}</a>
+        </isif>
+    </div>
+    <isif condition="${pdict.account.preferredAddress}">
+        <div class="card-body">
+            <div>
+                <div class="c-card__subheading">${Resource.msg('label.addressbook.defaultaddress','account',null)}</div>
+                <div class="dashboard-info" data-qa="my-account-preferred-address-id">${pdict.account.preferredAddress.address.ID}</div>
+                <div><span data-qa="my-account-preferred-address-first-name">${pdict.account.preferredAddress.address.firstName}</span> <span data-qa="my-account-preferred-address-last-name">${pdict.account.preferredAddress.address.lastName}</span></div>
+                <div data-qa="my-account-preferred-address-address1">${pdict.account.preferredAddress.address.address1}</div>
+                <div><span data-qa="my-account-preferred-address-city">${pdict.account.preferredAddress.address.city}</span>, <span data-qa="my-account-preferred-address-state">${pdict.account.preferredAddress.address.stateCode}</span> <span data-qa="my-account-preferred-address-zip">${pdict.account.preferredAddress.address.postalCode}</span></div>
+                <div data-qa="my-account-preferred-address-phone">${pdict.account.preferredAddress.address.phone}</div>
+            </div>
+        </div>
+    </isif>
+    <div class="card-footer">
+        <a href="${URLUtils.url('Address-AddAddress')}" class="c-card__footer__link card-link" aria-label="${Resource.msg('label.addressbook.addnewaddress','account',null)}" data-qa="my-account-add-address-link">${Resource.msg('link.addnew','account',null)}</a>
+    </div>
+</div>

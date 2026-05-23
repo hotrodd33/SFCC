@@ -1,0 +1,4 @@
+<div class="text-danger text-right js-validation-product"></div>
+
+<div>${Resource.msg('label.total.quantity', 'quickorder', null)} <isprint value="${pdict.quantity}" style="INTEGER" /></div>
+<div>${Resource.msg('label.item.total', 'quickorder', null)} ${pdict.total}</div>

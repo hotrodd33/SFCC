@@ -1,0 +1,52 @@
+ /* ============================================================================
+Core - Scope Global Footer
+============================================================================ */
+
+
+$ns: s-footer;
+
+.#{$ns} {
+
+    h2 {
+        margin-bottom: 0;
+    }
+
+    .menu-footer {
+
+        li {
+            + li {
+                margin-top: 12px;
+
+                @include media-breakpoint-up(lg) {
+                    margin-top: 9px;
+                }
+            }
+
+            &:nth-of-type(1) {
+                margin-top: 12px;
+            }
+        }
+    }
+
+    .footer-link {
+        background-position: 0 50%;
+        background-repeat: no-repeat;
+        display: inline-block;
+        padding: 5px 0 5px 35px;
+        text-align: center;
+        text-decoration: none;
+
+        @include media-breakpoint-up(lg) {
+            display: block;
+            margin-bottom: 20px;
+            padding-top: 0;
+            padding-bottom: 0;
+            text-align: left;
+        }
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+

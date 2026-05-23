@@ -1,0 +1,8 @@
+{
+    "access_token": "a0b1c2d3f4g5h6i7j8k9l0m1n2o3p4q5",
+    "token_type": "bearer",
+    "expires_in": "300",
+    "refresh_token": "e7c77fe1fd5ece9aaccb129f6dd39431",
+    "refresh_expires_in": "604800",
+    "scope": "military"
+}

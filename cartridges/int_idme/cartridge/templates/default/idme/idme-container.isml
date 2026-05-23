@@ -1,0 +1,36 @@
+<isset name="idmeModel" value="${pdict.idmeModel}" scope="page" />
+
+<isif condition="${idmeModel.activePromotions}">
+    <div class="c-idme">
+        <isif condition="${!idmeModel.isCustomerVerified}">
+            <div
+                id="${idmeModel.buttonID}"
+                data-scope="${idmeModel.scope}"
+                data-client-id="${idmeModel.clientID}"
+                data-redirect="${idmeModel.redirectURI}"
+                data-response="${idmeModel.response}"
+                data-text="${idmeModel.text}"
+                data-show-verify="${idmeModel.showVerify}"
+                data-logo="${idmeModel.logo}"
+                data-display="${idmeModel.display}"
+            >
+            </div>
+            <script src="https://s3.amazonaws.com/idme/developer/idme-buttons/assets/js/idme-wallet-button.js"></script>
+        <iselse/>
+            <p class="idme-text mb-0">
+                ${Resource.msg('text.discount.applied', 'idme', null)}
+            </p>
+            <img src="${idmeModel.verifiedSVG.src}" alt="${idmeModel.verifiedSVG.altText}" />
+        </isif>
+    </div>
+</isif>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var button = document.getElementsByClassName('idme-trigger-link')[0];
+        if (button) {
+            button.innerHTML = '<img src="${idmeModel.buttonSVG.src}" alt="${idmeModel.buttonSVG.altText}" />';
+        }
+    });
+</script>
+

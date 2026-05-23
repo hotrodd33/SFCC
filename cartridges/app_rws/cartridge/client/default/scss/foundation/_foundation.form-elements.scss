@@ -1,0 +1,121 @@
+/* ============================================================================
+   Form Elements
+   ============================================================================ */
+
+/**
+ * Form element styles for text, radio, checkbox, select, and textarea fields.
+ * This also includes label styles.
+ */
+
+/**
+ * 1. Enforces input to be block level
+ * 2. Bases form elements at 16px to avoid mobile zoom
+ * 3. Enables tranitions between default and focus states
+ * 4. Makes inputs responsive
+ * 5. Replaces browser default focus
+ */
+
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="email"],
+select {
+    border: 1px solid $black;
+    border-radius: 0;
+    display: block; /* [1] */
+    font-size: 16px; /* [2] */
+    font-weight: 400;
+    height: 44px;
+    padding: 0 10px;
+    transition: $transition-primary; /* [3] */
+    width: 100%; /* [4] */
+
+    &::placeholder {
+        color: $dove-gray-alt;
+    }
+
+    &:focus-visible {
+        border-color: $black; /* [5] */
+        border-width: 2px;
+        box-shadow: none;
+        outline: 0;
+    }
+
+    &:disabled {
+        opacity: .5;
+
+        &:hover {
+            cursor: not-allowed;
+        }
+    }
+}
+
+// Add override to not show the cancel button (Chrome, Safari)
+input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+}
+
+select {
+    padding-right: 0px; // For IE
+}
+
+/**
+ * 1. Separates select from text inputs
+ */
+
+select {
+    background-color: lightgray; /* [1] */
+}
+
+/**
+ * 1. Creates separtation between input and label text
+ */
+
+input[type="checkbox"],
+input[type="radio"] {
+    margin-right: 5px; /* [1] */
+}
+
+/**
+ * 1. Separates labels from body text
+ */
+
+label {
+    font-weight: 700; /* [1] */
+    line-height: 1.5;
+}
+
+/**
+* Add selector indicator for accessibility
+*/
+
+textarea {
+    border: 2px solid gray;
+    border-radius: 3px;
+    display: block; /* [1] */
+    font-size: 16px; /* [2] */
+    font-weight: 400;
+    padding: 10px;
+    transition: $transition-primary; /* [3] */
+    width: 100%; /* [4] */
+
+    &:focus {
+        border-color: $black;
+        outline: 0;
+    }
+
+    &:disabled {
+        opacity: .5;
+
+        &:hover {
+            cursor: not-allowed;
+        }
+    }
+}
+
+fieldset {
+    border: 0;
+}

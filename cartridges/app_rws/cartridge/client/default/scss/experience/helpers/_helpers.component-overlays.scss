@@ -1,0 +1,64 @@
+$overlay-themes: (10, 20, 30, 40, 50, 60, 70, 80, 90, 100);
+$overlay-themes-hover: (10, 20, 40);
+
+// Overlay Opacity
+@each $value in $overlay-themes {
+    .component-theme-overlay-#{$value}.overlay-wrapper::before {
+        background-color: rgba(0, 0, 0, $value/100);
+        position: absolute;
+            top: 0;
+            bottom: 0;
+        transition: background-color .15s ease-in-out;
+        z-index: 2;
+    }
+}
+
+// Overlay Hover
+@each $value in $overlay-themes-hover {
+    .component-theme-overlay-#{$value}.component-theme-overlay-link:hover .overlay-wrapper::before {
+        background-color: rgba(0, 0, 0, $value/50);
+    }
+}
+
+// Components with 0% overlay, 10% on hover
+.component-theme-overlay-0-with-hover-10.component-theme-overlay-link:hover .overlay-wrapper::before {
+    background-color: rgba(0, 0, 0, .10);
+}
+
+// Overlay Width
+.component-theme-overlay {
+    &-one-third::before {
+        width: 50%;
+
+        @include media-breakpoint-up(xl) {
+            width: 33%;
+        }
+    }
+    &-near-half::before {
+        width: 50%;
+
+        @include media-breakpoint-up(xl) {
+            width: 44%;
+        }
+    }
+    &-half::before {
+        width: 50%;
+    }
+    &-full::before {
+        width: 100%;
+    }
+}
+
+// Overlay Position
+.component-theme-overlay {
+    &-right::before {
+        right: 0;
+    }
+    &-center::before {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    &-left::before {
+        left: 0;
+    }
+}

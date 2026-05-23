@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+    <field formid="programid" label="customerservice.programid.label" type="string" mandatory="true"/>
+    <field formid="password" label="customerservice.password.label" type="string" mandatory="true"/>
+    <action formid="submit" valid-form="true"/>
+</form>

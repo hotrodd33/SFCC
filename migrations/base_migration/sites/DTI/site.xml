@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site xmlns="http://www.demandware.com/xml/impex/site/2007-04-30" site-id="DTI">
+    <name>DTI</name>
+    <currency>USD</currency>
+    <taxation>net</taxation>
+    <custom-cartridges>app_dti:app_b2b:app_theme_redwing:int_ups:app_rws:app_enhanced_meta:app_marketing_tiles:app_widen:lib_util:plugin_productcompare:int_gtm_sfra:int_recaptcha:int_batch:int_silverpop:int_bazaarvoice:int_paypal_rwsc:int_paypal:int_vertex:int_order_dynamics:app_dti_base:app_b2b_base:int_order_dynamics_base:app_storefront_base_rwsc:app_storefront_base</custom-cartridges>
+</site>
+

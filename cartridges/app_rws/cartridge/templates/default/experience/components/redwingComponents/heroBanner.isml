@@ -1,0 +1,122 @@
+<isset name="hx1" value="${pdict.heroBannerData.headingType}" scope="page" />
+<isset name="hx2" value="${pdict.heroBannerData.subheadingType}" scope="page" />
+
+<iscomment>There's only 1 CTA so link the whole banner</iscomment>
+<isif condition="${!empty(pdict.heroBannerData.ctaLinkOne) && empty(pdict.heroBannerData.ctaLinkTwo)}">
+    <a class="c-hero-banner__link-cover" href="<isprint value="${pdict.heroBannerData.ctaLinkOne}" encoding="off"/>"<isif condition="${(pdict.heroBannerData.ctaLinkOneExternalOption)}"> target="_blank"</isif>>
+</isif>
+    <div class="c-hero-banner
+        c-hero-banner--${pdict.heroBannerData.colorTheme}
+        c-hero-banner--${pdict.heroBannerData.fontTheme}
+        ${pdict.heroBannerData.headingSize}
+        c-hero-banner--position-y-${pdict.heroBannerData.contentPositionVertical}
+        c-hero-banner--position-x-${pdict.heroBannerData.contentPositionHorizontal}
+        c-hero-banner--mobile-position-${pdict.heroBannerData.contentPositionMobile}
+        c-hero-banner--mobile-position-vertical-${pdict.heroBannerData.contentPositionVerticalMobile}
+        c-hero-banner--mobile-background-${pdict.heroBannerData.mobileBackgroundTheme}
+        c-hero-banner--text-${pdict.heroBannerData.textAlignment}
+        ${pdict.heroBannerData.containerClasses} js-hero-banner">
+        <iscomment>Banner Text</iscomment>
+        <isif condition="${!empty(pdict.heroBannerData.eyebrow) || !empty(pdict.heroBannerData.heading) || !empty(pdict.heroBannerData.subheading) || !empty(pdict.heroBannerData.body) || !empty(pdict.heroBannerData.ctaTextOne) || !empty(pdict.heroBannerData.ctaTextTwo)}">
+            <div class="c-hero-banner__foreground-container container">
+                <iscomment>The banner copy</iscomment>
+                <div class="c-hero-banner__content-container row">
+                    <div class="js-hero-banner-content c-hero-banner__content-wrapper ${pdict.heroBannerData.colclasses ? 'col-12' + pdict.heroBannerData.colclasses : ' col-12'}">
+                        <div class="c-hero-banner__content">
+                            <isif condition="${!empty(pdict.heroBannerData.imageOverlay)}">
+                                <img class="c-hero-banner__foreground-image" src="${pdict.heroBannerData.imageOverlay}" alt="" />
+                            </isif>
+
+                            <isif condition="${!empty(pdict.heroBannerData.eyebrow) || !empty(pdict.heroBannerData.heading) || !empty(pdict.heroBannerData.subheading) || !empty(pdict.heroBannerData.body) || !empty(pdict.heroBannerData.ctaTextOne)}">
+                                <div class="c-hero-banner__split-left">
+                                    <isif condition="${!empty(pdict.heroBannerData.eyebrow)}">
+                                        <div class="c-hero-banner__eyebrow">
+                                            <isprint value="${pdict.heroBannerData.eyebrow}" encoding="off"/>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(pdict.heroBannerData.heading)}">
+                                        <${hx1} class="c-hero-banner__heading<isif condition="${pdict.heroBannerData.headingSrOnly}"> sr-only</isif>">
+                                            <isprint value="${pdict.heroBannerData.heading}" encoding="off"/>
+                                        </${hx1}>
+                                    </isif>
+                                    <isif condition="${!empty(pdict.heroBannerData.subheading)}">
+                                         <${hx2} class="c-hero-banner__subheading">
+                                            <isprint value="${pdict.heroBannerData.subheading}" encoding="off"/>
+                                        </${hx2}>
+                                    </isif>
+                                </div>
+                                <div class="c-hero-banner__split-right">
+                                    <isif condition="${!empty(pdict.heroBannerData.body)}">
+                                        <div class="c-hero-banner__body">
+                                            <isprint value="${pdict.heroBannerData.body}" encoding="off"/>
+                                        </div>
+                                    </isif>
+                                        <iscomment>There are 2 CTAs so both should be linked</iscomment>
+                                    <isif condition="${!empty(pdict.heroBannerData.ctaTextOne) && !empty(pdict.heroBannerData.ctaTextTwo)}">
+                                        <div class="c-hero-banner__links c-hero-banner__links--two">
+                                            <isif condition="${!empty(pdict.heroBannerData.ctaTextOne) && !empty(pdict.heroBannerData.ctaLinkOne)}">
+                                                <a class="c-hero-banner__cta ${(pdict.heroBannerData.buttonClasses)}" href="<isprint value="${pdict.heroBannerData.ctaLinkOne}" encoding="off"/>"<isif condition="${(pdict.heroBannerData.ctaLinkOneExternalOption)}"> target="_blank"</isif>>
+                                                    <isprint value="${pdict.heroBannerData.ctaTextOne}" encoding="off"/>
+                                                </a>
+                                            </isif>
+                                            <isif condition="${!empty(pdict.heroBannerData.ctaTextTwo) && !empty(pdict.heroBannerData.ctaLinkTwo)}">
+                                                <a class="c-hero-banner__cta ${(pdict.heroBannerData.buttonClasses)}" href="<isprint value="${pdict.heroBannerData.ctaLinkTwo}" encoding="off"/>"<isif condition="${(pdict.heroBannerData.ctaLinkTwoExternalOption)}"> target="_blank"</isif>>
+                                                    <isprint value="${pdict.heroBannerData.ctaTextTwo}" encoding="off"/>
+                                                </a>
+                                            </isif>
+                                        </div>
+                                    <iscomment>There is 1 CTAs so it should not be linked</iscomment>
+                                    <iselseif condition="${!empty(pdict.heroBannerData.ctaTextOne) && empty(pdict.heroBannerData.ctaTextTwo)}" />
+                                        <div class="c-hero-banner__links c-hero-banner__links--one">
+                                            <span class="c-hero-banner__cta ${(pdict.heroBannerData.buttonClasses)}">
+                                                <isprint value="${pdict.heroBannerData.ctaTextOne}" encoding="off"/>
+                                            </span>
+                                        </div>
+                                    </isif>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </isif>
+        <iscomment>Banner Image</iscomment>
+        <div class="c-hero-banner__background-container">
+            <iscomment>The banner images</iscomment>
+            <isif condition="${!empty(pdict.heroBannerData.mobileImageUrl)}">
+                <img src="<isprint value="${pdict.heroBannerData.mobileImageUrl}" encoding="off"/>"
+                alt="${pdict.heroBannerData.mobileImageAlt ? pdict.heroBannerData.mobileImageAlt : ''}"
+                class="c-hero-banner__mobile-image"
+                />
+            </isif>
+            <iscomment>We have retina desktop and mobile images</iscomment>
+            <isif condition="${!empty(pdict.heroBannerData.image) && !empty(pdict.heroBannerData.retinaImage) && !empty(pdict.heroBannerData.mobileImage) && !empty(pdict.heroBannerData.retinaMobileImage)}">
+                <picture>
+                    <source srcset="<isprint value="${pdict.heroBannerData.image}" encoding="off"/> 1x,
+                        <isprint value="${pdict.heroBannerData.retinaImage}" encoding="off"/> 2x"
+                        media="(min-width: 768px)"
+                    />
+
+                    <source srcset="<isprint value="${pdict.heroBannerData.mobileImage}" encoding="off"/> 1x,
+                        <isprint value="${pdict.heroBannerData.retinaMobileImage}" encoding="off"/> 2x"
+                    />
+
+                    <img src="<isprint value="${pdict.heroBannerData.image}">"
+                        alt="${pdict.heroBannerData.imageAlt ? pdict.heroBannerData.imageAlt : ''}"
+                        loading="lazy"
+                        class="c-hero-banner__image"
+                    />
+                </picture>
+            <iscomment>We have desktop retina and standard images and no mobile image</iscomment>
+            <iselseif condition="${!empty(pdict.heroBannerData.image) && !empty(pdict.heroBannerData.retinaImage) && empty(pdict.heroBannerData.mobileImage)}" />
+                <img srcset="<isprint value="${pdict.heroBannerData.retinaImage}" encoding="off"/> 2x"
+                    src="<isprint value="${pdict.heroBannerData.image}" encoding="off"/>"
+                    alt="${pdict.heroBannerData.imageAlt ? pdict.heroBannerData.imageAlt : ''}"
+                    class="c-hero-banner__image" />
+            </isif>
+        </div>
+    </div>
+<iscomment>Close the link we opened above on line 1</iscomment>
+<isif condition="${!empty(pdict.heroBannerData.ctaLinkOne) && empty(pdict.heroBannerData.ctaLinkTwo)}">
+    </a>
+</isif>

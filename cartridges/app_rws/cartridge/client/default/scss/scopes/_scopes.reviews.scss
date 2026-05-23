@@ -1,0 +1,23 @@
+ /* ============================================================================
+Core - Scope Reviews
+============================================================================ */
+
+$ns: s-reviews;
+
+.#{$ns} {
+    padding-top: 10px;
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+   .bv-cv2-cleanslate .bv-content-item button.bv-content-report-btn,
+   .bv-cv2-cleanslate .bv-content-item button.bv-content-btn-feedback-yes,
+   .bv-cv2-cleanslate .bv-content-item button.bv-content-btn-feedback-no {
+       &:hover {
+           font-size: 16px !important;
+       }
+   }
+}
+

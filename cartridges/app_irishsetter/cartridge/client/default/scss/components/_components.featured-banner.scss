@@ -1,0 +1,81 @@
+/* ============================================================================
+   Irish Setter Featured Banner
+   ============================================================================ */
+
+$ns: c-featured-banner;
+
+.#{$ns} {
+
+    &__content-wrapper {
+        @include media-breakpoint-up(lg) {
+            max-width: 516px;
+        }
+    }
+
+    &__content {
+
+        &__header {
+            border-top: 5px solid $primary-brand-color;
+            border-bottom: 5px solid $primary-brand-color;
+
+            &-wrapper {
+                background-color: $black;
+            }
+        }
+
+        &__heading {
+            font-size: 48px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 75px;
+            }
+        }
+
+        &__subheading {
+            font-size: 24px;
+            line-height: 1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 28px;
+            }
+        }
+
+        &__links {
+            align-items: center;
+            flex-direction: column;
+
+            & .btn {
+                text-decoration: none;
+            }
+
+            a {
+                @extend .btn;
+                min-width: 250px;
+
+                @include media-breakpoint-up(sm) {
+                    min-width: 150px;
+                    width: 40%;
+                }
+            }
+        }
+
+        &__video-link {
+            .video-link {
+                color: $white;
+                font-family: $font-family-primary-bold;
+            }
+            .video-pause-link {
+                color: $white;
+                font-family: $font-family-primary-bold;
+            }
+        }
+    }
+
+    > img {
+        @include media-breakpoint-up(sm) {
+            max-height: 390px;
+            object-fit: cover;
+            width: 100%;
+        }
+    }
+}

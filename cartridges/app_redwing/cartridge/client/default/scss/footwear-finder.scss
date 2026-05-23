@@ -1,0 +1,74 @@
+/* ============================================================================
+Red Wing Footwear Finder
+============================================================================ */
+
+@import "variables";
+@import "footwear-finder/tooltipster.bundle";
+@import 'footwear-finder/modules/general/_general';
+@import 'footwear-finder/modules/formElement/_formElement';
+@import 'footwear-finder/modules/rangeslider/_rangeslider';
+@import 'footwear-finder/modules/optionSelect/_optionSelect';
+@import 'footwear-finder/modules/results/_results';
+
+
+$ns: c-footwear-finder;
+
+.#{$ns} {
+
+    &__logo {
+        margin-bottom: 15px;
+        width: 100px;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 0;
+            margin-right: 20px;
+        }
+    }
+
+    &__title {
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 2.25rem;
+        }
+    }
+
+    &__subtitle {
+        font-size: .75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    &__item {
+        margin-bottom: 20px;
+    }
+
+    &__section-label {
+        color: $primary;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .875rem;
+        padding-left: 15px;
+        position: relative;
+
+        &:hover {
+            text-decoration-color: $primary;
+        }
+
+        &::before {
+            background: $primary;
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+            top: 4px;
+            left: 0;
+            width: 8px;
+        }
+    }
+}
+
+.c-footwear-icon {
+    height: 25px;
+    width: 25px;
+}

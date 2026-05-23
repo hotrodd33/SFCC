@@ -1,0 +1,14 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isif condition="${product.availableOnline && isDTI}">
+    <!-- Availability -->
+    <div class="st-product-detail__availability availability col-lg-10 col-12 product-availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+        <isinclude template="product/components/availability" />
+    </div>
+</isif>
+<isif condition="${product.shippingRestrictions}">
+    ${Resource.msg('shipping.restriction','product',null)}
+    <button class="js-modal-dialog c-button--link line-item-attributes d-inline ml-2" data-href="${URLUtils.url('Page-Show', 'cid', 'shipping-restrictions-pdp')}">
+        ${Resource.msg('shipping.restriction.link','product',null)}
+    </button>
+</isif>
+

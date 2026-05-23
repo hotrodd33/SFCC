@@ -1,0 +1,81 @@
+
+<isdecorate template="testHarness/layout">
+<isset name="isUserMel" value="${!pdict.accountDetails}" scope="page" />
+    <container>
+        <h2>Dev Session Config</h2>
+        <h3>Log into account first</h3>
+        <isif condition="${isUserMel}">
+            <h1>You need to log in and select an account for this to work</h1>
+        <iselse/>
+            <div class="card-body">
+                <form id="configSession" action="${URLUtils.https('TestHarness-ConfigureSessionSubmit')}" method="get">
+                    <table>
+                        <tr style="vertical-align:top;text-align:left;">
+                            <td>
+                                <label>Assortments</label>
+                                <select class="form-control custom-select" style="height:20.1em;" id="assortments" name="assortments" multiple>
+                                    <isloop items=${pdict.assortments} var="assortment">
+                                        <option id="${assortment}" value="${assortment}"
+                                            ${pdict.accountDetails.customerAssortments.indexOf(assortment) !== -1 ? 'selected' : 'not-selected'}
+                                        >
+                                            ${assortment}
+                                        </option>
+                                    </isloop>
+                                </select>
+                            </td>
+                            <td>
+                                <label>Brands</label>
+                                <select class="form-control custom-select" style="height:20.1em;" id="brands" name="brands" multiple>
+                                    <isloop items=${pdict.brands} var="brand">
+                                        <option id="${brand}" value="${brand}"
+                                            ${pdict.accountDetails.purchaserAssortments.indexOf(brand) !== -1 ? 'selected' : 'not-selected'}
+                                        >
+                                            ${brand}
+                                        </option>
+                                    </isloop>
+                                </select>
+                            </td>
+                            <td>
+                                <label>Orderable Warehouses</label>
+                                <select class="form-control custom-select" style="height:20.1em;" id="orderableWarehouses" name="orderableWarehouses" multiple>
+                                    <isloop items=${pdict.warehouses} var="warehouse">
+                                        <option id="${warehouse}" value="${warehouse}"
+                                            ${pdict.orderableWarehouses.indexOf(warehouse) !== -1 ? 'selected' : 'not-selected'}
+                                        >
+                                            ${warehouse}
+                                        </option>
+                                    </isloop>
+                                </select>
+                            </td>
+                            <td>
+                                <label>Selected Warehouses</label>
+                                <select class="form-control custom-select" style="height:20.1em;" id="warehouses" name="warehouses" multiple>
+                                    <isloop items=${pdict.warehouses} var="warehouse">
+                                        <option id="${warehouse}" value="${warehouse}"
+                                            ${pdict.accountDetails.selectedWarehouses.indexOf(warehouse) !== -1 ? 'selected' : 'not-selected'}
+                                        >
+                                            ${warehouse}
+                                        </option>
+                                    </isloop>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="checkbox" id="customerGroup" name="customerGroup"
+                                    ${pdict.accountDetails.customerGroup === '105' ? 'checked' : ''}
+                                />
+                                <label>Customer Group 105</label>
+                            </td>
+                        </tr>
+                    </table>
+                    <button>Submit</button>
+                </form>
+            </div>
+            <div class="card-body" style="text-transform:none;background-color:whitesmoke;">
+                <form id="configSession" action="${URLUtils.https('TestHarness-ConfigureSessionSubmit')}" method="get">
+                    <textarea name="json" rows="25">${JSON.stringify(pdict.accountSessionData, null, 4)}</textarea>
+                    <button>Submit</button>
+                </form>
+            </div>
+        </isif>
+    </container>
+</isdecorate>

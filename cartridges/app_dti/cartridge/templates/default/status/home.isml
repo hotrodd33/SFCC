@@ -1,0 +1,27 @@
+<isdecorate template="status/layout">
+
+    <h1>API Status</h1>
+    <div class="description">
+        This page will test a sampling of API endpoints with one service call each. The time displayed will be an overestimate - there is overhead as we're not calling them directly from the browser.
+    </div>
+    <div class="js-test-apis" data-url="${URLUtils.https('Status-Check')}">
+        <button class="js-test-all">Test All</buton>
+    </div>
+    <div class="js-apis">
+        <isloop items="${pdict.apis}" var="api" status="loopStatus">
+            <div class="api js-api" data-api="${api.id}">
+                <div class="api__info">
+                    <div class="name">${api.name}</div>
+                    <div class="message"></div>
+                </div>
+                <div class="status-bar__container">
+                    <div class="status-bar__bar"></div>
+                </div>
+                <div class="test-button">
+                    <button class="js-test-api">Test</button>
+                </div>
+            </div>
+        </isloop>
+    </div>
+
+</isdecorate>

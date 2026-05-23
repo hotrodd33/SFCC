@@ -1,0 +1,105 @@
+<isinclude template="components/modules"/>
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/storeDrawer.js');
+</isscript>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="address/autocomplete"/>
+
+<div class="c-drawer c-drawer--store-drawer modal fade ${isRedWing ? 'modal--tall-mobile' : ''}" id="inStoreInventoryModal" aria-labelledby="storeDrawerHeading" tabindex="-1" role="dialog">
+    <div class="c-drawer__dialog modal-dialog in-store-inventory-dialog">
+        <iscomment>  Modal content  </iscomment>
+        <div class="c-drawer__content modal-content">
+            <div class="c-drawer__content__body modal-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="c-drawer__heading mb-0" id="storeDrawerHeading">
+                        ${Resource.msg('heading.select.store', 'instorePickup', null)}
+                    </h2>
+                    <button type="button" class="close js-close-store-drawer" data-dismiss="modal" aria-label="Close">
+                        <issvg classname="c-icon-close-medium" name="svg-close-dark-large"/>
+                    </button>
+                </div>
+                <form action="${URLUtils.https('StoreDrawer-Search')}" class="js-store-drawer" method="get" name="store-drawer">
+                    <div class="card js-store-drawer-search">
+                        <div class="d-flex justify-content-between align-items-end">
+                            <label class="c-form-row__label form-control-label ${isRedWing ? 'text-transform-none' : ''}" for="store-postal-code">
+                                ${Resource.msg('label.search.location', 'storeDrawer', null)}
+                            </label>
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="js-drawer-detect-location store-locator__detect-location-button c-button--link text-decoration-none">
+                                    ${Resource.msg('button.use.my.location', 'storeLocator', null)}
+                                </button>
+                            </div>
+                        </div>
+                        <input autofocus type="text" class="form-control" placeholder="" aria-required="true" aria-describedby="instructions store-postal-code-error geolocation-error" id="store-postal-code" name="postalCode" value="" autocomplete="nofill" required/>
+                        <div class="invalid-feedback" id="store-postal-code-error">
+                            ${Resource.msg('error.message.required', 'forms', null)}
+                        </div>
+                        <iscomment> Error message for geolocation error </iscomment>
+                        <div id="geolocation-error" class="js-geolocation-error invalid-feedback"></div>
+                        <div id="instructions" class="sr-only">
+                            ${Resource.msg('assistive.autocomplete.instructions', 'storeDrawer', null)}
+                        </div>
+
+                        <fieldset class="js-store-drawer-advanced d-none">
+                            <div class="d-flex justify-content-between align-items-end">
+                                <label class="c-form-row__label form-control-label" for="pid">
+                                    ${Resource.msg('label.search.product', 'storeDrawer', null)}
+                                </label>
+                            </div>
+                            <input type="text" class="form-control" id="pid" name="pid"/>
+                            <label class="d-none" for="queryString">
+                                ${Resource.msg('label.hidden.querystring', 'storeDrawer', null)}
+                            </label>
+                            <input type="hidden" id="queryString" name="queryString"/>
+                            <label class="d-none" for="responseRoute">
+                                ${Resource.msg('label.hidden.redirectroute', 'storeDrawer', null)}
+                            </label>
+                            <input type="hidden" id="responseRoute" name="responseRoute"/>
+                            <label class="c-form-row__label form-control-label d-none" for="lat">
+                                ${Resource.msg('label.hidden.latitude', 'storeDrawer', null)}
+                            </label>
+                            <input type="hidden" id="lat" name="lat"/>
+                            <label class="c-form-row__label form-control-label d-none" for="long">
+                                ${Resource.msg('label.hidden.longitude', 'storeDrawer', null)}
+                            </label>
+                            <input type="hidden" id="long" name="long"/>
+                            <label class="c-form-row__label form-control-label d-none" for="isCart">
+                                ${Resource.msg('label.hidden.iscart', 'storeDrawer', null)}
+                            </label>
+                            <input type="hidden" id="isCart" name="isCart" value="false"/>
+                            <label class="c-form-row__label form-control-label d-none" for="currentStore">
+                                ${Resource.msg('label.hidden.currentstoreid', 'storeDrawer', null)}
+                            </label>
+                            <input type="hidden" id="currentStore" name="currentStore"/>
+                            <button class="d-none" type="submit">
+                                ${Resource.msg('label.hidden.submitbutton', 'storeDrawer', null)}
+                            </button>
+                        </fieldset>
+                    </div>
+                    <fieldset class="js-store-drawer-advanced-inventory js-store-drawer-search d-none">
+                        <div class="c-switch-toggle custom-control custom-switch">
+                            <input type="checkbox" name="inventoryLimit" class="js-show-instock-input custom-control-input" id="inventoryLimit" />
+                            <label class="custom-control-label" for="inventoryLimit">
+                                <div class="c-switch-toggle__label">
+                                    ${Resource.msg('label.search.product.instock', 'storeDrawer', null)}
+                                </div>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <isif condition="${!isAuthCon}">
+                        <div class="js-store-locator-ca-users store-locator-ca-users mt-4 text-center">
+                            <a class="text-body" href="${URLUtils.url('Stores-Find')}">
+                                ${Resource.msg('link.find.stores.in.canada', 'instorePickup', null)}
+                            </a>
+                        </div>
+                    </isif>
+                </form>
+                <div class="js-store-drawer-results" role="region" aria-label="${Resource.msg('label.search.results', 'storeDrawer', null)}">
+                    <isinclude template="storeDrawer/storeDrawerList"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

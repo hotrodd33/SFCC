@@ -1,0 +1,36 @@
+/* ============================================================================
+    Red Wing Theme Recommendation
+    ============================================================================ */
+
+$ns: c-recommendation;
+
+.#{$ns} {
+    margin-top: 36px;
+
+    @include media-breakpoint-up(lg) {
+        margin-top: 75px;
+    }
+
+    &__content {
+        justify-content: center;
+    }
+
+    // Overrides for PDP Care Product Recommendations
+    &--care-products {
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 20px;
+        }
+
+        .c-spliced-header__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 18px;
+            letter-spacing: 1.5px;
+
+            @include media-breakpoint-up(md) {
+                font-size: 24px;
+                max-width: none;
+            }
+        }
+    }
+}

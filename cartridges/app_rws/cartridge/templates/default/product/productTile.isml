@@ -1,0 +1,60 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="c-product-tile js-product-tile product-tile${product.isWorkProduct ? ' c-product-tile--work' : ''}" itemscope itemtype="https://schema.org/Product">
+    <!-- dwMarker="product" dwContentID="${product.uuid}" -->
+    <a href="${pdict.urls.product}">
+        <isif condition="${!empty(product.badge)}">
+            <div class="c-product-tile__badge">
+                ${product.badge}
+            </div>
+        </isif>
+        <isinclude template="product/components/productTileImage" />
+    </a>
+    <div class="c-product-tile__body">
+        <div class="c-product-tile__tech-icons">
+            <isif condition="${(product.enableTechnologySnapshot) && !empty(product.technologySnapshot) && !empty(product.technologySnapshot.technologies)}">
+                <isloop items="${product.technologySnapshot.technologies}" var="technology">
+                    <isif condition="${
+                        technology.description !== 'Non-Insulated'
+                        && technology.id !== 'Camouflage'
+                        && technology.id !== 'Outsole Name'
+                    }" >
+                        <div class="c-product-tile__tech-icons__icon info-icon" tabindex="0">
+                            <img aria-hidden="true" src="${technology.icon}" alt="${technology.name}" />
+                            <span class="sr-only">${technology.name}</span>
+                            <div class="tooltip d-none c-product-tile__tooltip" role="tooltip">${technology.name}</div>
+                        </div>
+                    </isif>
+                </isloop>
+            </isif>
+        </div>
+        <a class="c-product-tile__pdp-link js-product-name" href="${pdict.urls.product}" itemprop="url">
+            <div class="c-product-tile__style">
+                <isif condition="${!empty(product.productTagline)}">
+                    ${product.productTagline} -
+                <iselseif condition="${currentSite.getCustomPreferenceValue('enableBrandLabel') && !empty(product.brandLabel)}" />
+                    ${product.brandLabel} -
+                </isif>
+                ${Resource.msg('info.style', 'product', null)} ${product.style}
+            </div>
+
+            <isinclude template="product/components/productTileName" />
+
+            <div class="c-product-tile__description">
+                <isprint value="${product.shortDescription}" encoding="off">
+            </div>
+        </a>
+    </div>
+
+    <div class="c-product-tile__footer">
+        <isinclude template="product/productTileFooter" />
+    </div>
+    <!-- END_dwmarker -->
+</div>
+
+<iscomment>
+    <isif condition="${pdict.display.showQuickView && pdict.display.quickViewBottom}">
+        <a class="c-product-tile__quick-view-bottom c-button c-button--full-width quickview" href="${pdict.urls.quickView}" title="${Resource.msg('button.quickview', 'common', null)}">
+            ${Resource.msg('button.addtocart', 'common', null)}
+        </a>
+    </isif>
+</iscomment>

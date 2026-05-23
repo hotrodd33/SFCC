@@ -1,0 +1,19 @@
+/* ============================================================================
+    Irish Setter Recommendation
+    ============================================================================ */
+
+$ns: c-recommendation;
+
+.#{$ns} {
+    &__content {
+        justify-content: center;
+    }
+    // Overrides for Product Tile for PDP Recommendations
+    .c-product-price {
+        font-size: 18px;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 24px;
+        }
+    }
+}

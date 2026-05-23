@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSpy v2015 rel. 4 sp1 (http://www.altova.com) by Vertex, Inc. (Vertex, Inc.) -->
+<xsd:schema xmlns="urn:vertexinc:o-series:tps:8:0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:vertexinc:o-series:tps:8:0" elementFormDefault="qualified" attributeFormDefault="unqualified" version="8.0" xml:lang="en-us">
+	<xsd:annotation>
+		<xsd:documentation>Copyright Vertex Inc. 2007-2012 All Rights Reserved
+ </xsd:documentation>
+	</xsd:annotation>
+	<xsd:include schemaLocation="tax/VertexInc-Common.xsd"/>
+	<xsd:include schemaLocation="indirect/VertexInc-Accrual.xsd"/>
+	<xsd:include schemaLocation="indirect/VertexInc-AccrualSync.xsd"/>
+	<xsd:include schemaLocation="indirect/VertexInc-Quotation.xsd"/>
+	<xsd:include schemaLocation="taxgis/VertexInc-TaxAreaRequest.xsd"/>
+	<xsd:include schemaLocation="taxgis/VertexInc-TaxAreaResponse.xsd"/>
+	<xsd:include schemaLocation="version/VertexInc-Version.xsd"/>
+	<xsd:annotation>
+		<xsd:documentation>Vertex Envelope composite message. Declaration of structure and data types.</xsd:documentation>
+	</xsd:annotation>
+	<xsd:element name="VertexEnvelope">
+		<xsd:annotation>
+			<xsd:documentation>Vertex envelope containing transaction information. </xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Login" type="LoginType"/>
+				<xsd:choice>
+					<xsd:element name="AccrualRequest" type="AccrualRequestType">
+						<xsd:annotation>
+							<xsd:documentation>The Accrual Request message. This request initiates a self-accrual
+calculation.This situation occurs when the buyer must remit tax on tangible personal property or services (used or consumed)
+ when tax due on the transaction has not been paid.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="AccrualResponse" type="AccrualResponseType">
+						<xsd:annotation>
+							<xsd:documentation>The Accrual Response message. This response returns the results of a
+self-accrual calculation. This situation occurs when the buyer must remit tax on tangible personal property or services (used or consumed)
+ when tax due on the transaction has not been paid.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="AccrualSyncRequest" type="AccrualSyncRequestType">
+						<xsd:annotation>
+							<xsd:documentation>The Accrual Synchronization Request message. This request initiates the reconciliation process for Accrual transactions between Vertex O Series and your host system. </xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="AccrualSyncResponse" type="AccrualSyncResponseType">
+						<xsd:annotation>
+							<xsd:documentation>The Accrual Synchronization Response message. This response returns  the calculation results for the reconciliation process for Accrual
+ transactions between Vertex O Series and your host system. </xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="QuotationRequest" type="QuotationRequestType">
+						<xsd:annotation>
+							<xsd:documentation>The Quotation Request message. This message initiates a Quotation request. Use the Quotation message to estimate taxes on a proposed sale, rental, or lease of goods or services by the Seller.
+
+Quotations may be called from a CRM, Mobile Sale, Order Entry, or Internet Sale application. Quotation transactions are subject to change until an invoice is finalized. Consequently, Quotation transactions are not written to the Tax Journal.
+
+Data elements with an asterisk (*) indicate that you select one of these designated elements. For details, refer to the description for each data element.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="QuotationResponse" type="QuotationResponseType">
+						<xsd:annotation>
+							<xsd:documentation>The Quotation Response message. This response returns the results of a Quotation tax calculation on an intended sale, rental, or lease by the Seller.
+
+Data elements with an asterisk (*) indicate that you select one of these designated elements. For details, refer to the description for each data element.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="TaxAreaRequest" type="TaxAreaRequestType">
+						<xsd:annotation>
+							<xsd:documentation>The Tax Area Request message. This message initiates a single Tax Area lookup requested by an external system. Use the Tax Areas Request message to send a query to retrieve a single  tax jurisdiction lookup. For example, you could use this event to retrieve the Tax Area IDs for a single postal address.
+
+Data elements with an asterisk (*) indicate that you select one of these designated elements. For details, refer to the description for each data element.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="TaxAreaResponse" type="TaxAreaResponseType">
+						<xsd:annotation>
+							<xsd:documentation>The Tax Area Response message. This response returns the retrieved tax jurisdiction.
+
+Data elements with an asterisk (*) indicate that you select one of these designated elements. For details, refer to the description for each data element.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+				</xsd:choice>
+				<xsd:element name="ApplicationData" minOccurs="0">
+					<xsd:annotation>
+						<xsd:documentation>Logging information for this transaction.</xsd:documentation>
+					</xsd:annotation>
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="Sender" type="xsd:string" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Identifies the application that created the request message. This can be the logical location of the application and/or database server, the application, or the task that was processing to create the request message.</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="MessageLogging" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>A group of logging parameters.</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="OverrideLoggingThreshold" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>When present, registers a logging threshold for the transaction. When request-handling is complete, this logging threshold is unregistered.</xsd:documentation>
+											</xsd:annotation>
+											<xsd:complexType>
+												<xsd:simpleContent>
+													<xsd:extension base="LogLevelType">
+														<xsd:attribute name="thresholdScope" type="xsd:string" use="optional">
+															<xsd:annotation>
+																<xsd:documentation>Names a package scope for the threshold override. If absent, override threshold is global.</xsd:documentation>
+															</xsd:annotation>
+														</xsd:attribute>
+													</xsd:extension>
+												</xsd:simpleContent>
+											</xsd:complexType>
+										</xsd:element>
+									</xsd:sequence>
+									<xsd:attribute name="returnLogEntries" type="xsd:boolean" use="optional">
+										<xsd:annotation>
+											<xsd:documentation>Indicates whether to return the LogEntry elements in the response.</xsd:documentation>
+										</xsd:annotation>
+									</xsd:attribute>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="LogEntry" type="LogEntryType" minOccurs="0" maxOccurs="unbounded">
+								<xsd:annotation>
+									<xsd:documentation>A group of log entry data.</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="ResponseTimeMS" type="xsd:decimal" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>The processing time in milliseconds. Use this information for
+troubleshooting performance issues.</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:simpleType name="LogLevelType">
+		<xsd:annotation>
+			<xsd:documentation>Log levels indicate the severity of an error. The following log levels are listed from most severe to least severe.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:NMTOKEN">
+			<xsd:enumeration value="FATAL">
+				<xsd:annotation>
+					<xsd:documentation>Logs any system condition or event that jeopardizes system
+integrity, such as allocation failures, disk space errors, or major
+database problems. </xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="ERROR">
+				<xsd:annotation>
+					<xsd:documentation>Logs all abnormal events that are neither warnings nor fatal.
+Use this setting in a production environment.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="WARNING">
+				<xsd:annotation>
+					<xsd:documentation>Logs any system condition or event that is abnormal but poses
+no risk to stability, performance, or answer quality.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="OPS">
+				<xsd:annotation>
+					<xsd:documentation>Logs major system events, such as starting up or shutting
+down of major system components or services.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="TRACE">
+				<xsd:annotation>
+					<xsd:documentation>Logs entry and exit points of substantial classes and services.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="DEBUG">
+				<xsd:annotation>
+					<xsd:documentation>Logs a detailed description of software execution. Use this setting only if you are working in a development environment.
+</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="SUPPORT">
+				<xsd:annotation>
+					<xsd:documentation>Logs pertinent details to enhance Vertex Product Support troubleshooting.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:complexType name="LogEntryType">
+		<xsd:annotation>
+			<xsd:documentation>Log  entry type indicates the type of log entry.
+</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="Message" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>The exception message text.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="Exception" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>The exception name.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+		<xsd:attribute name="logLevel" type="LogLevelType" use="required">
+			<xsd:annotation>
+				<xsd:documentation>The specific log level for this entry.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="instanceId" type="xsd:string" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>The service instance that processed the request.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="threadId" type="xsd:string" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>The thread that processed the request.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="className" type="xsd:string" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>The class that generated the log entry.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,29 @@
+{
+    "env": { "es6": true, "commonjs": true, "browser": true,  "node": true },
+    "extends": "eslint:recommended",
+    "globals": { "dw": true, "empty": true, "session": true, "customer": true, "request": true, "response": true },
+    "parserOptions": { "ecmaVersion": 2018, "sourceType": "module", "ecmaFeatures": { "jsx": true, "impliedStrict": true } },
+    "root": true,
+    "rules": {
+        "eol-last": ["error", "always"],
+        "func-names": 0,
+        "global-require": "off",
+        "import/no-unresolved": 0,
+        "indent": ["error", 4, { "SwitchCase": 1, "VariableDeclarator": 1 }],
+        "linebreak-style": ["error", "unix"],
+        "max-len": ["error", { "code": 150 }],
+        "no-console": "error",
+        "no-multiple-empty-lines": ["error", { "max": 1,  "maxEOF": 1, "maxBOF":  0 }],
+        "no-mixed-operators": 0,
+        "no-prototype-builtins": 0,
+        "no-redeclare": "error",
+        "no-shadow": ["error", { "allow": [ "err", "callback" ] }],
+        "no-undef": "error",
+        "no-unused-expressions": "error",
+        "no-unused-vars": "off",
+        "no-use-before-define": "error",
+        "quotes": "off",
+        "valid-jsdoc": ["error", { "preferType": { "Boolean": "boolean", "Number": "number", "object": "Object", "String": "string" }, "requireReturn": false}],
+        "vars-on-top": 0
+    }
+}

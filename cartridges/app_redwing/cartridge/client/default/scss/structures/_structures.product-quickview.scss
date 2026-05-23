@@ -1,0 +1,76 @@
+/* ============================================================================
+Red Wing Product Quickview Page
+============================================================================ */
+
+$ns: st-product-quickview;
+
+.#{$ns} {
+    
+    &__image-carousel__wrapper {
+        background-color: $tertiary-brand-color;
+    }
+
+    &__badge {
+        border: 1px solid $primary-brand-color;
+        color: $primary-brand-color;
+        display: flex;
+            align-items: center;
+        height: 26px;
+        justify-content: center;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 14px;
+        }
+    }
+
+    &__style {
+        font-size: 14px;
+        line-height: 1.25;
+        letter-spacing: 1px;
+
+        @include media-breakpoint-up(md) {
+            font-size: 16px;
+        }
+    }
+
+    &__name {
+        font-family: $font-family-tertiary;
+        font-size: 32px;
+        letter-spacing: 3px;
+        line-height: 1;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(md) {
+            font-size: 38px;
+            margin-top: 16px;
+        }
+    }
+
+    &__short-description {
+        font-family: $font-family-primary-bold;
+        font-size: 16px;
+        letter-spacing: 1.5px;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+
+    &__prices {
+        font-family: $font-family-primary-bold;
+        letter-spacing: 1.5px;
+        text-align: center;
+
+        @include media-breakpoint-up(sm) {
+            text-align: left;
+        }
+
+        &__currency {
+            font-family: $font-family-primary;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            margin-left: 3px;
+        }
+    }
+}

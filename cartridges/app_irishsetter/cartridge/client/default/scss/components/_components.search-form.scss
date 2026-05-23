@@ -1,0 +1,60 @@
+/* ============================================================================
+    Irish Setter Search Form
+    ============================================================================ */
+
+$ns: c-search-form;
+
+.#{$ns} {
+    border-bottom: 2px solid $silver-sand;
+
+    @include media-breakpoint-up(lg) {
+        border-bottom: none;
+        position: absolute;
+            right: 0;
+            top: 0;
+            z-index: 100;
+        width: 350px;
+    }
+
+    @include media-breakpoint-up(xxl) {
+        width: 493px;
+    }
+
+    input[type="search"] {
+        border: none;
+        box-shadow: 0 1px 4px 0 $black-5;
+        color: #000;
+        height: 46px;
+        padding-right: 15px;
+        padding-left: 55px;
+
+        @include media-breakpoint-up(lg) {
+            border: 2px solid $primary-brand-color;
+            font-size: 18px;
+            height: 66px;
+            padding-left: 15px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            font-size: 20px;
+            padding-left: 30px;
+        }
+
+        &::placeholder {
+            color: #000;
+        }
+
+        &:focus {
+            outline-color: $primary-brand-color;
+        }
+    }
+
+    & &__submit {
+        display: none;
+
+        @include media-breakpoint-up(lg) {
+            display: block;
+        }
+    }
+
+}

@@ -1,0 +1,191 @@
+$breakpoint-name: 'md';
+$breakpoint-index: index(map-keys($grid-breakpoints), $breakpoint-name);
+$prev-breakpoint: nth(map-keys($grid-breakpoints), $breakpoint-index - 1);
+$next-breakpoint: nth(map-keys($grid-breakpoints), $breakpoint-index + 1);
+
+$slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
+
+@mixin caret-left() {
+    border-top: 0.3em solid transparent;
+    border-bottom: 0.3em solid transparent;
+    border-right: 0.3em solid;
+    border-left: 0.3 solid transparent;
+    width: 0;
+    height: 0;
+    display: inline-block;
+    margin-bottom: 0.125em;
+}
+
+@mixin caret-right() {
+    border-top: 0.3em solid transparent;
+    border-bottom: 0.3em solid transparent;
+    border-left: 0.3em solid;
+    position: absolute;
+    right: 0.3em;
+    margin-top: 0.55em;
+}
+
+@each $size in map-keys($grid-breakpoints) {
+
+    @include media-breakpoint-down($size) {
+        .menu-toggleable-left.navbar-toggleable-#{$size} {
+            position: fixed;
+            left: -100%;
+            top: 122px;
+            transition: $slide-out-animation;
+            display: block;
+            max-width: 100%;
+            visibility: hidden;
+            height: 100vh;
+
+            &.in {
+                min-width: 50%;
+                left: 0;
+                visibility: visible;
+            }
+        }
+    }
+}
+
+
+.main-menu.menu-toggleable-left {
+
+    @include media-breakpoint-down($breakpoint-name) {
+        background-color: $white;
+        z-index: 4;
+    }
+}
+
+.menu-toggleable-left {
+    .menu-group {
+        flex: 0 0 100%;
+    }
+
+    li > .close-menu {
+        margin-right: 0;
+        margin-top: -0.6rem;
+        margin-left: 0;
+    }
+
+    @include media-breakpoint-down($breakpoint-name) {
+        .bg-inverse {
+            background-color: white !important;
+            color: $grey7;
+        }
+
+        .nav-item .nav-link {
+            display: flex;
+                align-items: center;
+                justify-content: space-between;
+            padding: 17px 20px;
+        }
+
+        .nav-item.has-subnav {
+            & .nav-link {
+                &::after {
+                    background-image: url(../images/icon-header-nav-arrow-right.svg);
+                    background-position: 100% 50%;
+                    background-repeat: no-repeat;
+                    content: "";
+                    display: block;
+                    height: 24px;
+                    position: absolute;
+                        right: 20px;
+                    width: 24px;
+                }
+            }
+
+            &.is-active .top-category {
+                display: none;
+            }
+        }
+    }
+
+    &.in {
+
+        @include media-breakpoint-down($prev-breakpoint) {
+            right: 0;
+        }
+
+        @include media-breakpoint-down($breakpoint-name) {
+            .dropdown {
+                display: block;
+                position: relative;
+            }
+
+            .dropdown-toggle {
+                padding-left: 1rem;
+
+                &::after {
+                    @include caret-right();
+                }
+            }
+
+            .is-not-active {
+                display: none;
+            }
+
+            .is-active > .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-menu {
+                border-top: 0 none;
+                display: none;
+                height: 100%;
+                margin-bottom: 200px;
+                padding: 0;
+                width: 100%;
+            }
+        }
+    }
+}
+
+.multilevel-dropdown {
+    .dropdown-menu {
+        margin: 0;
+    }
+
+    .dropdown-item.dropdown > .dropdown-toggle::after {
+        @include caret-right();
+    }
+
+    .dropdown-menu > .dropdown > .dropdown-menu {
+
+        @include media-breakpoint-up($next-breakpoint) {
+            top: -0.65em;
+            left: 99%;
+        }
+    }
+
+    .navbar > .close-menu > .back {
+        display: none;
+    }
+
+    .close-menu .back {
+        .caret-left {
+            @include caret-left();
+        }
+    }
+
+    .dropdown-item {
+        padding: 0 0 0 1em;
+
+        .dropdown-link {
+            display: block;
+            padding: 0.425em 5em 0.425em 0;
+        }
+
+        + .dropdown-item {
+            border-top: 1px solid $close-menu-bg;
+        }
+
+        &.top-category {
+            font-weight: bold;
+
+            > .nav-link {
+                padding-left: 0;
+            }
+        }
+    }
+}

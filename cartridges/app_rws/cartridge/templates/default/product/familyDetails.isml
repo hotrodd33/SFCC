@@ -1,0 +1,128 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/productDetail.js');
+        assets.addCss('/css/product/detail.css');
+    </isscript>
+
+    <isset name="product" value="${pdict.product}" scope="page" />
+    <isset name="isFamily" value="${true}" scope="page" />
+
+    <div class="family-page-image c-category-banner">
+        <div class="c-category-banner__header">
+            <h1 class="c-category-banner__heading">${product.productName}</h1>
+        </div>
+    </div>
+
+    <!-- dwMarker="product" dwContentID="${product.uuid}" -->
+    <div class="st-product-detail--family st-product-detail container product-detail product-wrapper"
+        data-pid="${product.id}"
+        itemscope itemtype="https://schema.org/Product">
+
+        <div class="st-product-detail__main row">
+            <div class="col-12">
+                <isif condition="${!empty(product.familyPositioningStatement)}">
+                    <span class="st-product-detail__short-description" itemprop="description">
+                        ${product.familyPositioningStatement}
+                    </span>
+                </isif>
+
+                <isif condition="${product.longDescription !== null}">
+                    <div class="st-product-detail__long-description-family">
+                        <isprint value="${product.longDescription}" encoding="off">
+                    </div>
+                </isif>
+
+                <div class="st-product-detail__shop-the-family">
+                    <isif condition="${product.productSetSearchURL}">
+                    <a class="st-product-detail__shop-the-family__link c-button btn-primary" href="${product.productSetSearchURL}">
+                        ${Resource.msg('product.family.shopthefamily', 'product', null)}
+                    </a>
+                    </isif>
+                </div>
+
+            </div>
+        </div>
+
+        <isif condition="${product.familyImages.large_landscape_white[0]}">
+            <div class="row justify-content-center">
+                <!-- Family Image -->
+                <div class="col-12 col-md-6">
+                    <div class="st-product-detail__image-wrapper">
+                        <img src="${product.familyImages.large_landscape_white[0].url}" alt="${product.productName}"/>
+                    </div>
+                </div>
+            </div>
+        </isif>
+
+        <isif condition="${!empty(product.technologySnapshot) || !empty(product.technologyFeatures)}">
+            <div class="st-product-detail__technology-and-features">
+                <div class="c-spliced-header">
+                    <div class="c-spliced-header__wrapper">
+                        <h2 class="c-spliced-header__heading">
+                            <isprint value="${Resource.msg('label.technologyandfeatures', 'product', null)}" encoding="off"/>
+                        </h2>
+                    </div>
+                </div>
+                <div class="st-product-detail__technology-and-features__disclaimer">
+                    <iscomment>
+                    <isprint value="${Resource.msg('product.technologyandfeatures.disclaimer', 'product', null)}" encoding="off"/>
+                    </iscomment>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-md-4">
+                        <isinclude template="product/components/technologySnapshot" />
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <isinclude template="product/components/familyTechnologyFeatures" />
+                    </div>
+                </div>
+            </div>
+        </isif>
+        <isif condition="${!empty(product.individualProducts)}" >
+            <div class="st-product-detail__top-styles">
+                <div class="c-spliced-header">
+                    <div class="c-spliced-header__wrapper">
+                        <h2 class="c-spliced-header__heading">
+                            <isprint value="${Resource.msg('product.family.topstyles', 'product', null)}" encoding="off"/>
+                            <a class="c-spliced-header__heading__link" href="${product.productSetSearchURL}">${Resource.msg('product.family.shopall', 'product', null)}</a>
+                        </h2>
+                    </div>
+                </div>
+                <div class="s-slick s-slick--pdp-tabs c-recommendation c-recommendation--slick-uninitialized">
+                    <div class="st-product-detail__top-styles__products c-recommendation__content row st-product-grid js-products-carousel" role="group" aria-label="FamilyProducts">
+                        <isset name="products" value="${product.individualProducts}" scope="page"/>
+                        <isset name="end" value="${products.length}" scope="page"/>
+                        <isloop items="${products}" var="_product" begin="0" end="${end}" status="status">
+                            <isset name="productId" value="${empty(_product.ID) ? _product.id : _product.ID}" scope="page"/>
+                            <div class="c-recommendation__content__item st-product-grid__item col-6 col-md-3" data-gtm-current-position="${status.count}">
+                                <isinclude url="${URLUtils.url('Tile-Show', 'pid', productId, 'swatches', true, 'ratings', true, 'compare', false, 'showQuickView', false)}" />
+                            </div>
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        </isif>
+
+        <isif condition="${!empty(product.contentZone1)}">
+            <isprint value="${product.contentZone1}" encoding="off">
+        </isif>
+
+        <isif condition="${!empty(product.categoryFamilies)}" >
+            <div class="st-product-detail__product-families st-product-detail__product-families--slick-uninitialized s-slick s-slick--pdp-tabs">
+                <div class="c-spliced-header">
+                    <div class="c-spliced-header__wrapper">
+                        <h2 class="c-spliced-header__heading">
+                            <isprint value="${Resource.msgf('product.family.productfamilies', 'product', null, product.familyCategory)}" encoding="off"/>
+                        </h2>
+                    </div>
+                </div>
+                <div class="st-product-grid js-family-carousel row" role="region" aria-label="${Resource.msg('product.styles.carousel', 'product', null)}">
+                    <isset name="products" value="${product.categoryFamilies}" scope="page"/>
+                    <isinclude template="components/carouselFamilies" />
+                </div>
+            </div>
+        </isif>
+    </div>
+    <!-- END_dwmarker -->
+</isdecorate>

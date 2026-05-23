@@ -1,0 +1,32 @@
+/* ============================================================================
+    Core Checkout Product Summary
+    ============================================================================ */
+
+$ns: c-checkout-product-summary;
+
+.#{$ns} {
+    &__product {
+       padding-bottom: 20px;
+
+        @include media-breakpoint-up(lg) {
+            padding-right: 8px;
+            padding-left: 8px;
+        }
+
+        & + & {
+            padding-top: 20px;
+        }
+    }
+
+    &__item-count {
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: 10px;
+        padding-top: 15px;
+        padding-bottom: 11px;
+
+        .col-6 {
+            padding: 0;
+        }
+    }
+}

@@ -1,0 +1,285 @@
+{
+    "name": "Textbox",
+    "description": "This is the Textbox Component, can be used for any copy block",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "textboxSettings",
+            "name": "Settings",
+            "description": "Settings for the Text Box container and universal settings",
+            "attribute_definitions": [
+                {
+                    "id": "marginBottom",
+                    "name": "Margin Bottom",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "medium",
+                        "large"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "hideSquareAccents",
+                    "name": "Hide Square Accents",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "fontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "sans-serif",
+                        "sans-serif-alt"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                },
+                {
+                    "id": "componentOrientation",
+                    "name": "Component Orientation",
+                    "type": "enum",
+                    "values": [
+                        "split",
+                        "normal"
+                    ],
+                    "default_value": "normal",
+                    "required": false
+                },
+                {
+                    "id": "colorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "light-background",
+                        "dark-background",
+                        "light-background-mixed-text"
+                    ],
+                    "default_value": "light-background",
+                    "required": false
+                },
+                {
+                    "id": "textAlignment",
+                    "name": "Text Alignment",
+                    "type": "enum",
+                    "values": [
+                        "left",
+                        "center",
+                        "right"
+                    ],
+                    "default_value": "left",
+                    "required": false
+                },
+                {
+                    "id": "linkStyle",
+                    "name": "Link Style",
+                    "type": "enum",
+                    "values": [
+                        "button",
+                        "link"
+                    ],
+                    "default_value": "button",
+                    "required": false
+                },
+                {
+                    "id": "contentWidthTablet",
+                    "name": "Content Width Tablet",
+                    "type": "enum",
+                    "values": [
+                        "col-tablet-1",
+                        "col-tablet-2",
+                        "col-tablet-3",
+                        "col-tablet-4",
+                        "col-tablet-5",
+                        "col-tablet-6",
+                        "col-tablet-7",
+                        "col-tablet-8",
+                        "col-tablet-9",
+                        "col-tablet-10",
+                        "col-tablet-11",
+                        "col-tablet-12"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentWidthSmallDesktop",
+                    "name": "Content Width Small Desktop",
+                    "type": "enum",
+                    "values": [
+                        "col-lg-1",
+                        "col-lg-2",
+                        "col-lg-3",
+                        "col-lg-4",
+                        "col-lg-5",
+                        "col-lg-6",
+                        "col-lg-7",
+                        "col-lg-8",
+                        "col-lg-9",
+                        "col-lg-10",
+                        "col-lg-11",
+                        "col-lg-12"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "contentWidthDesktop",
+                    "name": "Content Width Desktop",
+                    "type": "enum",
+                    "values": [
+                        "col-xl-1",
+                        "col-xl-2",
+                        "col-xl-3",
+                        "col-xl-4",
+                        "col-xl-5",
+                        "col-xl-6",
+                        "col-xl-7",
+                        "col-xl-8",
+                        "col-xl-9",
+                        "col-xl-10",
+                        "col-xl-11",
+                        "col-xl-12"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "text",
+            "name": "Text",
+            "description": "The content to show in this component",
+            "attribute_definitions": [
+                {
+                    "id": "content",
+                    "name": "Content",
+                    "description": "This is the rich text content area",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "com.sfcc.customWysiwyg"
+                    }
+                },
+                {
+                    "id": "eyebrow",
+                    "name": "Eyebrow",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "headingType",
+                    "name": "Heading Type",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h2",
+                    "required": false
+                },
+                {
+                    "id": "headingSize",
+                    "name": "Heading Size",
+                    "type": "enum",
+                    "values": [
+                        "small",
+                        "normal",
+                        "large",
+                        "jumbo"
+                    ],
+                    "default_value": "normal",
+                    "required": false
+                },
+                {
+                    "id": "subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "subheadingType",
+                    "name": "Subheading Type",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "span"
+                    ],
+                    "default_value": "h3",
+                    "required": false
+                },
+                {
+                    "id": "fontSizing",
+                    "name": "Body Font Sizing",
+                    "type": "enum",
+                    "values": [
+                        "normal",
+                        "large",
+                        "x-large"
+                    ],
+                    "default_value": "normal",
+                    "required": false
+                },
+                {
+                    "id": "ctaTextOne",
+                    "name": "CTA Text One",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkOne",
+                    "name": "CTA Link One",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkExternalOptionOne",
+                    "name": "Link One External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkModalOptionOne",
+                    "name": "Link One Modal Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "ctaTextTwo",
+                    "name": "CTA Text Two",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkTwo",
+                    "name": "CTA Link Two",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaLinkExternalOptionTwo",
+                    "name": "Link Two External Link?",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

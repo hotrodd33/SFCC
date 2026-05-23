@@ -1,0 +1,12 @@
+/* ============================================================================
+Irish Setter Store Results Component
+============================================================================ */
+
+$ns: c-store-results;
+
+.#{$ns} {
+    &__heading {
+        font-family: $font-family-primary-bold;
+        font-size: 30px;
+    }
+}

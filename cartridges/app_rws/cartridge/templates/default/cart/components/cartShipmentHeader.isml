@@ -1,0 +1,28 @@
+<isinclude template="components/modules"/>
+
+<div class="shipment-${shipment.UUID}">
+    <div class="c-card-product-info__header d-flex mb-3">
+        <isset name="sourcingLocation" value="${shipment.sourcingLocation}" scope="page"/>
+        <isif condition="${sourcingLocation.isRedWingStore}">
+            <div class="d-flex">
+                <issvg classname="c-icon-store-product-card" name="svg-store" />
+                <div>
+                    <h3 class="c-card-product-info__fulfillment-method mb-0" data-qa="cart-product-fulfillment-method">
+                        ${sourcingLocation.fulfillmentLabel}
+                    </h3>
+                    <span class="c-card-product-info__store-name${isRedWing ? ' store-name' : ''}" data-qa="cart-product-store-name">
+                        ${sourcingLocation.fulfillmentDescription}
+                        <issvg classname="c-icon-location" name="${isRedWing ? 'svg-store-locator-redwing' : 'svg-store-locator'}" />
+                    </span>
+                </div>
+            </div>
+        <iselse/>
+            <div class="d-flex align-items-center">
+                <issvg classname="c-icon-truck" name="svg-truck-cargo-container" />
+                <h3 class="c-card-product-info__fulfillment-method mb-0" data-qa="cart-product-fulfillment-method">
+                    ${sourcingLocation.fulfillmentLabel}
+                </h3>
+            </div>
+        </isif>
+    </div>
+</div>

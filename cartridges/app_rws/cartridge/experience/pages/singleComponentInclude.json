@@ -1,0 +1,13 @@
+{
+    "name":"Single Component Page",
+    "description":"A non-Page Designer page with a Page Designer component",
+    "region_definitions":[
+        {
+            "id":"main",
+            "name":"Main Region",
+            "component_type_exclusions": [
+                { "type_id": "commerce_assets.campaignBanner"}
+            ]
+        }
+    ]
+}

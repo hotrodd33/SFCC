@@ -1,0 +1,30 @@
+<footer class="st-global-footer s-footer" id="footercontent" tabindex="-1">
+    <div class="container">
+        <div class="st-global-footer__nav footer-container row justify-content-center">
+            <div class="st-global-footer__helper-links s-footer col-md-4 col-xl-3">
+                <iscontentasset aid="footer-left-column" />
+            </div>
+            <div class="st-global-footer__section footer-item col-md-4 col-xl-3 collapsible-sm">
+                <iscontentasset aid="footer-column-1" />
+            </div>
+            <div class="st-global-footer__section footer-item col-md-4 col-xl-3 collapsible-sm">
+                <iscontentasset aid="footer-column-2" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="st-global-footer__logo col-12">
+                <iscontentasset aid="footer-logo" />
+                  <div class="st-global-footer__logo__copyright">
+                    <iscontentasset aid="footer-copy" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="st-global-footer__badge col-12">
+                <iscontentasset aid="footer-badge" />
+            </div>
+        </div>
+    </div>
+    <isinclude url="${URLUtils.url('Page-AfterFooter')}"/>
+    <isinclude template="/components/footer/backToTop" />
+</footer>

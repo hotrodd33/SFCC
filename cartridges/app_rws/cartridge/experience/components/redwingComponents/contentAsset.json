@@ -1,0 +1,30 @@
+{
+    "name": "Content Asset",
+    "description": "Renders a Content Asset",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "Asset",
+            "name": "Asset",
+            "description": "Content Asset Attributes",
+            "attribute_definitions": [
+                {
+                    "id": "assetID",
+                    "name": "Asset ID",
+                    "description": "The ID of the content asset",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "assetRenderingTemplate",
+                    "name": "Rendering Template",
+                    "description": "The rendering template for the asset",
+                    "type": "string",
+                    "default_value": "slots/content/contentAssetBody.isml",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

@@ -1,0 +1,35 @@
+/* ============================================================================
+    Red Wing Authenticated Consumer - Cart Product Card
+    ============================================================================ */
+
+$ns: c-card-product-info;
+
+.#{$ns} {
+
+    &__product-card-footer {
+        .row > div {
+            flex-basis: 0;
+            max-width: unset;
+        }
+
+        .line-item-quantity {
+            display: none;
+        }
+    }
+
+    &__item-attributes {
+        padding-top: 0;
+    }
+
+    &__logo {
+        max-width: 73px;
+    }
+
+    &__price-info {
+        display: none;
+
+        .line-item-total-price & {
+            display: block;
+        }
+    }
+}

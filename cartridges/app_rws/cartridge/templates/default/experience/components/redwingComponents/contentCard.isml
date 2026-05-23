@@ -1,0 +1,136 @@
+<isinclude template="components/modules"/>
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+
+<isset name="hx1" value="${pdict.contentCardData.headingType}" scope="page" />
+<isset name="hx2" value="${pdict.contentCardData.subheadingType}" scope="page" />
+<isif condition="${pdict.scrollable && isRedWing && pdict.contentCardData.minWidth}">
+    <style>
+        @media(min-width: 768px) {
+            .c-content-card {
+                min-width: ${pdict.contentCardData.minWidth};
+            }
+        }
+    </style>
+</isif>
+
+
+<isif condition="${!empty(pdict.cards)}">
+    <isif condition="${(!empty(pdict.contentCardData.headingText) || !empty(pdict.contentCardData.subHeadingText)) && !empty(pdict.contentCardData.viewAllLink)}">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+    </isif>
+    <isif condition="${!empty(pdict.contentCardData.headingText)}">
+        <h2 class="c-content-card__container-heading c-content-card__container-heading--${pdict.contentCardData.fontTheme}">
+            <isprint value="${pdict.contentCardData.headingText}" encoding="off"/>
+        </h2>
+    </isif>
+    <isif condition="${!empty(pdict.contentCardData.subHeadingText)}">
+        <h3 class="c-content-card__container-subheading c-content-card__container-subheading--${pdict.contentCardData.fontTheme}">
+            <isprint value="${pdict.contentCardData.subHeadingText}" encoding="off"/>
+        </h3>
+    </isif>
+    <isif condition="${(!empty(pdict.contentCardData.headingText) || !empty(pdict.contentCardData.subHeadingText)) && !empty(pdict.contentCardData.viewAllLink)}">
+            </div>
+            <isif condition="${!empty(pdict.contentCardData.viewAllLink)}">
+                <a class="c-content-card__view-all-link" href="<isprint value="${pdict.contentCardData.viewAllLink}" encoding="off"/>"<isif condition="${(pdict.contentCardData.viewAllLinkExternalOption)}"> target="_blank"</isif>>
+                    ${Resource.msg('link.view.all', 'experience', null)}
+                </a>
+            </isif>
+        </div>
+    </isif>
+
+    <div class="${pdict.scrollable && isRedWing ? 'position-relative js-scroll-carousel' : ''}">
+        <div class="${pdict.scrollable && isRedWing ? 'js-scroll-carousel-row d-flex' : ''} ${!empty(pdict.colClass) ? 'row' : 'd-md-flex c-content-card__container'} ${pdict.contentCardData.containerClasses}">
+            <isloop items="${pdict.cards}" var="card">
+                <div class="c-content-card${card.alignmentX ? ' c-content-card--alignmentX-' + card.alignmentX : ''}<isprint value="${pdict.colClass}" encoding="off"/>" <isif condition="${pdict.is3UP}">aria-label="item" role="group"</isif>>
+                    <div class="c-content-card__inner">
+                        <iscomment>We have retina desktop and mobile images</iscomment>
+                        <isif condition="${!empty(card.desktopImage) && !empty(card.retinaDesktopImage) && !empty(card.mobileImage) && !empty(card.retinaMobileImage)}">
+                            <picture>
+                                <source srcset="<isprint value="${card.desktopImage}" encoding="off"/> 1x,
+                                    <isprint value="${card.retinaDesktopImage}" encoding="off"/> 2x"
+                                    media="(min-width: 768px)"
+                                />
+
+                                    <source srcset="<isprint value="${card.mobileImage}" encoding="off"/> 1x,
+                                        <isprint value="${card.retinaMobileImage}" encoding="off"/> 2x"
+                                    />
+
+                                <img src="<isprint value="${card.desktopImage}">"
+                                    alt="${card.imageAlt ? card.imageAlt : ''}"
+                                    loading="lazy"
+                                    class="js-image-transition c-image-transition"
+                                />
+                            </picture>
+                        <iscomment>We have desktop retina and standard images and no mobile image</iscomment>
+                        <iselseif condition="${!empty(card.desktopImage) && !empty(card.retinaDesktopImage) && empty(card.mobileImage)}" />
+                            <img srcset="<isprint value="${card.retinaDesktopImage}" encoding="off"/> 2x"
+                                src="<isprint value="${card.desktopImage}" encoding="off"/>"
+                                alt="${card.imageAlt ? card.imageAlt : ''}"
+                                class="js-image-transition c-image-transition"
+                                loading="lazy" />
+                        </isif>
+
+                        <isif condition="${!empty(card.link) || !empty(card.heading)  || !empty(card.eyebrow) || !empty(card.subheading) || !empty(card.copy) || !empty(card.caption)}">
+                            <div class="c-content-card__body">
+                                <isif condition="${!empty(card.eyebrow)}">
+                                    <div class="c-content-card__eyebrow">
+                                        <isprint value="${card.eyebrow}" encoding="off"/>
+                                    </div>
+                                </isif>
+                                <isif condition="${!empty(card.heading) && !empty(card.caption)}">
+                                    <div class="d-flex align-items-center">
+                                </isif>
+                                <isif condition="${!empty(card.heading)}">
+                                    <${hx1} class="c-content-card__heading ${!empty(card.caption) ? 'd-inline-block' : ''}">
+                                        <isif condition="${!empty(card.link) && empty(card.linkText)}">
+                                            <a class="c-content-card__heading-link" href="<isprint value="${card.link}" encoding="off"/>"<isif condition="${(card.linkExternaloption)}"> target="_blank"</isif>>
+                                        </isif>
+                                        <isprint value="${card.heading}" encoding="off"/>
+                                        <isif condition="${!empty(card.link) && empty(card.linkText)}">
+                                            </a>
+                                        </isif>
+                                    </${hx1}>
+                                </isif>
+                                <isif condition="${!empty(card.caption)}">
+                                    <div class="c-content-card__caption">
+                                        <isprint value="${card.caption}" encoding="off"/>
+                                    </div>
+                                </isif>
+                                <isif condition="${!empty(card.heading) && !empty(card.caption)}">
+                                    </div>
+                                </isif>
+                                <isif condition="${!empty(card.subheading)}">
+                                    <${hx2} class="c-content-card__subheading">
+                                        <isprint value="${card.subheading}" encoding="off"/>
+                                    </${hx1}>
+                                </isif>
+                                <isif condition="${!empty(card.copy)}">
+                                    <p class="c-content-card__text">
+                                        <isprint value="${card.copy}" encoding="off"/>
+                                    </p>
+                                </isif>
+                                <isif condition="${!empty(card.link) && !empty(card.linkText)}">
+                                    <a class="c-content-card__link" href="<isprint value="${card.link}" encoding="off"/>"<isif condition="${(card.linkExternalOption)}"> target="_blank"</isif>>
+                                        <isprint value="${card.linkText}" encoding="off"/>
+                                    </a>
+                                </isif>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+            </isloop>
+            <isif condition="${pdict.scrollable && isRedWing}">
+                <button class="js-scroll-carousel-button js-scroll-carousel-button-back c-content-card__scroll-button c-recommender__scroll-button--back" style="display: none;" aria-label="${Resource.msg('button.back', 'experience', null)}">
+                    <span class="sr-only">${Resource.msg('recommender.scroll.forward', 'experience', null)}</span>
+                    <issvg classname="c-icon-arrow" name="svg-arrow-dark-left" />
+                </button>
+                <button class="js-scroll-carousel-button js-scroll-carousel-button-forward c-content-card__scroll-button c-content-card__scroll-button--forward" aria-label="${Resource.msg('button.forward', 'experience', null)}">
+                    <span class="sr-only">${Resource.msg('recommender.scroll.back', 'experience', null)}</span>
+                    <issvg classname="c-icon-arrow" name="svg-arrow-dark-right" />
+                </button>
+            </isif>
+        </div>
+    </div>
+</isif>
+

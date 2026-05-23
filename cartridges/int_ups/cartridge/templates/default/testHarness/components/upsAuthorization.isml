@@ -1,0 +1,29 @@
+<isdecorate template="testHarness/layout">
+    <div class="container">
+        <div class="row col">
+            <h3>
+                ${'Create New UPS oAuth token'}
+            </h3>
+        </div>
+        <div class="row col">
+            <form name="ups-oauth" action="${pdict.formAction}" method="get">
+                <input type="hidden" name="oauth" value="true"/>
+                <label for="oauth-button">
+                    ${'Oauth '}
+                </label>
+                <button id="oauth-button" type="submit" value="submit">
+                    ${'Submit'}
+                </button>
+            </form>
+        </div>
+        <isif condition="${pdict.oAuth}">
+            <div class="row col">
+                <div class="service-response alert alert-info" role="alert">
+                    <pre>${"Auth Response: "}</pre>
+                    <hr/>
+                    <pre>${JSON.stringify(pdict.oAuth, null, 2)}</pre>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

@@ -1,0 +1,28 @@
+<isinclude template="components/modules"/>
+
+<div class="c-refinements col-12">
+    <!--- Close button --->
+    <div class="c-refinements__filter-header filter-header">
+        <div class="c-refinements__filter-header__header-bar header-bar d-md-none clearfix">
+            <button class="c-refinements__filter-header__close close pull-right">
+                <span>${Resource.msg('button.close', 'search', null)}</span>
+                <issvg classname="c-icon-close-dark pull-right" name="svg-close-dark" />
+            </button>
+        </div>
+    </div>
+
+    <isloop items="${pdict.productSearch.refinements}" var="refinement" status="loopState">
+        <isif condition="${refinement.isCategoryRefinement && pdict.productSearch.category && pdict.productSearch.category.isFamily}">
+        <iscomment>Don't show anything for categories when listing a family</iscomment>
+        <iselseif condition="${refinement.isCategoryRefinement && !pdict.galleryPage}">
+            <!--- CATEGORY REFINEMENTS --->
+            <div class="refinements">
+                <div class="c-refinements__attribute--category">
+                    <isset name="categories" value="${refinement.values}" scope="page" />
+                    <isinclude template="search/refinements/categories" />
+                </div>
+            </div>
+        <iselse>
+        </isif>
+    </isloop>
+</div>

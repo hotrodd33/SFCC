@@ -1,0 +1,104 @@
+/* ============================================================================
+    Core Cart Product Card
+    ============================================================================ */
+
+$ns: c-card-product-info;
+
+.#{$ns} {
+
+    &__container:not(.c-card-product-info__container--single) {
+        border: 1px solid $alto;
+        padding: 24px;
+
+        @include media-breakpoint-up(xl) {
+            padding: 24px 48px;
+        }
+
+        & + & {
+            margin-top: 24px;
+        }
+    }
+
+    &__item-attributes {
+        padding: 5px 0 30px;
+
+        @include media-breakpoint-up(md) {
+            padding: 0;
+        }
+    }
+
+    &__logo {
+        margin-bottom: 20px;
+    }
+
+    &__line-item-attributes {
+        dd {
+            margin-bottom: 0;
+            margin-left: 3px;
+        }
+
+        dt, dd {
+            float: left;
+        }
+
+        dt {
+            clear: both;
+            color: unset;
+        }
+        // Do not display Country of Origin
+        &.country-of-origin {
+            display: none;
+        }
+    }
+
+    &__line-item-options {
+        margin-bottom: 16px;
+    }
+
+    &__line-item-availability {
+        clear: both;
+    }
+
+    &__item-image {
+        position: relative;
+
+        &__product-image {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+
+    &__product-edit__edit,
+    &__remove-line-item {
+        display: inline-flex;
+    }
+
+    &__quantity {
+        cursor: pointer;
+    }
+
+    &__quantity-label {
+        display: block;
+        margin-bottom: 11px;
+    }
+
+    &__line-item-promo {
+        padding-top: 34px;
+    }
+
+    &__product-card-footer {
+        padding-top: 0;
+
+        @include media-breakpoint-up(sm) {
+            padding-top: 21px;
+        }
+    }
+
+    &__remove-btn {
+        height: auto;
+        letter-spacing: normal;
+        min-height: unset;
+        padding: 2px 0 0 0;
+    }
+}

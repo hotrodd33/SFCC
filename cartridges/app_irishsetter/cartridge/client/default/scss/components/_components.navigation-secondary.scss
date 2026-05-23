@@ -1,0 +1,11 @@
+/* ============================================================================
+    Irish Setter Navigation Secondary
+    ============================================================================ */
+
+$ns: c-navigation-secondary;
+
+.#{$ns} {
+    &__nav-item:first-child::after {
+        border-color: $black;
+    }
+}

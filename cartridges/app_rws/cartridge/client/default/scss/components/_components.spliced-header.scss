@@ -1,0 +1,58 @@
+/* ============================================================================
+    Core Spliced Header
+    ============================================================================ */
+
+$ns: c-spliced-header;
+
+.#{$ns} {
+    overflow: hidden;
+    padding-bottom: 10px;
+
+    &__heading {
+        display: inline-block;
+        position: relative;
+
+        @include media-breakpoint-up(md) {
+            max-width: none;
+        }
+
+        &::before,
+        &::after {
+            content: '';
+            border-top: 2px solid $dark-gray;
+            height: 5px;
+            position: absolute;
+                top: 50%;
+            transform: translate(0, -50%);
+            width: 650px;
+        }
+
+        &::before {
+            margin-right: 20px;
+            right: 100%;
+
+            @include media-breakpoint-up(md) {
+                margin-right: 40px;
+            }
+        }
+
+        &::after {
+            margin-left: 20px;
+            left: 100%;
+
+            @include media-breakpoint-up(md) {
+                margin-left: 40px;
+            }
+        }
+
+        &__link {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+
+            @include media-breakpoint-up(md) {
+                top: 43px;
+            }     
+        }
+    }
+}

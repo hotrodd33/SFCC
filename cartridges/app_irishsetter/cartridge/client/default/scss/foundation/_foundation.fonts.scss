@@ -1,0 +1,107 @@
+/* ============================================================================
+   Fonts
+   ============================================================================ */
+
+/* @import must be at top of file, otherwise CSS will not work */
+
+
+/**
+ * @license
+ * MyFonts Webfont Build ID 3698382, 2019-01-15T12:17:45-0500
+ *
+ * The fonts listed in this notice are subject to the End User License
+ * Agreement(s) entered into by the website owner. All other parties are
+ * explicitly restricted from using the Licensed Webfonts(s).
+ *
+ * You may obtain a valid license at the URLs below.
+ *
+ * Webfont: TradeGothicLT by Linotype
+ * URL: https://www.myfonts.com/fonts/linotype/trade-gothic/trade-gothic-63882/
+ * Copyright: Part of the digitally encoded machine readable outline data for producing the Typefaces provided is copyrighted (c) 1989, 1992, 2003 Linotype Library GmbH, www.linotype.com. All rights reserved. This software is the property of Linotype Library GmbH, and
+ * Licensed pageviews: 250,000
+ *
+ * Webfont: TradeGothicLT-CondEighteen by Linotype
+ * URL: https://www.myfonts.com/fonts/linotype/trade-gothic/condensed-no-18-63882/
+ * Copyright: Part of the digitally encoded machine readable outline data for producing the Typefaces provided is copyrighted (c) 1989, 1992, 2003 Linotype Library GmbH, www.linotype.com. All rights reserved. This software is the property of Linotype Library GmbH, and
+ * Licensed pageviews: 250,000
+ *
+ * Webfont: TradeGothicLT-BoldCondTwenty by Linotype
+ * URL: https://www.myfonts.com/fonts/linotype/trade-gothic/bold-condensed-no-20-63882/
+ * Copyright: Part of the digitally encoded machine readable outline data for producing the Typefaces provided is copyrighted (c) 1989, 1992, 2003 Linotype Library GmbH, www.linotype.com. All rights reserved. This software is the property of Linotype Library GmbH, and
+ * Licensed pageviews: 250,000
+ *
+ * Webfont: TradeGothicLT-Bold by Linotype
+ * URL: https://www.myfonts.com/fonts/linotype/trade-gothic/bold-63882/
+ * Copyright: Part of the digitally encoded machine readable outline data for producing the Typefaces provided is copyrighted (c) 1989, 1992, 2003 Linotype Library GmbH, www.linotype.com. All rights reserved. This software is the property of Linotype Library GmbH, and
+ * Licensed pageviews: 250,000
+ * License: https://www.myfonts.com/viewlicense?type=web&buildid=3698382
+ *
+ * © 2019 MyFonts Inc
+*/
+
+
+// Trade Gothic Standard
+@font-face {font-family: 'TradeGothicLT';src: url('../fonts/386ECE_0_0.eot');src: url('../fonts/386ECE_0_0.eot?#iefix') format('embedded-opentype'),url('../fonts/386ECE_0_0.woff2') format('woff2'),url('../fonts/386ECE_0_0.woff') format('woff'),url('../fonts/386ECE_0_0.ttf') format('truetype');}
+
+// Trade Gothic Standard Bold
+@font-face {font-family: 'TradeGothicLT-Bold';src: url('../fonts/386ECE_A_0.eot');src: url('../fonts/386ECE_A_0.eot?#iefix') format('embedded-opentype'),url('../fonts/386ECE_A_0.woff2') format('woff2'),url('../fonts/386ECE_A_0.woff') format('woff'),url('../fonts/386ECE_A_0.ttf') format('truetype');}
+
+// Trade Gothic Standard Condensed
+@font-face {font-family: 'TradeGothicLT-CondEighteen';src: url('../fonts/386ECE_4_0.eot');src: url('../fonts/386ECE_4_0.eot?#iefix') format('embedded-opentype'),url('../fonts/386ECE_4_0.woff2') format('woff2'),url('../fonts/386ECE_4_0.woff') format('woff'),url('../fonts/386ECE_4_0.ttf') format('truetype');}
+
+// Trade Gothic Standard Condensed Bold
+@font-face {font-family: 'TradeGothicLT-BoldCondTwenty';src: url('../fonts/386ECE_5_0.eot');src: url('../fonts/386ECE_5_0.eot?#iefix') format('embedded-opentype'),url('../fonts/386ECE_5_0.woff2') format('woff2'),url('../fonts/386ECE_5_0.woff') format('woff'),url('../fonts/386ECE_5_0.ttf') format('truetype');}
+
+// Stratum Bold
+@font-face {
+    font-family: 'Stratum2WebBold';
+    src: url('../fonts/Stratum2WebBold.eot');
+    src:
+        url('../fonts/Stratum2WebBold.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/Stratum2WebBold.woff2') format('woff2'),
+        url('../fonts/Stratum2WebBold.woff') format('woff');
+}
+
+// Stratum Black
+@font-face {
+    font-family: 'Stratum2WebBlack';
+    src: url('../fonts/Stratum2WebBlack.eot');
+    src:
+        url('../fonts/Stratum2WebBlack.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/Stratum2WebBlack.woff2') format('woff2'),
+        url('../fonts/Stratum2WebBlack.woff') format('woff');
+}
+
+// Arges Normal Black
+@font-face {
+    font-family: 'ArgesNormalBlack';
+    src:
+        url('../fonts/Arges-NormalBlack.woff2') format('woff2'),
+        url('../fonts/Arges-NormalBlack.woff') format('woff');
+}
+
+// Arges Normal Extra Bold
+@font-face {
+    font-family: 'ArgesNormalExtraBold';
+    src:
+        url('../fonts/Arges-NormalExtraBold.woff2') format('woff2'),
+        url('../fonts/Arges-NormalExtraBold.woff') format('woff');
+}
+
+// Moderat Bold
+@font-face {
+    font-family: 'ModeratBold';
+    src:
+        url('../fonts/Moderat-Bold.woff2') format('woff2'),
+        url('../fonts/Moderat-Bold.woff') format('woff');
+}
+
+// Moderat Book
+@font-face {
+    font-family: 'ModeratBook';
+    src:
+        url('../fonts/Moderat-Book.woff2') format('woff2'),
+        url('../fonts/Moderat-Book.woff') format('woff');
+}
+
+

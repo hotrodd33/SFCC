@@ -1,0 +1,3 @@
+<a class="brand" href="${URLUtils.url('Home-Show')}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg('global.home', 'common', null)) }">
+    <img class="st-global-header__logo" src="${URLUtils.staticURL('/images/IS_logo_tan_reg.svg')}" alt="${Resource.msg('global.storename', 'common', null)}" />
+</a>

@@ -1,0 +1,8 @@
+<li class="c-refinements__attribute__value
+        <isif condition="${refinementValue.selected && refinementValue.selectable}">c-refinements__attribute__value--selected</isif>
+        ${!refinementValue.selectable ? 'disabled' : ''}">
+    <button aria-pressed="${refinementValue.selected ? 'true' : 'false'}" class="c-refinements__attribute__value__link" data-href="${refinementValue.url}" data-qa="plp-filter-color-button">
+        <span class="c-refinements__color-swatch ${refinementValue.swatchId} swatch-circle color-value swatch-mark <isif condition="${!refinementValue.selectable}">disabled</isif>"></span>
+        <span id="${refinementValue.swatchId}-assistive" class="${isRedWing ? '' : 'd-none d-xxl-inline-block'}">${refinementValue.displayValue}</span>
+    </button>
+</li>

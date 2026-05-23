@@ -1,0 +1,102 @@
+/* ============================================================================
+Irish Setter Global Header
+============================================================================ */
+
+$ns: st-global-header;
+
+.#{$ns} {
+    background-color: $white;
+    padding-top: 6px;
+
+    @include media-breakpoint-up(lg) {
+        padding-top: 10px;
+        padding-bottom: 15px;
+    }
+
+    .is-sticky & {
+        border-bottom: 1px solid $silver-sand;
+    }
+
+    &__inner {
+        margin-top: 30px;
+        min-height: 59px;
+        padding-bottom: 6px;
+
+        @include media-breakpoint-up(lg) {
+            padding-bottom: 0;
+        }
+    }
+
+    &__logo {
+        height: 60px;
+        width: 60px;
+
+        @include media-breakpoint-up(lg) {
+            height: 100px;
+            width: 100px;
+        }
+    }
+
+    &__navigation-primary.main-menu.menu-toggleable-left {
+        @include media-breakpoint-up(md) {
+            top: 122px;
+        }
+    }
+
+    &__navigation-primary,
+    &__navigation-secondary {
+        font-family: $font-family-primary-bold;
+        text-transform: uppercase;
+    }
+
+    &__utility-navigation {
+        &__item {
+            @include media-breakpoint-up(lg) {
+                padding-right: 15px;
+                padding-left: 15px;
+            }
+        }
+    }
+
+    &__search {
+        @include media-breakpoint-up(sm) {
+            top: 129px;
+            right: -30px;
+        }
+
+        @include media-breakpoint-up(lg) {
+            top: 125px;
+        }
+
+        .is-site-search-active & {
+            left: 0;
+            bottom: 0;
+
+            @include media-breakpoint-up(lg) {
+                left: unset;
+                bottom: unset;
+                right: 30px;
+                width: calc(100vw + 15px);
+            }
+
+            @include media-breakpoint-up(xl) {
+                right: 60px;
+            }
+        }
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns}--minimal {
+    border-bottom: 1px solid $silver-sand;
+    min-height: 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
+
+    .#{$ns}__logo {
+        height: auto;
+        width: 60px;
+    }
+}

@@ -1,0 +1,111 @@
+@charset "UTF-8";
+
+/**
+ * CONTENTS
+ * ============================================================================
+ *
+ * COMPONENTS
+ * Compare Bucket......................Compare Bucket Component
+ * Refinements.........................Refinements Component
+ * Search Header.......................Search Header Component
+ *
+ * STRUCTURES
+ * Compare.............................Compare Page Structure
+ */
+
+@import '~rws/search';
+
+@import 'helpers/helpers.variables-global';
+
+// COMPONENTS
+// ============================================================================
+
+@import 'components/components.compare-bucket';
+@import 'components/components.refinements';
+@import 'components/components.search-header';
+
+// Structures
+// ============================================================================
+
+//@import 'structures/structures.compare';
+
+
+.filter-bar {
+    li {
+        &.filter-value {
+            background-color: $grey8;
+            border: none;
+            color: $white;
+            font-family: $font-family-secondary;
+            font-size: 14px;
+            height: 26px;
+            text-transform: uppercase;
+
+            a {
+                color: $white;
+                font-family: serif;
+                font-size: 18px;
+                line-height: 14px;
+                padding-left: 8px;
+            }
+        }
+    }
+}
+
+.show-more-btn {
+    background-color: $primary-brand-color;
+    border: 3px solid transparent;
+    border-radius: 0;
+    color: $white;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    &:hover {
+        background-color: $white;
+        border: 3px solid $primary-brand-color;
+        color: $secondary-brand-color;
+    }
+}
+
+.sort-order-dropdown {
+    border: 1px solid $alto;
+    font-size: 16px;
+    height: 44px;
+    padding: 10px;
+}
+
+.search-keywords {
+    font-family: $font-family-secondary;
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    @include media-breakpoint-up(lg) {
+        font-size: 50px;
+    }
+}
+
+.nav-tabs {
+    justify-content: center;
+}
+
+.nav-tabs .nav-tab {
+    font-family: $font-family-primary-bold;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+}
+
+.nav-tabs .nav-tab.active {
+    border-bottom: 3px solid $primary-brand-color;
+    color: $secondary-brand-color;
+
+    @include media-breakpoint-up(lg) {
+        border-bottom-width: 5px;
+    }
+}
+
+.c-search-header.grid-header {
+    margin-bottom: 16px;
+}

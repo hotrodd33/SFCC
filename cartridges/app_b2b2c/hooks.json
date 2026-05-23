@@ -1,0 +1,24 @@
+{
+    "hooks": [
+        {
+            "name": "dw.order.calculate",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        },
+        {
+            "name": "app.payment.processor.redwingshoes msts",
+            "script": "./cartridge/scripts/hooks/payment/processor/msts"
+        },
+        {
+            "name": "app.payment.form.processor.redwingshoes msts",
+            "script": "./cartridge/scripts/hooks/payment/processor/msts_form_processor"
+        },
+        {
+            "name": "app.post.auth",
+            "script": "./cartridge/scripts/hooks/postAuthorizationHandling"
+        },
+        {
+            "name": "dw.system.request.onRequest",
+            "script": "./cartridge/scripts/hooks/request/onRequest.js"
+        }
+    ]
+}

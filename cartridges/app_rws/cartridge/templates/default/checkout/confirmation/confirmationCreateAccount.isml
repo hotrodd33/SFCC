@@ -1,0 +1,70 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isinclude template="components/recaptcha" sf-toolkit="off" />
+
+<div class="card c-card--background c-card--checkout-confirmation s-checkout-order-confirmation ${isRedWing ? 'p-4' : 'p-3'} order-confirm-create-account">
+    <div class="card-body">
+        <h2 class="c-card__heading">${Resource.msg('title.create.an.account', 'confirmation', null)}</h2>
+        <iscontentasset aid="checkout-create-account-intro" />
+        <form
+            action="${URLUtils.url('Order-CreateAccount', 'ID', pdict.order.orderNumber, 'UUID', pdict.orderUUID)}"
+            class="checkout-registration"
+            method="POST"
+            name="checkout-register-form" ${pdict.passwordForm.attributes} novalidate>
+                <div class="alert alert-danger error-group js-form-error" role="alert">
+                    <p class="error-message-text"></p>
+                </div>
+                <div class="c-form-row form-group
+                <isif condition="${pdict.passwordForm.newpassword.mandatory === true}">required</isif>">
+                <label class="form-control-label" for="newPassword">
+                    ${Resource.msg('field.password','confirmation',null)}
+                    <isif condition="${pdict.passwordForm.newpassword.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <input
+                    type="password"
+                    class="form-control"
+                    id="newPassword"
+                    aria-describedby="newPasswordError newPasswordRequirements"
+                    data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                    data-range-error="${Resource.msg('error.message.10_255characters','forms',null)}"
+                    autocomplete="new-password"
+                    <isprint value="${pdict.passwordForm.newpassword.attributes}" encoding="off" />
+                    data-qa="confirm-create-account-new-password-input">
+                <div class="invalid-feedback" id="newPasswordError" data-qa="field-error"></div>
+                <div class="c-form-row__caption c-form-row__caption--small" id="newPasswordRequirements">
+                    ${Resource.msg('label.password.requirements.10chars','account',null)}
+                </div>
+            </div>
+            <div class="c-form-row form-group
+                <isif condition="${pdict.passwordForm.newpasswordconfirm.mandatory === true}">required</isif>">
+                <label class="form-control-label" for="newPasswordConfirm">
+                    ${Resource.msg('field.confirm.password','confirmation',null)}
+                    <isif condition="${pdict.passwordForm.newpasswordconfirm.mandatory === true}">
+                        <span class="required-indicator">*</span>
+                    </isif>
+                </label>
+                <input
+                    type="password"
+                    class="form-control"
+                    id="newPasswordConfirm"
+                    aria-describedby="newPasswordConfirmError"
+                    data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                    data-range-error="${Resource.msg('error.message.10_255characters','forms',null)}"
+                    autocomplete="new-password"
+                    <isprint value="${pdict.passwordForm.newpasswordconfirm.attributes}" encoding="off" />
+                    data-qa="confirm-create-account-confirm-password-input">
+                <div class="invalid-feedback" id="newPasswordConfirmError" data-qa="field-error"></div>
+            </div>
+
+            <isinclude template="checkout/confirmation/confirmationCreateAccountExtension">
+
+            <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+            <button class="btn btn-primary btn-block" type="submit" data-ordernumber="${pdict.order.orderNumber}" data-orderuuid="${pdict.orderUUID}" data-sitekey="${recaptchaSiteKey}" data-qa="confirm-create-account-button">
+                ${Resource.msg('button.create.account','confirmation',null)}
+            </button>
+        </form>
+        <p class="${isRedWing ? 'c-card__footer mt-3' : 'mt-4 '} text-center mb-0">${Resource.msg('msg.or','confirmation',null)} <a class="${isRedWing ? 'c-card__footer__link btn-link' : 'c-link--muted'}" href="${URLUtils.https('Login-Show')}" data-qa="confirm-create-account-signin-link">${Resource.msg('msg.sign.in','confirmation',null)}</a></p>
+    </div>
+</div>

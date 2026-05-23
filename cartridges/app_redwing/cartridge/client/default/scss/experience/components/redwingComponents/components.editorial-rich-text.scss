@@ -1,0 +1,168 @@
+/* ============================================================================
+Red Wing Rich Text Component
+============================================================================ */
+
+@import '../../../variables';
+@import '../../../helpers/helpers.headings';
+@import '../../../mixins/buttons';
+@import '../../../mixins/links';
+@import '../../../mixins/square-accents';
+@import '~rws/experience/components/redwingComponents/components.editorial-rich-text';
+
+$ns: c-rich-text;
+
+.#{$ns} {
+
+    &__eyebrow {
+        display: inline-block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: .75rem;
+        margin-bottom: 10px;
+        position: relative;
+    }
+
+    // Exception - If the text is centered, do not use the doodad on the eyebrow
+    &:not(.#{$ns}--center) .#{$ns}__eyebrow {
+        padding-left: 20px;
+
+        &::before {
+            background-color: $grey7;
+            content: '';
+            display: block;
+            height: 8px;
+            position: absolute;
+                top: 5px;
+                left: 0;
+            width: 8px;
+        }
+    }
+
+    &__heading {
+        @include pxl-heading('h2');
+        margin-bottom: 0;
+    }
+    &__subheading {
+        @include pxl-heading('h2');
+        color: $grey5;
+        line-height: 1;
+    }
+    &__body {
+        margin-top: 20px;
+    }
+    &__links {
+        margin-top: 10px;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+.#{$ns} {
+    // Font Theme
+    &--sans-serif .#{$ns}__subheading {
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    &--sans-serif-alt .#{$ns}__heading,
+    &--sans-serif-alt .#{$ns}__subheading,
+    &--sans-serif-alt .#{$ns}__body {
+        font-family: $font-family-sans-serif-tertiary;
+    }
+    // Color Theme
+    &--dark-background {
+
+        .#{$ns}__container {
+            @include square-accents-offset-x;
+            background-color: $grey7;
+        }
+
+        .#{$ns}__container-inner {
+            @include square-accents-offset-x;
+        }
+
+        .#{$ns}__heading,
+        .#{$ns}__eyebrow,
+        .#{$ns}__subheading,
+        .#{$ns}__body {
+            color: $white;
+        }
+
+        .#{$ns}__eyebrow::before {
+            background-color: $white;
+        }
+
+        .#{$ns}__cta {
+            @include btn-outline-light-with-arrow;
+            @include btn-outline-light-with-arrow-hover-light;
+        }
+    }
+    &--light-background-mixed-text .#{$ns}__heading {
+        color: $grey4;
+
+        &::first-line {
+            color: $body-color;
+        }
+    }
+    // Heading Size
+    &--heading-small .#{$ns}__heading,
+    &--heading-small .#{$ns}__subheading {
+        @include pxl-heading('h4');
+    }
+    &--heading-large .#{$ns}__heading {
+        @include pxl-heading('h1');
+    }
+    &--heading-jumbo .#{$ns}__heading {
+        @include pxl-heading('jumbo');
+    }
+    // Font Size
+    &--font-large .#{$ns}__body {
+        font-size: 1.125rem;
+    }
+    &--font-x-large .#{$ns}__body {
+        @include pxl-heading('h2');
+    }
+    // Split Layout (Eyebrow, Heading and Subheadng on left and body, CTA on right)
+    &--split-layout .#{$ns}__content {
+        @include media-breakpoint-up(xl) {
+            display: flex;
+                justify-content: space-between;
+
+            .#{$ns}__content-inner-top,
+            .#{$ns}__content-inner-bottom {
+                flex-basis: 40%;
+            }
+        }
+        @include media-breakpoint-up(xxl) {
+            .#{$ns}__content-inner-bottom {
+                flex-basis: 24%;
+                margin-right: 140px;
+            }
+        }
+    }
+    // Show the square doodads
+    &--show-the-doodads {
+        .#{$ns}__container {
+            @include square-accents-top-grey;
+            padding-top: 50px;
+
+            @include media-breakpoint-up(xxl) {
+                padding-top: 90px;
+            }
+        }
+        .#{$ns}__container-inner {
+            @include square-accents-bottom-grey;
+            padding-bottom: 50px;
+
+            @include media-breakpoint-up(xl) {
+                padding-bottom: 90px;
+            }
+        }
+    }
+    // Link Style
+    &--button .#{$ns}__cta {
+        @include btn;
+        @include btn-outline-dark-with-arrow;
+    }
+    &--link .#{$ns}__cta {
+        @include arrow-dark
+    }
+}

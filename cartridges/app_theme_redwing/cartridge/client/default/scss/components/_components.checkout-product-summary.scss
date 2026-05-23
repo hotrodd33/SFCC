@@ -1,0 +1,37 @@
+/* ============================================================================
+    Red Wing Theme Checkout Product Summary
+    ============================================================================ */
+
+    $ns: c-checkout-product-summary;
+
+    .#{$ns} {
+        &__card-body {
+            .receipt & {
+                padding-top: 10px;
+                padding-right: 0;
+                padding-left: 0;
+            }
+        }
+
+        &__item-price {
+            font-family: $font-family-secondary;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        &__price {
+            font-family: $font-family-secondary;
+            letter-spacing: 1px;
+        }
+
+        &__item-count {
+            border-top: 2px solid $alto;
+            border-bottom: 2px solid $alto;
+
+            // Hide the item count on Order Confirmation
+            .receipt & {
+                display: none;
+            }
+        }
+
+    }

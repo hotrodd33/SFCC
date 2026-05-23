@@ -1,0 +1,45 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/paymentInstruments.js');
+        assets.addCss('/css/account/payment.css');
+    </isscript>
+    <div class="container">
+        <isinclude template="account/payment/deletePaymentModal"/>
+        <div class="py-3 row">
+            <!---Breadcrumbs--->
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+        <div class="row justify-content-center pt-4">
+            <div class="col-12 col-md-8">
+                <h1 class="st-account__heading h2">${Resource.msg('label.saved.payments','account',null)}</h1>
+            </div>
+        </div>
+        <isif condition="${pdict.noSavedPayments}">
+             <div class="row justify-content-center pb-4 mt-4 no-saved-payments">
+                <div class="col-12 col-md-8">
+                    <div class="text-center c-card--background p-5">
+                        <p class="mb-0"><b>${Resource.msg('msg.no.saved.payments','payment',null)}</b></p>
+                        <p>${Resource.msg('msg.no.saved.addresses.add.payment','payment',null)}</p>
+                    </div>
+                </div>
+            </div>
+        </isif>
+        <isinclude template="account/payment/savedPayments"/>
+        <div class="row justify-content-center pt-4 pb-5">
+             <div class="col-12 col-md-8">
+                <div class="d-md-flex justify-content-center">
+                    <iscomment>
+                        <isif condition="${pdict.addPaymentUrl}">
+                            <a href="${pdict.addPaymentUrl}" class="c-button--main-cta mb-3 order-md-2 btn btn-save btn-block btn-primary" aria-label="${Resource.msg('label.payment.addnewpayment','payment',null)}">${Resource.msg('button.addnew','account',null)}</a>
+                        </isif>
+                    </iscomment>
+
+                    <div class="text-center">
+                        <a href="${URLUtils.url('Account-Show')}" class="order-md-1 profile-back-to-account-link">${Resource.msg('link.profile.backtoaccountdashboard','account',null)}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

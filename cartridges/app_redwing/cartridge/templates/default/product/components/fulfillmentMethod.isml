@@ -1,0 +1,61 @@
+<iscomment>Shipping</iscomment>
+<isset name="sourcingLocation" value="${pdict.sourcingLocations.shipping}" scope="page"/>
+<div class="js-sourcing-location-ship">
+    <div class="c-form-element c-form-element__radio">
+        <input id="sourcing-location-${sourcingLocation.ID}"
+            name="sourcing-location"
+            type="radio"
+            class="c-form-element__input sr-only js-sourcing-location"
+            data-option-id="sourcingLocation"
+            data-value-id="${sourcingLocation.ID}"
+            data-href="${sourcingLocation.productVariationUrl}"
+            aria-describedby="availability-${sourcingLocation.ID}"
+            ${sourcingLocation.isSelected ? 'checked tabindex=0' : 'tabindex=-1'}  />
+        <label for="sourcing-location-${sourcingLocation.ID}" class="c-form-element__label c-form-element__label--sourcing-location">
+            <span class="c-fulfillment-method__sourcing-location-label">
+                ${sourcingLocation.fulfillmentLabel}
+            </span>
+        </label>
+        <span class="js-product-availability ${sourcingLocation.productAvailabilityClasses}" id="availability-${sourcingLocation.ID}">
+            <isprint value="${sourcingLocation.productAvailabilityMessage}" encoding="off" />
+        </span>
+    </div>
+</div>
+
+<iscomment>Store Pickup</iscomment>
+<isset name="sourcingLocation" value="${pdict.sourcingLocations.pickup}" scope="page"/>
+<div class="js-sourcing-location-pickup mt-2" data-action="${URLUtils.url('Product-PickupStore')}">
+    <div class="c-form-element c-form-element__radio ">
+        <input id="sourcing-location-${sourcingLocation.ID}"
+            name="sourcing-location"
+            type="radio"
+            class="c-form-element__input sr-only js-sourcing-location"
+            data-option-id="sourcingLocation"
+            data-value-id="${sourcingLocation.ID}"
+            data-href="${sourcingLocation.productVariationUrl}"
+            aria-describedby="availability-${sourcingLocation.ID}"
+            ${sourcingLocation.isSelectable ? '' : 'disabled'}
+            ${sourcingLocation.isSelected ? 'checked tabindex=0' : 'tabindex=-1'}  />
+        <label for="sourcing-location-${sourcingLocation.ID}" class="c-form-element__label c-form-element__label--sourcing-location">
+            <span class="js-fulfillment-label c-fulfillment-method__sourcing-location-label">
+                ${sourcingLocation.fulfillmentLabel}
+            </span>
+        </label>
+        <span class="js-product-availability ${sourcingLocation.productAvailabilityClasses}" id="availability-${sourcingLocation.ID}">
+            <isprint value="${sourcingLocation.productAvailabilityMessage}" encoding="off" />
+        </span>
+    </div>
+
+    <div class="c-fulfillment-method__fulfillment-location">
+        <iscomment>Leave the next line as one line since we're using css to detect if it's empty</iscomment>
+        <span class="c-fulfillment-method__description js-fulfillment-description">
+            ${sourcingLocation.fulfillmentDescription}
+        </span>
+        <button class="c-fulfillment-method__btn-open-drawer js-store-drawer-open js-pdp-store-drawer-open btn btn-link"
+            data-href="${sourcingLocation.productVariationUrl}"
+            type="submit"
+        >
+            ${sourcingLocation.fulfillmentChange}
+        </button>
+    </div>
+</div>

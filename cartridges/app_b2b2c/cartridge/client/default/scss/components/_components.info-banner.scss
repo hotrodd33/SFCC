@@ -1,0 +1,157 @@
+/* ============================================================================
+Red Wing Authenticated Consumer Info Banner
+============================================================================ */
+
+$ns: c-info-banner;
+$ns-work: redwing-work;
+
+.#{$ns} {
+
+    &__content {
+        background-color: $quinary-brand-color;
+        padding: 50px;
+
+        &__header {
+            margin-bottom: 10px;
+            margin-top: 10px;
+            padding-bottom: 10px;
+            padding-top: 0;
+
+            @include media-breakpoint-up(lg) {
+                margin-top: 30px;
+            }
+        }
+
+        &__heading {
+            color: $white;
+            font-family: $font-family-secondary;
+            font-size: 34px;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+            margin-top: 0;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 80px;
+            }
+        }
+
+        &__eyebrow {
+            color: $white;
+            font-family: $font-family-primary-bold;
+            letter-spacing: 1.5px;
+            margin-top: 0;
+            padding-top: 15px;
+            text-transform: uppercase;
+        }
+
+        &__subheading {
+            color: $white;
+            font-family: $font-family-primary-bold;
+            letter-spacing: 1.5px;
+            margin-top: 0;
+            padding-top: 15px;
+
+            @include media-breakpoint-up(xl) {
+                font-size: 20px;
+            }
+        }
+
+        &__body {
+            color: $white;
+        }
+    }
+
+    &__control-next {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__controls {
+        color: $white;
+        font-size: 20px;
+    }
+}
+
+.#{$ns}--shorty {
+    max-height: none;
+    min-height: 500px;
+
+    @include media-breakpoint-up(md) {
+        max-height: none;
+        min-height: 240px;
+    }
+
+    .#{$ns} {
+        &__image {
+            min-height: 214px;
+
+            @include media-breakpoint-up(md) {
+                min-height: inherit;
+            }
+        }
+    }
+    .#{$ns}__content {
+        justify-content: space-between;
+        padding: 25px 30px;
+        height: 286px;
+
+        @include media-breakpoint-up(md) {
+            height: 240px;
+        }
+
+        &-wrapper {
+            min-height: 240px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding: 40px 30px;
+        }
+
+        &__header {
+            padding-bottom: 0;
+        }
+
+        &__eyebrow {
+            font-size: 14px;
+            letter-spacing: 1.5px;
+        }
+
+        &__heading {
+            font-family: $font-family-primary-bold;
+            font-size: 22px;
+            letter-spacing: 1.5px;
+        }
+
+        &__subheading {
+            font-family: $font-family-primary-bold;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            padding-top: 10px;
+        }
+
+        &__body {
+            padding-top: 10px;
+        }
+
+        &__links {
+
+            a {
+                border-bottom: 2px solid $white;
+                color: $white;
+                font-family: $font-family-primary-bold;
+                font-size: 14px;
+                letter-spacing: 1.5px;
+                padding-bottom: 3px;
+                text-decoration: none;
+                text-transform: uppercase;
+
+                + a {
+                    margin-left: 15px;
+                }
+            }
+        }
+    }
+}
+

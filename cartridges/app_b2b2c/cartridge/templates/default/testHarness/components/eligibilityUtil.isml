@@ -1,0 +1,21 @@
+<isdecorate template="testHarness/layout">
+    <div class="container">
+        <h1>RWS Eligibility Utility Test Harness</h1>
+        <isif condition="${pdict.submitted}">
+            <h2>Eligibility Utility Result :</h2>
+            <div class="alert alert-${pdict.alert}">
+                <div class="service-response">
+                    <pre>${JSON.stringify(pdict.serviceResponse, null, 2)}</pre>
+                </div>
+            </div>
+        <iselse/>
+            <form name="Eligibility" action="${URLUtils.https('TestHarness-EligibilityUtilResult')}" method="get">
+                <label for="voucher">Enter a voucher:</label>
+                <input type="text" id="voucher" name="voucher" value="599c9c49" placeholder="voucher" />
+                <label for="lastName">Enter a lastName:</label>
+                <input type="text" id="lastName" name="lastName" value="tom" placeholder="lastName" />
+                <button>Submit</button>
+            </form>
+        </isif>
+    </div>
+</isdecorate>

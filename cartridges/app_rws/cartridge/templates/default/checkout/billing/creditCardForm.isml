@@ -1,0 +1,143 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<isset name="creditFields" value="${pdict.forms.billingForm.creditCardFields}" scope="page"/>
+<isset name="isFlexEnabled" value="${currentSite.getCustomPreferenceValue('Cybersource_FlexMicroform')}" scope="page" />
+<isset name="isCartridgeEnabled" value="${currentSite.getCustomPreferenceValue('Cybersource_CartridgeEnabled')}" scope="page" />
+<isset name="isTokenizationEnabled" value="${currentSite.getCustomPreferenceValue('Cybersource_TokenizationEnabled')}" scope="page" />
+<iscomment> RWS Customization for cybersource API bug unable to save payments with flexMicroform. </iscomment>
+<isset name="isSaveCardEnabled" value="${false}" scope="page" />
+
+<!--- Hidden input for credit card type --->
+<input type="hidden" class="form-control" id="cardType"
+       name="${creditFields.cardType.htmlName}"
+       value="">
+
+<div class="row ${isFlexEnabled && isCartridgeEnabled ? 'd-none' : ''}">
+    <div class="col-12 col-xl-6">
+        <div class="form-group
+            <isif condition=${creditFields.cardNumber.mandatory === true}>required</isif>
+            ${creditFields.cardNumber.htmlName}">
+            <label class="form-control-label" for="cardNumber">
+                ${Resource.msg('field.credit.card.number','creditCard',null)}
+                <isif condition="${creditFields.cardNumber.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <div class="card-number-wrapper">
+                <input type="text" class="form-control cardNumber" id="cardNumber"
+                    value=""
+                    <isprint value=${creditFields.cardNumber.attributes} encoding="off"/>
+                    autocomplete="cc-number"
+                    aria-describedby="cardNumberInvalidMessage"
+                    data-qa="credit-card-number-input"
+                />
+                <div class="invalid-feedback" id="cardNumberInvalidMessage" data-qa="field-error"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row ${isFlexEnabled && isCartridgeEnabled ? 'd-none' : ''}">
+    <div class="col-12 col-xl-6">
+        <div class="form-group
+            <isif condition="${creditFields.securityCode.mandatory === false}">required</isif>
+            ${creditFields.securityCode.htmlName}">
+            <label class="form-control-label" for="securityCode">
+                ${Resource.msg('field.credit.card.security.code','creditCard',null)}
+                <isif condition="${creditFields.securityCode.mandatory === false}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <span class="info-icon" tabindex="0">
+                <span class="sr-only">${Resource.msg('label.info.tooltip','forms',null)}</span>
+                <issvg classname="c-icon-info c-icon-info--red position-static" name="svg-info" />
+                <div class="c-form-element__tooltip tooltip d-none">
+                    ${Resource.msg('tooltip.security.code','creditCard',null)}
+                </div>
+            </span>
+            <input type="text" class="form-control securityCode cardNumber" id="securityCode"
+                aria-describedby="securityCodeInvalidMessage" autocomplete="cc-csc"
+                <isprint value=${creditFields.securityCode.attributes} encoding="off"/>
+                data-qa="credit-card-security-code-input"
+            />
+            <div class="invalid-feedback" id="securityCodeInvalidMessage" data-qa="field-error"></div>
+        </div>
+    </div>
+</div>
+
+<isif condition="${isFlexEnabled && isCartridgeEnabled}">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/flexMicroform.js');
+    </isscript>
+    <isinclude url="${URLUtils.url('SecureAcceptance-CreateFlexToken')}"/>
+</isif>
+
+<div class="row">
+    <div class="col-12 col-sm-6">
+        <div class="form-group
+            <isif condition=${creditFields.expirationMonth.mandatory === true}>required</isif>
+            ${creditFields.expirationMonth.htmlName}">
+            <label class="form-control-label" for="expirationMonth">
+                ${Resource.msg('field.credit.card.expiration.month','creditCard',null)}
+                <isif condition="${creditFields.expirationMonth.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <select class="form-control expirationMonth custom-select" id="expirationMonth"
+            <isprint value=${creditFields.expirationMonth.attributes} encoding="off"/> autocomplete="cc-exp-month" aria-describedby="expirationMonthInvalidMessage" data-qa="credit-card-expiration-month">
+                <isloop items=${creditFields.expirationMonth.options} var="month" status="loopState">
+                    <option id="${month.id}" value="${month.htmlValue}"
+                    <isif condition="${pdict.order.billing.payment.selectedPaymentInstruments
+                            && pdict.order.billing.payment.selectedPaymentInstruments.length > 0
+                            && month.id == pdict.order.billing.payment.selectedPaymentInstruments[0].expirationMonth}">
+                            selected
+                        </isif> >
+                        <isif condition="${!loopState.first}">${month.label}</isif>
+                    </option>
+                </isloop>
+            </select>
+            <div class="invalid-feedback" id="expirationMonthInvalidMessage" data-qa="field-error"></div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6">
+        <div class="form-group
+            <isif condition=${creditFields.expirationYear.mandatory === true}>required</isif>
+            ${creditFields.expirationYear.htmlName}">
+            <label class="form-control-label" for="expirationYear">
+                ${Resource.msg('field.credit.card.expiration.year','creditCard',null)}
+                <isif condition="${creditFields.expirationYear.mandatory === true}">
+                    <span class="required-indicator">*</span>
+                </isif>
+            </label>
+            <select class="form-control expirationYear custom-select" id="expirationYear"
+            <isprint value=${creditFields.expirationYear.attributes} encoding="off"/> autocomplete="cc-exp-year" aria-describedby="expirationYearInvalidMessage"data-qa="credit-card-expiration-year">
+                <option value="${pdict.forms.billingForm.creditCardFields.expirationYear.options[0].htmlValue}"></option>
+                <isloop items=${pdict.expirationYears} var="year">
+                    <option id="${year.toFixed(0)}" value="${year.toFixed(0)}"
+                        <isif condition="${pdict.order.billing.payment.selectedPaymentInstruments
+                            && pdict.order.billing.payment.selectedPaymentInstruments.length > 0
+                            && year == pdict.order.billing.payment.selectedPaymentInstruments[0].expirationYear}">
+                                selected
+                        </isif> >
+                        <isprint value="${year}" formatter="####" />
+                    </option>
+                </isloop>
+            </select>
+            <div class="invalid-feedback" id="expirationYearInvalidMessage" data-qa="field-error"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row ${isSaveCardEnabled ? '' : 'd-none'}">
+    <div class="col">
+        <isif condition="${isCartridgeEnabled && isTokenizationEnabled && pdict.customer.registeredUser}">
+            <div class="c-form-element c-form-element--checkout c-form-row save-credit-card">
+                <input type="checkbox" class="c-form-element__input custom-control-input" id="saveCreditCard"
+                <isprint value=${creditFields.saveCard.attributes} encoding="off"/>>
+                <label class="c-form-element__label c-form-element__label--checkout" for="saveCreditCard">
+                    ${creditFields.saveCard.label}
+                </label>
+            </div>
+        </isif>
+    </div>
+</div>

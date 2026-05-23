@@ -1,0 +1,99 @@
+ /* ============================================================================
+Red Wing - Scope Global Footer
+============================================================================ */
+
+
+$ns: s-footer;
+
+.#{$ns} {
+    .content-asset {
+        a, h2 {
+            color: $white;
+        }
+    }
+}
+
+    /* Modifiers
+============================================================================ */
+
+.#{$ns} {
+    &--helper-links .content-asset a {
+        border-top: 1px solid $grey4;
+        color: $white;
+        display: block;
+        font-family: $font-family-sans-serif-secondary;
+        font-size: 1.125rem;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        text-decoration: underline transparent;
+
+        span:last-of-type {
+            color: $grey3;
+        }
+
+        &:hover {
+            text-decoration-color: $grey1;
+        }
+    }
+    &--nav-links .content-asset {
+        h2 {
+            color: $grey3;
+            font-size: .875rem;
+            text-transform: uppercase;
+        }
+        li {
+            font-size: .875rem;
+            margin-bottom: 10px;
+        }
+        a {
+           @include hover-underline-light;
+        }
+    }
+    &--bottom-links .content-asset {
+        ul {
+            margin-bottom: 0
+        }
+        li + li {
+            margin-right: 5px;
+            margin-left: 5px;
+
+            @include media-breakpoint-up(xl) {
+                margin-right: 10px;
+                margin-left: 10px;
+            }
+        }
+        a {
+            @include hover-underline-light;
+            color: $grey3;
+            font-size: .75rem;
+        }
+    }
+    &--country-selector .content-asset {
+        label {
+            color: $grey3;
+            font-size: .75rem;
+            margin-bottom: 0;
+            text-transform: none;
+        }
+        select {
+            background-color: transparent;
+            border: transparent;
+            color: unset;
+            font-size: .75rem;
+            margin-left: 3px;
+
+            option {
+                color: $black;
+
+                :checked {
+                    color: $white;
+                }
+
+                &:hover {
+                    background-color: $grey1;
+                }
+            }
+        }
+    }
+}
+

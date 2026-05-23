@@ -1,0 +1,922 @@
+{
+    "default": {
+        "customerNumber": "2423901",
+        "locationAddress1": "1020 LAUREL AVE",
+        "locationAddress2": "",
+        "locationAddress3": "WHITEWOOD  SD  57793",
+        "locationCity": "WHITEWOOD",
+        "locationState": "SD",
+        "locationZip": "57793",
+        "locationPhone": "6052692434",
+        "locationCountryCode": "US",
+        "poRequired": false,
+        "shippingAddress1": "1020 LAUREL AVE",
+        "shippingAddress2": "",
+        "shippingAddress3": "WHITEWOOD  SD  57793",
+        "shippingCity": "WHITEWOOD",
+        "shippingState": "SD",
+        "shippingZip": "57793",
+        "shippingPhone": "6052692434",
+        "shippingCountryCode": "US",
+        "currencyCode": "USD",
+        "orderType": "USA",
+        "customerGroup": "105",
+        "customerAssortments": [
+            {
+                "assortmentCode": "IRISH"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RW"
+            },            {
+                "assortmentCode": "PPE"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "SL1",
+                "description": "Salt Lake Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "RW1",
+                "description": "Red Wing Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "AE1",
+                "description": "Arab Emirates Warehouse",
+                "countryCode": "UE",
+                "divisionCode": "160"
+            },
+            {
+                "warehouse": "IFG",
+                "description": "Red Wing International",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "NL1",
+                "description": "Europe NL Warehouse",
+                "countryCode": "NL",
+                "divisionCode": "110"
+            },
+            {
+                "warehouse": "NA1",
+                "description": "North America Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            }
+        ],
+        "billingAddress1": "1020 LAUREL AVE",
+        "billingAddress2": "",
+        "billingAddress3": "WHITEWOOD  SD  57793",
+        "billingCity": "WHITEWOOD",
+        "billingState": "SD",
+        "billingZip": "57793",
+        "billingPhone": "6052692434",
+        "billingCountryCode": "US",
+        "defaultDeliveryMethod": "BW",
+        "priceLists": [
+            {
+                "warehouse": "",
+                "rawMaterialType": "",
+                "priceListCode": "SL"
+            },
+            {
+                "warehouse": "",
+                "rawMaterialType": "",
+                "priceListCode": "SL"
+            },
+            {
+                "warehouse": "",
+                "rawMaterialType": "",
+                "priceListCode": "DM"
+            }
+        ]
+    },
+    "14949EU": {
+        "billingAddress1": "FOR COMMERCIAL & MAINTENANCE",
+        "billingAddress2": "(COMMERCIAL DIVISION)",
+        "billingAddress3": "PO BOX 230 - ALKHOBAR 31952",
+        "billingCity": "ALKHOBAR",
+        "billingState": "-",
+        "billingZip": "31952",
+        "billingPhone": "966-3-8951128",
+        "billingCountryCode": "SA",
+        "defaultDeliveryMethod": "KHN",
+        "customerNumber": "14949EU",
+        "locationAddress1": "",
+        "locationAddress2": "",
+        "locationAddress3": "",
+        "locationCity": "",
+        "locationState": "",
+        "locationZip": "",
+        "locationPhone": "",
+        "locationCountryCode": "",
+        "poRequired": true,
+        "shippingAddress1": "FOR COMMERCIAL & MAINTENANCE",
+        "shippingAddress2": "(COMMERCIAL DIVISION)",
+        "shippingAddress3": "PO BOX 230 - ALKHOBAR 31952",
+        "shippingCity": "ALKHOBAR",
+        "shippingState": "-",
+        "shippingZip": "31952",
+        "shippingPhone": "38951128",
+        "shippingCountryCode": "SA",
+        "currencyCode": "USD",
+        "orderType": "EUG",
+        "priceLists": [],
+        "customerGroup": "105",
+        "customerAssortments": [
+            {
+                "assortmentCode": "PPE"
+            },
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "GARMEN"
+            },
+            {
+                "assortmentCode": "IONL"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "AE1",
+                "description": "Arab Emirates Warehouse",
+                "countryCode": "UE",
+                "divisionCode": "160"
+            },
+            {
+                "warehouse": "IFG",
+                "description": "Red Wing International",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "NL1",
+                "description": "Europe NL Warehouse",
+                "countryCode": "NL",
+                "divisionCode": "110"
+            }
+        ]
+    },
+    "14958EU": {
+        "billingAddress1": "AL QUSAIS INDUSTRIAL AREA 5",
+        "billingAddress2": "PLOT NO 368 QUSAIS",
+        "billingAddress3": "PO BOX 60932",
+        "billingCity": "DUBAI",
+        "billingState": "-",
+        "billingZip": "",
+        "billingPhone": "97142850911",
+        "billingCountryCode": "AE",
+        "defaultDeliveryMethod": "KHN",
+        "customerNumber": "14958EU",
+        "locationAddress1": "",
+        "locationAddress2": "",
+        "locationAddress3": "",
+        "locationCity": "",
+        "locationState": "",
+        "locationZip": "",
+        "locationPhone": "",
+        "locationCountryCode": "",
+        "poRequired": true,
+        "shippingAddress1": "AL QUSAIS INDUSTRIAL AREA 5",
+        "shippingAddress2": "PLOT NO 368 QUSAIS",
+        "shippingAddress3": "PO BOX 60932",
+        "shippingCity": "DUBAI",
+        "shippingState": "-",
+        "shippingZip": "",
+        "shippingPhone": "971 4 368 4345",
+        "shippingCountryCode": "AE",
+        "currencyCode": "USD",
+        "orderType": "EUG",
+        "priceLists": [],
+        "customerGroup": "105",
+        "customerAssortments": [
+            {
+                "assortmentCode": "PPE"
+            },
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "GARMEN"
+            },
+            {
+                "assortmentCode": "IONL"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "SL1",
+                "description": "Salt Lake Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "RW1",
+                "description": "Red Wing Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "AE1",
+                "description": "Arab Emirates Warehouse",
+                "countryCode": "UE",
+                "divisionCode": "160"
+            },
+            {
+                "warehouse": "IFG",
+                "description": "Red Wing International",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "NL1",
+                "description": "Europe NL Warehouse",
+                "countryCode": "NL",
+                "divisionCode": "110"
+            },
+            {
+                "warehouse": "NA1",
+                "description": "North America Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            }
+        ]
+    },
+    "1143301": {
+        "billingAddress1": "121 N WASHINGTON",
+        "billingAddress2": "",
+        "billingAddress3": "DERIDDER  LA  70634",
+        "billingCity": "DERIDDER",
+        "billingState": "LA",
+        "billingZip": "70634",
+        "billingPhone": "337-463-4869",
+        "billingCountryCode": "US",
+        "defaultDeliveryMethod": "BW",
+        "customerNumber": "1143301",
+        "locationAddress1": "121 N WASHINGTON",
+        "locationAddress2": "",
+        "locationAddress3": "DERIDDER  LA  70634",
+        "locationCity": "DERIDDER",
+        "locationState": "LA",
+        "locationZip": "70634",
+        "locationPhone": "3374634869",
+        "locationCountryCode": "US",
+        "poRequired": true,
+        "shippingAddress1": "121 N WASHINGTON",
+        "shippingAddress2": "",
+        "shippingAddress3": "DERIDDER  LA  70634",
+        "shippingCity": "DERIDDER",
+        "shippingState": "LA",
+        "shippingZip": "70634",
+        "shippingPhone": "3374634869",
+        "shippingCountryCode": "US",
+        "currencyCode": "USD",
+        "orderType": "USA",
+        "priceLists": [],
+        "customerGroup": "200",
+        "customerAssortments": [
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "WORX"
+            },
+            {
+                "assortmentCode": "IRISH"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "SL1",
+                "description": "Salt Lake Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "RW1",
+                "description": "Red Wing Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "IFG",
+                "description": "Red Wing International",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "NA1",
+                "description": "North America Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            }
+        ]
+    },
+    "1199101": {
+        "customerNumber": "1199101",
+        "locationAddress1": "315 MAIN ST",
+        "locationAddress2": "",
+        "locationAddress3": "RED WING  MN  55066-2322",
+        "locationCity": "RED WING",
+        "locationState": "MN",
+        "locationZip": "55066-2322",
+        "locationPhone": "6513886233",
+        "locationCountryCode": "US",
+        "poRequired": true,
+        "shippingAddress1": "315 MAIN ST",
+        "shippingAddress2": "",
+        "shippingAddress3": "RED WING  MN  55066-2322",
+        "shippingCity": "RED WING",
+        "shippingState": "MN",
+        "shippingZip": "55066-2322",
+        "shippingPhone": "6513886233",
+        "shippingCountryCode": "US",
+        "currencyCode": "USD",
+        "orderType": "USA",
+        "customerGroup": "200",
+        "customerAssortments": [
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "RW CS"
+            },
+            {
+                "assortmentCode": "RW LS"
+            },
+            {
+                "assortmentCode": "RWSP"
+            },
+            {
+                "assortmentCode": "RWS-R"
+            },
+            {
+                "assortmentCode": "VASQ"
+            },
+            {
+                "assortmentCode": "WHSP"
+            },
+            {
+                "assortmentCode": "WORX"
+            },
+            {
+                "assortmentCode": "IRISH"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "NORDS"
+            },
+            {
+                "assortmentCode": "PPE"
+            },
+            {
+                "assortmentCode": "BROOK"
+            },
+            {
+                "assortmentCode": "CAMO"
+            },
+            {
+                "assortmentCode": "CBLA"
+            },
+            {
+                "assortmentCode": "DAVZ"
+            },
+            {
+                "assortmentCode": "ECOM"
+            },
+            {
+                "assortmentCode": "FREE"
+            },
+            {
+                "assortmentCode": "INDH"
+            },
+            {
+                "assortmentCode": "IONL"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "SL1",
+                "description": "Salt Lake Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "RW1",
+                "description": "Red Wing Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "NA1",
+                "description": "North America Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "RWCS"
+            },
+            {
+                "assortmentCode": "RWLS"
+            },
+            {
+                "assortmentCode": "VASQ"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ]
+    },
+    "1494901": {
+        "billingAddress1": "FOR COMMERCIAL & MAINTENANCE",
+        "billingAddress2": "(COMMERCIAL DIVISION)",
+        "billingAddress3": "PO BOX 230 - ALKHOBAR 31952",
+        "billingCity": "ALKHOBAR",
+        "billingState": "-",
+        "billingZip": "31952",
+        "billingPhone": "3-8951128",
+        "billingCountryCode": "SA",
+        "defaultDeliveryMethod": "KHN",
+        "customerNumber": "1494901",
+        "locationAddress1": "FOR COMMERCIAL & MAINTENANCE",
+        "locationAddress2": "(COMMERCIAL DIVISION)",
+        "locationAddress3": "PO BOX 230 - ALKHOBAR 31952",
+        "locationCity": "ALKHOBAR",
+        "locationState": "-",
+        "locationZip": "31952",
+        "locationPhone": "38951128",
+        "locationCountryCode": "SA",
+        "poRequired": true,
+        "shippingAddress1": "FOR COMMERCIAL & MAINTENANCE",
+        "shippingAddress2": "(COMMERCIAL DIVISION)",
+        "shippingAddress3": "PO BOX 230 - ALKHOBAR 31952",
+        "shippingCity": "ALKHOBAR",
+        "shippingState": "-",
+        "shippingZip": "31952",
+        "shippingPhone": "38951128",
+        "shippingCountryCode": "SA",
+        "currencyCode": "USD",
+        "orderType": "INR",
+        "priceLists": [],
+        "customerGroup": "105",
+        "customerAssortments": [
+            {
+                "assortmentCode": "PPE"
+            },
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "WORX"
+            },
+            {
+                "assortmentCode": "GARMEN"
+            },
+            {
+                "assortmentCode": "IONL"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "AE1",
+                "description": "Arab Emirates Warehouse",
+                "countryCode": "UE",
+                "divisionCode": "160"
+            },
+            {
+                "warehouse": "IFG",
+                "description": "Red Wing International",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "NL1",
+                "description": "Europe NL Warehouse",
+                "countryCode": "NL",
+                "divisionCode": "110"
+            }
+        ]
+    },
+    "1495801": {
+        "billingAddress1": "AL QUSAIS INDUSTRIAL AREA 5",
+        "billingAddress2": "PLOT NO 368 QUSAIS",
+        "billingAddress3": "PO BOX 60932",
+        "billingCity": "DUBAI",
+        "billingState": "-",
+        "billingZip": "",
+        "billingPhone": "97142850911",
+        "billingCountryCode": "AE",
+        "defaultDeliveryMethod": "KHN",
+        "customerNumber": "1495801",
+        "locationAddress1": "UM RAMOOL RASHIDIYA FACILITY",
+        "locationAddress2": "STREET NO 14",
+        "locationAddress3": "PO BOX 60932",
+        "locationCity": "DUBAI",
+        "locationState": "-",
+        "locationZip": "",
+        "locationPhone": "97142850911",
+        "locationCountryCode": "AE",
+        "poRequired": true,
+        "shippingAddress1": "AL QUSAIS INDUSTRIAL AREA 5",
+        "shippingAddress2": "PLOT NO 368 QUSAIS",
+        "shippingAddress3": "PO BOX 60932",
+        "shippingCity": "DUBAI",
+        "shippingState": "-",
+        "shippingZip": "",
+        "shippingPhone": "971 4 368 4345",
+        "shippingCountryCode": "AE",
+        "currencyCode": "USD",
+        "orderType": "INR",
+        "priceLists": [],
+        "customerGroup": "105",
+        "customerAssortments": [
+            {
+                "assortmentCode": "PPE"
+            },
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "RW CS"
+            },
+            {
+                "assortmentCode": "RW LS"
+            },
+            {
+                "assortmentCode": "WORX"
+            },
+            {
+                "assortmentCode": "GARMEN"
+            },
+            {
+                "assortmentCode": "IONL"
+            },
+            {
+                "assortmentCode": "AETRX"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "SL1",
+                "description": "Salt Lake Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "RW1",
+                "description": "Red Wing Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "AE1",
+                "description": "Arab Emirates Warehouse",
+                "countryCode": "UE",
+                "divisionCode": "160"
+            }
+        ]
+    },
+    "2374100": {
+        "billingAddress1": "PO BOX 111365",
+        "billingAddress2": "AL NAKHEEL BLDG,1ST FLOOR 101C",
+        "billingAddress3": "AL KARAMA - AL ZABEEL ROAD",
+        "billingCity": "DUBAI",
+        "billingState": "-",
+        "billingZip": "",
+        "billingPhone": "009714335114",
+        "billingCountryCode": "TM",
+        "defaultDeliveryMethod": "HLD",
+        "customerNumber": "2374100",
+        "locationAddress1": "",
+        "locationAddress2": "",
+        "locationAddress3": "",
+        "locationCity": "",
+        "locationState": "",
+        "locationZip": "",
+        "locationPhone": "",
+        "locationCountryCode": "",
+        "poRequired": true,
+        "shippingAddress1": "MR DIMITRY SHAHANOV",
+        "shippingAddress2": "1916 RESPUBLIKANSKAYA ST",
+        "shippingAddress3": "ACECO BLOCK NO: 175",
+        "shippingCity": "ASHGABAT",
+        "shippingState": "-",
+        "shippingZip": "744017",
+        "shippingPhone": "0099312438501",
+        "shippingCountryCode": "TM",
+        "currencyCode": "USD",
+        "orderType": "INR",
+        "priceLists": [],
+        "customerGroup": "105",
+        "customerAssortments": [
+            {
+                "assortmentCode": "ADV"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "SL1",
+                "description": "Salt Lake Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "RW1",
+                "description": "Red Wing Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "AE1",
+                "description": "Arab Emirates Warehouse",
+                "countryCode": "UE",
+                "divisionCode": "160"
+            }
+        ]
+    },
+    "5024901": {
+        "billingAddress1": "8601 FAWN TRAIL",
+        "billingAddress2": "BLDG 3",
+        "billingAddress3": "CONROE  TX  77385",
+        "billingCity": "CONROE",
+        "billingState": "TX",
+        "billingZip": "77385",
+        "billingPhone": "936-266-0945",
+        "billingCountryCode": "US",
+        "defaultDeliveryMethod": "UPC",
+        "customerNumber": "5024901",
+        "locationAddress1": "",
+        "locationAddress2": "",
+        "locationAddress3": "",
+        "locationCity": "",
+        "locationState": "",
+        "locationZip": "",
+        "locationPhone": "",
+        "locationCountryCode": "",
+        "poRequired": true,
+        "shippingAddress1": "8601 FAWN TRAIL",
+        "shippingAddress2": "BLDG 3",
+        "shippingAddress3": "CONROE  TX  77385",
+        "shippingCity": "CONROE",
+        "shippingState": "TX",
+        "shippingZip": "77385",
+        "shippingPhone": "9362660945",
+        "shippingCountryCode": "US",
+        "currencyCode": "USD",
+        "orderType": "GAR",
+        "priceLists": [],
+        "customerGroup": "200",
+        "customerAssortments": [
+            {
+                "assortmentCode": "PPE"
+            },
+            {
+                "assortmentCode": "RW"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "SL1",
+                "description": "Salt Lake Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "RW1",
+                "description": "Red Wing Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "AE1",
+                "description": "Arab Emirates Warehouse",
+                "countryCode": "UE",
+                "divisionCode": "160"
+            }
+        ]
+    },
+    "5028801": {
+        "billingAddress1": "24285 KATY FREEWAY STE 300",
+        "billingAddress2": "",
+        "billingAddress3": "KATY  TX  77494",
+        "billingCity": "KATY",
+        "billingState": "TX",
+        "billingZip": "77494",
+        "billingPhone": "713-814-4849",
+        "billingCountryCode": "US",
+        "defaultDeliveryMethod": "BW",
+        "customerNumber": "5028801",
+        "locationAddress1": "",
+        "locationAddress2": "",
+        "locationAddress3": "",
+        "locationCity": "",
+        "locationState": "",
+        "locationZip": "",
+        "locationPhone": "",
+        "locationCountryCode": "",
+        "poRequired": true,
+        "shippingAddress1": "24285 KATY FREEWAY STE 300",
+        "shippingAddress2": "",
+        "shippingAddress3": "KATY  TX  77494",
+        "shippingCity": "KATY",
+        "shippingState": "TX",
+        "shippingZip": "77494",
+        "shippingPhone": "7128144849",
+        "shippingCountryCode": "US",
+        "currencyCode": "USD",
+        "orderType": "GAR",
+        "priceLists": [],
+        "customerGroup": "200",
+        "customerAssortments": [
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "PPE"
+            },
+            {
+                "assortmentCode": "RW"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "purchaserAssortments": [
+            {
+                "assortmentCode": "IRIS"
+            },
+            {
+                "assortmentCode": "IRIW"
+            },
+            {
+                "assortmentCode": "RWBR"
+            },
+            {
+                "assortmentCode": "WORX"
+            }
+        ],
+        "orderableWarehouses": [
+            {
+                "warehouse": "SL1",
+                "description": "Salt Lake Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "RW1",
+                "description": "Red Wing Warehouse",
+                "countryCode": "US",
+                "divisionCode": "100"
+            },
+            {
+                "warehouse": "AE1",
+                "description": "Arab Emirates Warehouse",
+                "countryCode": "UE",
+                "divisionCode": "160"
+            }
+        ]
+    }
+}

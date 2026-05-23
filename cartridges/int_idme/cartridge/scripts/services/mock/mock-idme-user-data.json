@@ -1,0 +1,28 @@
+{
+  "attributes": [
+    {
+      "handle": "fname",
+      "name": "First Name",
+      "value": "Sean"
+    },
+    {
+      "handle": "email",
+      "name": "Email",
+      "value": "sean.moen@id.me"
+    },
+    {
+      "handle": "uuid",
+      "name": "Unique Identifier",
+      "value": "d733a89e2e634f04ac2fe66c97f71612"
+    }
+  ],
+  "status": [
+    {
+      "group": "military",
+      "subgroups": [
+        "Service Member"
+      ],
+      "verified": true
+    }
+  ]
+}

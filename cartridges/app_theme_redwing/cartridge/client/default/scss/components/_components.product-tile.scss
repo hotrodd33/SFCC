@@ -1,0 +1,100 @@
+/* ============================================================================
+    Red Wing Theme Product Tile
+    ============================================================================ */
+
+    $ns: c-product-tile;
+
+    .#{$ns} {
+
+        &__image-container {
+            & .#{$ns}__quick-view {
+                font-size: 14px;
+                width: 80%;
+
+                @include media-breakpoint-up(xl) {
+                    width: 65%;
+                }
+            }
+        }
+
+        &__badge {
+            border: 1px solid $primary-brand-color;
+            color: $primary-brand-color;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 14px;
+            }
+        }
+
+        &__style {
+            font-size: 12px;
+            letter-spacing: 1px;
+
+            @include media-breakpoint-up(xxl) {
+                font-size: 14px;
+            }
+        }
+
+        &__name {
+            font-family: $font-family-primary-bold;
+            margin-top: 7px;
+            text-transform: uppercase;
+
+            &__link {
+                color: $secondary-brand-color;
+                font-size: 14px;
+                text-decoration: none;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: 16px;
+                }
+
+                &:hover {
+                    text-decoration: none;
+                }
+            }
+        }
+
+        &__description {
+            font-size: 12px;
+            line-height: 1.7;
+            letter-spacing: 1px;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 14px;
+            }
+        }
+
+        &__price {
+            .price {
+                font-family: $font-family-primary-bold;
+                font-size: 16px;
+                letter-spacing: 1.5px;
+            }
+        }
+
+        &__label {
+            font-family: $font-family-primary-bold;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            margin-bottom: 1px;
+            margin-top: 14px;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: 16px;
+            }
+        }
+
+        &__promotion {
+            font-family: $font-family-primary-bold;
+            letter-spacing: 1.5px;
+
+            &:hover {
+                color: $primary-brand-color;
+            }
+        }
+    }

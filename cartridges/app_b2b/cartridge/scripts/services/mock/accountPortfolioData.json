@@ -1,0 +1,115 @@
+{
+    "default": {
+        "applyPromotions": true,
+        "accounts": [
+            {
+                "customerName": "* NORTHERN REPUBLIC",
+                "customerNumber": "2787702",
+                "address": "2730 STILLWATER RD E<br>MAPLEWOOD, MN 55119<br>UNITED STATES",
+                "city": "MAPLEWOOD",
+                "state": "MN",
+                "zip": "55119",
+                "customerStatus": "20",
+                "stopCode": "2",
+                "countryCode": "US"
+            },
+            {
+                "customerName": "A & J CLOTHING",
+                "customerNumber": "2423901",
+                "address": "1020 LAUREL AVE<br>WHITEWOOD, SD 57793<br>UNITED STATES",
+                "city": "WHITEWOOD",
+                "state": "SD",
+                "zip": "57793",
+                "customerStatus": "20",
+                "stopCode": "0",
+                "countryCode": "US"
+            }
+        ]
+    },
+    "b2b-dom-multi@redwingshoes.com": {
+        "applyPromotions": true,
+        "accounts": [
+            {
+                "customerName": "* NORTHERN REPUBLIC",
+                "customerNumber": "2787702",
+                "address": "2730 STILLWATER RD E<br>MAPLEWOOD, MN 55119<br>UNITED STATES",
+                "city": "MAPLEWOOD",
+                "state": "MN",
+                "zip": "55119",
+                "customerStatus": "20",
+                "stopCode": "2",
+                "countryCode": "US"
+            },
+            {
+                "customerName": "A & J CLOTHING",
+                "customerNumber": "2423901",
+                "address": "1020 LAUREL AVE<br>WHITEWOOD, SD 57793<br>UNITED STATES",
+                "city": "WHITEWOOD",
+                "state": "SD",
+                "zip": "57793",
+                "customerStatus": "20",
+                "stopCode": "0",
+                "countryCode": "US"
+            }
+        ]
+    },
+    "b2b-dom-single@redwingshoes.com": {
+        "applyPromotions": true,
+        "accounts": [
+            {
+                "customerName": "RED WING STORE - RED WING",
+                "customerNumber": "1199101",
+                "address": "315 MAIN ST",
+                "city": "RED WING",
+                "state": "MN",
+                "zip": "55066-2322",
+                "customerStatus": "20",
+                "stopCode": "0",
+                "countryCode": "US"
+            }
+        ]
+    },
+    "b2bi-multi@redwingshoes.com": {
+        "applyPromotions": true,
+        "accounts": [
+            {
+                "customerName": "AL MASAOOD TRADING SUPP & SERV",
+                "customerNumber": "1495801",
+                "address": "AL QUSAIS INDUSTRIAL AREA 5 PLOT NO 368 QUSAIS PO BOX 60932",
+                "city": "DUBAI",
+                "state": "",
+                "zip": "60932",
+                "customerStatus": "20",
+                "stopCode": "0",
+                "countryCode": "AE"
+            },
+            {
+                "customerName": "AL MASAOOD TRADING SUPP & SERV",
+                "customerNumber": "14958EU",
+                "address": "AL QUSAIS INDUSTRIAL AREA 5 PLOT NO 368 QUSAIS PO BOX 60932",
+                "city": "DUBAI",
+                "state": "",
+                "zip": "60932",
+                "customerStatus": "20",
+                "stopCode": "0",
+                "countryCode": "AE"
+            }
+        ]
+    },
+    "b2bi-tamimi@redwingshoes.com": {
+        "applyPromotions": false,
+        "accounts": [
+            {
+                "customerName": "ASIA CASPIAN ENGINEERING CO LLC",
+                "customerNumber": "2374100",
+                "address": "PO BOX 111365 AL NAKHEEL BLDG,1ST FLOOR 101C AL KARAMA - AL ZABEEL ROAD",
+                "city": "DUBAI",
+                "state": "-",
+                "zip": "",
+                "customerStatus": "20",
+                "stopCode": "0",
+                "countryCode": "TM"
+            }
+        ]
+    }
+}

@@ -1,0 +1,23 @@
+/* ============================================================================
+    Red Wing - Spliced Header
+    ============================================================================ */
+
+$ns: c-spliced-header;
+
+.#{$ns} {
+    &__heading {
+        color: $grey5;
+        @include pxl-heading(h4);
+
+        div {
+           color: $body-color;
+        }
+
+        &--heritage {
+            font-family: $font-family-sans-serif-tertiary;
+            letter-spacing: -1px;
+        }
+    }
+}
+
+

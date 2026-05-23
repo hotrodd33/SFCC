@@ -1,0 +1,115 @@
+{
+    "name": "Marketing Tile",
+    "description": "Select a photo that you want to insert into your layout component",
+    "group": "redwing_components",
+    "attribute_definition_groups": [
+        {
+            "id": "marketingTileImage",
+            "name": "Image",
+            "description": "The image which appears as a backdrop to the Marketing Tile",
+            "attribute_definitions": [
+                {
+                    "id": "image",
+                    "name": "Image",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "marketingTileTheme",
+            "name": "Theme",
+            "description": "The visual display of the Marketing Tile",
+            "attribute_definitions": [
+                {
+                    "id": "colorTheme",
+                    "name": "Color Theme",
+                    "type": "enum",
+                    "values": [
+                        "dark-background",
+                        "light-background"
+                    ],
+                    "default_value": "light-background",
+                    "required": false
+                },
+                {
+                    "id": "fontTheme",
+                    "name": "Font Theme",
+                    "type": "enum",
+                    "values": [
+                        "serif",
+                        "sans-serif"
+                    ],
+                    "default_value": "sans-serif",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "marketingTileAlignment",
+            "name": "Tile Alignment",
+            "description": "The alignment of text and CTA on the Marketing Tile",
+            "attribute_definitions": [
+                {
+                    "id": "alignment",
+                    "name": "Tile Alignment",
+                    "type": "enum",
+                    "values": [
+                        "text-top-cta-bottom",
+                        "text-center-cta-bottom",
+                        "top",
+                        "center",
+                        "bottom"
+                    ],
+                    "default_value": "center",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "marketingTileText",
+            "name": "Text",
+            "description": "The text which appears over the Marketing Tile",
+            "attribute_definitions": [
+                {
+                    "id": "eyebrow",
+                    "name": "Eyebrow Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "subheading",
+                    "name": "Subheading Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaText",
+                    "name": "CTA Text",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "marketingTileLink",
+            "name": "Link",
+            "description": "The link that covers the marketing tile",
+            "attribute_definitions": [
+                {
+                    "id": "link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+  }

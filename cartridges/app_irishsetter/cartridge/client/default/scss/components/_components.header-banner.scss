@@ -1,0 +1,16 @@
+/* ============================================================================
+    Irish Setter Header Banner
+    ============================================================================ */
+
+$ns: c-header-banner;
+
+.#{$ns} {
+    background-color: $secondary-brand-color;
+    color: $white;
+    padding-top: 9px;
+    padding-bottom: 9px;
+
+    &__close .c-icon-close {
+        color: $white;
+    }
+}

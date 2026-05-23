@@ -1,0 +1,57 @@
+/* ============================================================================
+    Red Wing - Product Price
+    ============================================================================ */
+
+$ns: c-product-price;
+
+.#{$ns} {
+    line-height: normal;
+
+    &__strike-through {
+        display: inline;
+    }
+
+    &__strike-through + &__sales {
+        color: $primary;
+        display: inline-block;
+        font-family: $font-family-sans-serif-secondary;
+    }
+
+    .c-product-tile & {
+        &__strike-through + .#{$ns}__sales {
+            color: $ada-red;
+        }
+    }
+
+    .st-product-detail & {
+        &__strike-through + .#{$ns}__sales {
+            color: $ada-red;
+            font-size: 1.75rem;
+        }
+        &__strike-through {
+            font-size: 1.75rem;
+            margin-right: 10px;
+        }
+    }
+
+    .st-product-detail__cta-container & {
+        &__sales,
+        &__strike-through {
+            font-family: $font-family-sans-serif-secondary;
+            font-size: 1rem;
+        }
+        &__strike-through:has(~ .#{$ns}__sales) {
+            color: $grey4;
+        }
+        &__strike-through + .#{$ns}__sales {
+            color: $primary;
+            font-size: 1rem;
+        }
+    }
+
+    .st-global-header__bottom-secondary & {
+        &__strike-through {
+            font-size: .875rem;
+        }
+    }
+}

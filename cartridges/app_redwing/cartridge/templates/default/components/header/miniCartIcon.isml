@@ -1,0 +1,5 @@
+<isinclude template="components/modules"/>
+
+<issvg classname="c-icon-bag c-icon-hover-grow" name="svg-bag" />
+
+

@@ -1,0 +1,11 @@
+<isset name="isVenmoUsed" value="${payment.isVenmoUsed || (pdict.paypal && pdict.paypal.isVenmoUsed)}" scope="page" />
+<div>
+    <div>
+        <span data-qa="payment-method-paypal">
+            <isif condition="${!empty(payment.paypalEmail)}">
+                ${payment.paypalEmail} <br />
+            </isif>
+            ${(isVenmoUsed ? Resource.msg('venmo.payment.method.name', 'locale', null) : payment.paymentMethod) + ' / ' + payment.amountFormatted}
+        </span>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+/*
+---
+name: Merchandising Block Component
+category: Components
+---
+
+The Merchandising Component is used in the megamenu.
+
+```types.html
+<div class="c-merchandising-callout">
+    <a href="#">
+        <img alt="" src="https://via.placeholder.com/195">
+        <div class="c-merchandising-callout__text">MERCHANDISING FEATURE</div>
+    </a>
+</div>
+
+```
+*/
+
+
+/* ============================================================================
+    Core Merchandising Callout Component
+    ============================================================================ */
+
+$ns: c-merchandising-callout;
+
+.#{$ns} {
+    flex-shrink: 0;
+    max-width: 195px;
+
+    & + & {
+        margin-left: 30px;
+    }
+
+    &__text {
+        padding: 20px 15px;
+        text-align: center;
+    }
+}

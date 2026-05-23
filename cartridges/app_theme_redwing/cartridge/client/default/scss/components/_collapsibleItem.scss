@@ -1,0 +1,79 @@
+@each $size in map-keys($grid-breakpoints) {
+
+    @include media-breakpoint-down($size) {
+        .collapsible-#{$size} {
+            .title,
+            .card-header {
+                @include clearfix;
+
+                &::after {
+                    @include background-svg($svg-plus);
+                    background-position: 100% 50%;
+                    background-repeat: no-repeat;
+                    float: right;
+                    content: "";
+                    display: block;
+                    height: 12px;
+                    width: 12px;
+
+                    .st-global-footer & {
+                        @include background-svg($svg-footer-plus);
+                        height: 12px;
+                        width: 12px;
+                    }
+                }
+
+                .c-megamenu__sublevel-navigation & {
+                    &::after {
+                        @include background-svg($svg-plus-nav-unified);
+                        align-self: center;
+                        background-position: 100% 0;
+                        background-repeat: no-repeat;
+                    }
+                }
+            }
+
+            .content,
+            .card-body {
+                display: none;
+            }
+
+            &.active {
+                .title::after,
+                .card-header::after {
+                    @include background-svg($svg-minus);
+                    height: 12px;
+                    width: 12px;
+                    transform: none;
+
+                    .c-megamenu__sublevel-navigation & {
+                        @include background-svg($svg-minus-nav-unified);
+                        align-self: center;
+                        background-position: 100% 0;
+                        background-repeat: no-repeat;
+                        transform: none;
+                    }
+
+                    .st-global-footer & {
+                        @include background-svg($svg-footer-minus);
+                        height: 2px;
+                        width: 12px;
+                    }
+                }
+
+                .content,
+                .card-body {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    .container div.collapsible-#{$size} a.title {
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}

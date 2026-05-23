@@ -1,0 +1,106 @@
+<isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+<div class="st-product-detail container product-detail bundle-item" data-pid="${product.id}">
+    <div class="row">
+        <div class="col-12">
+
+            <div class="d-md-none">
+                <!-- Product Id -->
+                <span class="st-product-detail__style" itemprop="productID">
+                    ${Resource.msg('info.style', 'product', null)} ${product.id}
+                </span>
+                <!-- Product Name -->
+                <h1 class="st-product-detail__name product-name" itemprop="name">${product.productName}</h1>
+
+                <!-- Product Short Description -->
+                <isif condition="${product.shortDescription !== null}">
+                    <span class="st-product-detail__short-description" itemprop="description">
+                        ${product.shortDescription}
+                    </span>
+                </isif>
+
+                <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+                    <div class="st-product-detail__rating">
+                        <isinclude template="product/components/pidRating" />
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Product Images Carousel -->
+        <div class="col-12 col-md-6">
+            <div class="st-product-detail__image-carousel">
+                <isif condition="${!empty(product.badge)}">
+                    <div class="st-product-detail__badge">
+                        ${product.badge}
+                    </div>
+                </isif>
+                <isinclude template="product/components/imageCarousel" />
+            </div>
+            <isinclude template="product/components/technologySnapshot" />
+        </div>
+
+        <div class="col-12 col-md-6">
+            <div class="row">
+                <div class="col-lg-10 hidden-sm-down">
+                    <!-- Product Id -->
+                    <span class="st-product-detail__style" itemprop="productID">
+                        ${Resource.msg('info.style', 'product', null)} ${product.id}
+                        <div class="d-none">
+                            <isinclude template="product/components/productNumber" />
+                        </div>
+                    </span>
+
+                    <!-- Product Name -->
+                    <h1 class="st-product-detail__name product-name">${product.productName}</h1>
+
+                    <!-- Product Short Description -->
+                    <isif condition="${product.shortDescription !== null}">
+                        <span class="st-product-detail__short-description" itemprop="description">
+                            ${product.shortDescription}
+                        </span>
+                    </isif>
+
+                    <isif condition="${currentSite.getCustomPreferenceValue('bvEnableSitewide')}">
+                        <div class="st-product-detail__rating">
+                            <isinclude template="product/components/pidRating" />
+                        </div>
+                    </isif>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Attributes and Quantity -->
+                <div class="col-12">
+                    <div class="st-product-detail__long-description">
+                        <isprint value="${product.longDescription}" encoding="off">
+                    </div>
+
+                    <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                        <div class="st-product-detail__attribute" data-attr="${attr.id}" class="swatch">
+                            <isinclude template="product/components/variationAttribute" />
+                        </div>
+                    </isloop>
+
+                    <!-- Product Options -->
+                    <isif condition="${product.options.length}">
+                        <isloop items="${product.options}" var="option">
+                            <isif condition="${option.selectedValueId !== ''}">
+                                <isinclude template="product/components/optionStatic" />
+                            </isif>
+                        </isloop>
+                    </isif>
+
+                    <!-- Availability -->
+                    <div class="availability product-availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                        <isinclude template="product/components/availability" />
+                    </div>
+
+                    <isinclude template="product/components/quantityStatic" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

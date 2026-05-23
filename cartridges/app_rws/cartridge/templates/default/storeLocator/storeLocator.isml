@@ -1,0 +1,25 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        var currentSite = require('dw/system/Site').getCurrent();
+        var apiKey = currentSite.getCustomPreferenceValue('mapAPI');
+        var googleMapsVersion = currentSite.getCustomPreferenceValue('googleMapsVersion');
+        var url = `https://maps.googleapis.com/maps/api/js`;
+        var callBack = `initStoreLocator`
+        var googleMapsApi = `${url}?v=${googleMapsVersion}&loading=async&key=${apiKey}&libraries=maps,places,marker&callback=${callBack}`;
+        assets.addCss('/css/storeLocator.css');
+        assets.addJs('/js/storeLocator.js')
+        assets.addJs('/js/google.js');
+        assets.addJs(googleMapsApi);
+    </isscript>
+    <isinclude template="components/dwSystemSiteSettings" sf-toolkit="off" />
+    <isslot id="store-locator-slot-a" description="Store Locator Content Slot A" context="global" />
+    <isif condition="${isIrishSetter}">
+        <h1 class="sr-only">
+            ${Resource.msg('heading.storelocator','storeLocator',null)}
+        </h1>
+    </isif>
+    <div class="store-locator__wrapper">
+        <isinclude template="storeLocator/storeLocatorNoDecorator" />
+    </div>
+</isdecorate>

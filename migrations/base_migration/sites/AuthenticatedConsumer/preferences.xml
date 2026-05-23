@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences xmlns="http://www.demandware.com/xml/impex/preferences/2007-03-31">
+    <custom-preferences>
+        <all-instances>
+            <preference preference-id="Cybersource_AllowedCardNetworks">
+                <value>VISA</value>
+                <value>MASTERCARD</value>
+                <value>AMEX</value>
+                <value>DISCOVER</value>
+            </preference>
+            <preference preference-id="Cybersource_CartridgeEnabled">true</preference>
+            <preference preference-id="Cybersource_DAVEnabled">false</preference>
+            <preference preference-id="Cybersource_DecisionManager">true</preference>
+            <preference preference-id="Cybersource_DeveloperId">1snn5n9w</preference>
+            <preference preference-id="Cybersource_DeviceFingerprintEnabled">true</preference>
+            <preference preference-id="Cybersource_FlexMicroform">true</preference>
+            <preference preference-id="Cybersource_MerchantID">industrial_webna</preference>
+            <preference preference-id="Cybersource_MerchantKeyId">835ac8db-5f01-4376-a7e9-4fe8106fcc5a</preference>
+            <preference preference-id="Cybersource_MerchantKeySecret">v2YeKvZ2rpkOV+7bLZBquC10fVFoej4YDm77C2Rfml8=</preference>
+            <preference preference-id="Cybersource_OrganizationId">1snn5n9w</preference>
+            <preference preference-id="Cybersource_TaxCalculationEnabled">false</preference>
+            <preference preference-id="defaultStoreID">0000000</preference>
+        </all-instances>
+        <production>
+            <preference preference-id="Cybersource_DeveloperId">k8vif92e</preference>
+            <preference preference-id="Cybersource_MerchantKeyId">8e317ea2-b6d8-4ff1-97d5-29496fe5da97</preference>
+            <preference preference-id="Cybersource_MerchantKeySecret">xJ2w+JlleaectMhpPLDutGEDw6PU/7JjlHB0As4vABY=</preference>
+            <preference preference-id="Cybersource_OrganizationId">k8vif92e</preference>
+        </production>
+    </custom-preferences>
+</preferences>
+

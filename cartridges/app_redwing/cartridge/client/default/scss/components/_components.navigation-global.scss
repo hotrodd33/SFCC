@@ -1,0 +1,154 @@
+ /* ============================================================================
+    Red Wing Global Navigation
+    ============================================================================ */
+
+    $ns: c-navigation-global;
+
+    .#{$ns} {
+        &__megamenu-toggle {
+           display: block;
+        }
+
+        &__navbar {
+            height: 100%;
+            padding: 0 0 20px 0;
+            position: static;
+
+            @include media-breakpoint-up(lg) {
+                padding: 6px 0;
+            }
+        }
+
+        &__item {
+            border-bottom: 1px solid $border-color;
+            font-size: 1.75rem;
+            padding-top: 20px;
+            padding-bottom: 20px;
+
+
+            @include media-breakpoint-up(lg) {
+                border-bottom: none;
+                font-size: .875rem;
+                padding-top: 0;
+                padding-bottom: 0;
+
+                &:has(~ .#{$ns}__item:hover) .#{$ns}__link {
+                    color: $grey5;
+                }
+
+                &:hover {
+                    .#{$ns}__link::after {
+                        border-color: $body-color;
+                    }
+
+                    ~ .#{$ns}__item .#{$ns}__link {
+                       color: $grey5;
+                    }
+                }
+
+                & + & {
+                    margin-left: 20px;
+                }
+            }
+        }
+
+        &__link {
+            font-family: $font-family-sans-serif-secondary;
+            letter-spacing: .25px;
+            padding: 0;
+            transition: $transition-base;
+
+            &::after {
+                border-bottom: 2px solid transparent;
+                transition: $transition-base;
+            }
+        }
+
+        &__level-2__heading {
+            @include pxl-heading('h5');
+            border-bottom: 1px solid $border-color;
+            font-family: $font-family-sans-serif-secondary;
+            margin-top: 27px;
+            padding-bottom: 20px;
+
+            &__link {
+                @include hover-underline-dark;
+            }
+        }
+
+        &__level-3 {
+           padding: 0;
+
+            @include media-breakpoint-up(lg) {
+                padding-top: 73px;
+            }
+
+            &__item + .#{$ns}__level-3__item {
+                margin-top: 5px;
+
+                @include media-breakpoint-up(lg) {
+                    margin-top: 0;
+                }
+            }
+
+           &__link {
+                @include hover-underline-dark;
+                font-family: $font-family-sans-serif-secondary;
+                font-size: 1.125rem;
+                letter-spacing: .25px;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: .875rem;
+                }
+
+           }
+        }
+
+        &__mobile-nav-bottom {
+            margin-top: auto;
+
+            // Hide the account and brand nav on mobile subnav menus
+            .is-submenu-active & {
+                display: none;
+            }
+
+            &__item {
+                & + & {
+                    margin-top: 10px;
+                }
+
+                &:last-of-type {
+                    margin-bottom: 54px;
+                }
+            }
+
+            &__link {
+                @include hover-underline-dark;
+                display: block;
+                font-family: $font-family-sans-serif-secondary;
+            }
+
+        }
+
+        &__mobile-button-traverse {
+            font-family: $font-family-sans-serif-secondary;
+            font-size: .875rem;
+        }
+
+        &__mobile-button-traverse--back {
+            @include background-svg($svg-caret-dark-left);
+            background-position: 0%;
+            background-repeat: no-repeat;
+            padding-left: 15px;
+        }
+
+        &__mobile-button-traverse--close {
+            .is-submenu-active & {
+                display: none;
+            }
+        }
+
+        &__megamenu-toggle {
+            top: 8px;
+        }
+    }

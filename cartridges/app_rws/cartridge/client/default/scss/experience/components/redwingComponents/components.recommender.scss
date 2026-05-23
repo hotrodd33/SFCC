@@ -1,0 +1,50 @@
+/* ============================================================================
+Core Recommender Component
+============================================================================ */
+
+@import '../../variables';
+@import '../../../helpers/helpers.variables-global';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/mixins/grid';
+
+$ns: c-recommender;
+
+.#{$ns} {
+
+    &__row {
+        display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+        @include media-breakpoint-up(md) {
+            flex-wrap: nowrap;
+            justify-content: center;
+        }
+    }
+    &__product-tile > div {
+        background-color: $grey-accent;
+        height: 100%;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns} {
+        &--scrollable {
+            position: relative;
+
+            .#{$ns}__row {
+                display: flex;
+                    flex-wrap: nowrap;
+                    gap: 16px;
+                    justify-content: flex-start;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: none;
+                scrollbar-width: none;
+                width: 100%;
+            }
+        }
+  }
+

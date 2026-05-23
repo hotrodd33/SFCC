@@ -1,0 +1,53 @@
+/*  ============================================================================
+    Red Wing B2B - Product Customizations
+    ============================================================================ */
+
+$ns: c-product-customizations;
+
+.#{$ns} {
+    &__section {
+        margin-bottom: 50px;
+    }
+    &__heading {
+        font-family: $font-family-secondary;
+        font-size: 30px;
+        letter-spacing: 1px;
+        margin-top: 25px;
+        text-align: center;
+        text-transform: uppercase;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 42px;
+        }
+    }
+    &__subheading {
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        margin-top: 20px;
+    }
+    &__container-multi {
+        flex-basis: 50%;
+
+        &:nth-of-type(even) {
+            flex-basis: calc(50% - 8px);
+
+            @include media-breakpoint-up(md) {
+                margin-left: 8px;
+            }
+        }
+    }
+    &__item {
+        background-color: $white;
+        margin-top: 15px;
+        padding: 15px;
+    }
+}
+
+/* Modifiers
+  ============================================================================ */
+
+  .#{$ns}--order-entry {
+    .#{$ns}__item {
+        background-color: $grey1;
+    }
+  }

@@ -1,0 +1,24 @@
+@media print {
+    // Hide Utility Nav
+    .st-global-header__utility-navigation {
+        display: none;
+    }
+
+    .st-global-header {
+        display: block;
+    }
+
+    // B2B Cart
+    .st-global-cart__totals__form-group,
+    .checkout-btn,
+    .c-card-product-info__product-edit,
+    .js-site-search {
+        display: none !important;
+    }
+
+    .c-order-entry-table__heading--x {
+        min-width: 40px !important;
+        max-width: 40px !important;
+    }
+
+}
